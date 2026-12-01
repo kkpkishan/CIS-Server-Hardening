@@ -1,0 +1,87 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "In the PDF body but missing from its Summary Table (CIS omission; extracted in full): ['18.8.28.1']",
+  "In the Summary Table but with no page in the PDF body (CIS omission, nothing to extract): ['18.8.28.7', '18.8.28.8']",
+  "5 titles differ from the Summary Table (see title_mismatches)"
+ ],
+ "title_mismatches": [
+  {
+   "id": "18.8.28.2",
+   "summary_table": "(L1) Ensure 'Block user from showing account details on sign-in' is set to 'Enabled' (Automated)",
+   "extracted": "(L1) Ensure 'Do not enumerate connected users on domain-joined computers' is set to 'Enabled' (Automated)"
+  },
+  {
+   "id": "18.8.28.3",
+   "summary_table": "(L1) Ensure 'Do not display network selection UI' is set to 'Enabled' (Automated)",
+   "extracted": "(L1) Ensure 'Enumerate local users on domain-joined computers' is set to 'Disabled' (MS only) (Automated)"
+  },
+  {
+   "id": "18.8.28.4",
+   "summary_table": "(L1) Ensure 'Do not enumerate connected users on domain-joined computers' is set to 'Enabled' (Automated)",
+   "extracted": "(L1) Ensure 'Turn off app notifications on the lock screen' is set to 'Enabled' (Automated)"
+  },
+  {
+   "id": "18.8.28.5",
+   "summary_table": "(L1) Ensure 'Enumerate local users on domain-joined computers' is set to 'Disabled' (MS only) (Automated)",
+   "extracted": "(L1) Ensure 'Turn off picture password sign-in' is set to 'Enabled' (Automated)"
+  },
+  {
+   "id": "18.8.28.6",
+   "summary_table": "(L1) Ensure 'Turn off app notifications on the lock screen' is set to 'Enabled' (Automated)",
+   "extracted": "(L1) Ensure 'Turn on convenience PIN sign-in' is set to 'Disabled' (Automated)"
+  }
+ ],
+ "summary_table_count": 360,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 74,
+ "line_accounting": {
+  "lines_total": 21205,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 395,
+  "lines_section_intro": 1682,
+  "lines_rec_title": 801,
+  "lines_field_heading": 2791,
+  "lines_rec_body": 15535
+ },
+ "shell_syntax": {
+  "checked": 0,
+  "passed": 0,
+  "failed_with_placeholders": [],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 359,
+  "sections": 383,
+  "automated": 358,
+  "manual": 1,
+  "level1": 308,
+  "level2": 51,
+  "with_profile_applicability": 359,
+  "with_description": 359,
+  "with_rationale": 359,
+  "with_impact": 358,
+  "with_audit": 359,
+  "with_remediation": 359,
+  "with_default_value": 358,
+  "with_references": 23,
+  "with_cis_controls": 256,
+  "with_additional_information": 1,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "other": 642,
+   "command": 1
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 134349,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "In the PDF body but missing from its Summary Table (CIS omission; extracted in full): ['18.9.77.14']",
+  "In the Summary Table but with no page in the PDF body (CIS omission, nothing to extract): ['19.5.1.1', '19.7.7.1', '19.7.7.2', '19.7.7.3', '19.7.7.4']",
+  "Sections in Summary Table not found as headings: ['18.9.80.1', '18.9.99.1', '18.9.99.2', '19.5.1']"
+ ],
+ "title_mismatches": [],
+ "summary_table_count": 331,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 103,
+ "line_accounting": {
+  "lines_total": 18751,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 380,
+  "lines_section_intro": 1587,
+  "lines_rec_title": 676,
+  "lines_field_heading": 2922,
+  "lines_rec_body": 13185
+ },
+ "shell_syntax": {
+  "checked": 0,
+  "passed": 0,
+  "failed_with_placeholders": [],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 327,
+  "sections": 369,
+  "automated": 0,
+  "manual": 0,
+  "level1": 284,
+  "level2": 43,
+  "with_profile_applicability": 327,
+  "with_description": 327,
+  "with_rationale": 327,
+  "with_impact": 326,
+  "with_audit": 327,
+  "with_remediation": 327,
+  "with_default_value": 326,
+  "with_references": 308,
+  "with_cis_controls": 327,
+  "with_additional_information": 0,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "other": 563,
+   "command": 1
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 133135,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

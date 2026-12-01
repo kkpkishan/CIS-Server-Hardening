@@ -1,0 +1,57 @@
+{
+ "status": "PASS",
+ "errors": [],
+ "warnings": [],
+ "title_mismatches": [],
+ "summary_table_count": 363,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 76,
+ "line_accounting": {
+  "lines_total": 21530,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 375,
+  "lines_section_intro": 1574,
+  "lines_rec_title": 811,
+  "lines_field_heading": 2824,
+  "lines_rec_body": 15945
+ },
+ "shell_syntax": {
+  "checked": 0,
+  "passed": 0,
+  "failed_with_placeholders": [],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 363,
+  "sections": 364,
+  "automated": 361,
+  "manual": 2,
+  "level1": 312,
+  "level2": 51,
+  "with_profile_applicability": 363,
+  "with_description": 363,
+  "with_rationale": 363,
+  "with_impact": 362,
+  "with_audit": 363,
+  "with_remediation": 363,
+  "with_default_value": 362,
+  "with_references": 27,
+  "with_cis_controls": 257,
+  "with_additional_information": 1,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "other": 649,
+   "command": 33
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 134547,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

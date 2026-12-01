@@ -1,0 +1,7 @@
+# CIS Microsoft Windows Server 2022 STIG Benchmark v2.0.0
+
+[Back to index](../README.md)
+
+## 7 File System
+
+This section is intentionally blank and exists to ensure the structure of Windows benchmarks is consistent.

@@ -1,0 +1,59 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "This PDF does not state the CIS Controls version of its mappings; version is null"
+ ],
+ "title_mismatches": [],
+ "summary_table_count": 329,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 44,
+ "line_accounting": {
+  "lines_total": 16145,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 371,
+  "lines_section_intro": 1539,
+  "lines_rec_title": 667,
+  "lines_field_heading": 2925,
+  "lines_rec_body": 10642
+ },
+ "shell_syntax": {
+  "checked": 0,
+  "passed": 0,
+  "failed_with_placeholders": [],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 329,
+  "sections": 362,
+  "automated": 0,
+  "manual": 0,
+  "level1": 281,
+  "level2": 48,
+  "with_profile_applicability": 329,
+  "with_description": 329,
+  "with_rationale": 329,
+  "with_impact": 328,
+  "with_audit": 329,
+  "with_remediation": 329,
+  "with_default_value": 328,
+  "with_references": 311,
+  "with_cis_controls": 313,
+  "with_additional_information": 0,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "other": 581,
+   "command": 1
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 115274,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

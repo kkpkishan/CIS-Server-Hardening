@@ -1,0 +1,7 @@
+# CIS Microsoft Windows Server 2019 STIG Benchmark v3.0.0
+
+[Back to index](../README.md)
+
+## 12 Public Key Policies
+
+This section is intentionally blank and exists to ensure the structure of Windows benchmarks is consistent.

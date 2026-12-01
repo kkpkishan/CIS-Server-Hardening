@@ -1,0 +1,67 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "Formatting repaired: {'inline_field_heading_split': 7}",
+  "No Summary Table in this PDF: completeness checked against its Table of Contents",
+  "Images on pages [55, 57, 58, 60, 120, 121, 138, 140, 141, 165, 215, 216, 217, 218, 219, 228, 229, 269, 271, 302, 314]: their content is not text and is not extracted"
+ ],
+ "toc_crosscheck": {
+  "listed_in_toc": 245,
+  "missing": [],
+  "not_in_body": []
+ },
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {
+  "1.1.4.29": [
+   "rationale"
+  ]
+ },
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 0,
+ "line_accounting": {
+  "lines_total": 10803,
+  "lines_part_intro": 25,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 34,
+  "lines_rec_title": 473,
+  "lines_field_heading": 1944,
+  "lines_rec_body": 8326
+ },
+ "shell_syntax": {
+  "checked": 0,
+  "passed": 0,
+  "failed_with_placeholders": [],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 245,
+  "sections": 34,
+  "automated": 0,
+  "manual": 0,
+  "level1": 245,
+  "level2": 0,
+  "with_profile_applicability": 245,
+  "with_description": 245,
+  "with_rationale": 245,
+  "with_impact": 245,
+  "with_audit": 245,
+  "with_remediation": 245,
+  "with_default_value": 229,
+  "with_references": 245,
+  "with_cis_controls": 0,
+  "with_additional_information": 0,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "other": 335
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 85049,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

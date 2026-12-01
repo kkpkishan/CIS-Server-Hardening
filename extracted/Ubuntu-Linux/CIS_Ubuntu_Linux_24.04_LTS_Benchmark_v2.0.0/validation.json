@@ -1,0 +1,228 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "In the Summary Table but with no page in the PDF body (CIS omission, nothing to extract): ['1.5.10']",
+  "1 shell blocks fail `bash -n` (no <placeholder> in them): ['6.1.1.1.3'] - check these against the PDF"
+ ],
+ "title_mismatches": [],
+ "summary_table_count": 333,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {
+  "1.2.1.3": [
+   "rationale"
+  ],
+  "1.2.1.4": [
+   "rationale"
+  ]
+ },
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 55,
+ "line_accounting": {
+  "lines_total": 28826,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 68,
+  "lines_section_intro": 1118,
+  "lines_rec_title": 493,
+  "lines_field_heading": 2594,
+  "lines_rec_body": 24552
+ },
+ "shell_syntax": {
+  "checked": 911,
+  "passed": 885,
+  "failed_with_placeholders": [
+   {
+    "id": "1.6.1",
+    "field": "remediation",
+    "page": 212,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "1.6.6",
+    "field": "remediation",
+    "page": 222,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "1.6.7",
+    "field": "remediation",
+    "page": 224,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "1.6.9",
+    "field": "remediation",
+    "page": 228,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "1.6.10",
+    "field": "remediation",
+    "page": 231,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "2.1.4",
+    "field": "remediation",
+    "page": 271,
+    "error": "/bin/bash: line 2: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.1.6",
+    "field": "remediation",
+    "page": 546,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.2.2",
+    "field": "remediation",
+    "page": 617,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.3.3.1",
+    "field": "remediation",
+    "page": 662,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.3.3.2",
+    "field": "remediation",
+    "page": 664,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.3.3.3",
+    "field": "remediation",
+    "page": 667,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.3.4.1",
+    "field": "remediation",
+    "page": 670,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.3.4.2",
+    "field": "remediation",
+    "page": 673,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.3.4.3",
+    "field": "remediation",
+    "page": 676,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.3.4.4",
+    "field": "remediation",
+    "page": 678,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.1",
+    "field": "remediation",
+    "page": 682,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.1",
+    "field": "remediation",
+    "page": 682,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.1.2",
+    "field": "remediation",
+    "page": 685,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.1.3",
+    "field": "remediation",
+    "page": 688,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.1.5",
+    "field": "remediation",
+    "page": 693,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.5",
+    "field": "remediation",
+    "page": 693,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.2.7",
+    "field": "remediation",
+    "page": 712,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.2.8",
+    "field": "remediation",
+    "page": 714,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "7.2.2",
+    "field": "remediation",
+    "page": 949,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "7.2.4",
+    "field": "remediation",
+    "page": 953,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   }
+  ],
+  "failed": [
+   {
+    "id": "6.1.1.1.3",
+    "field": "remediation",
+    "page": 737,
+    "error": "/bin/bash: line 8: unexpected EOF while looking for matching `''"
+   }
+  ]
+ },
+ "counts": {
+  "recommendations": 332,
+  "sections": 68,
+  "automated": 317,
+  "manual": 15,
+  "level1": 245,
+  "level2": 87,
+  "with_profile_applicability": 332,
+  "with_description": 332,
+  "with_rationale": 332,
+  "with_impact": 99,
+  "with_audit": 332,
+  "with_remediation": 332,
+  "with_default_value": 121,
+  "with_references": 332,
+  "with_cis_controls": 332,
+  "with_additional_information": 50,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "script": 184,
+   "expected_output": 276,
+   "command": 905,
+   "file_content": 157,
+   "other": 17
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 155680,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

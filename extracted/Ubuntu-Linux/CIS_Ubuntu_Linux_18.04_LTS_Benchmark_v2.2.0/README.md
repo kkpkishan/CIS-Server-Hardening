@@ -1,0 +1,309 @@
+# CIS Ubuntu Linux 18.04 LTS Benchmark v2.2.0
+
+Source PDF: `CIS_Ubuntu_Linux_18.04_LTS_Benchmark_v2.2.0.pdf` · released 03-27-2024
+
+| | |
+|---|---|
+| Recommendations | 282 |
+| Automated / Manual | 258 / 24 |
+| Level 1 / Level 2 | 220 / 62 |
+| Word coverage | 125,910 / 125,910 words of the PDF |
+| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+
+Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
+
+## Chapters
+
+- [1 Initial Setup](chapters/01-initial-setup.md)
+- [2 Services](chapters/02-services.md)
+- [3 Network](chapters/03-network.md)
+- [4 Access, Authentication and Authorization](chapters/04-access-authentication-and-authorization.md)
+- [5 Logging and Auditing](chapters/05-logging-and-auditing.md)
+- [6 System Maintenance](chapters/06-system-maintenance.md)
+
+## Recommendations
+
+| ID | Title | Status | Profile |
+|---|---|---|---|
+| [1.1.1.1](chapters/01-initial-setup.md#rec-1-1-1-1) | Ensure mounting of cramfs filesystems is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.1.2](chapters/01-initial-setup.md#rec-1-1-1-2) | Ensure mounting of freevxfs filesystems is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.1.3](chapters/01-initial-setup.md#rec-1-1-1-3) | Ensure mounting of jffs2 filesystems is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.1.4](chapters/01-initial-setup.md#rec-1-1-1-4) | Ensure mounting of hfs filesystems is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.1.5](chapters/01-initial-setup.md#rec-1-1-1-5) | Ensure mounting of hfsplus filesystems is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.1.6](chapters/01-initial-setup.md#rec-1-1-1-6) | Ensure mounting of squashfs filesystems is disabled | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.1.1.7](chapters/01-initial-setup.md#rec-1-1-1-7) | Ensure mounting of udf filesystems is disabled | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.1.2.1](chapters/01-initial-setup.md#rec-1-1-2-1) | Ensure /tmp is a separate partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.2.2](chapters/01-initial-setup.md#rec-1-1-2-2) | Ensure nodev option set on /tmp partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.2.3](chapters/01-initial-setup.md#rec-1-1-2-3) | Ensure noexec option set on /tmp partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.2.4](chapters/01-initial-setup.md#rec-1-1-2-4) | Ensure nosuid option set on /tmp partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.3.1](chapters/01-initial-setup.md#rec-1-1-3-1) | Ensure separate partition exists for /var | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.1.3.2](chapters/01-initial-setup.md#rec-1-1-3-2) | Ensure nodev option set on /var partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.3.3](chapters/01-initial-setup.md#rec-1-1-3-3) | Ensure nosuid option set on /var partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.4.1](chapters/01-initial-setup.md#rec-1-1-4-1) | Ensure separate partition exists for /var/tmp | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.1.4.2](chapters/01-initial-setup.md#rec-1-1-4-2) | Ensure nodev option set on /var/tmp partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.4.3](chapters/01-initial-setup.md#rec-1-1-4-3) | Ensure noexec option set on /var/tmp partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.4.4](chapters/01-initial-setup.md#rec-1-1-4-4) | Ensure nosuid option set on /var/tmp partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.5.1](chapters/01-initial-setup.md#rec-1-1-5-1) | Ensure separate partition exists for /var/log | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.1.5.2](chapters/01-initial-setup.md#rec-1-1-5-2) | Ensure nodev option set on /var/log partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.5.3](chapters/01-initial-setup.md#rec-1-1-5-3) | Ensure noexec option set on /var/log partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.5.4](chapters/01-initial-setup.md#rec-1-1-5-4) | Ensure nosuid option set on /var/log partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.6.1](chapters/01-initial-setup.md#rec-1-1-6-1) | Ensure separate partition exists for /var/log/audit | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.1.6.2](chapters/01-initial-setup.md#rec-1-1-6-2) | Ensure nodev option set on /var/log/audit partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.6.3](chapters/01-initial-setup.md#rec-1-1-6-3) | Ensure noexec option set on /var/log/audit partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.6.4](chapters/01-initial-setup.md#rec-1-1-6-4) | Ensure nosuid option set on /var/log/audit partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.7.1](chapters/01-initial-setup.md#rec-1-1-7-1) | Ensure separate partition exists for /home | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.1.7.2](chapters/01-initial-setup.md#rec-1-1-7-2) | Ensure nodev option set on /home partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.7.3](chapters/01-initial-setup.md#rec-1-1-7-3) | Ensure nosuid option set on /home partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.8.1](chapters/01-initial-setup.md#rec-1-1-8-1) | Ensure nodev option set on /dev/shm partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.8.2](chapters/01-initial-setup.md#rec-1-1-8-2) | Ensure noexec option set on /dev/shm partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.8.3](chapters/01-initial-setup.md#rec-1-1-8-3) | Ensure nosuid option set on /dev/shm partition | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.1.9](chapters/01-initial-setup.md#rec-1-1-9) | Ensure autofs is not installed or the autofs service is disabled | Automated | Level 1 - Server, Level 2 - Workstation |
+| [1.1.10](chapters/01-initial-setup.md#rec-1-1-10) | Disable USB Storage | Automated | Level 1 - Server, Level 2 - Workstation |
+| [1.2.1](chapters/01-initial-setup.md#rec-1-2-1) | Ensure AIDE is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.2.2](chapters/01-initial-setup.md#rec-1-2-2) | Ensure filesystem integrity is regularly checked | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.3.1](chapters/01-initial-setup.md#rec-1-3-1) | Ensure updates, patches, and additional security software are installed | Manual | Level 1 - Server, Level 1 - Workstation |
+| [1.3.2](chapters/01-initial-setup.md#rec-1-3-2) | Ensure package manager repositories are configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [1.3.3](chapters/01-initial-setup.md#rec-1-3-3) | Ensure GPG keys are configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [1.4.1](chapters/01-initial-setup.md#rec-1-4-1) | Ensure bootloader password is set | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.4.2](chapters/01-initial-setup.md#rec-1-4-2) | Ensure permissions on bootloader config are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.4.3](chapters/01-initial-setup.md#rec-1-4-3) | Ensure authentication required for single user mode | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.5.1](chapters/01-initial-setup.md#rec-1-5-1) | Ensure ptrace_scope is restricted | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.5.2](chapters/01-initial-setup.md#rec-1-5-2) | Ensure core dumps are restricted | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.5.3](chapters/01-initial-setup.md#rec-1-5-3) | Ensure address space layout randomization (ASLR) is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.5.4](chapters/01-initial-setup.md#rec-1-5-4) | Ensure prelink is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.5.5](chapters/01-initial-setup.md#rec-1-5-5) | Ensure Automatic Error Reporting is not enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.6.1.1](chapters/01-initial-setup.md#rec-1-6-1-1) | Ensure AppArmor is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.6.1.2](chapters/01-initial-setup.md#rec-1-6-1-2) | Ensure AppArmor is enabled in the bootloader configuration | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.6.1.3](chapters/01-initial-setup.md#rec-1-6-1-3) | Ensure all AppArmor Profiles are in enforce or complain mode | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.6.1.4](chapters/01-initial-setup.md#rec-1-6-1-4) | Ensure all AppArmor Profiles are enforcing | Automated | Level 2 - Server, Level 2 - Workstation |
+| [1.7.1](chapters/01-initial-setup.md#rec-1-7-1) | Ensure message of the day is configured properly | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.7.2](chapters/01-initial-setup.md#rec-1-7-2) | Ensure local login warning banner is configured properly | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.7.3](chapters/01-initial-setup.md#rec-1-7-3) | Ensure remote login warning banner is configured properly | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.7.4](chapters/01-initial-setup.md#rec-1-7-4) | Ensure permissions on /etc/motd are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.7.5](chapters/01-initial-setup.md#rec-1-7-5) | Ensure permissions on /etc/issue are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.7.6](chapters/01-initial-setup.md#rec-1-7-6) | Ensure permissions on /etc/issue.net are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.8.1](chapters/01-initial-setup.md#rec-1-8-1) | Ensure GNOME Display Manager is removed | Automated | Level 2 - Server |
+| [1.8.2](chapters/01-initial-setup.md#rec-1-8-2) | Ensure GDM login banner is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.8.3](chapters/01-initial-setup.md#rec-1-8-3) | Ensure GDM disable-user-list option is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.8.4](chapters/01-initial-setup.md#rec-1-8-4) | Ensure GDM screen locks when the user is idle | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.8.5](chapters/01-initial-setup.md#rec-1-8-5) | Ensure GDM screen locks cannot be overridden | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.8.6](chapters/01-initial-setup.md#rec-1-8-6) | Ensure GDM automatic mounting of removable media is disabled | Automated | Level 1 - Server, Level 2 - Workstation |
+| [1.8.7](chapters/01-initial-setup.md#rec-1-8-7) | Ensure GDM disabling automatic mounting of removable media is not overridden | Automated | Level 1 - Server, Level 2 - Workstation |
+| [1.8.8](chapters/01-initial-setup.md#rec-1-8-8) | Ensure GDM autorun-never is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.8.9](chapters/01-initial-setup.md#rec-1-8-9) | Ensure GDM autorun-never is not overridden | Automated | Level 1 - Server, Level 1 - Workstation |
+| [1.8.10](chapters/01-initial-setup.md#rec-1-8-10) | Ensure XDCMP is not enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.1.1.1](chapters/02-services.md#rec-2-1-1-1) | Ensure a single time synchronization daemon is in use | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.1.2.1](chapters/02-services.md#rec-2-1-2-1) | Ensure chrony is configured with authorized timeserver | Manual | Level 1 - Server, Level 1 - Workstation |
+| [2.1.2.2](chapters/02-services.md#rec-2-1-2-2) | Ensure chrony is running as user _chrony | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.1.2.3](chapters/02-services.md#rec-2-1-2-3) | Ensure chrony is enabled and running | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.1.3.1](chapters/02-services.md#rec-2-1-3-1) | Ensure systemd-timesyncd configured with authorized timeserver | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.1.3.2](chapters/02-services.md#rec-2-1-3-2) | Ensure systemd-timesyncd is enabled and running | Manual | Level 1 - Server, Level 1 - Workstation |
+| [2.1.4.1](chapters/02-services.md#rec-2-1-4-1) | Ensure ntp access control is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.1.4.2](chapters/02-services.md#rec-2-1-4-2) | Ensure ntp is configured with authorized timeserver | Manual | Level 1 - Server, Level 1 - Workstation |
+| [2.1.4.3](chapters/02-services.md#rec-2-1-4-3) | Ensure ntp is running as user ntp | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.1.4.4](chapters/02-services.md#rec-2-1-4-4) | Ensure ntp is enabled and running | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.1](chapters/02-services.md#rec-2-2-1) | Ensure X Window System is not installed | Automated | Level 2 - Server |
+| [2.2.2](chapters/02-services.md#rec-2-2-2) | Ensure Avahi Server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.3](chapters/02-services.md#rec-2-2-3) | Ensure CUPS is not installed | Automated | Level 1 - Server, Level 2 - Workstation |
+| [2.2.4](chapters/02-services.md#rec-2-2-4) | Ensure DHCP Server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.5](chapters/02-services.md#rec-2-2-5) | Ensure LDAP server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.6](chapters/02-services.md#rec-2-2-6) | Ensure NFS is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.7](chapters/02-services.md#rec-2-2-7) | Ensure DNS Server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.8](chapters/02-services.md#rec-2-2-8) | Ensure FTP Server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.9](chapters/02-services.md#rec-2-2-9) | Ensure HTTP server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.10](chapters/02-services.md#rec-2-2-10) | Ensure IMAP and POP3 server are not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.11](chapters/02-services.md#rec-2-2-11) | Ensure Samba is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.12](chapters/02-services.md#rec-2-2-12) | Ensure HTTP Proxy Server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.13](chapters/02-services.md#rec-2-2-13) | Ensure SNMP Server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.14](chapters/02-services.md#rec-2-2-14) | Ensure NIS Server is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.15](chapters/02-services.md#rec-2-2-15) | Ensure dnsmasq is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.16](chapters/02-services.md#rec-2-2-16) | Ensure mail transfer agent is configured for local-only mode | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.2.17](chapters/02-services.md#rec-2-2-17) | Ensure rsync service is either not installed or is masked | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.3.1](chapters/02-services.md#rec-2-3-1) | Ensure NIS Client is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.3.2](chapters/02-services.md#rec-2-3-2) | Ensure rsh client is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.3.3](chapters/02-services.md#rec-2-3-3) | Ensure talk client is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.3.4](chapters/02-services.md#rec-2-3-4) | Ensure telnet client is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.3.5](chapters/02-services.md#rec-2-3-5) | Ensure LDAP client is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.3.6](chapters/02-services.md#rec-2-3-6) | Ensure RPC is not installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [2.4](chapters/02-services.md#rec-2-4) | Ensure nonessential services are removed or masked | Manual | Level 1 - Server, Level 1 - Workstation |
+| [3.1.1](chapters/03-network.md#rec-3-1-1) | Ensure IPv6 status is identified | Manual | Level 1 - Server, Level 1 - Workstation |
+| [3.1.2](chapters/03-network.md#rec-3-1-2) | Ensure wireless interfaces are disabled | Automated | Level 1 - Server |
+| [3.1.3](chapters/03-network.md#rec-3-1-3) | Ensure bluetooth services are not in use | Automated | Level 1 - Server, Level 2 - Workstation |
+| [3.2.1](chapters/03-network.md#rec-3-2-1) | Ensure dccp kernel module is not available | Automated | Level 2 - Server, Level 2 - Workstation |
+| [3.2.2](chapters/03-network.md#rec-3-2-2) | Ensure tipc kernel module is not available | Automated | Level 2 - Server, Level 2 - Workstation |
+| [3.2.3](chapters/03-network.md#rec-3-2-3) | Ensure rds kernel module is not available | Automated | Level 2 - Server, Level 2 - Workstation |
+| [3.2.4](chapters/03-network.md#rec-3-2-4) | Ensure sctp kernel module is not available | Automated | Level 2 - Server, Level 2 - Workstation |
+| [3.3.1](chapters/03-network.md#rec-3-3-1) | Ensure ip forwarding is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.2](chapters/03-network.md#rec-3-3-2) | Ensure packet redirect sending is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.3](chapters/03-network.md#rec-3-3-3) | Ensure bogus icmp responses are ignored | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.4](chapters/03-network.md#rec-3-3-4) | Ensure broadcast icmp requests are ignored | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.5](chapters/03-network.md#rec-3-3-5) | Ensure icmp redirects are not accepted | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.6](chapters/03-network.md#rec-3-3-6) | Ensure secure icmp redirects are not accepted | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.7](chapters/03-network.md#rec-3-3-7) | Ensure reversepath filtering is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.8](chapters/03-network.md#rec-3-3-8) | Ensure source routed packets are not accepted | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.9](chapters/03-network.md#rec-3-3-9) | Ensure suspicious packets are logged | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.10](chapters/03-network.md#rec-3-3-10) | Ensure tcp syn cookies is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.3.11](chapters/03-network.md#rec-3-3-11) | Ensure ipv6 router advertisements are not accepted | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.1.1](chapters/03-network.md#rec-3-4-1-1) | Ensure ufw is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.1.2](chapters/03-network.md#rec-3-4-1-2) | Ensure iptables-persistent is not installed with ufw | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.1.3](chapters/03-network.md#rec-3-4-1-3) | Ensure ufw service is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.1.4](chapters/03-network.md#rec-3-4-1-4) | Ensure ufw loopback traffic is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.1.5](chapters/03-network.md#rec-3-4-1-5) | Ensure ufw outbound connections are configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [3.4.1.6](chapters/03-network.md#rec-3-4-1-6) | Ensure ufw firewall rules exist for all open ports | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.1.7](chapters/03-network.md#rec-3-4-1-7) | Ensure ufw default deny firewall policy | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.1](chapters/03-network.md#rec-3-4-2-1) | Ensure nftables is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.2](chapters/03-network.md#rec-3-4-2-2) | Ensure ufw is uninstalled or disabled with nftables | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.3](chapters/03-network.md#rec-3-4-2-3) | Ensure iptables are flushed with nftables | Manual | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.4](chapters/03-network.md#rec-3-4-2-4) | Ensure a nftables table exists | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.5](chapters/03-network.md#rec-3-4-2-5) | Ensure nftables base chains exist | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.6](chapters/03-network.md#rec-3-4-2-6) | Ensure nftables loopback traffic is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.7](chapters/03-network.md#rec-3-4-2-7) | Ensure nftables outbound and established connections are configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.8](chapters/03-network.md#rec-3-4-2-8) | Ensure nftables default deny firewall policy | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.9](chapters/03-network.md#rec-3-4-2-9) | Ensure nftables service is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.2.10](chapters/03-network.md#rec-3-4-2-10) | Ensure nftables rules are permanent | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.1.1](chapters/03-network.md#rec-3-4-3-1-1) | Ensure iptables packages are installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.1.2](chapters/03-network.md#rec-3-4-3-1-2) | Ensure nftables is not installed with iptables | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.1.3](chapters/03-network.md#rec-3-4-3-1-3) | Ensure ufw is uninstalled or disabled with iptables | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.2.1](chapters/03-network.md#rec-3-4-3-2-1) | Ensure iptables default deny firewall policy | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.2.2](chapters/03-network.md#rec-3-4-3-2-2) | Ensure iptables loopback traffic is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.2.3](chapters/03-network.md#rec-3-4-3-2-3) | Ensure iptables outbound and established connections are configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.2.4](chapters/03-network.md#rec-3-4-3-2-4) | Ensure iptables firewall rules exist for all open ports | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.3.1](chapters/03-network.md#rec-3-4-3-3-1) | Ensure ip6tables default deny firewall policy | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.3.2](chapters/03-network.md#rec-3-4-3-3-2) | Ensure ip6tables loopback traffic is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.3.3](chapters/03-network.md#rec-3-4-3-3-3) | Ensure ip6tables outbound and established connections are configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [3.4.3.3.4](chapters/03-network.md#rec-3-4-3-3-4) | Ensure ip6tables firewall rules exist for all open ports | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.1](chapters/04-access-authentication-and-authorization.md#rec-4-1-1) | Ensure cron daemon is enabled and active | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.2](chapters/04-access-authentication-and-authorization.md#rec-4-1-2) | Ensure permissions on /etc/crontab are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.3](chapters/04-access-authentication-and-authorization.md#rec-4-1-3) | Ensure permissions on /etc/cron.hourly are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.4](chapters/04-access-authentication-and-authorization.md#rec-4-1-4) | Ensure permissions on /etc/cron.daily are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.5](chapters/04-access-authentication-and-authorization.md#rec-4-1-5) | Ensure permissions on /etc/cron.weekly are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.6](chapters/04-access-authentication-and-authorization.md#rec-4-1-6) | Ensure permissions on /etc/cron.monthly are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.7](chapters/04-access-authentication-and-authorization.md#rec-4-1-7) | Ensure permissions on /etc/cron.d are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.8](chapters/04-access-authentication-and-authorization.md#rec-4-1-8) | Ensure cron is restricted to authorized users | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.1.9](chapters/04-access-authentication-and-authorization.md#rec-4-1-9) | Ensure at is restricted to authorized users | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.1](chapters/04-access-authentication-and-authorization.md#rec-4-2-1) | Ensure permissions on /etc/ssh/sshd_config are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.2](chapters/04-access-authentication-and-authorization.md#rec-4-2-2) | Ensure access to SSH key files is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.3](chapters/04-access-authentication-and-authorization.md#rec-4-2-3) | Ensure sshd access is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.4](chapters/04-access-authentication-and-authorization.md#rec-4-2-4) | Ensure sshd Banner is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.5](chapters/04-access-authentication-and-authorization.md#rec-4-2-5) | Ensure sshd Ciphers are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.6](chapters/04-access-authentication-and-authorization.md#rec-4-2-6) | Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.7](chapters/04-access-authentication-and-authorization.md#rec-4-2-7) | Ensure sshd DisableForwarding is enabled | Automated | Level 1 - Workstation, Level 2 - Server |
+| [4.2.8](chapters/04-access-authentication-and-authorization.md#rec-4-2-8) | Ensure sshd GSSAPIAuthentication is disabled | Automated | Level 1 - Workstation, Level 2 - Server |
+| [4.2.9](chapters/04-access-authentication-and-authorization.md#rec-4-2-9) | Ensure sshd HostbasedAuthentication is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.10](chapters/04-access-authentication-and-authorization.md#rec-4-2-10) | Ensure sshd IgnoreRhosts is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.11](chapters/04-access-authentication-and-authorization.md#rec-4-2-11) | Ensure sshd KexAlgorithms is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.12](chapters/04-access-authentication-and-authorization.md#rec-4-2-12) | Ensure sshd LoginGraceTime is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.13](chapters/04-access-authentication-and-authorization.md#rec-4-2-13) | Ensure sshd LogLevel is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.14](chapters/04-access-authentication-and-authorization.md#rec-4-2-14) | Ensure sshd MACs are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.15](chapters/04-access-authentication-and-authorization.md#rec-4-2-15) | Ensure sshd MaxAuthTries is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.16](chapters/04-access-authentication-and-authorization.md#rec-4-2-16) | Ensure sshd MaxSessions is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.17](chapters/04-access-authentication-and-authorization.md#rec-4-2-17) | Ensure sshd MaxStartups is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.18](chapters/04-access-authentication-and-authorization.md#rec-4-2-18) | Ensure sshd PermitEmptyPasswords is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.19](chapters/04-access-authentication-and-authorization.md#rec-4-2-19) | Ensure sshd PermitRootLogin is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.20](chapters/04-access-authentication-and-authorization.md#rec-4-2-20) | Ensure sshd PermitUserEnvironment is disabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.2.21](chapters/04-access-authentication-and-authorization.md#rec-4-2-21) | Ensure sshd UsePAM is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.3.1](chapters/04-access-authentication-and-authorization.md#rec-4-3-1) | Ensure sudo is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.3.2](chapters/04-access-authentication-and-authorization.md#rec-4-3-2) | Ensure sudo commands use pty | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.3.3](chapters/04-access-authentication-and-authorization.md#rec-4-3-3) | Ensure sudo log file exists | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.3.4](chapters/04-access-authentication-and-authorization.md#rec-4-3-4) | Ensure users must provide password for privilege escalation | Automated | Level 2 - Server, Level 2 - Workstation |
+| [4.3.5](chapters/04-access-authentication-and-authorization.md#rec-4-3-5) | Ensure re-authentication for privilege escalation is not disabled globally | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.3.6](chapters/04-access-authentication-and-authorization.md#rec-4-3-6) | Ensure sudo authentication timeout is configured correctly | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.3.7](chapters/04-access-authentication-and-authorization.md#rec-4-3-7) | Ensure access to the su command is restricted | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.4.1](chapters/04-access-authentication-and-authorization.md#rec-4-4-1) | Ensure password creation requirements are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.4.2](chapters/04-access-authentication-and-authorization.md#rec-4-4-2) | Ensure lockout for failed password attempts is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.4.3](chapters/04-access-authentication-and-authorization.md#rec-4-4-3) | Ensure password reuse is limited | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.4.4](chapters/04-access-authentication-and-authorization.md#rec-4-4-4) | Ensure strong password hashing algorithm is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.4.5](chapters/04-access-authentication-and-authorization.md#rec-4-4-5) | Ensure all current passwords uses the configured hashing algorithm | Manual | Level 1 - Server, Level 1 - Workstation |
+| [4.5.1.1](chapters/04-access-authentication-and-authorization.md#rec-4-5-1-1) | Ensure minimum days between password changes is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.1.2](chapters/04-access-authentication-and-authorization.md#rec-4-5-1-2) | Ensure password expiration is 365 days or less | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.1.3](chapters/04-access-authentication-and-authorization.md#rec-4-5-1-3) | Ensure password expiration warning days is 7 or more | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.1.4](chapters/04-access-authentication-and-authorization.md#rec-4-5-1-4) | Ensure inactive password lock is 30 days or less | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.1.5](chapters/04-access-authentication-and-authorization.md#rec-4-5-1-5) | Ensure all users last password change date is in the past | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.1.6](chapters/04-access-authentication-and-authorization.md#rec-4-5-1-6) | Ensure the number of changed characters in a new password is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.1.7](chapters/04-access-authentication-and-authorization.md#rec-4-5-1-7) | Ensure password dictionary check is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.2](chapters/04-access-authentication-and-authorization.md#rec-4-5-2) | Ensure system accounts are secured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.3](chapters/04-access-authentication-and-authorization.md#rec-4-5-3) | Ensure default group for the root account is GID 0 | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.4](chapters/04-access-authentication-and-authorization.md#rec-4-5-4) | Ensure default user umask is 027 or more restrictive | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.5](chapters/04-access-authentication-and-authorization.md#rec-4-5-5) | Ensure default user shell timeout is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [4.5.6](chapters/04-access-authentication-and-authorization.md#rec-4-5-6) | Ensure nologin is not listed in /etc/shells | Automated | Level 2 - Server, Level 2 - Workstation |
+| [4.5.7](chapters/04-access-authentication-and-authorization.md#rec-4-5-7) | Ensure maximum number of same consecutive characters in a password is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.1.1](chapters/05-logging-and-auditing.md#rec-5-1-1-1-1) | Ensure systemd-journal-remote is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.1.2](chapters/05-logging-and-auditing.md#rec-5-1-1-1-2) | Ensure systemd-journal-remote is configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.1.3](chapters/05-logging-and-auditing.md#rec-5-1-1-1-3) | Ensure systemd-journal-remote is enabled | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.1.4](chapters/05-logging-and-auditing.md#rec-5-1-1-1-4) | Ensure journald is not configured to receive logs from a remote client | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.2](chapters/05-logging-and-auditing.md#rec-5-1-1-2) | Ensure journald service is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.3](chapters/05-logging-and-auditing.md#rec-5-1-1-3) | Ensure journald is configured to compress large log files | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.4](chapters/05-logging-and-auditing.md#rec-5-1-1-4) | Ensure journald is configured to write logfiles to persistent disk | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.5](chapters/05-logging-and-auditing.md#rec-5-1-1-5) | Ensure journald is not configured to send logs to rsyslog | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.6](chapters/05-logging-and-auditing.md#rec-5-1-1-6) | Ensure journald log rotation is configured per site policy | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.1.7](chapters/05-logging-and-auditing.md#rec-5-1-1-7) | Ensure journald default file permissions configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.2.1](chapters/05-logging-and-auditing.md#rec-5-1-2-1) | Ensure rsyslog is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.2.2](chapters/05-logging-and-auditing.md#rec-5-1-2-2) | Ensure rsyslog service is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.2.3](chapters/05-logging-and-auditing.md#rec-5-1-2-3) | Ensure journald is configured to send logs to rsyslog | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.2.4](chapters/05-logging-and-auditing.md#rec-5-1-2-4) | Ensure rsyslog default file permissions are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.2.5](chapters/05-logging-and-auditing.md#rec-5-1-2-5) | Ensure logging is configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.2.6](chapters/05-logging-and-auditing.md#rec-5-1-2-6) | Ensure rsyslog is configured to send logs to a remote log host | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.1.2.7](chapters/05-logging-and-auditing.md#rec-5-1-2-7) | Ensure rsyslog is not configured to receive logs from a remote client | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.1.3](chapters/05-logging-and-auditing.md#rec-5-1-3) | Ensure all logfiles have appropriate access configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.2.1.1](chapters/05-logging-and-auditing.md#rec-5-2-1-1) | Ensure auditd is installed | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.1.2](chapters/05-logging-and-auditing.md#rec-5-2-1-2) | Ensure auditd service is enabled and active | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.1.3](chapters/05-logging-and-auditing.md#rec-5-2-1-3) | Ensure auditing for processes that start prior to auditd is enabled | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.1.4](chapters/05-logging-and-auditing.md#rec-5-2-1-4) | Ensure audit_backlog_limit is sufficient | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.2.1](chapters/05-logging-and-auditing.md#rec-5-2-2-1) | Ensure audit log storage size is configured | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.2.2](chapters/05-logging-and-auditing.md#rec-5-2-2-2) | Ensure audit logs are not automatically deleted | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.2.3](chapters/05-logging-and-auditing.md#rec-5-2-2-3) | Ensure system is disabled when audit logs are full | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.1](chapters/05-logging-and-auditing.md#rec-5-2-3-1) | Ensure changes to system administration scope (sudoers) is collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.2](chapters/05-logging-and-auditing.md#rec-5-2-3-2) | Ensure actions as another user are always logged | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.3](chapters/05-logging-and-auditing.md#rec-5-2-3-3) | Ensure events that modify the sudo log file are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.4](chapters/05-logging-and-auditing.md#rec-5-2-3-4) | Ensure events that modify date and time information are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.5](chapters/05-logging-and-auditing.md#rec-5-2-3-5) | Ensure events that modify the system's network environment are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.6](chapters/05-logging-and-auditing.md#rec-5-2-3-6) | Ensure use of privileged commands are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.7](chapters/05-logging-and-auditing.md#rec-5-2-3-7) | Ensure unsuccessful file access attempts are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.8](chapters/05-logging-and-auditing.md#rec-5-2-3-8) | Ensure events that modify user/group information are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.9](chapters/05-logging-and-auditing.md#rec-5-2-3-9) | Ensure discretionary access control permission modification events are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.10](chapters/05-logging-and-auditing.md#rec-5-2-3-10) | Ensure successful file system mounts are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.11](chapters/05-logging-and-auditing.md#rec-5-2-3-11) | Ensure session initiation information is collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.12](chapters/05-logging-and-auditing.md#rec-5-2-3-12) | Ensure login and logout events are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.13](chapters/05-logging-and-auditing.md#rec-5-2-3-13) | Ensure file deletion events by users are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.14](chapters/05-logging-and-auditing.md#rec-5-2-3-14) | Ensure events that modify the system's Mandatory Access Controls are collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.15](chapters/05-logging-and-auditing.md#rec-5-2-3-15) | Ensure successful and unsuccessful attempts to use the chcon command are recorded | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.16](chapters/05-logging-and-auditing.md#rec-5-2-3-16) | Ensure successful and unsuccessful attempts to use the setfacl command are recorded | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.17](chapters/05-logging-and-auditing.md#rec-5-2-3-17) | Ensure successful and unsuccessful attempts to use the chacl command are recorded | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.18](chapters/05-logging-and-auditing.md#rec-5-2-3-18) | Ensure successful and unsuccessful attempts to use the usermod command are recorded | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.19](chapters/05-logging-and-auditing.md#rec-5-2-3-19) | Ensure kernel module loading unloading and modification is collected | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.20](chapters/05-logging-and-auditing.md#rec-5-2-3-20) | Ensure the audit configuration is immutable | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.3.21](chapters/05-logging-and-auditing.md#rec-5-2-3-21) | Ensure the running and on disk configuration is the same | Manual | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.1](chapters/05-logging-and-auditing.md#rec-5-2-4-1) | Ensure audit log files are mode 0640 or less permissive | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.2](chapters/05-logging-and-auditing.md#rec-5-2-4-2) | Ensure only authorized users own audit log files | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.3](chapters/05-logging-and-auditing.md#rec-5-2-4-3) | Ensure only authorized groups are assigned ownership of audit log files | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.4](chapters/05-logging-and-auditing.md#rec-5-2-4-4) | Ensure the audit log directory is 0750 or more restrictive | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.5](chapters/05-logging-and-auditing.md#rec-5-2-4-5) | Ensure audit configuration files are 640 or more restrictive | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.6](chapters/05-logging-and-auditing.md#rec-5-2-4-6) | Ensure audit configuration files are owned by root | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.7](chapters/05-logging-and-auditing.md#rec-5-2-4-7) | Ensure audit configuration files belong to group root | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.8](chapters/05-logging-and-auditing.md#rec-5-2-4-8) | Ensure audit tools are 755 or more restrictive | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.9](chapters/05-logging-and-auditing.md#rec-5-2-4-9) | Ensure audit tools are owned by root | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.10](chapters/05-logging-and-auditing.md#rec-5-2-4-10) | Ensure audit tools belong to group root | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.2.4.11](chapters/05-logging-and-auditing.md#rec-5-2-4-11) | Ensure cryptographic mechanisms are used to protect the integrity of audit tools | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.1](chapters/06-system-maintenance.md#rec-6-1-1) | Ensure permissions on /etc/passwd are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.2](chapters/06-system-maintenance.md#rec-6-1-2) | Ensure permissions on /etc/passwd- are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.3](chapters/06-system-maintenance.md#rec-6-1-3) | Ensure permissions on /etc/group are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.4](chapters/06-system-maintenance.md#rec-6-1-4) | Ensure permissions on /etc/group- are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.5](chapters/06-system-maintenance.md#rec-6-1-5) | Ensure permissions on /etc/shadow are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.6](chapters/06-system-maintenance.md#rec-6-1-6) | Ensure permissions on /etc/shadow- are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.7](chapters/06-system-maintenance.md#rec-6-1-7) | Ensure permissions on /etc/gshadow are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.8](chapters/06-system-maintenance.md#rec-6-1-8) | Ensure permissions on /etc/gshadow- are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.9](chapters/06-system-maintenance.md#rec-6-1-9) | Ensure permissions on /etc/security/opasswd are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.10](chapters/06-system-maintenance.md#rec-6-1-10) | Ensure world writable files and directories are secured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.11](chapters/06-system-maintenance.md#rec-6-1-11) | Ensure no files or directories without an owner and a group exist | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.1.12](chapters/06-system-maintenance.md#rec-6-1-12) | Ensure SUID and SGID files are reviewed | Manual | Level 1 - Server, Level 1 - Workstation |
+| [6.1.13](chapters/06-system-maintenance.md#rec-6-1-13) | Ensure permissions on /etc/shells are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.1](chapters/06-system-maintenance.md#rec-6-2-1) | Ensure accounts in /etc/passwd use shadowed passwords | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.2](chapters/06-system-maintenance.md#rec-6-2-2) | Ensure /etc/shadow password fields are not empty | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.3](chapters/06-system-maintenance.md#rec-6-2-3) | Ensure all groups in /etc/passwd exist in /etc/group | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.4](chapters/06-system-maintenance.md#rec-6-2-4) | Ensure shadow group is empty | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.5](chapters/06-system-maintenance.md#rec-6-2-5) | Ensure no duplicate UIDs exist | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.6](chapters/06-system-maintenance.md#rec-6-2-6) | Ensure no duplicate GIDs exist | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.7](chapters/06-system-maintenance.md#rec-6-2-7) | Ensure no duplicate user names exist | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.8](chapters/06-system-maintenance.md#rec-6-2-8) | Ensure no duplicate group names exist | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.9](chapters/06-system-maintenance.md#rec-6-2-9) | Ensure local interactive user home directories are configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [6.2.10](chapters/06-system-maintenance.md#rec-6-2-10) | Ensure local interactive user dot files access is configured | Automated | Level 1 - Server, Level 1 - Workstation |

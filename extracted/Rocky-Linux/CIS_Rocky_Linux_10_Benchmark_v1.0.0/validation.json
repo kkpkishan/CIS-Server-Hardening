@@ -1,0 +1,183 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "Code blocks containing typographic quotes/dashes: ['6.2.1.4:audit']"
+ ],
+ "title_mismatches": [],
+ "summary_table_count": 328,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 54,
+ "line_accounting": {
+  "lines_total": 30267,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 66,
+  "lines_section_intro": 1202,
+  "lines_rec_title": 495,
+  "lines_field_heading": 2544,
+  "lines_rec_body": 25959
+ },
+ "shell_syntax": {
+  "checked": 892,
+  "passed": 872,
+  "failed_with_placeholders": [
+   {
+    "id": "1.6.1",
+    "field": "remediation",
+    "page": 206,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "1.6.2",
+    "field": "remediation",
+    "page": 209,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "1.6.3",
+    "field": "remediation",
+    "page": 212,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "1.6.4",
+    "field": "remediation",
+    "page": 215,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "2.1.22",
+    "field": "remediation",
+    "page": 322,
+    "error": "/bin/bash: line 2: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "4.1.7",
+    "field": "remediation",
+    "page": 549,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "4.1.7",
+    "field": "remediation",
+    "page": 549,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.1.6",
+    "field": "remediation",
+    "page": 572,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.1.12",
+    "field": "remediation",
+    "page": 588,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.1.15",
+    "field": "remediation",
+    "page": 596,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.3.1.1",
+    "field": "remediation",
+    "page": 633,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.1.1",
+    "field": "remediation",
+    "page": 707,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.1",
+    "field": "remediation",
+    "page": 707,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.1.2",
+    "field": "remediation",
+    "page": 710,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.1.3",
+    "field": "remediation",
+    "page": 713,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.1.5",
+    "field": "remediation",
+    "page": 718,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.5",
+    "field": "remediation",
+    "page": 718,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.4.2.7",
+    "field": "remediation",
+    "page": 737,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.2.8",
+    "field": "remediation",
+    "page": 739,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "7.2.2",
+    "field": "remediation",
+    "page": 1032,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   }
+  ],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 328,
+  "sections": 66,
+  "automated": 307,
+  "manual": 21,
+  "level1": 242,
+  "level2": 86,
+  "with_profile_applicability": 328,
+  "with_description": 328,
+  "with_rationale": 328,
+  "with_impact": 74,
+  "with_audit": 328,
+  "with_remediation": 328,
+  "with_default_value": 108,
+  "with_references": 306,
+  "with_cis_controls": 325,
+  "with_additional_information": 91,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "script": 198,
+   "expected_output": 290,
+   "command": 891,
+   "file_content": 157,
+   "other": 20
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 167321,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

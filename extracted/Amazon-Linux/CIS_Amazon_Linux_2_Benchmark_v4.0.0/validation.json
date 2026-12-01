@@ -1,0 +1,143 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "287 recommendations have no Automated/Manual status in this PDF",
+  "1 shell blocks fail `bash -n` (no <placeholder> in them): ['5.2.2'] - check these against the PDF"
+ ],
+ "title_mismatches": [],
+ "summary_table_count": 287,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 50,
+ "line_accounting": {
+  "lines_total": 23178,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 60,
+  "lines_section_intro": 847,
+  "lines_rec_title": 326,
+  "lines_field_heading": 2219,
+  "lines_rec_body": 19725
+ },
+ "shell_syntax": {
+  "checked": 663,
+  "passed": 650,
+  "failed_with_placeholders": [
+   {
+    "id": "2.2.22",
+    "field": "remediation",
+    "page": 257,
+    "error": "/bin/bash: line 2: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "4.1.7",
+    "field": "remediation",
+    "page": 414,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "4.1.7",
+    "field": "remediation",
+    "page": 414,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.5.1.1",
+    "field": "remediation",
+    "page": 563,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.5.1.1",
+    "field": "remediation",
+    "page": 563,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.5.1.2",
+    "field": "remediation",
+    "page": 566,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.5.1.3",
+    "field": "remediation",
+    "page": 569,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.5.1.5",
+    "field": "remediation",
+    "page": 574,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.5.1.5",
+    "field": "remediation",
+    "page": 574,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "5.5.2.7",
+    "field": "remediation",
+    "page": 592,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.5.2.8",
+    "field": "remediation",
+    "page": 594,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "7.2.2",
+    "field": "remediation",
+    "page": 822,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   }
+  ],
+  "failed": [
+   {
+    "id": "5.2.2",
+    "field": "remediation",
+    "page": 448,
+    "error": "/bin/bash: line 15: syntax error near unexpected token `done'"
+   }
+  ]
+ },
+ "counts": {
+  "recommendations": 287,
+  "sections": 60,
+  "automated": 0,
+  "manual": 0,
+  "level1": 225,
+  "level2": 62,
+  "with_profile_applicability": 287,
+  "with_description": 287,
+  "with_rationale": 287,
+  "with_impact": 79,
+  "with_audit": 287,
+  "with_remediation": 287,
+  "with_default_value": 98,
+  "with_references": 261,
+  "with_cis_controls": 277,
+  "with_additional_information": 69,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "script": 113,
+   "expected_output": 215,
+   "command": 752,
+   "other": 21,
+   "file_content": 144
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 123708,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

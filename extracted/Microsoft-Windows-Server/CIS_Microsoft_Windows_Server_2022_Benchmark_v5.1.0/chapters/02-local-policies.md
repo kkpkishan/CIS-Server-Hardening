@@ -1,0 +1,7079 @@
+# CIS Microsoft Windows Server 2022 Benchmark v5.1.0
+
+[Back to index](../README.md)
+
+## 2 Local Policies
+
+This section contains recommendations for local policies.
+
+## 2.1 Audit Policy
+
+This section is intentionally blank and exists to ensure the structure of Windows benchmarks is consistent.
+
+## 2.2 User Rights Assignment
+
+This section contains recommendations for user rights assignments.
+
+<a id="rec-2-2-1"></a>
+
+### 2.2.1 Ensure 'Access Credential Manager as a trusted caller' is set to 'No One' (Automated)
+
+*PDF pages 64-65*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This security setting is used by Credential Manager during Backup and Restore. No accounts should have this user right, as it is only assigned to Winlogon. Users' saved credentials might be compromised if this user right is assigned to other entities.
+
+The recommended state for this setting is: `No One`.
+
+#### Rationale
+
+If an account is given this right the user of the account may create an application that calls into Credential Manager and is returned the credentials for another user.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `No` `One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Access Credential Manager as a trusted caller
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000012
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 4.8 Log and Alert on Changes to Administrative Group Membership<br>Configure systems to issue a log entry and alert when an account is added to or removed from any group assigned administrative privileges. |  | ● | ● |
+
+<a id="rec-2-2-2"></a>
+
+### 2.2.2 Ensure 'Access this computer from the network' is set to 'Administrators, Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS' (DC only) (Automated)
+
+*PDF pages 66-68*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting allows other users on the network to connect to the computer and is required by various network protocols that include Server Message Block (SMB)-based protocols, NetBIOS, Common Internet File System (CIFS), and Component Object Model Plus (COM+).
+
+The recommended state for this setting on Domain Controllers is: `Administrators,` `Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+Users who can connect from their computer to the network can access resources on target computers for which they have permission. For example, the Access this computer from the network user right is required for users to connect to shared printers and folders. If this user right is assigned to the `Everyone` group, then anyone will be able to read the files in those shared folders. However, this situation is unlikely for new installations of Windows Server 2003 with Service Pack 1 (SP1), because the default share and NTFS permissions in Windows Server 2003 do not include the `Everyone` group. This vulnerability may have a higher level of risk for computers that you upgrade from Windows NT 4.0 or Windows 2000, because the default permissions for these operating systems are not as restrictive as the default permissions in Windows Server 2003.
+
+#### Impact
+
+If you remove the Access this computer from the network user right on Domain Controllers for all users, no one will be able to log on to the domain or use network resources. If you remove this user right on Member Servers, users will not be able to connect to those servers through the network. Successful negotiation of IPsec connections requires that the initiating machine has this right, therefore if using IPsec, it is recommended that it is assigned to the `Authenticated Users` group. If you have installed optional components such as ASP.NET or Internet Information Services (IIS), you may need to assign this user right to additional accounts that are required by those components. It is important to verify that authorized users are assigned this user right for the computers they need to access the network.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators, Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Access this computer from the network
+```
+
+#### Default Value
+
+Administrators, Authenticated Users, Enterprise Domain Controllers, Everyone, Pre-Windows 2000 Compatible Access.
+
+#### References
+
+1. GRID: MS-00000013
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 9.2 Ensure Only Approved Ports, Protocols and Services Are Running<br>Ensure that only network ports, protocols, and services listening on a system with validated business needs, are running on each system. |  | ● | ● |
+
+<a id="rec-2-2-3"></a>
+
+### 2.2.3 Ensure 'Access this computer from the network' is set to 'Administrators, Authenticated Users' (MS only) (Automated)
+
+*PDF pages 69-70*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows other users on the network to connect to the computer and is required by various network protocols that include Server Message Block (SMB)-based protocols, NetBIOS, Common Internet File System (CIFS), and Component Object Model Plus (COM+).
+
+The recommended state for this setting on Member Servers is: `Administrators,` `Authenticated Users`.
+
+#### Rationale
+
+Users who can connect from their computer to the network can access resources on target computers for which they have permission. For example, the Access this computer from the network user right is required for users to connect to shared printers and folders. If this user right is assigned to the `Everyone` group, then anyone will be able to read the files in those shared folders. However, this situation is unlikely for new installations of Windows Server 2003 with Service Pack 1 (SP1), because the default share and NTFS permissions in Windows Server 2003 do not include the `Everyone` group. This vulnerability may have a higher level of risk for computers that you upgrade from Windows NT 4.0 or Windows 2000, because the default permissions for these operating systems are not as restrictive as the default permissions in Windows Server 2003.
+
+#### Impact
+
+If you remove the Access this computer from the network user right on Domain Controllers for all users, no one will be able to log on to the domain or use network resources. If you remove this user right on Member Servers, users will not be able to connect to those servers through the network. Successful negotiation of IPsec connections requires that the initiating machine has this right, therefore if using IPsec, it is recommended that it is assigned to the `Authenticated Users` group. If you have installed optional components such as ASP.NET or Internet Information Services (IIS), you may need to assign this user right to additional accounts that are required by those components. It is important to verify that authorized users are assigned this user right for the computers they need to access the network.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators, Authenticated Users`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Access this computer from the network
+```
+
+#### Default Value
+
+Administrators, Backup Operators, Everyone, Users.
+
+#### References
+
+1. GRID: MS-00000013
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 9.2 Ensure Only Approved Ports, Protocols and Services Are Running<br>Ensure that only network ports, protocols, and services listening on a system with validated business needs, are running on each system. |  | ● | ● |
+
+<a id="rec-2-2-4"></a>
+
+### 2.2.4 Ensure 'Act as part of the operating system' is set to 'No One' (Automated)
+
+*PDF pages 71-72*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows a process to assume the identity of any user and thus gain access to the resources that the user is authorized to access.
+
+The recommended state for this setting is: `No One`.
+
+**Note:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+The **Act as part of the operating system** user right is extremely powerful. Anyone with this user right can take complete control of the computer and erase evidence of their activities.
+
+#### Impact
+
+There should be little or no impact because the **Act as part of the operating system** user right is rarely needed by any accounts other than the `Local System` account, which implicitly has this right.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `No` `One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Act as part of the operating system
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000014
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-5"></a>
+
+### 2.2.5 Ensure 'Add workstations to domain' is set to 'Administrators' (DC only) (Automated)
+
+*PDF pages 73-74*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting specifies which users can add computer workstations to the domain. For this policy setting to take effect, it must be assigned to the user as part of the **Default Domain Controller Policy** for the domain. A user who has been assigned this right can add up to 10 workstations to the domain. Users who have been assigned the Create Computer Objects permission for an OU or the Computers container in Active Directory can add an unlimited number of computers to the domain, regardless of whether or not they have been assigned the **Add workstations to domain** user right.
+
+In Windows-based networks, the term security principal is defined as a user, group, or computer that is automatically assigned a security identifier to control access to resources. In an Active Directory domain, each computer account is a full security principal with the ability to authenticate and access domain resources. However, some organizations may want to limit the number of computers in an Active Directory environment so that they can consistently track, build, and manage the computers. If users are allowed to add computers to the domain, tracking and management efforts would be hampered. Also, users could perform activities that are more difficult to trace because of their ability to create additional unauthorized domain computers.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+The **Add workstations to domain** user right presents a moderate vulnerability. Users with this right could add a computer to the domain that is configured in a way that violates organizational security policies. For example, if your organization does not want its users to have administrative privileges on their computers, a user could (re-)install Windows on his or her computer and then add the computer to the domain. The user would know the password for the local Administrator account, and could log on with that account and then add his or her domain account to the local Administrators group.
+
+#### Impact
+
+For organizations that have never allowed users to set up their own computers and add them to the domain, this countermeasure will have no impact. For those that have allowed some or all users to configure their own computers, this countermeasure will force the organization to establish a formal process for these procedures going forward. It will not affect existing domain computers unless they are removed from and re-added to the domain.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Add workstations to domain
+```
+
+#### Default Value
+
+Authenticated Users. (All domain users have the ability to add up to 10 computer accounts to an Active Directory domain. These new computer accounts are created in the Computers container.)
+
+#### References
+
+1. GRID: MS-00000015
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 4.3 Ensure the Use of Dedicated Administrative Accounts<br>Ensure that all users with administrative account access use a dedicated or secondary account for elevated activities. This account should only be used for administrative activities and not internet browsing, email, or similar activities. | ● | ● | ● |
+
+<a id="rec-2-2-6"></a>
+
+### 2.2.6 Ensure 'Adjust memory quotas for a process' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE' (Automated)
+
+*PDF pages 75-76*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows a user to adjust the maximum amount of memory that is available to a process. The ability to adjust memory quotas is useful for system tuning, but it can be abused. In the wrong hands, it could be used to launch a denial-of-service (DoS) attack.
+
+The recommended state for this setting is: `Administrators, LOCAL SERVICE,` `NETWORK SERVICE`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** A Member Server that holds the Web Server (IIS) Role with Web Server Role Service will require a special exception to this recommendation, to allow IIS application pool(s) to be granted this user right.
+
+**Note #3:** A Member Server with Microsoft SQL Server installed will require a special exception to this recommendation for additional SQL-generated entries to be granted this user right.
+
+#### Rationale
+
+A user with the **Adjust memory quotas for a process** user right can reduce the amount of memory that is available to any process, which could cause business-critical network applications to become slow or to fail. In the wrong hands, this privilege could be used to start a DoS attack.
+
+#### Impact
+
+Organizations that have not restricted users to roles with limited privileges will find it difficult to impose this countermeasure. Also, if you have installed optional components such as ASP.NET or IIS, you may need to assign the **Adjust memory quotas for a** **process** user right to additional accounts that are required by those components. Otherwise, this countermeasure should have no impact on most computers. If this user right is necessary for a user account, it can be assigned to a local computer account instead of a domain account.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators, LOCAL SERVICE, NETWORK SERVICE`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Adjust memory quotas for a process
+```
+
+#### Default Value
+
+Administrators, LOCAL SERVICE, NETWORK SERVICE.
+
+#### References
+
+1. GRID: MS-00000016
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-7"></a>
+
+### 2.2.7 Ensure 'Allow log on locally' is set to 'Administrators, ENTERPRISE DOMAIN CONTROLLERS' (DC only) (Automated)
+
+*PDF pages 77-78*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines which users can interactively log on to computers in your environment. Logons that are initiated by pressing the CTRL+ALT+DEL key sequence on the client computer keyboard require this user right. Users who attempt to log on through Terminal Services / Remote Desktop Services or IIS also require this user right.
+
+The recommended state for this setting on Domain Controllers is: `Administrators,` `ENTERPRISE DOMAIN CONTROLLERS`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right should generally be restricted to the `Administrators` group. Assign this user right to the `Backup Operators` group if your organization requires that they have this capability.
+
+**Note #3:** When a server is promoted to a Domain Controller `ENTERPRISE DOMAIN` `CONTROLLERS` is granted this user right by default.
+
+#### Rationale
+
+Any account with the **Allow log on locally** user right can log on at the console of the computer. If you do not restrict this user right to legitimate users who need to be able to log on to the console of the computer, unauthorized users could download and run malicious software to elevate their privileges.
+
+#### Impact
+
+If you remove these default groups, you could limit the abilities of users who are assigned to specific administrative roles in your environment. You should confirm that delegated activities will not be adversely affected by any changes that you make to the **Allow log on locally** user right.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators, ENTERPRISE DOMAIN CONTROLLERS`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Allow log on locally
+```
+
+#### Default Value
+
+Account Operators, Administrators, Backup Operators, ENTERPRISE DOMAIN CONTROLLERS, Print Operators, Server Operators.
+
+#### References
+
+1. GRID: MS-00000017
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-8"></a>
+
+### 2.2.8 Ensure 'Allow log on locally' is set to 'Administrators' (MS only) (Automated)
+
+*PDF pages 79-80*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users can interactively log on to computers in your environment. Logons that are initiated by pressing the CTRL+ALT+DEL key sequence on the client computer keyboard require this user right. Users who attempt to log on through Terminal Services / Remote Desktop Services or IIS also require this user right.
+
+The recommended state for this setting on Member Servers is: `Administrators`.
+
+**Note:** This user right should generally be restricted to the `Administrators` group. Assign this user right to the `Backup Operators` group if your organization requires that they have this capability.
+
+#### Rationale
+
+Any account with the **Allow log on locally** user right can log on at the console of the computer. If you do not restrict this user right to legitimate users who need to be able to log on to the console of the computer, unauthorized users could download and run malicious software to elevate their privileges.
+
+#### Impact
+
+If you remove these default groups, you could limit the abilities of users who are assigned to specific administrative roles in your environment. You should confirm that delegated activities will not be adversely affected by any changes that you make to the **Allow log on locally** user right.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Allow log on locally
+```
+
+#### Default Value
+
+Administrators, Backup Operators, Users.
+
+#### References
+
+1. GRID: MS-00000017
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-9"></a>
+
+### 2.2.9 Ensure 'Allow log on through Remote Desktop Services' is set to 'Administrators' (DC only) (Automated)
+
+*PDF pages 81-82*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines which users or groups have the right to log on as a Remote Desktop Services client. If your organization uses Remote Assistance as part of its help desk strategy, create a group and assign it this user right through Group Policy. If the help desk in your organization does not use Remote Assistance, assign this user right only to the `Administrators` group or use the Restricted Groups feature to ensure that no user accounts are part of the `Remote Desktop Users` group.
+
+Restrict this user right to the `Administrators` group, and possibly the `Remote` `Desktop Users` group, to prevent unwanted users from gaining access to computers on your network by means of the Remote Assistance feature.
+
+The recommended state for this setting on Domain Controllers is: `Administrators`.
+
+**Note:** The above lists are to be treated as whitelists, which implies that the above principals need not be present for assessment of this recommendation to pass.
+
+**Note #2:** In all versions of Windows Server prior to Server 2008 R2, **Remote Desktop** **Services** was known as **Terminal Services**, so you should substitute the older term if comparing against an older OS.
+
+#### Rationale
+
+Any account with the **Allow log on through Remote Desktop Services** user right can log on to the remote console of the computer. If you do not restrict this user right to legitimate users who need to log on to the console of the computer, unauthorized users could download and run malicious software to elevate their privileges.
+
+#### Impact
+
+Removal of the **Allow log on through Remote Desktop Services** user right from other groups or membership changes in these default groups could limit the abilities of users who perform specific administrative roles in your environment. You should confirm that delegated activities will not be adversely affected.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Allow log on through Remote Desktop Services
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000018
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 4.3 Ensure the Use of Dedicated Administrative Accounts<br>Ensure that all users with administrative account access use a dedicated or secondary account for elevated activities. This account should only be used for administrative activities and not internet browsing, email, or similar activities. | ● | ● | ● |
+
+<a id="rec-2-2-10"></a>
+
+### 2.2.10 Ensure 'Allow log on through Remote Desktop Services' is set to 'Administrators, Remote Desktop Users' (MS only) (Automated)
+
+*PDF pages 83-84*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users or groups have the right to log on as a Remote Desktop Services client. If your organization uses Remote Assistance as part of its help desk strategy, create a group and assign it this user right through Group Policy. If the help desk in your organization does not use Remote Assistance, assign this user right only to the `Administrators` group or use the Restricted Groups feature to ensure that no user accounts are part of the `Remote Desktop Users` group.
+
+Restrict this user right to the `Administrators` group, and possibly the `Remote` `Desktop Users` group, to prevent unwanted users from gaining access to computers on your network by means of the Remote Assistance feature.
+
+The recommended state for this setting on Member Servers is: `Administrators,` `Remote Desktop Users`.
+
+**Note:** The above lists are to be treated as whitelists, which implies that the above principals need not be present for assessment of this recommendation to pass.
+
+**Note #2:** In all versions of Windows Server prior to Server 2008 R2, **Remote Desktop** **Services** was known as **Terminal Services**, so you should substitute the older term if comparing against an older OS.
+
+**Note #3:** A Member Server that holds the Remote Desktop Services Role with Remote Desktop Connection Broker Role Service will require a special exception to this recommendation, to allow the `Authenticated Users` group to be granted this user right.
+
+#### Rationale
+
+Any account with the **Allow log on through Remote Desktop Services** user right can log on to the remote console of the computer. If you do not restrict this user right to legitimate users who need to log on to the console of the computer, unauthorized users could download and run malicious software to elevate their privileges.
+
+#### Impact
+
+Removal of the **Allow log on through Remote Desktop Services** user right from other groups or membership changes in these default groups could limit the abilities of users who perform specific administrative roles in your environment. You should confirm that delegated activities will not be adversely affected.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators, Remote Desktop Users`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Allow log on through Remote Desktop Services
+```
+
+#### Default Value
+
+Administrators, Remote Desktop Users.
+
+#### References
+
+1. GRID: MS-00000018
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 4.3 Ensure the Use of Dedicated Administrative Accounts<br>Ensure that all users with administrative account access use a dedicated or secondary account for elevated activities. This account should only be used for administrative activities and not internet browsing, email, or similar activities. | ● | ● | ● |
+
+<a id="rec-2-2-11"></a>
+
+### 2.2.11 Ensure 'Back up files and directories' is set to 'Administrators' (Automated)
+
+*PDF pages 85-86*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to circumvent file and directory permissions to back up the system. This user right is enabled only when an application (such as `NTBACKUP`) attempts to access a file or directory through the NTFS file system backup application programming interface (API). Otherwise, the assigned file and directory permissions apply.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+Users who are able to back up data from a computer could take the backup media to a non-domain computer on which they have administrative privileges and restore the data. They could take ownership of the files and view any unencrypted data that is contained within the backup set.
+
+#### Impact
+
+Changes in the membership of the groups that have the **Back up files and directories** user right could limit the abilities of users who are assigned to specific administrative roles in your environment. You should confirm that authorized backup administrators are still able to perform backup operations.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`.
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Back up files and directories
+```
+
+#### Default Value
+
+**On Member Servers:** Administrators, Backup Operators.
+
+**On Domain Controllers:** Administrators, Backup Operators, Server Operators.
+
+#### References
+
+1. GRID: MS-00000019
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-12"></a>
+
+### 2.2.12 Ensure 'Change the system time' is set to 'Administrators, LOCAL SERVICE' (Automated)
+
+*PDF pages 87-89*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users and groups can change the time and date on the internal clock of the computers in your environment. Users who are assigned this user right can affect the appearance of event logs. When a computer's time setting is changed, logged events reflect the new time, not the actual time that the events occurred.
+
+The recommended state for this setting is: `Administrators, LOCAL SERVICE`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** Discrepancies between the time on the local computer and on the Domain Controllers in your environment may cause problems for the Kerberos authentication protocol, which could make it impossible for users to log on to the domain or obtain authorization to access domain resources after they are logged on. Also, problems will occur when Group Policy is applied to client computers if the system time is not synchronized with the Domain Controllers.
+
+#### Rationale
+
+Users who can change the time on a computer could cause several problems. For example, time stamps on event log entries could be made inaccurate, time stamps on files and folders that are created or modified could be incorrect, and computers that belong to a domain may not be able to authenticate themselves or users who try to log on to the domain from them. Also, because the Kerberos authentication protocol requires that the requestor and authenticator have their clocks synchronized within an administrator-defined skew period, a threat actor who changes a computer's time may cause that computer to be unable to obtain or grant Kerberos tickets.
+
+The risk from these types of events is mitigated on most Domain Controllers, Member Servers, and end-user computers because the Windows Time service automatically synchronizes time with Domain Controllers in the following ways:
+
+- All client desktop computers and Member Servers use the authenticating Domain Controller as their inbound time partner.
+
+- All Domain Controllers in a domain nominate the Primary Domain Controller (PDC) Emulator operations master as their inbound time partner.
+
+- All PDC Emulator operations masters follow the hierarchy of domains in the selection of their inbound time partner.
+
+- The PDC Emulator operations master at the root of the domain is authoritative for the organization. Therefore it is recommended that you configure this computer to synchronize with a reliable external time server.
+
+This vulnerability becomes much more serious if a threat actor is able to change the system time and then stop the Windows Time service or reconfigure it to synchronize with a time server that is not accurate.
+
+#### Impact
+
+There should be no impact, because time synchronization for most organizations should be fully automated for all computers that belong to the domain. Computers that do not belong to the domain should be configured to synchronize with an external source.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators, LOCAL SERVICE`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Change the system time
+```
+
+#### Default Value
+
+**On Member Servers:** Administrators, LOCAL SERVICE.
+
+**On Domain Controllers:** Administrators, LOCAL SERVICE, Server Operators.
+
+#### References
+
+1. GRID: MS-00000020
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-13"></a>
+
+### 2.2.13 Ensure 'Create a pagefile' is set to 'Administrators' (Automated)
+
+*PDF pages 90-91*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to change the size of the pagefile. The page file is a hidden system file on the hard drive that serves as an extension of the system’s RAM. When physical memory is full, the system moves less frequently used data to the page file to free up RAM for active processes
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+Users who can change the page file size could make it extremely small or move the file to a highly fragmented storage volume, which could cause reduced computer performance.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Create a pagefile
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000022
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-14"></a>
+
+### 2.2.14 Ensure 'Create a token object' is set to 'No One' (Automated)
+
+*PDF pages 92-93*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows a process to create an access token, which may provide elevated rights to access sensitive data.
+
+The recommended state for this setting is: `No One`.
+
+**Note:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+A user account that is given this user right has complete control over the system and can lead to the system being compromised. It is highly recommended that you do not assign any user accounts this right.
+
+The operating system examines a user's access token to determine the level of the user's privileges. Access tokens are built when users log on to the local computer or connect to a remote computer over a network. When you revoke a privilege, the change is immediately recorded, but the change is not reflected in the user's access token until the next time the user logs on or connects. Users with the ability to create or modify tokens can change the level of access for any currently logged on account. They could escalate their own privileges or create a DoS condition.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `No` `One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Create a token object
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000023
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-15"></a>
+
+### 2.2.15 Ensure 'Create global objects' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' (Automated)
+
+*PDF pages 94-95*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether users can create global objects that are available to all sessions. Users can still create objects that are specific to their own session if they do not have this user right.
+
+Users who can create global objects could affect processes that run under other users' sessions. This capability could lead to a variety of problems, such as application failure or data corruption.
+
+The recommended state for this setting is: `Administrators, LOCAL SERVICE,` `NETWORK SERVICE, SERVICE`.
+
+**Note:** A Member Server with Microsoft SQL Server and its optional "Integration Services" component installed will require a special exception to this recommendation for additional SQL-generated entries to be granted this user right.
+
+#### Rationale
+
+Users who can create global objects could affect Windows services and processes that run under other user or system accounts. This capability could lead to a variety of problems, such as application failure, data corruption and elevation of privilege.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Create global objects
+```
+
+#### Default Value
+
+Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE.
+
+#### References
+
+1. GRID: MS-00000024
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-16"></a>
+
+### 2.2.16 Ensure 'Create permanent shared objects' is set to 'No One' (Automated)
+
+*PDF pages 96-97*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This user right is useful to kernel-mode components that extend the object namespace. However, components that run in kernel mode have this user right inherently. Therefore, it is typically not necessary to specifically assign this user right.
+
+The recommended state for this setting is: `No One`.
+
+#### Rationale
+
+Users who have the **Create permanent shared objects** user right could create new shared objects and expose sensitive data to the network.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `No` `One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Create permanent shared objects
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000025
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-17"></a>
+
+### 2.2.17 Ensure 'Create symbolic links' is set to 'Administrators' (DC only) (Automated)
+
+*PDF pages 98-99*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines which users can create symbolic links. In Windows Vista, existing NTFS file system objects, such as files and folders, can be accessed by referring to a new kind of file system object called a symbolic link. A symbolic link is a pointer (much like a shortcut or .lnk file) to another file system object, which can be a file, folder, shortcut or another symbolic link. The difference between a shortcut and a symbolic link is that a shortcut only works from within the Windows shell. To other programs and applications, shortcuts are just another file, whereas with symbolic links, the concept of a shortcut is implemented as a feature of the NTFS file system.
+
+Symbolic links can potentially expose security vulnerabilities in applications that are not designed to use them. For this reason, the privilege for creating symbolic links should only be assigned to trusted users. By default, only `Administrators` can create symbolic links.
+
+The recommended state for this setting on Domain Controllers is: `Administrators`.
+
+#### Rationale
+
+Users who have the **Create symbolic links** user right could inadvertently or maliciously expose your system to symbolic link attacks. Symbolic link attacks can be used to change the permissions on a file, to corrupt data, to destroy data, or as a denial-of-service attack.
+
+#### Impact
+
+In most cases there will be no impact because this is the default configuration. However, on Windows Servers with the Hyper-V server role installed, this user right should also be granted to the special group `Virtual Machines` - otherwise you will not be able to create new virtual machines.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, configure the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Create symbolic links
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000026
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-18"></a>
+
+### 2.2.18 Ensure 'Create symbolic links' is set to 'Administrators, NT VIRTUAL MACHINE\Virtual Machines' (MS only) (Automated)
+
+*PDF pages 100-101*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users can create symbolic links. In Windows Vista, existing NTFS file system objects, such as files and folders, can be accessed by referring to a new kind of file system object called a symbolic link. A symbolic link is a pointer (much like a shortcut or .lnk file) to another file system object, which can be a file, folder, shortcut or another symbolic link. The difference between a shortcut and a symbolic link is that a shortcut only works from within the Windows shell. To other programs and applications, shortcuts are just another file, whereas with symbolic links, the concept of a shortcut is implemented as a feature of the NTFS file system.
+
+Symbolic links can potentially expose security vulnerabilities in applications that are not designed to use them. For this reason, the privilege for creating symbolic links should only be assigned to trusted users. By default, only `Administrators` can create symbolic links.
+
+The recommended state for this setting on Member Servers is: `Administrators` and (when the Hyper-V Role is installed) `NT VIRTUAL MACHINE\Virtual Machines`.
+
+#### Rationale
+
+Users who have the **Create symbolic links** user right could inadvertently or maliciously expose your system to symbolic link attacks. Symbolic link attacks can be used to change the permissions on a file, to corrupt data, to destroy data, or as a denial-of-service attack.
+
+#### Impact
+
+In most cases there will be no impact because this is the default configuration. However, on Windows Servers with the Hyper-V server role installed, this user right should also be granted to the special group `Virtual Machines` - otherwise you will not be able to create new virtual machines.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, configure the following UI path to `Administrators` and (when the Hyper-V Role is installed) `NT VIRTUAL` `MACHINE\Virtual Machines`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Create symbolic links
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000026
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-19"></a>
+
+### 2.2.19 Ensure 'Debug programs' is set to 'Administrators' (Automated)
+
+*PDF pages 102-103*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which user accounts will have the right to attach a debugger to any process or to the kernel, which provides complete access to sensitive and critical operating system components. Developers who are debugging their own applications do not need to be assigned this user right; however, developers who are debugging new system components will need it.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+The **Debug programs** user right can be exploited to capture sensitive computer information from system memory, or to access and modify kernel or application structures. Some attack tools exploit this user right to extract hashed passwords and other private security information, or to insert rootkit code. By default, the **Debug** **programs** user right is assigned only to administrators, which helps to mitigate the risk from this vulnerability.
+
+#### Impact
+
+If you revoke this user right, no one will be able to debug programs. However, typical circumstances rarely require this capability on production computers. If a problem arises that requires an application to be debugged on a production server, you can move the server to a different OU temporarily and assign the **Debug programs** user right to a separate Group Policy for that OU.
+
+The service account that is used for the cluster service needs the **Debug programs** user right; if it does not have it, Windows Clustering will fail.
+
+Tools that are used to manage processes will be unable to affect processes that are not owned by the person who runs the tools. For example, the Windows Server 2003 Resource Kit tool `Kill.exe` requires this user right for administrators to terminate processes that they did not start.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Debug programs
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000027
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 18.2 Ensure Explicit Error Checking is Performed for All In- house Developed Software<br>For in-house developed software, ensure that explicit error checking is performed and documented for all input, including for size, data type, and acceptable ranges or formats. |  | ● | ● |
+
+<a id="rec-2-2-20"></a>
+
+### 2.2.20 Ensure 'Deny access to this computer from the network' to include 'Guests' (DC only) (Automated)
+
+*PDF pages 104-105*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting prohibits users from connecting to a computer from across the network, which would allow users to access and potentially modify data remotely. In high security environments, there should be no need for remote users to access data on a computer. Instead, file sharing should be accomplished through the use of network servers. This user right supersedes the **Access this computer from the network** user right if an account is subject to both policies.
+
+The recommended state for this setting on Domain Controllers is to include: `Guests`.
+
+#### Rationale
+
+Users who can log on to the computer over the network can enumerate lists of account names, group names, and shared resources. Users with permission to access shared folders and files can connect over the network and possibly view or modify data.
+
+#### Impact
+
+If you configure the **Deny access to this computer from the network** user right for other groups, you could limit the abilities of users who are assigned to specific administrative roles in your environment. You should verify that delegated tasks will not be negatively affected.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to include `Guests`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Deny access to this computer from the network
+```
+
+#### Default Value
+
+Guest.
+
+#### References
+
+1. GRID: MS-00000028
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-21"></a>
+
+### 2.2.21 Ensure 'Deny access to this computer from the network' to include 'Guests, Local account and member of Administrators group' (MS only) (Automated)
+
+*PDF pages 106-107*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting prohibits users from connecting to a computer from across the network, which would allow users to access and potentially modify data remotely. In high security environments, there should be no need for remote users to access data on a computer. Instead, file sharing should be accomplished through the use of network servers. This user right supersedes the **Access this computer from the network** user right if an account is subject to both policies.
+
+The recommended state for this setting on Member Servers is to include: `Guests,` `Local account and member of Administrators group`.
+
+**Caution:** Configuring a standalone (non-domain-joined) server as described above may result in an inability to remotely administer the server.
+
+**Note:** The security identifier `Local account and member of Administrators` `group` is not available in Server 2008 R2 and Server 2012 (non-R2) unless MSKB 2871997 has been installed.
+
+**Note #2:** Configuring a Member Server or standalone server as described above may adversely affect applications that create a local service account and place it in the Administrators group - in which case you must either convert the application to use a domain-hosted service account, or remove `Local account and member of` `Administrators group` from this User Right Assignment. Using a domain-hosted service account is strongly preferred over making an exception to this rule, where possible.
+
+#### Rationale
+
+Users who can log on to the computer over the network can enumerate lists of account names, group names, and shared resources. Users with permission to access shared folders and files can connect over the network and possibly view or modify data.
+
+#### Impact
+
+If you configure the **Deny access to this computer from the network** user right for other groups, you could limit the abilities of users who are assigned to specific administrative roles in your environment. You should verify that delegated tasks will not be negatively affected.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to include `Guests, Local account and member of Administrators group`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Deny access to this computer from the network
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000028
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-22"></a>
+
+### 2.2.22 Ensure 'Deny log on as a batch job' to include 'Guests' (Automated)
+
+*PDF pages 108-109*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which accounts will not be able to log on to the computer as a batch job. A batch job is not a batch (.bat) file, but rather a batch-queue facility. Accounts that use the Task Scheduler to schedule jobs need this user right.
+
+This user right supersedes the **Log on as a batch job** user right, which could be used to allow accounts to schedule jobs that consume excessive system resources. Such an occurrence could cause a DoS condition. Failure to assign this user right to the recommended accounts can be a security risk.
+
+The recommended state for this setting is to include: `Guests`.
+
+#### Rationale
+
+Accounts that have the **Log on as a batch job** user right could be used to schedule jobs that could consume excessive computer resources and cause a DoS condition.
+
+#### Impact
+
+If you assign the **Deny log on as a batch job** user right to other accounts, you could deny users who are assigned to specific administrative roles the ability to perform their required job activities. You should confirm that delegated tasks will not be affected adversely.
+
+For example, if you assign this user right to the `IWAM_`(ComputerName) account, the MSM Management Point will fail. On a newly installed computer that runs Windows Server 2003 this account does not belong to the `Guests` group, but on a computer that was upgraded from Windows 2000 this account is a member of the `Guests` group. Therefore, it is important that you understand which accounts belong to any groups that you assign the **Deny log on as a batch job** user right.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to include `Guests`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Deny log on as a batch job
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000029
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-23"></a>
+
+### 2.2.23 Ensure 'Deny log on as a service' to include 'Guests' (Automated)
+
+*PDF pages 110-111*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This security setting determines which service accounts are prevented from registering a process as a service. This user right supersedes the **Log on as a service** user right if an account is subject to both policies.
+
+The recommended state for this setting is to include: `Guests`.
+
+**Note:** This security setting does not apply to the `System`, `Local Service`, or `Network` `Service` accounts.
+
+#### Rationale
+
+Accounts that can log on as a service could be used to configure and start new unauthorized services, such as a keylogger or other malicious software. The benefit of the specified countermeasure is somewhat reduced by the fact that only users with administrative privileges can install and configure services, and a threat actor who has already attained that level of access could configure the service to run with the `System` account.
+
+#### Impact
+
+If you assign the **Deny log on as a service** user right to specific accounts, services may not be able to start and a DoS condition could result.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to include `Guests`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Deny log on as a service
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000030
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-24"></a>
+
+### 2.2.24 Ensure 'Deny log on locally' to include 'Guests' (Automated)
+
+*PDF pages 112-113*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This security setting determines which users are prevented from logging on at the computer. This policy setting supersedes the **Allow log on locally** policy setting if an account is subject to both policies.
+
+The recommended state for this setting is to include: `Guests`.
+
+**Important:** If you apply this security policy to the `Everyone` group, no one will be able to log on locally.
+
+#### Rationale
+
+Any account with the ability to log on locally could be used to log on at the console of the computer. If this user right is not restricted to legitimate users who need to log on to the console of the computer, unauthorized users might download and run malicious software that elevates their privileges.
+
+#### Impact
+
+If you assign the **Deny log on locally** user right to additional accounts, you could limit the abilities of users who are assigned to specific roles in your environment. However, this user right should explicitly be assigned to the `ASPNET` account on computers that run IIS 6.0. You should confirm that delegated activities will not be adversely affected.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to include `Guests`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Deny log on locally
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000031
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-25"></a>
+
+### 2.2.25 Ensure 'Deny log on through Remote Desktop Services' to include 'Guests' (DC only) (Automated)
+
+*PDF pages 114-115*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines whether users can log on as Remote Desktop clients. After the baseline Member Server is joined to a domain environment, there is no need to use local accounts to access the server from the network. Domain accounts can access the server for administration and end-user processing. This user right supersedes the **Allow log on through Remote Desktop Services** user right if an account is subject to both policies.
+
+The recommended state for this setting is to include: `Guests`.
+
+**Note:** The security identifier `Local account` is not available in Server 2008 R2 and Server 2012 (non-R2) unless MSKB 2871997 has been installed.
+
+**Note #2:** In all versions of Windows Server prior to Server 2008 R2, **Remote Desktop** **Services** was known as **Terminal Services**, so you should substitute the older term if comparing against an older OS.
+
+#### Rationale
+
+Any account with the right to log on through Remote Desktop Services could be used to log on to the remote console of the computer. If this user right is not restricted to legitimate users who need to log on to the console of the computer, unauthorized users might download and run malicious software that elevates their privileges.
+
+#### Impact
+
+If you assign the **Deny log on through Remote Desktop Services** user right to other groups, you could limit the abilities of users who are assigned to specific administrative roles in your environment. Accounts that have this user right will be unable to connect to the computer through either Remote Desktop Services or Remote Assistance. You should confirm that delegated tasks will not be negatively impacted.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to include `Guests`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Deny log on through Remote Desktop Services
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000032
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-26"></a>
+
+### 2.2.26 Ensure 'Deny log on through Remote Desktop Services' is set to 'Guests, Local account' (MS only) (Automated)
+
+*PDF pages 116-117*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether users can log on as Remote Desktop clients. After the baseline Member Server is joined to a domain environment, there is no need to use local accounts to access the server from the network. Domain accounts can access the server for administration and end-user processing. This user right supersedes the **Allow log on through Remote Desktop Services** user right if an account is subject to both policies.
+
+The recommended state for this setting is: `Guests, Local account`.
+
+**Note:** The security identifier `Local account` is not available in Server 2008 R2 and Server 2012 (non-R2) unless MSKB 2871997 has been installed.
+
+**Note #2:** In all versions of Windows Server prior to Server 2008 R2, **Remote Desktop** **Services** was known as **Terminal Services**, so you should substitute the older term if comparing against an older OS.
+
+#### Rationale
+
+Any account with the right to log on through Remote Desktop Services could be used to log on to the remote console of the computer. If this user right is not restricted to legitimate users who need to log on to the console of the computer, unauthorized users might download and run malicious software that elevates their privileges.
+
+#### Impact
+
+If you assign the **Deny log on through Remote Desktop Services** user right to other groups, you could limit the abilities of users who are assigned to specific administrative roles in your environment. Accounts that have this user right will be unable to connect to the computer through either Remote Desktop Services or Remote Assistance. You should confirm that delegated tasks will not be negatively impacted.
+
+**Caution:** Configuring a standalone (non-domain-joined) or a system hosted in the Cloud (Azure) as described above (Local account) will result in an inability to remotely administer the workstation.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Guests, Local account`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Deny log on through Remote Desktop Services
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000032
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-27"></a>
+
+### 2.2.27 Ensure 'Enable computer and user accounts to be trusted for delegation' is set to 'Administrators' (DC only) (Automated)
+
+*PDF pages 118-119*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting allows users to change the Trusted for Delegation setting on a computer object in Active Directory.
+
+The recommended state for this setting on Domain Controllers is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+Misuse of this user right could allow unauthorized users to impersonate other users on the network. A threat actor could exploit this privilege to gain access to network resources and make it difficult to determine what has happened after a security incident.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Enable computer and user accounts to be trusted for delegation
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000033
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 4.1 Maintain Inventory of Administrative Accounts<br>Use automated tools to inventory all administrative accounts, including domain and local accounts, to ensure that only authorized individuals have elevated privileges. |  | ● | ● |
+
+<a id="rec-2-2-28"></a>
+
+### 2.2.28 Ensure 'Enable computer and user accounts to be trusted for delegation' is set to 'No One' (MS only) (Automated)
+
+*PDF pages 120-121*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to change the Trusted for Delegation setting on a computer object in Active Directory.
+
+The recommended state for this setting on Member Servers is: `No One`.
+
+**Note:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+Misuse of this user right could allow unauthorized users to impersonate other users on the network. A threat actor could exploit this privilege to gain access to network resources and make it difficult to determine what has happened after a security incident.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `No One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Enable computer and user accounts to be trusted for delegation
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000033
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 4.1 Maintain Inventory of Administrative Accounts<br>Use automated tools to inventory all administrative accounts, including domain and local accounts, to ensure that only authorized individuals have elevated privileges. |  | ● | ● |
+
+<a id="rec-2-2-29"></a>
+
+### 2.2.29 Ensure 'Force shutdown from a remote system' is set to 'Administrators' (Automated)
+
+*PDF pages 122-123*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to shut down Windows Vista-based or newer computers from remote locations on the network. Anyone who has been assigned this user right can cause a denial-of-service (DoS) condition, which would make the computer unavailable to service user requests. Therefore, it is recommended that only highly trusted administrators be assigned this user right.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+Any user who can shut down a computer could cause a DoS condition to occur. Therefore, this user right should be tightly restricted.
+
+#### Impact
+
+If you remove the **Force shutdown from a remote system** user right from the Server Operators group you could limit the abilities of users who are assigned to specific administrative roles in your environment. You should confirm that delegated activities will not be adversely affected.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Force shutdown from a remote system
+```
+
+#### Default Value
+
+**On Member Servers:** Administrators.
+
+**On Domain Controllers:** Administrators, Server Operators.
+
+#### References
+
+1. GRID: MS-00000034
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 4.1 Maintain Inventory of Administrative Accounts<br>Use automated tools to inventory all administrative accounts, including domain and local accounts, to ensure that only authorized individuals have elevated privileges. |  | ● | ● |
+
+<a id="rec-2-2-30"></a>
+
+### 2.2.30 Ensure 'Generate security audits' is set to 'LOCAL SERVICE, NETWORK SERVICE' (Automated)
+
+*PDF pages 124-125*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users or processes can generate audit records in the Security log.
+
+The recommended state for this setting is: `LOCAL SERVICE, NETWORK SERVICE`.
+
+**Note:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+**Note #2:** A Member Server that holds the Web Server (IIS) Role with Web Server Role Service will require a special exception to this recommendation, to allow IIS application pool(s) to be granted this user right.
+
+**Note #3:** A Member Server that holds the Active Directory Federation Services Role will require a special exception to this recommendation, to allow the `NT SERVICE\ADFSSrv` and `NT SERVICE\DRS` services, as well as the associated Active Directory Federation Services service account, to be granted this user right.
+
+#### Rationale
+
+A threat actor could use this capability to create a large number of audited events, which would make it more difficult for a system administrator to locate any illicit activity. Also, if the event log is configured to overwrite events as needed, any evidence of unauthorized activities could be overwritten.
+
+#### Impact
+
+On most computers, this is the default configuration and there will be no negative impact. However, if the Web Server (IIS) Role with Web Services Role Service is installed, the IIS application pool(s) must be granted this user right.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `LOCAL` `SERVICE, NETWORK SERVICE`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Generate security audits
+```
+
+#### Default Value
+
+LOCAL SERVICE, NETWORK SERVICE.
+
+#### References
+
+1. GRID: MS-00000035
+
+2. https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/generate-security-audits
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 6.2 Activate audit logging<br>Ensure that local logging has been enabled on all systems and networking devices. | ● | ● | ● |
+
+<a id="rec-2-2-31"></a>
+
+### 2.2.31 Ensure 'Impersonate a client after authentication' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' (DC only) (Automated)
+
+*PDF pages 126-127*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+The policy setting allows programs that run on behalf of a user to impersonate that user (or another specified account) so that they can act on behalf of the user. If this user right is required for this kind of impersonation, an unauthorized user will not be able to convince a client to connect—for example, by remote procedure call (RPC) or named pipes—to a service that they have created to impersonate that client, which could elevate the unauthorized user's permissions to administrative or system levels.
+
+Services that are started by the Service Control Manager have the built-in Service group added by default to their access tokens. COM servers that are started by the COM infrastructure and configured to run under a specific account also have the Service group added to their access tokens. As a result, these processes are assigned this user right when they are started.
+
+Also, a user can impersonate an access token if any of the following conditions exist:
+
+- The access token that is being impersonated is for this user.
+
+- The user, in this logon session, logged on to the network with explicit credentials to create the access token.
+
+- The requested level is less than Impersonate, such as Anonymous or Identify.
+
+The recommended state for this setting on Domain Controllers is: `Administrators,` `LOCAL SERVICE, NETWORK SERVICE, SERVICE`.
+
+**Note:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+A threat actor with the **Impersonate a client after authentication** user right could create a service, trick a client to make them connect to the service, and then impersonate that client to elevate the threat actor's level of access to that of the client.
+
+#### Impact
+
+In most cases this configuration will have no impact. If you have installed the Web Server (IIS) Role with Web Services Role Service, you will need to also assign the user right to `IIS_IUSRS`.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Impersonate a client after authentication
+```
+
+#### Default Value
+
+Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE.
+
+#### References
+
+1. GRID: MS-00000036
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-32"></a>
+
+### 2.2.32 Ensure 'Impersonate a client after authentication' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' (MS only) (Automated)
+
+*PDF pages 128-129*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+The policy setting allows programs that run on behalf of a user to impersonate that user (or another specified account) so that they can act on behalf of the user. If this user right is required for this kind of impersonation, an unauthorized user will not be able to convince a client to connect—for example, by remote procedure call (RPC) or named pipes—to a service that they have created to impersonate that client, which could elevate the unauthorized user's permissions to administrative or system levels.
+
+Services that are started by the Service Control Manager have the built-in Service group added by default to their access tokens. COM servers that are started by the COM infrastructure and configured to run under a specific account also have the Service group added to their access tokens. As a result, these processes are assigned this user right when they are started.
+
+Also, a user can impersonate an access token if any of the following conditions exist:
+
+- The access token that is being impersonated is for this user.
+
+- The user, in this logon session, logged on to the network with explicit credentials to create the access token.
+
+- The requested level is less than Impersonate, such as Anonymous or Identify.
+
+The recommended state for this setting on Member Servers is: `Administrators,` `LOCAL SERVICE, NETWORK SERVICE, SERVICE` and (when the Web Server (IIS) Role with Web Services Role Service is installed) `IIS_IUSRS`.
+
+**Note:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+**Note #2:** A Member Server with Microsoft SQL Server and its optional "Integration Services" component installed will require a special exception to this recommendation for additional SQL-generated entries to be granted this user right.
+
+#### Rationale
+
+A threat actor with the **Impersonate a client after authentication** user right could create a service, trick a client to make them connect to the service, and then impersonate that client to elevate the threat actor's level of access to that of the client.
+
+#### Impact
+
+In most cases this configuration will have no impact. If you have installed the Web Server (IIS) Role with Web Services Role Service, you will need to also assign the user right to `IIS_IUSRS`.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE` and (when the Web Server (IIS) Role with Web Services Role Service is installed) `IIS_IUSRS`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Impersonate a client after authentication
+```
+
+#### Default Value
+
+Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE.
+
+#### References
+
+1. GRID: MS-00000036
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-33"></a>
+
+### 2.2.33 Ensure 'Increase scheduling priority' is set to 'Administrators, Window Manager\Window Manager Group' (Automated)
+
+*PDF pages 130-131*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether users can increase the base priority class of a process. (It is not a privileged operation to increase relative priority within a priority class.) This user right is not required by administrative tools that are supplied with the operating system but might be required by software development tools.
+
+The recommended state for this setting is: `Administrators, Window` `Manager\Window Manager Group`.
+
+#### Rationale
+
+A user who is assigned this user right could increase the scheduling priority of a process to Real-Time, which would leave little processing time for all other processes and could lead to a DoS condition.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators, Window Manager\Window Manager Group`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Increase scheduling priority
+```
+
+#### Default Value
+
+**On Windows Server 2016 or older:** Administrators.
+
+**On Windows Server 2019 or newer:** Administrators, Window Manager\Window Manager Group.
+
+#### References
+
+1. GRID: MS-00000037
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-34"></a>
+
+### 2.2.34 Ensure 'Load and unload device drivers' is set to 'Administrators' (Automated)
+
+*PDF pages 132-133*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to dynamically load a new device driver on a system. This user right is not required if a signed driver for the new hardware already exists in the Driver.cab file on the system.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+Device drivers run as highly privileged code. A user or threat actor who has the Load and unload device drivers user right could unintentionally install malicious code that masquerades as a device driver. Administrators should exercise greater care and install only drivers with verified digital signatures.
+
+#### Impact
+
+If the Load and unload device drivers user right is removed from the `Print Operators` group or other accounts, it could limit the abilities of users who are assigned to specific administrative roles in your environment. Ensure that delegated tasks will not be negatively affected by this setting.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Load and unload device drivers
+```
+
+#### Default Value
+
+**On Member Servers:** Administrators.
+
+**On Domain Controllers:** Administrators, Print Operators.
+
+#### References
+
+1. GRID: MS-00000038
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-35"></a>
+
+### 2.2.35 Ensure 'Lock pages in memory' is set to 'No One' (Automated)
+
+*PDF pages 134-135*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows a process to keep data in physical memory, which prevents the system from paging the data to virtual memory on disk. If this user right is assigned, significant degradation of system performance can occur.
+
+The recommended state for this setting is: `No One`.
+
+**Note:** A Member Server with Microsoft SQL Server installed will require a special exception to this recommendation for additional SQL-generated entries to be granted this user right.
+
+#### Rationale
+
+Users with the **Lock pages in memory** user right could assign physical memory to several processes, which could leave little or no RAM for other processes and result in a DoS condition.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `No` `One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Lock pages in memory
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000039
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-36"></a>
+
+### 2.2.36 Ensure 'Log on as a batch job' is set to 'Administrators' (DC Only) (Automated)
+
+*PDF pages 136-137*
+
+#### Profile Applicability
+
+- Level 2 - Domain Controller
+
+#### Description
+
+This policy setting allows accounts to log on using the task scheduler service. Because the task scheduler is often used for administrative purposes, it may be needed in enterprise environments. However, its use should be restricted in high security environments to prevent misuse of system resources or to prevent threat actors from using the right to launch malicious code after gaining user level access to a computer.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+The Log on as a batch job user right presents a low-risk vulnerability. For most organizations, the default settings are sufficient.
+
+#### Impact
+
+If you configure the Log on as a batch job setting through domain-based Group Policies, the computer will not be able to assign the user right to accounts that are used for scheduled jobs in the Task Scheduler. If you install optional components such as ASP.NET or IIS, you might need to assign this user right to additional accounts that are required by those components. For example, IIS requires assignment of this user right to the `IIS_WPG` group and the `IUSR_`(ComputerName), `ASPNET`, and `IWAM_`(ComputerName) accounts. If this user right is not assigned to this group and these accounts, IIS will be unable to run some COM objects that are necessary for proper functionality.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Log on as a batch job
+```
+
+#### Default Value
+
+Administrators, Backup Operators.
+
+#### References
+
+1. GRID: MS-00000040
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-37"></a>
+
+### 2.2.37 Ensure 'Manage auditing and security log' is set to 'Administrators' (DC only) (Automated)
+
+*PDF pages 138-139*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines which users can change the auditing options for files and directories and clear the Security log.
+
+The recommended state for this setting on Domain Controllers is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+**Note #3:** For environments running Microsoft Exchange Server, the `Exchange Servers` group must possess this privilege on Domain Controllers (DC) to properly function. Given this, an exception will be required if the DC grants the `Exchange Servers` group this privilege. If the environment does not use Microsoft Exchange Server, then this privilege should be limited to only `Administrators` on the DC.
+
+#### Rationale
+
+The ability to manage the Security event log is a powerful user right and it should be closely guarded. Anyone with this user right can clear the Security log to erase important evidence of unauthorized activity.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Manage auditing and security log
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000042
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-38"></a>
+
+### 2.2.38 Ensure 'Manage auditing and security log' is set to 'Administrators' (MS only) (Automated)
+
+*PDF pages 140-141*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users can change the auditing options for files and directories and clear the Security log.
+
+The recommended state for this setting on Member Servers is: `Administrators`.
+
+**Note:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+The ability to manage the Security event log is a powerful user right and it should be closely guarded. Anyone with this user right can clear the Security log to erase important evidence of unauthorized activity.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Manage auditing and security log
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000042
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-39"></a>
+
+### 2.2.39 Ensure 'Modify an object label' is set to 'No One' (Automated)
+
+*PDF pages 142-143*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This privilege determines which user accounts can modify the integrity label of objects, such as files, registry keys, or processes owned by other users. Processes running under a user account can modify the label of an object owned by that user to a lower level without this privilege.
+
+The recommended state for this setting is: `No One`.
+
+#### Rationale
+
+By modifying the integrity label of an object owned by another user a threat actor may cause them to execute code at a higher level of privilege than intended.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `No` `One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Modify an object label
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000043
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-40"></a>
+
+### 2.2.40 Ensure 'Modify firmware environment values' is set to 'Administrators' (Automated)
+
+*PDF pages 144-145*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to configure the system-wide environment variables that affect hardware configuration. This information is typically stored in the Last Known Good Configuration. Modification of these values could lead to a hardware failure that would result in a denial-of-service condition.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+Anyone who is assigned the **Modify firmware environment values** user right could configure the settings of a hardware component to cause it to fail, which could lead to data corruption or a DoS condition.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Modify firmware environment values
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000044
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-41"></a>
+
+### 2.2.41 Ensure 'Perform volume maintenance tasks' is set to 'Administrators' (Automated)
+
+*PDF pages 146-147*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to manage the system's volume or disk configuration, which could allow a user to delete a volume and cause data loss as well as a denial-of-service condition.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** A Member Server with Microsoft SQL Server installed will require a special exception to this recommendation for the account that runs the SQL Server service to be granted this user right.
+
+#### Rationale
+
+A user who is assigned the **Perform volume maintenance tasks** user right could delete a volume, which could result in the loss of data or a DoS condition.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Perform volume maintenance tasks
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000045
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-42"></a>
+
+### 2.2.42 Ensure 'Profile single process' is set to 'Administrators' (Automated)
+
+*PDF pages 148-149*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users can use tools to monitor the performance of non-system processes. Typically, this setting does not need to be configured to use the Microsoft Management Console (MMC) Performance snap-in. However, this user right is needed if System Monitor is configured to collect data using Windows Management Instrumentation (WMI).
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+The **Profile single process** user right presents a moderate vulnerability. A threat actor with this user right could monitor a computer's performance to help identify critical processes that they might wish to attack directly. The threat actor may also be able to determine what processes run on the computer so that they can identify countermeasures that they may need to avoid, such as antivirus software, an intrusion-detection system, or which other users are logged on to a computer.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Profile single process
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000046
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-43"></a>
+
+### 2.2.43 Ensure 'Profile system performance' is set to 'Administrators, NT SERVICE\WdiServiceHost' (Automated)
+
+*PDF pages 150-151*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users can use Windows performance monitoring tools to monitor the performance of system processes.
+
+The recommended state for this setting is: `Administrators, NT` `SERVICE\WdiServiceHost`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+Threat actors with this user right could monitor a computer's performance to help identify critical processes that they might wish to attack directly. Threat actors may also be able to determine what processes are active on the computer so that they could identify countermeasures that they may need to avoid, such as antivirus software or an intrusion detection system.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators, NT SERVICE\WdiServiceHost`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Profile system performance
+```
+
+#### Default Value
+
+**Windows Server 2008 (non-R2):** Administrators.
+
+**Windows Server 2008 R2 or newer:** Administrators, NT SERVICE\WdiServiceHost.
+
+#### References
+
+1. GRID: MS-00000047
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-44"></a>
+
+### 2.2.44 Ensure 'Replace a process level token' is set to 'LOCAL SERVICE, NETWORK SERVICE' (Automated)
+
+*PDF pages 152-153*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows one process or service to start another service or process with a different security access token, which can be used to modify the security access token of that sub-process and result in the escalation of privileges.
+
+The recommended state for this setting is: `LOCAL SERVICE, NETWORK SERVICE`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+**Note #3:** A Member Server that holds the Web Server (IIS) Role with Web Server Role Service will require a special exception to this recommendation, to allow IIS application pool(s) to be granted this user right.
+
+**Note #4:** A Member Server with Microsoft SQL Server installed will require a special exception to this recommendation for additional SQL-generated entries to be granted this user right.
+
+#### Rationale
+
+Users with the **Replace a process level token** privilege are able to start processes as other users whose credentials they know. They could use this method to hide their unauthorized actions on the computer. (On Windows 2000-based computers, use of the **Replace a process level token** user right also requires the user to have the **Adjust** **memory quotas for a process** user right that is discussed earlier in this section.)
+
+#### Impact
+
+On most computers, this is the default configuration and there will be no negative impact. However, if you have installed the Web Server (IIS) Role with Web Services Role Service, you will need to allow the IIS application pool(s) to be granted this User Right Assignment.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `LOCAL` `SERVICE, NETWORK SERVICE`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Replace a process level token
+```
+
+#### Default Value
+
+LOCAL SERVICE, NETWORK SERVICE.
+
+#### References
+
+1. GRID: MS-00000048
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-45"></a>
+
+### 2.2.45 Ensure 'Restore files and directories' is set to 'Administrators' (Automated)
+
+*PDF pages 154-155*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users can bypass file, directory, registry, and other persistent object permissions when restoring backed up files and directories on systems that run Windows Vista (or newer).
+
+This user right also determines which users can set valid security principals as object owners; it is similar to the Back up files and directories user right.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+**Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+A threat actor with the Restore files and directories user right could restore sensitive data to a computer and overwrite data that is more recent, which could lead to loss of important data, data corruption, or a denial-of-service (DoS).
+
+Threat actors could overwrite executable files that are used by legitimate administrators or system services with versions that include malicious software to grant themselves elevated privileges, compromise data, or install backdoors for continued access to the computer.
+
+**Note:** Even if the following countermeasure is configured, a threat actor could still restore data to a computer in a domain that is controlled by the actor. Therefore, it is critical that organizations carefully protect the media that is used to back up data.
+
+#### Impact
+
+Removing the "Restore files and directories" user right from the Backup Operators group or other delegated accounts may prevent authorized users from performing essential tasks. Before making this change, it's important to assess whether it will disrupt operational responsibilities.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Restore files and directories
+```
+
+#### Default Value
+
+**On Member Servers:** Administrators, Backup Operators.
+
+**On Domain Controllers:** Administrators, Backup Operators, Server Operators.
+
+#### References
+
+1. GRID: MS-00000049
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-46"></a>
+
+### 2.2.46 Ensure 'Shut down the system' is set to 'Administrators' (Automated)
+
+*PDF pages 156-157*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which users who are logged on locally to the computers in your environment can shut down the operating system with the Shut Down command. Misuse of this user right can result in a denial-of-service condition.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+#### Rationale
+
+The ability to shut down Domain Controllers and Member Servers should be limited to a very small number of trusted Administrators. Although the **Shut down the system** user right requires the ability to log on to the server, you should be very careful about which accounts and groups you allow to shut down a Domain Controller or Member Server.
+
+When a Domain Controller is shut down, it is no longer available to process logons, serve Group Policy, and answer Lightweight Directory Access Protocol (LDAP) queries. If you shut down Domain Controllers that possess Flexible Single Master Operations (FSMO) roles, you can disable key domain functionality, such as processing logons for new passwords — one of the functions of the Primary Domain Controller (PDC) Emulator role.
+
+#### Impact
+
+The impact of removing these default groups from the **Shut down the system** user right could limit the delegated abilities of assigned roles in your environment. You should confirm that delegated activities will not be adversely affected.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Shut down the system
+```
+
+#### Default Value
+
+**On Member Servers:** Administrators, Backup Operators.
+
+**On Domain Controllers:** Administrators, Backup Operators, Print Operators, Server Operators.
+
+#### References
+
+1. GRID: MS-00000050
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-47"></a>
+
+### 2.2.47 Ensure 'Synchronize directory service data' is set to 'No One' (DC only) (Automated)
+
+*PDF pages 158-159*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This security setting determines which users and groups have the authority to synchronize all directory service data. This is also known as Active Directory synchronization.
+
+The recommended state for this setting is: `No One`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+#### Rationale
+
+The Synchronize directory service data user right affects Domain Controllers as only Domain Controllers should be able to synchronize directory service data.
+
+Domain Controllers have this user right inherently, because the synchronization process runs in the context of the `System` account on Domain Controllers. Threat actors who have this user right can view all information stored within the directory. They could then use some of that information to facilitate additional attacks or expose sensitive data, such as direct telephone numbers or physical addresses.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `No` `One`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Synchronize directory service data
+```
+
+#### Default Value
+
+No one.
+
+#### References
+
+1. GRID: MS-00000051
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+<a id="rec-2-2-48"></a>
+
+### 2.2.48 Ensure 'Take ownership of files or other objects' is set to 'Administrators' (Automated)
+
+*PDF pages 160-161*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows users to take ownership of files, folders, registry keys, processes, or threads. This user right bypasses any permissions that are in place to protect objects to give ownership to the specified user.
+
+The recommended state for this setting is: `Administrators`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment. **Note #2:** This user right is considered a "sensitive privilege" for the purposes of auditing.
+
+#### Rationale
+
+Any users with the **Take ownership of files or other objects** user right can take control of any object, regardless of the permissions on that object, and then make any changes they wish to that object. Such changes could result in exposure of data, corruption of data, or a DoS condition.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\User Rights Assignment\Take ownership of files or other objects
+```
+
+#### Default Value
+
+Administrators.
+
+#### References
+
+1. GRID: MS-00000052
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+| v7 | 14.6 Protect Information through Access Control Lists<br>Protect all information stored on systems with file system, network share, claims, application, or database specific access control lists. These controls will enforce the principle that only authorized individuals should have access to the information based on their need to access the information as a part of their responsibilities. | ● | ● | ● |
+
+## 2.3 Security Options
+
+This section contains recommendations for security options.
+
+## 2.3.1 Accounts
+
+This section contains recommendations related to default accounts.
+
+<a id="rec-2-3-1-1"></a>
+
+### 2.3.1.1 Ensure 'Accounts: Guest account status' is set to 'Disabled' (MS only) (Automated)
+
+*PDF pages 163-164*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether the Guest account is enabled or disabled. The Guest account allows unauthenticated network users to gain access to the system.
+
+The recommended state for this setting is: `Disabled`.
+
+**Note:** This setting will have no impact when applied to the Domain Controllers organizational unit via group policy because Domain Controllers have no local account database. It can be configured at the domain level via group policy, similar to account lockout and password policy settings.
+
+#### Rationale
+
+The default Guest account allows unauthenticated network users to log on as Guest with no password. These unauthorized users could access any resources that are accessible to the Guest account over the network. This capability means that any network shares with permissions that allow access to the Guest account, the Guests group, or the Everyone group will be accessible over the network, which could lead to the exposure or corruption of data.
+
+#### Impact
+
+All network users will need to authenticate before they can access shared resources. If you disable the Guest account and the Network Access: Sharing and Security Model option is set to Guest Only, network logons, such as those performed by the Microsoft Network Server (SMB Service), will fail. This policy setting should have little impact on most organizations because it is the default setting in Microsoft Windows 2000, Windows XP, and Windows Server™ 2003.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Accounts: Guest account status
+```
+
+#### Default Value
+
+Disabled.
+
+#### References
+
+1. GRID: MS-00000054
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.7 Manage Default Accounts on Enterprise Assets and Software<br>Manage default accounts on enterprise assets and software, such as root, administrator, and other pre-configured vendor accounts. Example implementations can include: disabling default accounts or making them unusable. | ● | ● | ● |
+| v7 | 16.8 Disable Any Unassociated Accounts<br>Disable any account that cannot be associated with a business process or business owner. | ● | ● | ● |
+
+<a id="rec-2-3-1-2"></a>
+
+### 2.3.1.2 Ensure 'Accounts: Limit local account use of blank passwords to console logon only' is set to 'Enabled' (Automated)
+
+*PDF pages 165-166*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether local accounts that are not password protected can be used to log on from locations other than the physical computer console. If you enable this policy setting, local accounts that have blank passwords will not be able to log on to the network from remote client computers. Such accounts will only be able to log on at the keyboard of the computer.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Blank passwords are a serious threat to computer security and should be forbidden through both organizational policy and suitable technical measures. In fact, the default settings for Active Directory domains require complex passwords of at least seven characters. However, if users with the ability to create new accounts bypass your domain-based password policies, they could create accounts with blank passwords. For example, a user could build a stand-alone computer, create one or more accounts with blank passwords, and then join the computer to the domain. The local accounts with blank passwords would still function. Anyone who knows the name of one of these unprotected accounts could then use it to log on.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:LimitBlankPasswordUse
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Accounts: Limit local account use of blank passwords to console logon only
+```
+
+#### Default Value
+
+Enabled.
+
+#### References
+
+1. GRID: MS-00000055
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 5.2 Use Unique Passwords<br>Use unique passwords for all enterprise assets. Best practice implementation includes, at a minimum, an 8-character password for accounts using MFA and a 14-character password for accounts not using MFA. | ● | ● | ● |
+| v7 | 4.4 Use Unique Passwords<br>Where multi-factor authentication is not supported (such as local administrator, root, or service accounts), accounts will use passwords that are unique to that system. |  | ● | ● |
+
+<a id="rec-2-3-1-3"></a>
+
+### 2.3.1.3 Configure 'Accounts: Rename administrator account' (Automated)
+
+*PDF pages 167-168*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting enables the ability to rename the built-in local administrator account. This account is a well-known account that is known to be targeted by threat actors.
+
+It is recommended to choose another name for this account, and to avoid names that denote administrative or elevated access accounts. Be sure to also change the default description for the local administrator (through the Computer Management console).
+
+#### Rationale
+
+The built-in Administrator account exists on all systems that run the Windows 2000 or newer operating systems. If this account is renamed, it is slightly more difficult for threat actors to guess this privileged username and password combination.
+
+The built-in Administrator account cannot be locked out, regardless of how many times a threat actor might use a bad password. This capability makes the Administrator account a popular target for brute force attacks that attempt to guess passwords. The value of this countermeasure is lessened because this account has a well-known SID, and there are third-party tools that allow authentication by using the SID rather than the account name. Therefore, even if the Administrator account is renamed, a threat actor could launch a brute force attack by using the SID to log on.
+
+**Note:** As of October 11, 2022 (see MS KB5020282), a new policy was introduced (Allow Administrator account), which allows the built-in administrator account to be locked out if applied. This setting only applies to OSes that are patched with MS KB5020282)
+
+#### Impact
+
+Users who are authorized to use this account will need to be aware of the new account name. (The guidance for this setting assumes that the Administrator account was not disabled, which was recommended earlier in this chapter.)
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Accounts: Rename administrator account
+```
+
+#### Default Value
+
+Administrator.
+
+#### References
+
+1. GRID: MS-00000056
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.7 Manage Default Accounts on Enterprise Assets and Software<br>Manage default accounts on enterprise assets and software, such as root, administrator, and other pre-configured vendor accounts. Example implementations can include: disabling default accounts or making them unusable. | ● | ● | ● |
+
+<a id="rec-2-3-1-4"></a>
+
+### 2.3.1.4 Configure 'Accounts: Rename guest account' (Automated)
+
+*PDF pages 169-170*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting enables the ability to rename the built-in local guest account. This account is a well-known account that is known to be targeted by threat actors.
+
+It is recommended to rename this account to something that does not indicate its purpose, even if this account is disabled.
+
+On Domain Controllers, since they do not have their own local accounts, this rule refers to the built-in Guest account that was established when the domain was first created.
+
+#### Rationale
+
+The Guest account exists on all computers that run Windows 2000 or newer operating systems. If this account is renamed it is slightly more difficult for threat actors to guess this privileged username and password combination.
+
+#### Impact
+
+There should be little impact, because the Guest account is disabled by default.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Accounts: Rename guest account
+```
+
+#### Default Value
+
+Guest.
+
+#### References
+
+1. GRID: MS-00000057
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.7 Manage Default Accounts on Enterprise Assets and Software<br>Manage default accounts on enterprise assets and software, such as root, administrator, and other pre-configured vendor accounts. Example implementations can include: disabling default accounts or making them unusable. | ● | ● | ● |
+
+## 2.3.2 Audit
+
+This section contains recommendations related to auditing controls.
+
+<a id="rec-2-3-2-1"></a>
+
+### 2.3.2.1 Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings' is set to 'Enabled' (Automated)
+
+*PDF pages 172-173*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows administrators to enable the more precise auditing capabilities present in Windows Vista.
+
+The Audit Policy settings available in Windows Server 2003 Active Directory do not yet contain settings for managing the new auditing subcategories. To properly apply the auditing policies prescribed in this baseline, the Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings setting needs to be configured to Enabled.
+
+The recommended state for this setting is: `Enabled`.
+
+**Important:** Be very cautious about audit settings that can generate a large volume of traffic. For example, if you enable either success or failure auditing for all of the Privilege Use subcategories, the high volume of audit events generated can make it difficult to find other types of entries in the Security log. Such a configuration could also have a significant impact on system performance.
+
+#### Rationale
+
+Prior to the introduction of auditing subcategories in Windows Vista, it was difficult to track events at a per-system or per-user level. The larger event categories created too many events and the key information that needed to be audited was difficult to find.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:SCENoApplyLegacyAuditPolicy
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings
+```
+
+#### Default Value
+
+Enabled. (Advanced Audit Policy Configuration settings will be used for auditing configuration, and legacy Audit Policy configuration settings will be ignored.)
+
+#### References
+
+1. https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/manage/component-updates/command-line-process-auditing#to-ensure-that-advanced-audit-policy-configuration-settings-are-not-overwritten
+
+2. GRID: MS-00000058
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
+| v7 | 6.2 Activate audit logging<br>Ensure that local logging has been enabled on all systems and networking devices. | ● | ● | ● |
+| v7 | 6.3 Enable Detailed Logging<br>Enable system logging to include detailed information such as an event source, date, user, timestamp, source addresses, destination addresses, and other useful elements. |  | ● | ● |
+
+<a id="rec-2-3-2-2"></a>
+
+### 2.3.2.2 Ensure 'Audit: Shut down system immediately if unable to log security audits' is set to 'Disabled' (Automated)
+
+*PDF pages 174-175*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether the system shuts down if it is unable to log Security events. It is a requirement for Trusted Computer System Evaluation Criteria (TCSEC)-C2 and Common Criteria certification to prevent auditable events from occurring if the audit system is unable to log them. Microsoft has chosen to meet this requirement by halting the system and displaying a stop message if the auditing system experiences a failure. When this policy setting is enabled, the system will be shut down if a security audit cannot be logged for any reason.
+
+The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+If the Audit: Shut down system immediately if unable to log security audits setting is enabled, unplanned system failures can occur. The administrative burden can be significant, especially if the Retention method for the Security log to Do not overwrite events (clear log manually) is configured. This configuration causes a repudiation threat (a backup operator could deny that they backed up or restored data) to become a denial-of-service (DoS) vulnerability, because a server could be forced to shut down if it is overwhelmed with logon events and other security events that are written to the Security log. Also, because the shutdown is not graceful, it is possible that irreparable damage to the operating system, applications, or data could result. Although the NTFS file system guarantees its integrity when an ungraceful computer shutdown occurs, it cannot guarantee that every data file for every application will still be in a usable form when the computer restarts.
+
+If the system is unable to record events to the Security log, critical evidence or important troubleshooting information may not be available for review after a security incident. Also, a threat actor could potentially generate a large volume of Security log events to purposely force a computer shutdown.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:CrashOnAuditFail
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Audit: Shut down system immediately if unable to log security audits
+```
+
+#### Default Value
+
+Disabled.
+
+#### References
+
+1. GRID: MS-00000059
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.3 Ensure Adequate Audit Log Storage<br>Ensure that logging destinations maintain adequate storage to comply with the enterprise’s audit log management process. | ● | ● | ● |
+| v7 | 6.4 Ensure adequate storage for logs<br>Ensure that all systems that store logs have adequate storage space for the logs generated. |  | ● | ● |
+
+## 2.3.3 DCOM
+
+This section is intentionally blank and exists to ensure the structure of Windows benchmarks is consistent.
+
+## 2.3.4 Devices
+
+This section contains recommendations related to managing devices.
+
+<a id="rec-2-3-4-1"></a>
+
+### 2.3.4.1 Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled' (Automated)
+
+*PDF pages 177-178*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines who is allowed to install a printer driver as part of connecting to a shared printer. For a computer to print to a shared printer, the driver for that shared printer must be installed on the local computer.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** This setting does not affect the ability to add a local printer. This setting does not affect Administrators.
+
+#### Rationale
+
+It may be appropriate in some organizations to allow users to install printer drivers on their own workstations. However, in a high security environment, only Administrators should be allowed, not users, to do this, because printer driver installation may unintentionally cause the computer to become less stable.
+
+A threat actor could install inappropriate printer drivers in a deliberate attempt to damage the computer, or a user might accidentally install malicious software that masquerades as a printer driver. It is feasible for a threat actor to disguise a Trojan horse program as a printer driver. The program may appear to users as if they must use it to print, but such a program could unleash malicious code on the network.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Print\Providers\LanMan Print Services\Servers:AddPrinterDrivers
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Devices: Prevent users from installing printer drivers
+```
+
+#### Default Value
+
+Enabled. (Only Administrators will be able to install a printer driver as part of connecting to a shared printer. The ability to add a local printer will not be affected.)
+
+#### References
+
+1. GRID: MS-00000060
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 6.8 Define and Maintain Role-Based Access Control<br>Define and maintain role-based access control, through determining and documenting the access rights necessary for each role within the enterprise to successfully carry out its assigned duties. Perform access control reviews of enterprise assets to validate that all privileges are authorized, on a recurring schedule at a minimum annually, or more frequently. |  |  | ● |
+
+## 2.3.5 Domain controller
+
+This section contains recommendations related to Domain Controllers.
+
+<a id="rec-2-3-5-1"></a>
+
+### 2.3.5.1 Ensure 'Domain controller: Allow server operators to schedule tasks' is set to 'Disabled' (DC only) (Automated)
+
+*PDF pages 180-181*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines whether members of the Server Operators group are allowed to submit jobs by means of the AT schedule facility. The impact of this policy setting configuration should be small for most organizations. Users, including those in the Server Operators group, will still be able to create jobs by means of the Task Scheduler Wizard, but those jobs will run in the context of the account with which the user authenticates when they set up the job.
+
+**Note:** An AT Service Account can be modified to select a different account rather than the LOCAL SYSTEM account. To change the account, open System Tools, click Scheduled Tasks, and then click Accessories folder. Then click AT Service Account on the Advanced menu.
+
+The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+If you enable this policy setting, jobs that are created by server operators by means of the AT service will execute in the context of the account that runs that service. By default, that is the local SYSTEM account. If you enable this policy setting, server operators could perform tasks that SYSTEM is able to do but that they would typically not be able to do, such as add their account to the local Administrators group.
+
+#### Impact
+
+None - this is the default behavior. Note that users (including those in the Server Operators group) are still able to create jobs by means of the Task Scheduler Wizard. However, those jobs will run in the context of the account that the user authenticates with when setting up the job.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:SubmitControl
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain controller: Allow server operators to schedule tasks
+```
+
+#### Default Value
+
+Disabled. (Server Operators are not allowed to submit jobs by means of the AT schedule facility.)
+
+#### References
+
+1. GRID: MS-00000061
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-5-2"></a>
+
+### 2.3.5.2 Ensure 'Domain controller: Allow vulnerable Netlogon secure channel connections' is set to 'Not Configured' (DC Only) (Automated)
+
+*PDF pages 182-183*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This security setting determines whether the domain controller bypasses secure RPC for Netlogon secure channel connections for specified machine accounts.
+
+When deployed, this policy should be applied to all domain controllers in a forest by enabling the policy on the domain controllers OU.
+
+When the `Create Vulnerable Connections` list (allow list) is configured:
+
+- Given allow permission, the domain controller will allow accounts to use a Netlogon secure channel without secure RPC.
+
+- Given deny permission, the domain controller will require accounts to use a Netlogon secure channel with secure RPC which is the same as the default (not necessary).
+
+**Note:** Warning from Microsoft - enabling this policy will expose your domain-joined devices and can expose your Active Directory forest to risk. This policy should be used as a temporary measure for 3rd-party devices as you deploy updates. Once a 3rd-party device is updated to support using secure RPC with Netlogon secure channels, the account should be removed from the Create Vulnerable Connections list. To better understand the risk of configuring accounts to be allowed to use vulnerable Netlogon secure channel connections, please visit How to manage the changes in Netlogon secure channel connections associated with CVE-2020-1472.
+
+The recommended state for this setting is: `Not Configured`.
+
+#### Rationale
+
+Enabling this policy will expose your domain-joined devices and can expose your Active Directory forest to security risks. It is highly recommended that this setting not be used (i.e. be left completely unconfigured) so as not to add risk.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location and when set properly a `REG_SZ` value of `does not exist`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:VulnerableChannelAllowList
+```
+
+**Note:** If this policy is set as prescribed, the registry key `vulnerablechannelallowlist`, will not be present in the above registry location.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Not` `Configured`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain controller: Allow vulnerable Netlogon secure channel connections
+```
+
+#### Default Value
+
+Not Configured. (No machines or trust accounts are explicitly exempt from secure RPC with Netlogon secure channel connections enforcement.)
+
+#### References
+
+1. https://go.microsoft.com/fwlink/?linkid=2133485
+
+2. GRID: MS-00000463
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-5-3"></a>
+
+### 2.3.5.3 Ensure 'Domain controller: LDAP server channel binding token requirements' is set to 'Always' (DC Only) (Automated)
+
+*PDF pages 184-186*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines whether the LDAP server (Domain Controller) enforces validation of Channel Binding Tokens (CBT) received in LDAP bind requests that are sent over SSL/TLS (i.e. LDAPS).
+
+The recommended state for this setting is: `Always`.
+
+**Note:** All LDAP clients must have the CVC-2017-8563 security update to be compatible with Domain Controllers that have this setting enabled. More information on this setting is available at: MSKB 4520412: 2020 LDAP channel binding and LDAP signing requirements for Windows
+
+#### Rationale
+
+Requiring Channel Binding Tokens (CBT) can prevent a threat actor who is able to capture users' authentication credentials (e.g. OAuth tokens, session identifiers, etc.) from reusing those credentials in another TLS session. This also helps to increase protection against "man-in-the-middle" attacks using LDAP authentication over SSL/TLS (LDAPS).
+
+#### Impact
+
+All LDAP clients must provide channel binding information over SSL/TLS (i.e. LDAPS). The LDAP server (Domain Controller) rejects authentication requests from clients that do not do so. Clients must have the CVC-2017-8563 security update to support this feature, and may have compatibility issues with this setting without the security update. This may also mean that LDAP authentication requests over SSL/TLS that previously worked may stop working until the security update is installed.
+
+When first deploying this setting, you may **initially** want to only set it to the alternate setting of `When supported` (instead of `Always`) on all Domain Controllers. This alternate, **interim** setting enables support for LDAP client channel binding but does not require it. Then set one DC that is not currently being targeted by LDAP clients to `Always`, and test each of the critical LDAP clients against that DC (and remediating as necessary), before deploying `Always` to the rest of the DCs.
+
+We also recommend using the new Event ID 3039 on your Domain Controllers (added with the March 2020 security update) to help locate clients that do not use Channel Binding Tokens (CBT) in their LDAPS connections. This new Event ID requires increasing the logging level of the `16 LDAP Interface Events` portion of the NTDS service diagnostics to a value of `2` (Basic). For more information, please see Table 2: CBT events at this link: MSKB 4520412: 2020 LDAP channel binding and LDAP signing requirements for Windows
+
+Older OSes such as Windows XP, Windows Server 2003, Windows Vista and Windows Server 2008 (non-R2), will first require patches for Microsoft Security Advisory 973811, as well as all associated fixes, in order to be compatible with domain controllers that have this setting deployed.
+
+**Note:** Only `Always` is actually considered compliant to the CIS benchmark.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `2`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters:LdapEnforceChannelBinding
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Always`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain controller: LDAP server channel binding token requirements
+```
+
+**Note:** This Group Policy path requires the installation of the March 2020 (or later) Windows security update. With that update, Microsoft added this setting to the built-in OS security template.
+
+#### Default Value
+
+Never. (No LDAP channel binding validation is performed.)
+
+#### References
+
+1. GRID: MS-00000062
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 16.5 Encrypt Transmittal of Username and Authentication Credentials<br>Ensure that all account usernames and authentication credentials are transmitted across networks using encrypted channels. |  | ● | ● |
+
+<a id="rec-2-3-5-4"></a>
+
+### 2.3.5.4 Ensure 'Domain controller: LDAP server signing requirements' is set to 'Require signing' (DC only) (Automated)
+
+*PDF pages 187-189*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines whether the Lightweight Directory Access Protocol (LDAP) server requires LDAP clients to negotiate data signing.
+
+The recommended state for this setting is: `Require signing`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+**Note #2:** Domain member computers must have Network security: LDAP signing requirements (Section 2.3.11) set to `Negotiate signing` or higher. If not, they will fail to authenticate once the above `Require signing` value is configured on the Domain Controllers. Fortunately, `Negotiate signing` is the default in the client configuration.
+
+**Note #3:** This policy setting does not have any impact on LDAP simple bind (`ldap_simple_bind`) or LDAP simple bind through SSL (`ldap_simple_bind_s`). No Microsoft LDAP clients that are shipped with Windows XP Professional use LDAP simple bind or LDAP simple bind through SSL to talk to a Domain Controller.
+
+**Note #4:** Before enabling this setting, first ensure that there are no clients (including server-based applications) that are configured to authenticate with Active Directory via unsigned LDAP, because changing this setting will break those applications. Such applications should first be reconfigured to use signed LDAP, Secure LDAP (LDAPS), or IPsec-protected connections.
+
+#### Rationale
+
+Unsigned network traffic is susceptible to man-in-the-middle attacks. In such attacks, an intruder captures packets between the server and the client, modifies them, and then forwards them to the client. Where LDAP servers are concerned, a threat actor could cause a client to make decisions that are based on false records from the LDAP directory. To lower the risk of such an intrusion in an organization's network, you can implement strong physical security measures to protect the network infrastructure. Also, you could implement Internet Protocol security (IPsec) authentication header mode (AH), which performs mutual authentication and packet integrity for IP traffic to make all types of man-in-the-middle attacks extremely difficult.
+
+Additionally, allowing the use of regular, unsigned LDAP permits credentials to be received over the network in clear text, which could very easily result in the interception of account passwords by other systems on the network.
+
+#### Impact
+
+Unless TLS/SSL is being used, the LDAP data signing option must be negotiated. Clients that do not support LDAP signing will be unable to run LDAP queries against the Domain Controllers. All Windows 2000-based computers in your organization that are managed from Windows Server 2003-based or Windows XP-based computers and that use Windows NT Challenge/Response (NTLM) authentication must have Windows 2000 Service Pack 3 (SP3) installed. Alternatively, these clients must have a registry change. Also, some non-Microsoft operating systems do not support LDAP signing. If you enable this policy setting, client computers that use those operating systems may be unable to access domain resources.
+
+Some non-Microsoft operating systems do not support LDAP signing. If you enable this policy setting, client computers that use those operating systems may be unable to access domain resources. More information about this registry change was published in Microsoft Knowledge Base article 325465.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `2`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters:LDAPServerIntegrity
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Require signing`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain controller: LDAP server signing requirements
+```
+
+#### Default Value
+
+None. (Data signing is not required in order to bind with the server. If the client requests data signing, the server supports it.)
+
+#### References
+
+1. https://msrc.microsoft.com/update-guide/en-us/advisory/ADV190023
+
+2. https://support.microsoft.com/en-us/topic/frequently-asked-questions-about-changes-to-lightweight-directory-access-protocol-41a40287-810a-e799-d067-f578fca055fc
+
+3. GRID: MS-00000516
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+
+<a id="rec-2-3-5-5"></a>
+
+### 2.3.5.5 Ensure 'Domain controller: Refuse machine account password changes' is set to 'Disabled' (DC only) (Automated)
+
+*PDF pages 190-191*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This security setting determines whether Domain Controllers will refuse requests from member computers to change computer account passwords.
+
+The recommended state for this setting is: `Disabled`.
+
+**Note:** Some problems can occur as a result of machine account password expiration, particularly if a machine is reverted to a previous point-in-time state, as is common with virtual machines. Depending on how far back the reversion is, the older machine account password stored on the machine may no longer be recognized by the domain controllers, and therefore the computer loses its domain trust. This can also disrupt non-persistent VDI implementations, and devices with write filters that disallow permanent changes to the OS volume. Some organizations may choose to exempt themselves from this recommendation and disable machine account password expiration for these situations.
+
+#### Rationale
+
+If you enable this policy setting on all Domain Controllers in a domain, domain members will not be able to change their computer account passwords, and those passwords will be more susceptible to attack.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RefusePasswordChange
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain controller: Refuse machine account password changes
+```
+
+#### Default Value
+
+Disabled. (By default, member computers change their computer account passwords as specified by the Domain member: Maximum machine account password age setting (Rule 2.3.6.5), which is by default every 30 days.)
+
+#### References
+
+1. GRID: MS-00000519
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 5.1 Establish Secure Configurations<br>Maintain documented, standard security configuration standards for all authorized operating systems and software. | ● | ● | ● |
+
+## 2.3.6 Domain member
+
+This section contains recommendations related to domain membership.
+
+<a id="rec-2-3-6-1"></a>
+
+### 2.3.6.1 Ensure 'Domain member: Digitally encrypt or sign secure channel data (always)' is set to 'Enabled' (Automated)
+
+*PDF pages 193-194*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether all secure channel traffic that is initiated by the domain member must be signed or encrypted.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+#### Rationale
+
+When a computer joins a domain, a computer account is created. After it joins the domain, the computer uses the password for that account to create a secure channel with the Domain Controller for its domain every time that it restarts. Requests that are sent on the secure channel are authenticated—and sensitive information such as passwords are encrypted—but the channel is not integrity-checked, and not all information is encrypted.
+
+Digital encryption and signing of the secure channel is a good idea where it is supported. The secure channel protects domain credentials as they are sent to the Domain Controller.
+
+#### Impact
+
+None - this is the default behavior. However, only Windows NT 4.0 with Service Pack 6a (SP6a) and subsequent versions of the Windows operating system support digital encryption and signing of the secure channel. Windows 98 Second Edition clients do not support it unless they have `Dsclient` installed. Therefore, you cannot enable the Domain member: Digitally encrypt or sign secure channel data (always) setting on Domain Controllers that support Windows 98 clients as members of the domain. Potential impacts can include the following:
+
+- The ability to create or delete trust relationships with clients running versions of Windows earlier than Windows NT 4.0 with SP6a will be disabled.
+
+- Logons from clients running versions of Windows earlier than Windows NT 4.0 with SP6a will be disabled.
+
+- The ability to authenticate other domains' users from a Domain Controller running a version of Windows earlier than Windows NT 4.0 with SP6a in a trusted domain will be disabled.
+
+You can enable this policy setting after you eliminate all Windows 9x clients from the domain and upgrade all Windows NT 4.0 servers and Domain Controllers from trusted/trusting domains to Windows NT 4.0 with SP6a.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RequireSignOrSeal
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain member: Digitally encrypt or sign secure channel data (always)
+```
+
+#### Default Value
+
+Enabled. (All secure channel data must be signed or encrypted.)
+
+#### References
+
+1. GRID: MS-00000064
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 14.4 Encrypt All Sensitive Information in Transit<br>Encrypt all sensitive information in transit. |  | ● | ● |
+
+<a id="rec-2-3-6-2"></a>
+
+### 2.3.6.2 Ensure 'Domain member: Digitally encrypt secure channel data (when possible)' is set to 'Enabled' (Automated)
+
+*PDF pages 195-196*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether a domain member should attempt to negotiate encryption for all secure channel traffic that it initiates.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+When a computer joins a domain, a computer account is created. After it joins the domain, the computer uses the password for that account to create a secure channel with the Domain Controller for its domain every time that it restarts. Requests that are sent on the secure channel are authenticated—and sensitive information such as passwords are encrypted—but the channel is not integrity-checked, and not all information is encrypted.
+
+Digital encryption and signing of the secure channel is a good idea where it is supported. The secure channel protects domain credentials as they are sent to the Domain Controller.
+
+#### Impact
+
+None - this is the default behavior. However, only Windows NT 4.0 Service Pack 6a (SP6a) and subsequent versions of the Windows operating system support digital encryption and signing of the secure channel. Windows 98 Second Edition clients do not support it unless they have `Dsclient` installed.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:SealSecureChannel
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain member: Digitally encrypt secure channel data (when possible)
+```
+
+#### Default Value
+
+Enabled. (The domain member will request encryption of all secure channel traffic.)
+
+#### References
+
+1. GRID: MS-00000065
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 14.4 Encrypt All Sensitive Information in Transit<br>Encrypt all sensitive information in transit. |  | ● | ● |
+
+<a id="rec-2-3-6-3"></a>
+
+### 2.3.6.3 Ensure 'Domain member: Digitally sign secure channel data (when possible)' is set to 'Enabled' (Automated)
+
+*PDF pages 197-198*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether a domain member should attempt to negotiate whether all secure channel traffic that it initiates must be digitally signed. Digital signatures protect the traffic from being modified by anyone who captures the data as it traverses the network.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+When a computer joins a domain, a computer account is created. After it joins the domain, the computer uses the password for that account to create a secure channel with the Domain Controller for its domain every time that it restarts. Requests that are sent on the secure channel are authenticated—and sensitive information such as passwords are encrypted—but the channel is not integrity-checked, and not all information is encrypted.
+
+Digital encryption and signing of the secure channel is a good idea where it is supported. The secure channel protects domain credentials as they are sent to the Domain Controller.
+
+#### Impact
+
+None - this is the default behavior. However, only Windows NT 4.0 with Service Pack 6a (SP6a) and subsequent versions of the Windows operating system support digital encryption and signing of the secure channel. Windows 98 Second Edition clients do not support it unless they have `Dsclient` installed.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:SignSecureChannel
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain member: Digitally sign secure channel data (when possible)
+```
+
+#### Default Value
+
+Enabled. (The domain member will request digital signing of all secure channel traffic.)
+
+#### References
+
+1. GRID: MS-00000066
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+
+<a id="rec-2-3-6-4"></a>
+
+### 2.3.6.4 Ensure 'Domain member: Disable machine account password changes' is set to 'Disabled' (Automated)
+
+*PDF pages 199-200*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether a domain member can periodically change its computer account password.
+
+The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+If a system does not change their password, there are security risks because the security channel is used for pass-through authentication. If a threat actor discovers a password, the actor can potentially perform pass-through authentication to the domain controller.
+
+#### Impact
+
+None - this is the default behavior.
+
+**Note:** Some problems can occur as a result of machine account password expiration, particularly if a machine is reverted to a previous point-in-time state, as is common with virtual machines. Depending on how far back the reversion is, the older machine account password stored on the machine may no longer be recognized by the domain controllers, and therefore the computer loses its domain trust. This can also disrupt non-persistent VDI implementations, and devices with write filters that disallow permanent changes to the OS volume. Some organizations may choose to exempt themselves from this recommendation and disable machine account password expiration for these situations.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:DisablePasswordChange
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain member: Disable machine account password changes
+```
+
+#### Default Value
+
+Disabled. (The domain member can change its computer account password as specified by the recommendation Domain Member: Maximum machine account password age, which by default is every 30 days.)
+
+#### References
+
+1. GRID: MS-00000067
+
+2. https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/disable-machine-account-password
+
+3. https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/domain-member-disable-machine-account-password-changes
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 5.6 Centralize Account Management<br>Centralize account management through a directory or identity service. |  | ● | ● |
+
+<a id="rec-2-3-6-5"></a>
+
+### 2.3.6.5 Ensure 'Domain member: Maximum machine account password age' is set to '30 or fewer days, but not 0' (Automated)
+
+*PDF pages 201-202*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines the maximum allowable age for a computer account password. By default, domain members automatically change their domain passwords every 30 days. If you increase this interval significantly so that the computers no longer change their passwords, a threat actor would have more time to undertake a brute force attack against one of the computer accounts.
+
+The recommended state for this setting is: `30 or fewer days, but not 0`.
+
+**Note:** A value of `0` does not conform to the benchmark as it disables maximum password age.
+
+#### Rationale
+
+In Active Directory-based domains, each computer has an account and password just like every user. By default, the domain members automatically change their domain password every 30 days. If this interval is increased significantly or set it to `0` so that the computers no longer change their passwords, a threat actor will have more time to undertake a brute force attack to guess the password of one or more computer accounts.
+
+#### Impact
+
+None - this is the default behavior.
+
+**Note:** Some problems can occur as a result of machine account password expiration, particularly if a machine is reverted to a previous point-in-time state, as is common with virtual machines. Depending on how far back the reversion is, the older machine account password stored on the machine may no longer be recognized by the domain controllers, and therefore the computer loses its domain trust. This can also disrupt non-persistent VDI implementations, and devices with write filters that disallow permanent changes to the OS volume. Some organizations may choose to exempt themselves from this recommendation and disable machine account password expiration for these situations.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a REG_DWORD value of `30` or less, but not `0`
+
+```
+HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:MaximumPasswordAge
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `30 or` `fewer days, but not 0`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain member: Maximum machine account password age
+```
+
+#### Default Value
+
+30 days.
+
+#### References
+
+1. GRID: MS-00000068
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 5.2 Use Unique Passwords<br>Use unique passwords for all enterprise assets. Best practice implementation includes, at a minimum, an 8-character password for accounts using MFA and a 14-character password for accounts not using MFA. | ● | ● | ● |
+
+<a id="rec-2-3-6-6"></a>
+
+### 2.3.6.6 Ensure 'Domain member: Require strong (Windows 2000 or later) session key' is set to 'Enabled' (Automated)
+
+*PDF pages 203-204*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+When this policy setting is enabled, a secure channel can only be established with Domain Controllers that are capable of encrypting secure channel data with a strong (128-bit) session key.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Session keys that are used to establish secure channel communications between Domain Controllers and member computers are much stronger in Windows 2000 than they were in previous Microsoft operating systems. Whenever possible, these stronger session keys should be used to help protect secure channel communications from attacks that attempt to hijack network sessions and eavesdropping.
+
+Eavesdropping is a form of hacking in which network data is read or altered in transit. The data can be modified to hide or change the sender, or be redirected.
+
+#### Impact
+
+None - this is the default behavior. However, computers will not be able to join Windows NT 4.0 domains, and trusts between Active Directory domains and Windows NT-style domains may not work properly. Also, Domain Controllers with this setting configured will not allow older pre-Windows 2000 clients (that that do not support this policy setting) to join the domain.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RequireStrongKey
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Domain member: Require strong (Windows 2000 or later) session key
+```
+
+#### Default Value
+
+Enabled. (The secure channel will not be established unless 128-bit encryption can be performed.)
+
+#### References
+
+1. GRID: MS-00000069
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+
+## 2.3.7 Interactive logon
+
+This section contains recommendations related to interactive logons.
+
+<a id="rec-2-3-7-1"></a>
+
+### 2.3.7.1 Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled' (Automated)
+
+*PDF pages 206-207*
+
+#### Profile Applicability
+
+- Level 2 - Domain Controller
+
+- Level 2 - Member Server
+
+#### Description
+
+This policy setting determines whether users must press CTRL+ALT+DEL before they log on.
+
+The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+If users are not required to press CTRL+ALT+DEL, they are susceptible to attacks that attempt to intercept their passwords. If CTRL+ALT+DEL is required before logon, user passwords are communicated by means of a trusted path.
+
+A threat actor could install a Trojan horse program that looks like the standard Windows logon dialog box and capture the user's password. The threat actor would then be able to log on to the compromised account with whatever level of privilege that user has.
+
+#### Impact
+
+Users must press CTRL+ALT+DEL before they log on to Windows unless they use a smart card for Windows logon. A smart card is a tamper-proof device that stores security information.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DisableCAD
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Do not require CTRL+ALT+DEL
+```
+
+#### Default Value
+
+**On Windows Server 2008 R2 or older:** Disabled.
+
+**On Windows Server 2012 (non-R2) or newer:** Enabled.
+
+#### References
+
+1. GRID: MS-00000071
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.10 Enforce Automatic Device Lockout on Portable End- User Devices<br>Enforce automatic device lockout following a predetermined threshold of local failed authentication attempts on portable end-user devices, where supported. For laptops, do not allow more than 20 failed authentication attempts; for tablets and smartphones, no more than 10 failed authentication attempts. Example implementations include Microsoft® InTune Device Lock and Apple® Configuration Profile maxFailedAttempts. |  | ● | ● |
+
+<a id="rec-2-3-7-2"></a>
+
+### 2.3.7.2 Ensure 'Interactive logon: Don't display last signed-in' is set to 'Enabled' (Automated)
+
+*PDF pages 208-209*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether the account name of the last user to log on to the client computers in your organization will be displayed on each computer's respective Windows logon screen.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+A threat actor with access to the console (for example, someone with physical access or someone who is able to connect to the server through Remote Desktop Services) could view the name of the last user who logged on to the server. The threat actor could then try to guess the password, use a dictionary, or use a brute-force attack to try and log on.
+
+#### Impact
+
+The name of the last user to successfully log on will not be displayed in the Windows logon screen.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DontDisplayLastUserName
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Don't display last signed-in
+```
+
+**Note:** In older versions of Microsoft Windows, this setting was named Interactive logon: Do not display last user name, but it was renamed starting with Windows Server 2019.
+
+#### Default Value
+
+Disabled. (The name of the last user to log on is displayed in the Windows logon screen.)
+
+#### References
+
+1. GRID: MS-00000072
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.10 Enforce Automatic Device Lockout on Portable End- User Devices<br>Enforce automatic device lockout following a predetermined threshold of local failed authentication attempts on portable end-user devices, where supported. For laptops, do not allow more than 20 failed authentication attempts; for tablets and smartphones, no more than 10 failed authentication attempts. Example implementations include Microsoft® InTune Device Lock and Apple® Configuration Profile maxFailedAttempts. |  | ● | ● |
+| v7 | 5.1 Establish Secure Configurations<br>Maintain documented, standard security configuration standards for all authorized operating systems and software. | ● | ● | ● |
+
+<a id="rec-2-3-7-3"></a>
+
+### 2.3.7.3 Ensure 'Interactive logon: Machine inactivity limit' is set to '900 or fewer second(s), but not 0' (Automated)
+
+*PDF pages 210-211*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+Windows notices inactivity of a logon session, and if the amount of inactive time exceeds the inactivity limit, then the screen saver will run, locking the session.
+
+The recommended state for this setting is: `900 or fewer second(s), but not 0`.
+
+**Note:** A value of `0` does not conform to the benchmark as it disables the machine inactivity limit.
+
+#### Rationale
+
+If a user forgets to lock their computer when they walk away it's possible that a passerby will hijack it.
+
+#### Impact
+
+The screen saver will automatically activate when the computer has been unattended for the amount of time specified. The impact should be minimal since the screen saver is enabled by default.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a REG_DWORD value of `900` or less, but not `0`
+
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:InactivityTimeoutSecs
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `900 or` `fewer seconds, but not 0`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Machine inactivity limit
+```
+
+#### Default Value
+
+0 seconds. (There is no inactivity limit.)
+
+#### References
+
+1. GRID: MS-00000074
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.3 Configure Automatic Session Locking on Enterprise Assets<br>Configure automatic session locking on enterprise assets after a defined period of inactivity. For general purpose operating systems, the period must not exceed | ● | ● | ● |
+| v8 | 15 minutes. For mobile end-user devices, the period must not exceed 2 minutes. |  |  |  |
+| v7 | 16.11 Lock Workstation Sessions After Inactivity<br>Automatically lock workstation sessions after a standard period of inactivity. | ● | ● | ● |
+
+<a id="rec-2-3-7-4"></a>
+
+### 2.3.7.4 Configure 'Interactive logon: Message text for users attempting to log on' (Automated)
+
+*PDF pages 212-213*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting specifies a text message that is display to users when they log on. Configure this setting in a manner that is consistent with the security and operational requirements of the organization.
+
+#### Rationale
+
+Displaying a warning message before logon may help prevent malicious logins by a threat actor warning of the consequences of their misconduct.
+
+It also helps to reinforce corporate policy by notifying employees of the appropriate policy during the logon process. This text is often used for legal reasons, for example, to warn users about the ramifications of misusing company information or to warn them that their actions may be audited.
+
+**Note:** Any warning that is displayed should first be approved by the organization’s legal and human resources representative.
+
+#### Impact
+
+Users will have to acknowledge a dialog box containing the configured text before they can log on to the computer.
+
+**Note:** Windows Vista and Windows XP Professional support logon banners that can exceed 512 characters in length and that can also contain carriage-return line-feed sequences. However, Windows 2000-based clients cannot interpret and display these messages. You must use a Windows 2000-based computer to create a logon message policy that applies to Windows 2000-based computers.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_SZ` value of `text`.
+
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeText
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to a value that is consistent with the security and operational requirements of your organization:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Message text for users attempting to log on
+```
+
+#### Default Value
+
+No message.
+
+#### References
+
+1. GRID: MS-00000075
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-7-5"></a>
+
+### 2.3.7.5 Configure 'Interactive logon: Message title for users attempting to log on' (Automated)
+
+*PDF pages 214-215*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting specifies the text displayed in the title bar of the window that is displayed to users when they log on to the system. Configure this setting in a manner that is consistent with the security and operational requirements of the organization.
+
+#### Rationale
+
+Displaying a warning message before logon may help prevent malicious logins by a threat actor warning of the consequences of their misconduct.
+
+It also helps to reinforce corporate policy by notifying employees of the appropriate policy during the logon process. This text is often used for legal reasons, for example, to warn users about the ramifications of misusing company information or to warn them that their actions may be audited.
+
+**Note:** Any warning that is displayed should first be approved by the organization’s legal and human resources representative.
+
+#### Impact
+
+Users will have to acknowledge a dialog box with the configured title before they can log on to the computer.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_SZ` value of `text`.
+
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeCaption
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path to a value that is consistent with the security and operational requirements of your organization:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Message title for users attempting to log on
+```
+
+#### Default Value
+
+No message.
+
+#### References
+
+1. GRID: MS-00000076
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-7-6"></a>
+
+### 2.3.7.6 Ensure 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)' is set to '4 or fewer logon(s)' (MS only) (Automated)
+
+*PDF pages 216-217*
+
+#### Profile Applicability
+
+- Level 2 - Member Server
+
+#### Description
+
+This policy setting determines whether a user can log on to a Windows domain using cached account information. Logon information for domain accounts can be cached locally to allow users to log on even if a Domain Controller cannot be contacted.
+
+The recommended state for this setting is: `4 or fewer logon(s)`.
+
+**Note:** The number that is assigned to this policy setting indicates the number of users whose logon information the computer will cache locally. If the number is set to 4, then the computer caches logon information for 4 users. When a 5th user logs on to the computer, the server overwrites the oldest cached logon session.
+
+#### Rationale
+
+Users who access the computer console will have their logon credentials cached on that computer. A threat actor who is able to access the file system of the computer could locate this cached information and use a brute force attack to attempt to determine user passwords. To mitigate this type of attack, Windows encrypts the information and obscures its physical location.
+
+#### Impact
+
+Users will be unable to log on to any computers if there is no Domain Controller available to authenticate them. Organizations may want to configure this value to `2` for end-user computers, especially for mobile users. A configuration value of `2` means that the user's logon information will still be in the cache, even if a member of the IT department has recently logged on to their computer to perform system maintenance. This method allows users to log on to their computers when they are not connected to the organization's network.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:CachedLogonsCount
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `4 or` `fewer logon(s)`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Number of previous logons to cache (in case domain controller is not available)
+```
+
+#### Default Value
+
+**On Windows Server 2008 (non-R2):** 25 logons.
+
+**On Windows Server 2008 R2 or newer:** 10 logons.
+
+#### References
+
+1. GRID: MS-00000077
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-7-7"></a>
+
+### 2.3.7.7 Ensure 'Interactive logon: Prompt user to change password before expiration' is set to 'between 5 and 14 days' (Automated)
+
+*PDF pages 218-219*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines how far in advance users are warned that their password will expire. It is recommended that you configure this policy setting to at least 5 days but no more than 14 days to sufficiently warn users when their passwords will expire.
+
+The recommended state for this setting is: `between 5 and 14 days`.
+
+#### Rationale
+
+It is recommended that user passwords be configured to expire periodically. Users will need to be warned that their passwords are going to expire, or they may inadvertently be locked out of the computer when their passwords expire. This condition could lead to confusion for users who access the network locally, or make it impossible for users to access your organization's network through dial-up or virtual private network (VPN) connections.
+
+#### Impact
+
+Users will see a dialog box prompt to change their password each time that they log on to the domain when their password is configured to expire between 5 and 14 days.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value between `5` and `14`.
+
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:PasswordExpiryWarning
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to a value `between 5 and 14 days`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Prompt user to change password before expiration
+```
+
+#### Default Value
+
+5 days.
+
+#### References
+
+1. GRID: MS-00000078
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-7-8"></a>
+
+### 2.3.7.8 Ensure 'Interactive logon: Require Domain Controller Authentication to unlock workstation' is set to 'Enabled' (MS only) (Automated)
+
+*PDF pages 220-221*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+Logon information is required to unlock a locked computer. For domain accounts, this security setting determines whether it is necessary to contact a Domain Controller to unlock a computer.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+By default, the computer caches in memory the credentials of any users who are authenticated locally. The computer uses these cached credentials to authenticate anyone who attempts to unlock the console. When cached credentials are used, any changes that have recently been made to the account — such as user rights assignments, account lockout, or the account being disabled — are not considered or applied after the account is authenticated. User privileges are not updated, and (more importantly) disabled accounts are still able to unlock the console of the computer.
+
+#### Impact
+
+When the console on a computer is locked, either by a user or automatically by a screen saver time-out, the console can only be unlocked if a Domain Controller is available to re-authenticate the domain account that is being used to unlock the computer. If no Domain Controller is available, the user cannot unlock the computer.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ForceUnlockLogon
+```
+
+#### Remediation
+
+To implement the recommended configuration via GP, set the following UI path to `Enabled:`
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Require Domain Controller Authentication to unlock workstation
+```
+
+#### Default Value
+
+Disabled. (Logon information confirmation with a Domain Controller is not required for a user to unlock the computer, and the user can unlock the computer using cached credentials, if they are present.)
+
+#### References
+
+1. GRID: MS-00000079
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.3 Configure Automatic Session Locking on Enterprise Assets<br>Configure automatic session locking on enterprise assets after a defined period of inactivity. For general purpose operating systems, the period must not exceed | ● | ● | ● |
+| v8 | 15 minutes. For mobile end-user devices, the period must not exceed 2 minutes. |  |  |  |
+| v7 | 16.11 Lock Workstation Sessions After Inactivity<br>Automatically lock workstation sessions after a standard period of inactivity. | ● | ● | ● |
+
+<a id="rec-2-3-7-9"></a>
+
+### 2.3.7.9 Ensure 'Interactive logon: Smart card removal behavior' is set to 'Lock Workstation' or higher (Automated)
+
+*PDF pages 222-223*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines what happens when the smart card for a logged-on user is removed from the smart card reader.
+
+The recommended state for this setting is: `Lock Workstation`. Configuring this setting to `Force Logoff` or `Disconnect if a Remote Desktop Services session` also conforms to the benchmark.
+
+#### Rationale
+
+Users sometimes forget to lock their workstations when they are away from them, allowing the possibility for threat actors to access their computers. If smart cards are used for authentication, the computer should automatically lock itself when the card is removed to ensure that only the user with the smart card is accessing resources using those credentials.
+
+#### Impact
+
+If you select `Lock Workstation`, the workstation is locked when the smart card is removed, allowing users to leave the area, take their smart card with them, and still maintain a protected session.
+
+If you select `Force Logoff`, users are automatically logged off when their smart card is removed.
+
+If you select `Disconnect if a Remote Desktop Services session`, removal of the smart card disconnects the session without logging the users off. This allows the user to insert the smart card and resume the session later, or at another smart card reader-equipped computer, without having to log on again. If the session is local, this policy will function identically to `Lock Workstation`.
+
+Enforcing this setting on computers used by people who must log onto multiple computers in order to perform their duties could be frustrating and lower productivity. For example, if network administrators are limited to a single account but need to log into several computers simultaneously in order to effectively manage the network enforcing this setting will limit them to logging onto one computer at a time. For these reasons it is recommended that this setting only be enforced on workstations used for purposes commonly associated with typical users such as document creation and email.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_SZ` value of `1`, `2`, or `3`.
+
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ScRemoveOption
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Lock` `Workstation`, `Force Logoff` or `Disconnect if a Remote Desktop Services` `session`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Interactive logon: Smart card removal behavior
+```
+
+#### Default Value
+
+No action.
+
+#### References
+
+1. GRID: MS-00000080
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 4.3 Configure Automatic Session Locking on Enterprise Assets<br>Configure automatic session locking on enterprise assets after a defined period of inactivity. For general purpose operating systems, the period must not exceed | ● | ● | ● |
+| v8 | 15 minutes. For mobile end-user devices, the period must not exceed 2 minutes. |  |  |  |
+| v7 | 16.11 Lock Workstation Sessions After Inactivity<br>Automatically lock workstation sessions after a standard period of inactivity. | ● | ● | ● |
+
+## 2.3.8 Microsoft network client
+
+This section contains recommendations related to configuring the Microsoft network client.
+
+<a id="rec-2-3-8-1"></a>
+
+### 2.3.8.1 Ensure 'Microsoft network client: Digitally sign communications (always)' is set to 'Enabled' (Automated)
+
+*PDF pages 225-226*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether packet signing is required by the Server Message Block (SMB) client component. SMB is the resource sharing protocol that is supported by many Windows operating systems. It is the basis of NetBIOS and many other protocols. SMB signatures authenticate both users and the servers that host the data. If either side fails the authentication process, data transmission will not take place.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Session hijacking uses tools that allow threat actors who have access to the same network as the client or server to interrupt, end, or steal a session in progress. threat actors can potentially intercept and modify unsigned SMB packets and then modify the traffic and forward it so that the server might perform undesirable actions. Alternatively, the threat actors could pose as the server or client after legitimate authentication and gain unauthorized access to data.
+
+#### Impact
+
+The Microsoft network client will not communicate with a Microsoft network server unless that server agrees to perform SMB packet signing.
+
+Implementation of SMB signing may negatively affect performance, because each packet needs to be signed and verified. If these settings are enabled on a server that is performing multiple roles, such as a small business server that is serving as a Domain Controller, file server, print server, and application server performance may be substantially slowed. Additionally, if computers are configured to ignore all unsigned SMB communications, older applications and operating systems will not be able to connect. However, if SMB signing is completely disabled, computers will be vulnerable to session hijacking attacks.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:RequireSecuritySignature
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Microsoft network client: Digitally sign communications (always)
+```
+
+#### Default Value
+
+Disabled. (SMB packet signing is negotiated between the client and server.)
+
+#### References
+
+1. GRID: MS-00000081
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+
+<a id="rec-2-3-8-2"></a>
+
+### 2.3.8.2 Ensure 'Microsoft network client: Send unencrypted password to third-party SMB servers' is set to 'Disabled' (Automated)
+
+*PDF pages 227-228*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether the SMB redirector will send plaintext passwords during authentication to third-party SMB servers that do not support password encryption.
+
+It is recommended that you disable this policy setting unless there is a strong business case to enable it. If this policy setting is enabled, unencrypted passwords will be allowed across the network.
+
+The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+If you enable this policy setting, the server can transmit passwords in plaintext across the network to other computers that offer SMB services, which is a significant security risk. These other computers may not use any of the SMB security mechanisms that are included with Windows Server 2003.
+
+#### Impact
+
+None - this is the default behavior.
+
+Some very old applications and operating systems such as MS-DOS, Windows for Workgroups 3.11, and Windows 95a may not be able to communicate with the servers in your organization by means of the SMB protocol.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:EnablePlainTextPassword
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Microsoft network client: Send unencrypted password to third-party SMB servers
+```
+
+#### Default Value
+
+Disabled. (Plaintext passwords will not be sent during authentication to third-party SMB servers that do not support password encryption.)
+
+#### References
+
+1. GRID: MS-00000083
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 16.4 Encrypt or Hash all Authentication Credentials<br>Encrypt or hash with a salt all authentication credentials when stored. |  | ● | ● |
+
+## 2.3.9 Microsoft network server
+
+This section contains recommendations related to configuring the Microsoft network server.
+
+<a id="rec-2-3-9-1"></a>
+
+### 2.3.9.1 Ensure 'Microsoft network server: Amount of idle time required before suspending session' is set to '15 or fewer minute(s)' (Automated)
+
+*PDF pages 230-231*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows you to specify the amount of continuous idle time that must pass in an SMB session before the session is suspended because of inactivity. Administrators can use this policy setting to control when a computer suspends an inactive SMB session. If client activity resumes, the session is automatically reestablished.
+
+The maximum value is 99999, which is over 69 days; in effect, this value disables the setting.
+
+The recommended state for this setting is: `15 or fewer minute(s)`.
+
+#### Rationale
+
+Each SMB session consumes server resources, and numerous null sessions will slow the server or possibly cause it to fail. A threat actor could repeatedly establish SMB sessions until the server's SMB services become slow or unresponsive.
+
+#### Impact
+
+There will be little impact because SMB sessions will be re-established automatically if the client resumes activity.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `15` or less.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:AutoDisconnect
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `15 or` `fewer minute(s)`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Microsoft network server: Amount of idle time required before suspending session
+```
+
+#### Default Value
+
+15 minutes.
+
+#### References
+
+1. GRID: MS-00000084
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-9-2"></a>
+
+### 2.3.9.2 Ensure 'Microsoft network server: Digitally sign communications (always)' is set to 'Enabled' (Automated)
+
+*PDF pages 232-233*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether packet signing is required by the SMB server component. This setting should be enabled in a mixed environment to prevent downstream clients from using the workstation as a network server.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Controller** **Policy** to ensure they are applied globally to domain controllers. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+#### Rationale
+
+Session hijacking uses tools that allow threat actors who have access to the same network as the client or server to interrupt, end, or steal a session in progress. threat actors can potentially intercept and modify unsigned SMB packets and then modify the traffic and forward it so that the server might perform undesirable actions. Alternatively, the threat actor could pose as the server or client after legitimate authentication and gain unauthorized access to data.
+
+SMB is the resource sharing protocol that is supported by many Windows operating systems. It is the basis of NetBIOS and many other protocols. SMB signatures authenticate both users and the servers that host the data. If either side fails the authentication process, data transmission will not take place.
+
+#### Impact
+
+The Microsoft network client will not communicate with a Microsoft network server unless that server agrees to perform SMB packet signing.
+
+Implementation of SMB signing may negatively affect performance, because each packet needs to be signed and verified. If these settings are enabled on a server that is performing multiple roles, such as a small business server that is serving as a Domain Controller, file server, print server, and application server performance may be substantially slowed. Additionally, if computers are configured to ignore all unsigned SMB communications, older applications and operating systems will not be able to connect. However, if SMB signing is completely disabled, computers will be vulnerable to session hijacking attacks.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:RequireSecuritySignature
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Microsoft network server: Digitally sign communications (always)
+```
+
+#### Default Value
+
+**On Member Servers:** Disabled. (SMB packet signing is negotiated between the client and server.)
+
+**On Domain Controllers:** Enabled. (The Microsoft network server will not communicate with a Microsoft network client unless that client agrees to perform SMB packet signing.)
+
+#### References
+
+1. GRID: MS-00000085
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+
+<a id="rec-2-3-9-3"></a>
+
+### 2.3.9.3 Ensure 'Microsoft network server: Disconnect clients when logon hours expire' is set to 'Enabled' (Automated)
+
+*PDF pages 234-235*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This security setting determines whether to disconnect users who are connected to the local computer outside their user account's valid logon hours. This setting affects the Server Message Block (SMB) component. If you enable this policy setting you should also enable Network security: Force logoff when logon hours expire (Rule 2.3.11.6).
+
+If your organization configures logon hours for users, this policy setting is necessary to ensure they are effective.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+If your organization configures logon hours for users, then it makes sense to enable this policy setting. Otherwise, users who should not have access to network resources outside of their logon hours may actually be able to continue to use those resources with sessions that were established during allowed hours.
+
+#### Impact
+
+None - this is the default behavior. If logon hours are not used in your organization, this policy setting will have no impact. If logon hours are used, existing user sessions will be forcibly terminated when their logon hours expire.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:enableforcedlogoff
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Microsoft network server: Disconnect clients when logon hours expire
+```
+
+#### Default Value
+
+Enabled. (Client sessions with the SMB service are forcibly disconnected when the client's logon hours expire.)
+
+#### References
+
+1. GRID: MS-00000087
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 16.13 Alert on Account Login Behavior Deviation<br>Alert when users deviate from normal login behavior, such as time-of-day, workstation location and duration. |  |  | ● |
+
+<a id="rec-2-3-9-4"></a>
+
+### 2.3.9.4 Ensure 'Microsoft network server: Server SPN target name validation level' is set to 'Accept if provided by client' or higher (MS only) (Automated)
+
+*PDF pages 236-237*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the level of validation a computer with shared folders or printers (the server) performs on the service principal name (SPN) that is provided by the client computer when it establishes a session using the server message block (SMB) protocol.
+
+The server message block (SMB) protocol provides the basis for file and print sharing and other networking operations, such as remote Windows administration. The SMB protocol supports validating the SMB server service principal name (SPN) within the authentication blob provided by a SMB client to prevent a class of attacks against SMB servers referred to as SMB relay attacks. This setting will affect both SMB1 and SMB2.
+
+The recommended state for this setting is: `Accept if provided by client`. Configuring this setting to `Required from client` also conforms to the benchmark.
+
+**Note:** Since the release of the MS KB3161561 security patch, this setting can cause significant issues (such as replication problems, group policy editing issues and blue screen crashes) on Domain Controllers when used simultaneously with UNC path hardening (i.e. Rule 18.5.14.1). **CIS therefore recommends against deploying this** **setting on Domain Controllers.**
+
+#### Rationale
+
+The identity of a computer can be spoofed to gain unauthorized access to network resources.
+
+#### Impact
+
+All Windows operating systems support both a client-side SMB component and a server-side SMB component. This setting affects the server SMB behavior, and its implementation should be carefully evaluated and tested to prevent disruptions to file and print serving capabilities.
+
+If configured to `Accept if provided by client`, the SMB server will accept and validate the SPN provided by the SMB client and allow a session to be established if it matches the SMB server’s list of SPN’s for itself. If the SPN does NOT match, the session request for that SMB client will be denied.
+
+If configured to `Required from client`, the SMB client MUST send a SPN name in session setup, and the SPN name provided MUST match the SMB server that is being requested to establish a connection. If no SPN is provided by client, or the SPN provided does not match, the session is denied.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1` or `2`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:SMBServerNameHardeningLevel
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Accept` `if provided by client` or `Required from client`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Microsoft network server: Server SPN target name validation level
+```
+
+#### Default Value
+
+Off. (The SPN is not required or validated by the SMB server from a SMB client.)
+
+#### References
+
+1. GRID: MS-00000088
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 5.1 Establish Secure Configurations<br>Maintain documented, standard security configuration standards for all authorized operating systems and software. | ● | ● | ● |
+
+## 2.3.10 Network access
+
+This section contains recommendations related to network access.
+
+<a id="rec-2-3-10-1"></a>
+
+### 2.3.10.1 Ensure 'Network access: Allow anonymous SID/Name translation' is set to 'Disabled' (Automated)
+
+*PDF pages 239-240*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether an anonymous user can request security identifier (SID) attributes for another user, or use a SID to obtain its corresponding user name.
+
+The recommended state for this setting is: `Disabled`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Policy** to ensure they are applied globally. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+If this policy setting is enabled, a user with local access could use the well-known Administrator's SID to learn the real name of the built-in Administrator account, even if it has been renamed. That person could then use the account name to initiate a password guessing attack.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Allow anonymous SID/Name translation
+```
+
+#### Default Value
+
+Disabled. (An anonymous user cannot request the SID attribute for another user.)
+
+#### References
+
+1. GRID: MS-00000091
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-2"></a>
+
+### 2.3.10.2 Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts' is set to 'Enabled' (MS only) (Automated)
+
+*PDF pages 241-242*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the ability of anonymous users to enumerate the accounts in the Security Accounts Manager (SAM). If you enable this policy setting, users with anonymous connections will not be able to enumerate domain account user names on the systems in your environment. This policy setting also allows additional restrictions on anonymous connections.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** This policy has no effect on Domain Controllers.
+
+#### Rationale
+
+An unauthorized user could anonymously list account names and use the information to attempt to guess passwords or perform social engineering attacks. (Social engineering attacks try to deceive users in some way to obtain passwords or some form of security information.)
+
+#### Impact
+
+None - this is the default behavior. It will be impossible to establish trusts with Windows NT 4.0-based domains. Also, client computers that run older versions of the Windows operating system such as Windows NT 3.51 and Windows 95 will experience problems when they try to use resources on the server.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymousSAM
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Do not allow anonymous enumeration of SAM accounts
+```
+
+#### Default Value
+
+Enabled. (Do not allow anonymous enumeration of SAM accounts. This option replaces Everyone with Authenticated Users in the security permissions for resources.)
+
+#### References
+
+1. GRID: MS-00000093
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-3"></a>
+
+### 2.3.10.3 Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' is set to 'Enabled' (MS only) (Automated)
+
+*PDF pages 243-244*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the ability of anonymous users to enumerate SAM accounts as well as shares. If you enable this policy setting, anonymous users will not be able to enumerate domain account user names and network share names on the systems in your environment.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** This policy has no effect on Domain Controllers.
+
+#### Rationale
+
+An unauthorized user could anonymously list account names and shared resources and use the information to attempt to guess passwords or perform social engineering attacks. (Social engineering attacks try to deceive users in some way to obtain passwords or some form of security information.)
+
+#### Impact
+
+It will be impossible to establish trusts with Windows NT 4.0-based domains. Also, client computers that run older versions of the Windows operating system such as Windows NT 3.51 and Windows 95 will experience problems when they try to use resources on the server. Users who access file and print servers anonymously will be unable to list the shared network resources on those servers; the users will have to authenticate before they can view the lists of shared folders and printers. However, even with this policy setting enabled, anonymous users will have access to resources with permissions that explicitly include the built-in group, `ANONYMOUS LOGON`.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymous
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Do not allow anonymous enumeration of SAM accounts and shares
+```
+
+#### Default Value
+
+Disabled. (Allow anonymous enumeration of SAM accounts and shares. No additional permissions can be assigned by the administrator for anonymous connections to the computer. Anonymous connections will rely on default permissions.)
+
+#### References
+
+1. GRID: MS-00000092
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-4"></a>
+
+### 2.3.10.4 Ensure 'Network access: Do not allow storage of passwords and credentials for network authentication' is set to 'Enabled' (Automated)
+
+*PDF pages 245-246*
+
+#### Profile Applicability
+
+- Level 2 - Domain Controller
+
+- Level 2 - Member Server
+
+#### Description
+
+This policy setting determines whether Credential Manager (formerly called Stored User Names and Passwords) saves passwords or credentials for later use when it gains domain authentication.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** Changes to this setting will not take effect until Windows is restarted.
+
+#### Rationale
+
+Passwords that are cached can be accessed by the user when logged on to the computer. Although this information may sound obvious, a problem can arise if the user unknowingly executes hostile code that reads the passwords and forwards them to another, unauthorized user.
+
+#### Impact
+
+Credential Manager will not store passwords and credentials on the computer. Users will be forced to enter passwords whenever they log on to their Passport account or other network resources that aren't accessible to their domain account. Testing has shown that clients running Windows Vista or Windows Server 2008 will be unable to connect to Distributed File System (DFS) shares in untrusted domains. Enabling this setting also makes it impossible to specify alternate credentials for scheduled tasks, this can cause a variety of problems. For example, some third-party backup products will no longer work. This policy setting should have no impact on users who access network resources that are configured to allow access with their Active Directory-based domain account.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:DisableDomainCreds
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Do not allow storage of passwords and credentials for network authentication
+```
+
+#### Default Value
+
+Disabled. (Credential Manager will store passwords and credentials on the computer for later use for domain authentication.)
+
+#### References
+
+1. GRID: MS-00000094
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-5"></a>
+
+### 2.3.10.5 Ensure 'Network access: Let Everyone permissions apply to anonymous users' is set to 'Disabled' (Automated)
+
+*PDF pages 247-248*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines what additional permissions are assigned for anonymous connections to the computer.
+
+The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+An unauthorized user could anonymously list account names and shared resources and use the information to attempt to guess passwords, perform social engineering attacks, or launch DoS attacks.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:EveryoneIncludesAnonymous
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Let Everyone permissions apply to anonymous users
+```
+
+#### Default Value
+
+Disabled. (Anonymous users can only access those resources for which the built-in group `ANONYMOUS LOGON` has been explicitly given permission.)
+
+#### References
+
+1. GRID: MS-00000095
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-6"></a>
+
+### 2.3.10.6 Ensure 'Network access: Named Pipes that can be accessed anonymously' is configured (DC only) (Automated)
+
+*PDF pages 249-250*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines which communication sessions, or pipes, will have attributes and permissions that allow anonymous access.
+
+The recommended state for this setting is: `LSARPC, NETLOGON, SAMR` and (when the legacy Computer Browser service is enabled) `BROWSER`.
+
+**Note:** A Member Server that holds the Remote Desktop Services Role with Remote Desktop Licensing Role Service will require a special exception to this recommendation, to allow the `HydraLSPipe` and `TermServLicensing` Named Pipes to be accessed anonymously.
+
+#### Rationale
+
+Limiting named pipes that can be accessed anonymously will reduce the attack surface of the system.
+
+#### Impact
+
+Null session access over named pipes will be disabled unless they are included, and applications that rely on this feature or on unauthenticated access to named pipes will no longer function. The `BROWSER` named pipe may need to be added to this list if the Computer Browser service is needed for supporting legacy components. The Computer Browser service is disabled by default.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_MULTI_SZ` value of `LSARPC,NETLOGON,SAMR`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionPipes
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Named Pipes that can be accessed anonymously
+```
+
+#### Default Value
+
+None.
+
+#### References
+
+1. GRID: MS-00000096
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-7"></a>
+
+### 2.3.10.7 Ensure 'Network access: Named Pipes that can be accessed anonymously' is configured (MS only) (Automated)
+
+*PDF pages 251-252*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which communication sessions, or pipes, will have attributes and permissions that allow anonymous access.
+
+The recommended state for this setting is: `<blank>` (i.e. None), or (when the legacy Computer Browser service is enabled) `BROWSER`.
+
+**Note:** A Member Server that holds the Remote Desktop Services Role with Remote Desktop Licensing Role Service will require a special exception to this recommendation, to allow the `HydraLSPipe` and `TermServLicensing` Named Pipes to be accessed anonymously.
+
+#### Rationale
+
+Limiting named pipes that can be accessed anonymously will reduce the attack surface of the system.
+
+#### Impact
+
+Null session access over named pipes will be disabled unless they are included, and applications that rely on this feature or on unauthenticated access to named pipes will no longer function. The `BROWSER` named pipe may need to be added to this list if the Computer Browser service is needed for supporting legacy components. The Computer Browser service is disabled by default.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_MULTI_SZ` value of `blank` (i.e. None) or `BROWSER` (when the legacy Computer Browser service is enabled).
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionPipes
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, configure the following UI path:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Named Pipes that can be accessed anonymously
+```
+
+#### Default Value
+
+None.
+
+#### References
+
+1. GRID: MS-00000096
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-8"></a>
+
+### 2.3.10.8 Ensure 'Network access: Remotely accessible registry paths' is configured (Automated)
+
+*PDF pages 253-254*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which registry paths will be accessible over the network, regardless of the users or groups listed in the access control list (ACL) of the `winreg` registry key.
+
+The recommended state for this setting is:
+
+```
+System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion
+```
+
+**Note:** When this setting is configured, a list of one or more objects needs to be specified. The delimiter used when entering the list is a line feed or carriage return, that is, type the first object on the list, press the Enter button, type the next object, press Enter again, etc. The setting value is stored as a comma-delimited list in group policy security templates. It is also rendered as a comma-delimited list in Group Policy Editor's display pane and the Resultant Set of Policy console. It is recorded in the registry as a line-feed delimited list in a `REG_MULTI_SZ` value.
+
+#### Rationale
+
+The registry is a database that contains computer configuration information, and much of the information is sensitive. A threat actor could use this information to facilitate unauthorized activities. To reduce the risk of such an attack, suitable ACLs are assigned throughout the registry to help protect it from access by unauthorized users.
+
+#### Impact
+
+None - this is the default behavior.
+
+However, if the default registry paths from the list of accessible ones is removed, remote management tools such as the Microsoft Baseline Security Analyzer and Microsoft Systems Management Server could fail, as they require remote access to the registry to properly monitor and manage computers.
+
+**Note:** If remote access is needed, this setting must also enable the Remote Registry service.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_MULTI_SZ` value of `System\CurrentControlSet\Control\ProductOptions,System\CurrentControlS``et\Control\Server Applications,Software\Microsoft\Windows` `NT\CurrentVersion`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedExactPaths:Machine
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to: `System\CurrentControlSet\Control\ProductOptions` `System\CurrentControlSet\Control\Server Applications` `Software\Microsoft\Windows NT\CurrentVersion`
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Remotely accessible registry paths
+```
+
+#### Default Value
+
+System\CurrentControlSet\Control\ProductOptions
+
+System\CurrentControlSet\Control\Server Applications
+
+Software\Microsoft\Windows NT\CurrentVersion
+
+#### References
+
+1. GRID: MS-00000098
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-9"></a>
+
+### 2.3.10.9 Ensure 'Network access: Remotely accessible registry paths and sub-paths' is configured (Automated)
+
+*PDF pages 255-257*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which registry paths and sub-paths will be accessible over the network, regardless of the users or groups listed in the access control list (ACL) of the `winreg` registry key.
+
+The recommended state for this setting is:
+
+```
+System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog
+Software\Microsoft\OLAP Server
+Software\Microsoft\Windows NT\CurrentVersion\Print
+Software\Microsoft\Windows NT\CurrentVersion\Windows System\CurrentControlSet\Control\ContentIndex System\CurrentControlSet\Control\Terminal Server System\CurrentControlSet\Control\Terminal Server\UserConfig System\CurrentControlSet\Control\Terminal Server\DefaultUserConfiguration Software\Microsoft\Windows NT\CurrentVersion\Perflib System\CurrentControlSet\Services\SysmonLog
+```
+
+**Note:** When this setting is configured, a list of one or more objects needs to be specified. The delimiter used when entering the list is a line feed or carriage return, that is, type the first object on the list, press the Enter button, type the next object, press Enter again, etc. The setting value is stored as a comma-delimited list in group policy security templates. It is also rendered as a comma-delimited list in Group Policy Editor's display pane and the Resultant Set of Policy console. It is recorded in the registry as a line-feed delimited list in a `REG_MULTI_SZ` value.
+
+#### Rationale
+
+The registry contains sensitive computer configuration information that could be used by a threat actor to facilitate unauthorized activities. The fact that the default ACLs assigned throughout the registry are fairly restrictive and help to protect the registry from access by unauthorized users reduces the risk of such an attack.
+
+#### Impact
+
+None - this is the default behavior.
+
+However, if the default registry paths from the list of accessible ones is removed, remote management tools such as the Microsoft Baseline Security Analyzer and Microsoft Systems Management Server could fail, as they require remote access to the registry to properly monitor and manage computers.
+
+**Note:** If remote access is needed, this setting must also enable the Remote Registry service.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_MULTI_SZ` value of `System\CurrentControlSet\Control\Print\Printers,System\CurrentControlS``et\Services\Eventlog,Software\Microsoft\OLAP` `Server,Software\Microsoft\Windows` `NT\CurrentVersion\Print,Software\Microsoft\Windows` `NT\CurrentVersion\Windows,System\CurrentControlSet\Control\ContentInde``x,System\CurrentControlSet\Control\Terminal` `Server,System\CurrentControlSet\Control\Terminal` `Server\UserConfig,System\CurrentControlSet\Control\Terminal` `Server\DefaultUserConfiguration,Software\Microsoft\Windows` `NT\CurrentVersion\Perflib,System\CurrentControlSet\Services\SysmonLog,``System\CurrentControlSet\Services\CertSvc,System\CurrentControlSet\Ser``vices\WINS`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedPaths:Machine
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to: `System\CurrentControlSet\Control\Print\Printers` `System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP` `Server Software\Microsoft\Windows NT\CurrentVersion\Print` `Software\Microsoft\Windows NT\CurrentVersion\Windows` `System\CurrentControlSet\Control\ContentIndex` `System\CurrentControlSet\Control\Terminal Server` `System\CurrentControlSet\Control\Terminal Server\UserConfig` `System\CurrentControlSet\Control\Terminal` `Server\DefaultUserConfiguration Software\Microsoft\Windows` `NT\CurrentVersion\Perflib System\CurrentControlSet\Services\SysmonLog`
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Remotely accessible registry paths and sub-paths
+```
+
+When a server holds the Active Directory Certificate Services Role with Certification Authority Role Service, the above list should also include: `System\CurrentControlSet\Services\CertSvc`.
+
+When a server has the WINS Server Feature installed, the above list should also include:
+
+`System\CurrentControlSet\Services\WINS`
+
+#### Default Value
+
+System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP Server Software\Microsoft\Windows NT\CurrentVersion\Print Software\Microsoft\Windows NT\CurrentVersion\Windows System\CurrentControlSet\Control\ContentIndex System\CurrentControlSet\Control\Terminal Server System\CurrentControlSet\Control\Terminal Server\UserConfig System\CurrentControlSet\Control\Terminal Server\DefaultUserConfiguration Software\Microsoft\Windows NT\CurrentVersion\Perflib System\CurrentControlSet\Services\SysmonLog
+
+#### References
+
+1. GRID: MS-00000097
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-10"></a>
+
+### 2.3.10.10 Ensure 'Network access: Restrict anonymous access to Named Pipes and Shares' is set to 'Enabled' (Automated)
+
+*PDF pages 258-259*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+When enabled, this policy setting restricts anonymous access to only those shares and pipes that are named in the `Network access: Named pipes that can be accessed` `anonymously` and `Network access: Shares that can be accessed anonymously` settings. This policy setting controls null session access to shares on your computers by adding `RestrictNullSessAccess` with the value `1` in the
+
+`HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanManServer\Para``meters`
+
+registry key. This registry value toggles null session shares on or off to control whether the server service restricts unauthenticated clients' access to named resources.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Null sessions are a weakness that can be exploited through shares (including the default shares) on computers in your environment.
+
+#### Impact
+
+None - this is the default behavior. If you choose to enable this setting and are supporting Windows NT 4.0 domains, you should check if any of the named pipes are required to maintain trust relationships between the domains, and then add the pipe to the **Network access: Named pipes that can be accessed anonymously** list:
+
+- COMNAP: SNA session access
+
+- COMNODE: SNA session access
+
+- SQL\QUERY: SQL instance access
+
+- SPOOLSS: Spooler service
+
+- LLSRPC: License Logging service
+
+- NETLOGON: Net Logon service
+
+- LSARPC: LSA access
+
+- SAMR: Remote access to SAM objects
+
+- BROWSER: Computer Browser service Previous to the release of Windows Server 2003 with Service Pack 1 (SP1) these named pipes were allowed anonymous access by default, but with the increased hardening in Windows Server 2003 with SP1 these pipes must be explicitly added if needed.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:RestrictNullSessAccess
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Restrict anonymous access to Named Pipes and Shares
+```
+
+#### Default Value
+
+Enabled. (Anonymous access is restricted to shares and pipes listed in the `Network` `access: Named pipes that can be accessed anonymously` and `Network` `access: Shares that can be accessed anonymously` settings.)
+
+#### References
+
+1. GRID: MS-00000099
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-11"></a>
+
+### 2.3.10.11 Ensure 'Network access: Restrict clients allowed to make remote calls to SAM' is set to 'Administrators: Remote Access: Allow' (MS only) (Automated)
+
+*PDF pages 260-261*
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows you to restrict remote RPC connections to SAM.
+
+The recommended state for this setting is: `Administrators: Remote Access: Allow`.
+
+**Note:** A Windows 10 v1607, Server 2016 or newer OS is required to access and set this value in Group Policy.
+
+**Note #2:** This setting was originally only supported on Windows Server 2016 or newer, then support for it was added to Windows Server 2008 R2 or newer via the March 2017 security patches.
+
+**Note #3:** If your organization is using Microsoft Defender for Identity (formerly Azure Advanced Threat Protection (Azure ATP)), the (organization-named) Defender for Identity Directory Service Account (DSA), will also need to be granted the same `Remote` `Access: Allow` permission. For more information on adding the service account please see Configure SAM-R to enable lateral movement path detection in Microsoft Defender for Identity | Microsoft Docs.
+
+#### Rationale
+
+To ensure that an unauthorized user cannot anonymously list local account names or groups and use the information to attempt to guess passwords or perform social engineering attacks. (Social engineering attacks try to deceive users in some way to obtain passwords or some form of security information.)
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_SZ` value of `O:BAG:BAD:(A;;RC;;;BA)`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa:restrictremotesam
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Administrators: Remote Access: Allow`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Restrict clients allowed to make remote calls to SAM
+```
+
+#### Default Value
+
+Administrators: Remote Access: Allow.
+
+#### References
+
+1. GRID: MS-00000100
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-10-12"></a>
+
+### 2.3.10.12 Ensure 'Network access: Shares that can be accessed anonymously' is set to 'None' (Automated)
+
+*PDF pages 262-263*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which network shares can be accessed by anonymous users. The default configuration for this policy setting has little effect because all users have to be authenticated before they can access shared resources on the server.
+
+The recommended state for this setting is: `<blank>` (i.e. None).
+
+#### Rationale
+
+It is very dangerous to allow any values in this setting. Any shares that are listed can be accessed by any network user, which could lead to the exposure or corruption of sensitive data.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_MULTI_SZ` value that is `blank` i.e. no value in key.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionShares
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `<blank>` (i.e. None):
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Shares that can be accessed anonymously
+```
+
+#### Default Value
+
+None. (Only authenticated users will have access to all shared resources on the server.)
+
+#### References
+
+1. GRID: MS-00000101
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 14.6 Protect Information through Access Control Lists<br>Protect all information stored on systems with file system, network share, claims, application, or database specific access control lists. These controls will enforce the principle that only authorized individuals should have access to the information based on their need to access the information as a part of their responsibilities. | ● | ● | ● |
+
+<a id="rec-2-3-10-13"></a>
+
+### 2.3.10.13 Ensure 'Network access: Sharing and security model for local accounts' is set to 'Classic - local users authenticate as themselves' (Automated)
+
+*PDF pages 264-265*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines how network logons that use local accounts are authenticated. The Classic option allows precise control over access to resources, including the ability to assign different types of access to different users for the same resource. The Guest only option allows you to treat all users equally. In this context, all users authenticate as Guest only to receive the same access level to a given resource.
+
+The recommended state for this setting is: `Classic - local users authenticate` `as themselves`.
+
+**Note:** This setting does not affect interactive logons that are performed remotely by using such services as Telnet or Remote Desktop Services (formerly called Terminal Services).
+
+#### Rationale
+
+With the Guest only model, any user who can authenticate to your computer over the network does so with guest privileges, which probably means that they will not have write access to shared resources on that computer. Although this restriction does increase security, it makes it more difficult for authorized users to access shared resources on those computers because ACLs on those resources must include access control entries (ACEs) for the Guest account. With the Classic model, local accounts should be password protected. Otherwise, if Guest access is enabled, anyone can use those user accounts to access shared system resources.
+
+#### Impact
+
+None - this is the default configuration for domain-joined computers.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:ForceGuest
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Classic - local users authenticate as themselves`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Sharing and security model for local accounts
+```
+
+#### Default Value
+
+**On domain-joined computers:** Classic - local users authenticate as themselves. (Network logons that use local account credentials authenticate by using those credentials.)
+
+**On stand-alone computers:** Guest only - local users authenticate as Guest. (Network logons that use local accounts are automatically mapped to the Guest account.)
+
+#### References
+
+1. GRID: MS-00000102
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+## 2.3.11 Network security
+
+This section contains recommendations related to network security.
+
+<a id="rec-2-3-11-1"></a>
+
+### 2.3.11.1 Ensure 'Network security: Allow Local System to use computer identity for NTLM' is set to 'Enabled' (Automated)
+
+*PDF pages 267-268*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether Local System services that use Negotiate when reverting to NTLM authentication can use the computer identity. This policy is supported on at least Windows 7 or Windows Server 2008 R2.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+When connecting to computers running versions of Windows earlier than Windows Vista or Windows Server 2008 (non-R2), services running as Local System and using SPNEGO (Negotiate) that revert to NTLM use the computer identity. In Windows 7, if you are connecting to a computer running Windows Server 2008 or Windows Vista, then a system service uses either the computer identity or a NULL session. When connecting with a NULL session, a system-generated session key is created, which provides no protection but allows applications to sign and encrypt data without errors. When connecting with the computer identity, both signing and encryption is supported in order to provide data protection.
+
+#### Impact
+
+Services running as Local System that use Negotiate when reverting to NTLM authentication will use the computer identity. This might cause some authentication requests between Windows operating systems to fail and log an error.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:UseMachineId
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Allow Local System to use computer identity for NTLM
+```
+
+#### Default Value
+
+Disabled. (Services running as Local System that use Negotiate when reverting to NTLM authentication will authenticate anonymously.)
+
+#### References
+
+1. GRID: MS-00000103
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-11-2"></a>
+
+### 2.3.11.2 Ensure 'Network security: Allow LocalSystem NULL session fallback' is set to 'Disabled' (Automated)
+
+*PDF pages 269-270*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether NTLM is allowed to fall back to a NULL session when used with LocalSystem.
+
+The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+NULL sessions are less secure because by definition they are unauthenticated.
+
+#### Impact
+
+Any applications that require NULL sessions for LocalSystem will not work as designed.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:AllowNullSessionFallback
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Allow LocalSystem NULL session fallback
+```
+
+#### Default Value
+
+**On Windows Server 2008 (non-R2):** Enabled. (NTLM will be permitted to fall back to a NULL session when used with LocalSystem.)
+
+**On Windows Server 2008 R2 or newer:** Disabled. (NTLM will not be permitted to fall back to a NULL session when used with LocalSystem.)
+
+#### References
+
+1. GRID: MS-00000104
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-11-3"></a>
+
+### 2.3.11.3 Ensure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' is set to 'Disabled' (Automated)
+
+*PDF pages 271-272*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This setting determines if online identities are able to authenticate to this computer.
+
+The Public Key Cryptography Based User-to-User (PKU2U) protocol introduced in Windows 7 and Windows Server 2008 R2 is implemented as a security support provider (SSP). The SSP enables peer-to-peer authentication, particularly through the Windows 7 media and file sharing feature called HomeGroup, which permits sharing between computers that are not members of a domain.
+
+With PKU2U, a new extension was introduced to the Negotiate authentication package, `Spnego.dll`. In previous versions of Windows, Negotiate decided whether to use Kerberos or NTLM for authentication. The extension SSP for Negotiate, `Negoexts.dll`, which is treated as an authentication protocol by Windows, supports Microsoft SSPs including PKU2U.
+
+When computers are configured to accept authentication requests by using online IDs, `Negoexts.dll` calls the PKU2U SSP on the computer that is used to log on. The PKU2U SSP obtains a local certificate and exchanges the policy between the peer computers. When validated on the peer computer, the certificate within the metadata is sent to the logon peer for validation and associates the user's certificate to a security token and the logon process completes.
+
+The recommended state for this setting is: `Disabled`.
+
+**Note:** If a hybrid environment is used, and PKU2U is `Disabled`, Remote Desktop connections from a hybrid joined system to a hybrid joined system will fail.
+
+**Note #2:** If the failover clustering role is installed, and PKU2U is `Disabled`, failover clustering will not function properly.
+
+#### Rationale
+
+The PKU2U protocol is a peer-to-peer authentication protocol - authentication should be managed centrally in most managed networks.
+
+#### Impact
+
+None - this is the default configuration for domain-joined computers.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa\pku2u:AllowOnlineID
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network Security: Allow PKU2U authentication requests to this computer to use online identities
+```
+
+#### Default Value
+
+Disabled. (Online identities will not to be allowed to authenticate to a domain-joined machine.)
+
+#### References
+
+1. https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-in-windows-server-2019#failover-clustering
+
+2. GRID: MS-00000105
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 5.1 Establish Secure Configurations<br>Maintain documented, standard security configuration standards for all authorized operating systems and software. | ● | ● | ● |
+
+<a id="rec-2-3-11-4"></a>
+
+### 2.3.11.4 Ensure 'Network security: Configure encryption types allowed for Kerberos' is set to 'AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types' (Automated)
+
+*PDF pages 273-274*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows you to set the encryption types that Kerberos is allowed to use.
+
+The recommended state for this setting is: `AES128_HMAC_SHA1, AES256_HMAC_SHA1,` `Future encryption types`.
+
+**Note:** Some legacy applications and OSes may still require `RC4_HMAC_MD5` - we recommend you test in your environment and verify whether you can safely remove it.
+
+#### Rationale
+
+The strength of each encryption algorithm varies from one to the next, choosing stronger algorithms will reduce the risk of compromise however doing so may cause issues when the computer attempts to authenticate with systems that do not support them.
+
+#### Impact
+
+If not selected, the encryption type will not be allowed. This setting may affect compatibility with client computers or services and applications. Multiple selections are permitted.
+
+**Note:** Some legacy applications and OSes may still require `RC4_HMAC_MD5` - we recommend you test in your environment and verify whether you can safely remove it.
+
+**Note #2:** Windows Server 2008 (non-R2) and below allow DES for Kerberos by default, but later OS versions do not.
+
+**Note #3:** Some prerequisites might need to be met on Domain Controllers to support Kerberos AES 128 and 256 bit encryption types, as well as enabling support for Kerberos AES 128 and 256 bit on user accounts (in account options) for this recommendation to work correctly.
+
+**Note #4:** If your organization uses Azure Files, please note that Microsoft did not introduce AES 256 Kerberos encryption support for it until AD DS authentication module v0.2.2. Please see this link for more information: Troubleshoot Azure Files identity-based authentication and authorization issues (SMB) - Azure | Microsoft Learn
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `2147483640`.
+
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters:SupportedEncryptionTypes
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Configure encryption types allowed for Kerberos
+```
+
+#### Default Value
+
+RC4_HMAC_MD5, AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types.
+
+#### References
+
+1. GRID: MS-00000106
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 14.4 Encrypt All Sensitive Information in Transit<br>Encrypt all sensitive information in transit. |  | ● | ● |
+| v7 | 18.5 Use Only Standardized and Extensively Reviewed Encryption Algorithms<br>Use only standardized and extensively reviewed encryption algorithms. |  | ● | ● |
+
+<a id="rec-2-3-11-5"></a>
+
+### 2.3.11.5 Ensure 'Network security: Do not store LAN Manager hash value on next password change' is set to 'Enabled' (Automated)
+
+*PDF pages 275-276*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether the LAN Manager (LM) hash value for the new password is stored when the password is changed. The LAN Manager (LM) hash is a legacy 16-byte hash of a user's password used in older authentication protocols. Tis hash is stored on the local system and is known for its weak security.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Policy** to ensure they are applied globally. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+The SAM file can be targeted by threat actors who seek access to username and password hashes. Such attacks use special tools to crack passwords, which can then be used to impersonate users and gain access to resources on your network. These types of attacks will not be prevented if you enable this policy setting, but it will be much more difficult for these types of attacks to succeed.
+
+The LM hash is relatively weak and prone to attack compared to the cryptographically stronger Microsoft Windows NT hash. Since LM hashes are stored on the local computer in the security database, passwords can then be easily compromised if the database is attacked.
+
+#### Impact
+
+None - this is the default behavior.
+
+However, older operating systems and some third-party applications may fail when this policy setting is enabled. Also, note that the password will need to be changed on all accounts after this setting is enabled to gain the proper benefit.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa:NoLMHash
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Do not store LAN Manager hash value on next password change
+```
+
+#### Default Value
+
+Enabled. (LAN Manager hash values are not stored when passwords are changed.)
+
+#### References
+
+1. GRID: MS-00000107
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.11 Encrypt Sensitive Data at Rest<br>Encrypt sensitive data at rest on servers, applications, and databases containing sensitive data. Storage-layer encryption, also known as server-side encryption, meets the minimum requirement of this Safeguard. Additional encryption methods may include application-layer encryption, also known as client-side encryption, where access to the data storage device(s) does not permit access to the plain-text data. |  | ● | ● |
+| v7 | 16.4 Encrypt or Hash all Authentication Credentials<br>Encrypt or hash with a salt all authentication credentials when stored. |  | ● | ● |
+
+<a id="rec-2-3-11-6"></a>
+
+### 2.3.11.6 Ensure 'Network security: Force logoff when logon hours expire' is set to 'Enabled' (Manual)
+
+*PDF pages 277-278*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether to disconnect users who are connected to the local computer outside their user account's valid logon hours. This setting affects the Server Message Block (SMB) component. If you enable this policy setting you should also enable Microsoft network server: Disconnect clients when logon hours expire (Rule 2.3.9.4).
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** Certain policy settings must be configured in the **Default Domain Policy** to ensure they are applied globally. Exercise caution when modifying these policies, as improper changes can negatively impact the environment.
+
+Only policies that are configured by Microsoft by default should reside in these baseline GPOs. Any additional or custom policy settings should be implemented through separate GPOs rather than modifying the default policies.
+
+#### Rationale
+
+If this setting is disabled, a user could remain connected to the computer outside of their allotted logon hours.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`.
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Force logoff when logon hours expire
+```
+
+#### Default Value
+
+Enabled. (When a user's logon time expires, client sessions with the SMB server will be forcibly disconnected. The user will be unable to log on to the computer until their next scheduled access time commences.)
+
+#### References
+
+1. GRID: MS-00000108
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 16.13 Alert on Account Login Behavior Deviation<br>Alert when users deviate from normal login behavior, such as time-of-day, workstation location and duration. |  |  | ● |
+
+<a id="rec-2-3-11-7"></a>
+
+### 2.3.11.7 Ensure 'Network security: LAN Manager authentication level' is set to 'Send NTLMv2 response only. Refuse LM & NTLM' (Automated)
+
+*PDF pages 279-281*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which challenge or response authentication protocol is used for network logons. This choice affects the level of authentication protocol used by clients, the level of session security negotiated, and the level of authentication accepted by servers.
+
+LAN Manager (LM) is a family of early Microsoft client/server software (predating Windows NT) that allowed users to link personal computers together on a single network. LM network capabilities included transparent file and print sharing, user security features, and network administration tools. In Active Directory domains, the Kerberos protocol is the default authentication protocol. However, if the Kerberos protocol is not negotiated for some reason, Active Directory will use LM, NTLM, or NTLMv2. LAN Manager authentication includes the LM, NTLM, and NTLM version 2 (NTLMv2) variants, and is the protocol that is used to authenticate all Windows clients when they perform the following operations:
+
+- Join a domain
+
+- Authenticate between Active Directory forests
+
+- Authenticate to down-level domains
+
+- Authenticate to computers that do not run Windows 2000, Windows Server 2003, or Windows XP
+
+- Authenticate to computers that are not in the domain
+
+The recommended state for this setting is: `Send NTLMv2 response only. Refuse LM` `& NTLM`.
+
+#### Rationale
+
+Windows 2000 and Windows XP clients were configured by default to send LM and NTLM authentication responses (Windows 95-based and Windows 98-based clients only send LM). The default settings in OSes predating Windows Vista / Windows Server 2008 (non-R2) allowed all clients to authenticate with servers and use their resources. However, this meant that LM responses - the weakest form of authentication response - were sent over the network, and it was potentially possible for threat actors to sniff that traffic to more easily reproduce the user's password.
+
+The Windows 95, Windows 98, and Windows NT operating systems cannot use the Kerberos version 5 protocol for authentication. For this reason, in a Windows Server 2003 domain, these computers authenticate by default with both the LM and NTLM protocols for network authentication. A more secure authentication protocol can be forced for Windows 95, Windows 98, and Windows NT by using NTLMv2. For the logon process, NTLMv2 uses a secure channel to protect the authentication process. Even if NTLMv2 is used for older clients and servers, Windows-based clients and servers that are members of the domain will use the Kerberos authentication protocol to authenticate with Windows Server 2003 or newer Domain Controllers. For these reasons, it is strongly preferred to restrict the use of LM & NTLM (non-v2) as much as possible.
+
+#### Impact
+
+Clients use NTLMv2 authentication only and use NTLMv2 session security if the server supports it; Domain Controllers refuse LM and NTLM (accept only NTLMv2 authentication). Clients that do not support NTLMv2 authentication will not be able to authenticate in the domain and access domain resources by using LM and NTLM.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `5`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa:LmCompatibilityLevel
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to: `Send` `NTLMv2 response only. Refuse LM & NTLM`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: LAN Manager authentication level
+```
+
+#### Default Value
+
+Send NTLMv2 response only. (Clients use NTLMv2 authentication only and use NTLMv2 session security if the server supports it; Domain Controllers accept LM, NTLM & NTLMv2 authentication.)
+
+#### References
+
+1. GRID: MS-00000109
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 18.5 Use Only Standardized and Extensively Reviewed Encryption Algorithms<br>Use only standardized and extensively reviewed encryption algorithms. |  | ● | ● |
+
+<a id="rec-2-3-11-8"></a>
+
+### 2.3.11.8 Ensure 'Network security: LDAP client signing requirements' is set to 'Negotiate signing' or higher (Automated)
+
+*PDF pages 282-283*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines the level of data signing that is requested on behalf of clients that issue LDAP BIND requests.
+
+The recommended state for this setting is: `Negotiate signing`. Configuring this setting to `Require signing` also conforms to the benchmark.
+
+**Note:** This policy setting does not have any impact on LDAP simple bind (`ldap_simple_bind`) or LDAP simple bind through SSL (`ldap_simple_bind_s`). No Microsoft LDAP clients that are included with Windows XP Professional use `ldap_simple_bind` or `ldap_simple_bind_s` to communicate with a Domain Controller.
+
+#### Rationale
+
+Unsigned network traffic is susceptible to man-in-the-middle attacks in which an intruder captures the packets between the client and server, modifies them, and then forwards them to the server. For an LDAP server, this susceptibility means that a threat actor could cause a server to make decisions that are based on false or altered data from the LDAP queries. To lower this risk a network, implement strong physical security measures to protect the network infrastructure. Also, this can make all types of man-in-the-middle attacks extremely difficult if require digital signatures on all network packets by means of IPsec authentication headers is required.
+
+#### Impact
+
+None - this is the default behavior.
+
+However, if the option to require LDAP signatures tis selected, then the client must also be configured. If the client is not configured, it will not be able to communicate with the server, which could cause many features to fail, including user authentication, Group Policy, and logon scripts, because the caller will be told that the LDAP BIND command request failed.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1` or `2`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Services\LDAP:LDAPClientIntegrity
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Negotiate signing` or `Require signing`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: LDAP client signing requirements
+```
+
+#### Default Value
+
+Negotiate signing. (If Transport Layer Security/Secure Sockets Layer (TLS/SSL) has not been started, the LDAP BIND request is initiated with the LDAP data signing option set in addition to the caller-specified options. If TLS/SSL has been started, the LDAP BIND request is initiated with the caller-specified options.)
+
+#### References
+
+1. GRID: MS-00000110
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 18.5 Use Only Standardized and Extensively Reviewed Encryption Algorithms<br>Use only standardized and extensively reviewed encryption algorithms. |  | ● | ● |
+
+<a id="rec-2-3-11-9"></a>
+
+### 2.3.11.9 Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
+
+*PDF pages 284-285*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which behaviors are allowed by clients for applications using the NTLM Security Support Provider (SSP). The SSP Interface (SSPI) is used by applications that need authentication services. The setting does not modify how the authentication sequence works but instead require certain behaviors in applications that use the SSPI.
+
+The recommended state for this setting is: `Require NTLMv2 session security,` `Require 128-bit encryption`.
+
+**Note:** These values are dependent on the Network security: LAN Manager Authentication Level (Rule 2.3.11.7) security setting value.
+
+#### Rationale
+
+Enable both options for this policy setting to help protect network traffic that uses the NTLM Security Support Provider (NTLM SSP) from being exposed or tampered with by a threat actor who has gained access to the same network. These options help protect against man-in-the-middle attacks.
+
+#### Impact
+
+NTLM connections will fail if NTLMv2 protocol and strong encryption (128-bit) are not **both** negotiated. Client applications that are enforcing these settings will be unable to communicate with older servers that do not support them.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `537395200`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinClientSec
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Require NTLMv2 session security, Require 128-bit encryption`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Minimum session security for NTLM SSP based (including secure RPC) clients
+```
+
+#### Default Value
+
+**On Windows Server 2008 (non-R2):** No requirements.
+
+**On Windows Server 2008 R2 or newer:** Require 128-bit encryption. (NTLM connections will fail if strong encryption (128-bit) is not negotiated.)
+
+#### References
+
+1. GRID: MS-00000111
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 18.5 Use Only Standardized and Extensively Reviewed Encryption Algorithms<br>Use only standardized and extensively reviewed encryption algorithms. |  | ● | ● |
+
+<a id="rec-2-3-11-10"></a>
+
+### 2.3.11.10 Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) servers' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
+
+*PDF pages 286-287*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which behaviors are allowed by servers for applications using the NTLM Security Support Provider (SSP). The SSP Interface (SSPI) is used by applications that need authentication services. The setting does not modify how the authentication sequence works but instead require certain behaviors in applications that use the SSPI.
+
+The recommended state for this setting is: `Require NTLMv2 session security,` `Require 128-bit encryption`.
+
+**Note:** These values are dependent on the Network security: LAN Manager Authentication Level (Rule 2.3.11.7) security setting value.
+
+#### Rationale
+
+Enable all of the options for this policy setting to help protect network traffic that uses the NTLM Security Support Provider (NTLM SSP) from being exposed or tampered with by a threat actor who has gained access to the same network. These options help protect against man-in-the-middle attacks.
+
+#### Impact
+
+NTLM connections will fail if NTLMv2 protocol and strong encryption (128-bit) are not **both** negotiated. Server applications that are enforcing these settings will be unable to communicate with older servers that do not support them.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `537395200`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinServerSec
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Require NTLMv2 session security, Require 128-bit encryption`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Minimum session security for NTLM SSP based (including secure RPC) servers
+```
+
+#### Default Value
+
+**On Windows Server 2008 (non-R2):** No requirements.
+
+**On Windows Server 2008 R2 or newer:** Require 128-bit encryption. (NTLM connections will fail if strong encryption (128-bit) is not negotiated.)
+
+#### References
+
+1. GRID: MS-00000112
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.10 Encrypt Sensitive Data in Transit<br>Encrypt sensitive data in transit. Example implementations can include: Transport Layer Security (TLS) and Open Secure Shell (OpenSSH). |  | ● | ● |
+| v7 | 18.5 Use Only Standardized and Extensively Reviewed Encryption Algorithms<br>Use only standardized and extensively reviewed encryption algorithms. |  | ● | ● |
+
+<a id="rec-2-3-11-11"></a>
+
+### 2.3.11.11 Ensure 'Network security: Restrict NTLM: Audit Incoming NTLM Traffic' is set to 'Enable auditing for all accounts' (Automated)
+
+*PDF pages 288-289*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows the auditing of incoming NTLM traffic. Events for this setting are recorded in the operational event log (e.g. Applications and Services Log\Microsoft\Windows\NTLM).
+
+The recommended state for this setting is: `Enable auditing for all accounts`.
+
+#### Rationale
+
+Auditing and monitoring NTLM traffic can assist in identifying systems using this outdated authentication protocol, so they can be remediated to using a more secure protocol, such as Kerberos. The log information gathered can also assist in forensic investigations after a malicious attack.
+
+NTLM and NTLMv2 authentication is vulnerable to various attacks, including SMB relay, man-in-the-middle, and brute force attacks. Reducing and eliminating NTLM authentication in an environment reduces the risk of a threat actor gaining access to systems on the network.
+
+#### Impact
+
+The event log will contain information on incoming NTLM authentication traffic.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `2`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:AuditReceivingNTLMTraffic
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enable` `auditing for all accounts`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Restrict NTLM: Audit Incoming NTLM Traffic
+```
+
+#### Default Value
+
+Disabled. (Incoming NTLM traffic is not logged.)
+
+#### References
+
+1. https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-audit-incoming-ntlm-traffic
+
+2. https://learn.microsoft.com/en-us/defender-for-identity/configure-windows-event-collection#event-id-8004
+
+3. GRID: MS-00000113
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
+
+<a id="rec-2-3-11-12"></a>
+
+### 2.3.11.12 Ensure 'Network security: Restrict NTLM: Audit NTLM authentication in this domain' is set to 'Enable all' (DC only) (Automated)
+
+*PDF pages 290-291*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting allows auditing of NTLM authentication within the domain from the Domain Controller.
+
+The recommended state for this setting is: `Enable all`.
+
+**Note:** This setting is specific to each Domain Controller and will only log authentications made to that Domain Controller.
+
+#### Rationale
+
+Auditing and monitoring NTLM traffic can assist in identifying systems using this outdated authentication protocol, so they can be remediated to using a more secure protocol, such as Kerberos. The log information gathered can also assist in forensic investigations after a malicious attack.
+
+NTLM and NTLMv2 authentication is vulnerable to various attacks, including SMB relay, man-in-the-middle, and brute force attacks. Reducing and eliminating NTLM authentication in an environment reduces the risk of a threat actor gaining access to systems on the network.
+
+#### Impact
+
+The event log will contain information on NTLM authentication traffic made to that Domain Controller.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `7`.
+
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:AuditNTLMInDomain
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enable` `all`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Restrict NTLM: Audit NTLM authentication in this domain
+```
+
+#### Default Value
+
+Disabled. (The domain controller will not log events for NTLM authentication in this domain.)
+
+#### References
+
+1. https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-audit-ntlm-authentication-in-this-domain
+
+2. https://learn.microsoft.com/en-us/defender-for-identity/what-is
+
+3. GRID: MS-00000114
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
+
+<a id="rec-2-3-11-13"></a>
+
+### 2.3.11.13 Ensure 'Network security: Restrict NTLM: Outgoing NTLM traffic to remote servers' is set to 'Audit all' or higher (Automated)
+
+*PDF pages 292-293*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting allows the auditing of outgoing NTLM traffic. Events for this setting are recorded in the operational event log (e.g. Applications and Services Log\Microsoft\Windows\NTLM).
+
+The recommended state for this setting is: `Audit all`. Configuring this setting to `Deny` `All` also conforms to the benchmark.
+
+**Note:** Configuring this setting to `Deny All` is more secure, however it could have a negative impact on applications that still require NTLM. Test carefully before implementing the `Deny All` value.
+
+#### Rationale
+
+Auditing and monitoring NTLM traffic can assist in identifying systems using this outdated authentication protocol, so they can be remediated to using a more secure protocol, such as Kerberos. The log information gathered can also assist in forensic investigations after a malicious attack.
+
+NTLM and NTLMv2 authentication is vulnerable to various attacks, including SMB relay, man-in-the-middle, and brute force attacks. Reducing and eliminating NTLM authentication in an environment reduces the risk of a threat actor gaining access to systems on the network.
+
+#### Impact
+
+The event log will contain information on outgoing NTLM authentication traffic.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1` or `2`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:RestrictSendingNTLMTraffic
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Audit` `all` or `Deny All`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Network security: Restrict NTLM: Outgoing NTLM traffic to remote servers
+```
+
+#### Default Value
+
+Allow all. (The client can authenticate to remote servers by using NTLM authentication.)
+
+#### References
+
+1. https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-audit-incoming-ntlm-traffic
+
+2. https://learn.microsoft.com/en-us/defender-for-identity/configure-windows-event-collection#event-id-8004
+
+3. GRID: MS-00000115
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
+
+## 2.3.12 Recovery console
+
+This section is intentionally blank and exists to ensure the structure of Windows benchmarks is consistent.
+
+## 2.3.13 Shutdown
+
+This section contains recommendations related to the Windows shutdown functionality.
+
+<a id="rec-2-3-13-1"></a>
+
+### 2.3.13.1 Ensure 'Shutdown: Allow system to be shut down without having to log on' is set to 'Disabled' (Automated)
+
+*PDF pages 295-296*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether a computer can be shut down when a user is not logged on. If this policy setting is enabled, the shutdown command is available on the Windows logon screen. It is recommended to disable this policy setting to restrict the ability to shut down the computer to users with credentials on the system.
+
+The recommended state for this setting is: `Disabled`.
+
+**Note:** In Server 2008 R2 and older versions, this setting had no impact on Remote Desktop (RDP) / Terminal Services sessions - it only affected the local console. However, Microsoft changed the behavior in Windows Server 2012 (non-R2) and above, where if set to Enabled, RDP sessions are also allowed to shut down or restart the server.
+
+#### Rationale
+
+Users who can access the console locally could shut down the computer. Threat actors could also walk to the local console and restart the server, which would cause a temporary denial-of-service (DoS) condition. Threat actors could also shut down the server and leave all of its applications and services unavailable. As noted in the Description above, the DoS risk of enabling this setting dramatically increases in Windows Server 2012 (non-R2) and above, as even remote users could then shut down or restart the server from the logon screen of an RDP session.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ShutdownWithoutLogon
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Disabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\Shutdown: Allow system to be shut down without having to log on
+```
+
+#### Default Value
+
+Disabled. (Operators will have to log on to servers to shut them down or restart them.)
+
+#### References
+
+1. GRID: MS-00000116
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+## 2.3.14 System cryptography
+
+This section is intentionally blank and exists to ensure the structure of Windows benchmarks is consistent.
+
+## 2.3.15 System objects
+
+This section contains recommendations related to system objects.
+
+<a id="rec-2-3-15-1"></a>
+
+### 2.3.15.1 Ensure 'System objects: Require case insensitivity for non-Windows subsystems' is set to 'Enabled' (Automated)
+
+*PDF pages 298-299*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether case insensitivity is enforced for all subsystems. The Microsoft Win32 subsystem is case insensitive. However, the kernel supports case sensitivity for other subsystems, such as the Portable Operating System Interface for UNIX (POSIX). Because Windows is case insensitive (but the POSIX subsystem will support case sensitivity), failure to enforce this policy setting makes it possible for a user of the POSIX subsystem to create a file with the same name as another file by using mixed case to label it. Such a situation can block access to these files by another user who uses typical Win32 tools, because only one of the files will be available.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Because Windows is case-insensitive but the POSIX subsystem will support case sensitivity, failure to enable this policy setting would make it possible for a user of that subsystem to create a file with the same name as another file but with a different mix of upper and lower case letters. Such a situation could potentially confuse users when they try to access such files from normal Win32 tools because only one of the files will be available.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel:ObCaseInsensitive
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\System objects: Require case insensitivity for non-Windows subsystems
+```
+
+#### Default Value
+
+Enabled. (All subsystems will be forced to observe case insensitivity. This configuration may confuse users who are familiar with any UNIX-based operating systems that is case-sensitive.)
+
+#### References
+
+1. GRID: MS-00000118
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-15-2"></a>
+
+### 2.3.15.2 Ensure 'System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)' is set to 'Enabled' (Automated)
+
+*PDF pages 300-301*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines the strength of the default discretionary access control list (DACL) for objects. Active Directory maintains a global list of shared system resources, such as DOS device names, mutexes, and semaphores. In this way, objects can be located and shared among processes. Each type of object is created with a default DACL that specifies who can access the objects and what permissions are granted.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+This setting determines the strength of the default DACL for objects. Windows maintains a global list of shared computer resources so that objects can be located and shared among processes. Each type of object is created with a default DACL that specifies who can access the objects and with what permissions.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SYSTEM\CurrentControlSet\Control\Session Manager:ProtectionMode
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)
+```
+
+#### Default Value
+
+Enabled. (The default DACL is stronger, allowing users who are not administrators to read shared objects but not allowing these users to modify shared objects that they did not create.)
+
+#### References
+
+1. GRID: MS-00000119
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+## 2.3.16 System settings
+
+This section is intentionally blank and exists to ensure the structure of Windows benchmarks is consistent.
+
+## 2.3.17 User Account Control
+
+This section contains recommendations related to User Account Control.
+
+<a id="rec-2-3-17-1"></a>
+
+### 2.3.17.1 Ensure 'User Account Control: Admin Approval Mode for the Built-in Administrator account' is set to 'Enabled' (Automated)
+
+*PDF pages 303-304*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the behavior of Admin Approval Mode for the built-in Administrator account.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+One of the risks that the User Account Control feature introduced with Windows Vista is trying to mitigate is that of malicious software running under elevated credentials without the user or administrator being aware of its activity. An attack vector for these programs was to discover the password of the account named "Administrator" because that user account was created for all installations of Windows. To address this risk, in Windows Vista or newer, the built-in Administrator account is now disabled by default. In a default installation of a new computer, accounts with administrative control over the computer are initially set up in one of two ways:
+
+- If the computer is not joined to a domain, the first user account you create has the equivalent permissions as a local administrator.
+
+- If the computer is joined to a domain, no local administrator accounts are created. The Enterprise or Domain Administrator must log on to the computer and create one if a local administrator account is warranted.
+
+Once Windows is installed, the built-in Administrator account may be manually enabled, but we strongly recommend that this account remain disabled.
+
+#### Impact
+
+The built-in Administrator account uses Admin Approval Mode. Users that log on using the local Administrator account will be prompted for consent whenever a program requests an elevation in privilege, just like any other user would.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:FilterAdministratorToken
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Admin Approval Mode for the Built-in Administrator account
+```
+
+#### Default Value
+
+Disabled. (The built-in Administrator account runs all applications with full administrative privilege.)
+
+#### References
+
+1. GRID: MS-00000120
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 4.3 Ensure the Use of Dedicated Administrative Accounts<br>Ensure that all users with administrative account access use a dedicated or secondary account for elevated activities. This account should only be used for administrative activities and not internet browsing, email, or similar activities. | ● | ● | ● |
+
+<a id="rec-2-3-17-2"></a>
+
+### 2.3.17.2 Ensure 'User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode' is set to 'Prompt for consent on the secure desktop' or higher (Automated)
+
+*PDF pages 305-306*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the behavior of the elevation prompt for administrators.
+
+The recommended state for this setting is: `Prompt for consent on the secure` `desktop`. Configuring this setting to `Prompt for credentials on the secure` `desktop` also conforms to the benchmark.
+
+#### Rationale
+
+One of the risks that the UAC feature introduced with Windows Vista is trying to mitigate is that of malicious software running under elevated credentials without the user or administrator being aware of its activity. This setting raises awareness to the administrator of elevated privilege operations and permits the administrator to prevent a malicious program from elevating its privilege when the program attempts to do so.
+
+#### Impact
+
+When an operation (including execution of a Windows binary) requires elevation of privilege, the user is prompted on the secure desktop to select either Permit or Deny. If the user selects Permit, the operation continues with the user's highest available privilege.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1` or`2`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ConsentPromptBehaviorAdmin
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Prompt` `for consent on the secure desktop` or `Prompt for credentials on the` `secure desktop`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode
+```
+
+#### Default Value
+
+Prompt for consent for non-Windows binaries. (When an operation for a non-Microsoft application requires elevation of privilege, the user is prompted on the secure desktop to select either Permit or Deny. If the user selects Permit, the operation continues with the user's highest available privilege.)
+
+#### References
+
+1. GRID: MS-00000121
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-17-3"></a>
+
+### 2.3.17.3 Ensure 'User Account Control: Behavior of the elevation prompt for standard users' is set to 'Automatically deny elevation requests' (Automated)
+
+*PDF pages 307-308*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the behavior of the elevation prompt for standard users.
+
+The recommended state for this setting is: `Automatically deny elevation` `requests`.
+
+#### Rationale
+
+One of the risks that the User Account Control feature introduced with Windows Vista is trying to mitigate is that of malicious programs running under elevated credentials without the user or administrator being aware of their activity. This setting raises awareness to the user that a program requires the use of elevated privilege operations and requires that the user be able to supply administrative credentials in order for the program to run.
+
+#### Impact
+
+When an operation requires elevation of privilege, a configurable access denied error message is displayed. An enterprise that is running desktops as standard user may choose this setting to reduce help desk calls.
+
+**Note:** With this setting configured as recommended, the default error message displayed when a user attempts to perform an operation or run a program requiring privilege elevation (without Administrator rights) is "This program will not run. This program is blocked by group policy. For more information, contact your system administrator." Some users who are not used to seeing this message may believe that the operation or program they attempted to run is specifically blocked by group policy, as that is what the message seems to imply. This message may therefore result in user questions as to why that specific operation/program is blocked, when in fact, the problem is that they need to perform the operation or run the program with an Administrative account (or "Run as Administrator" if it is already an Administrator account), and they are not doing that.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `0`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ConsentPromptBehaviorUser
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Automatically deny elevation requests:`
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Behavior of the elevation prompt for standard users
+```
+
+#### Default Value
+
+Prompt for credentials. (When an operation requires elevation of privilege, the user is prompted to enter an administrative user name and password. If the user enters valid credentials, the operation continues with the applicable privilege.)
+
+#### References
+
+1. GRID: MS-00000122
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-17-4"></a>
+
+### 2.3.17.4 Ensure 'User Account Control: Detect application installations and prompt for elevation' is set to 'Enabled' (Automated)
+
+*PDF pages 309-310*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the behavior of application installation detection for the computer.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Some malicious software will attempt to install itself after being given permission to run. For example, malicious software with a trusted application shell. The user may have given permission for the program to run because the program is trusted, but if they are then prompted for installation of an unknown component this provides another way of trapping the software before it can do damage
+
+#### Impact
+
+When an application installation package is detected that requires elevation of privilege, the user is prompted to enter an administrative user name and password. If the user enters valid credentials, the operation continues with the applicable privilege.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableInstallerDetection
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Detect application installations and prompt for elevation
+```
+
+#### Default Value
+
+Disabled. (Default for enterprise. Application installation packages are not detected and prompted for elevation.)
+
+#### References
+
+1. GRID: MS-00000123
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-17-5"></a>
+
+### 2.3.17.5 Ensure 'User Account Control: Only elevate UIAccess applications that are installed in secure locations' is set to 'Enabled' (Automated)
+
+*PDF pages 311-312*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls whether applications that request to run with a User Interface Accessibility (UIAccess) integrity level must reside in a secure location in the file system. Secure locations are limited to the following:
+
+- `…\Program Files\`, including subfolders
+
+- `…\Windows\System32\`
+
+- `…\Program Files (x86)\`, including subfolders (for 64-bit versions of Windows)
+
+**Note:** Windows enforces a public key infrastructure (PKI) signature check on any interactive application that requests to run with a UIAccess integrity level regardless of the state of this security setting.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+UIAccess Integrity allows an application to bypass User Interface Privilege Isolation (UIPI) restrictions when an application is elevated in privilege from a standard user to an administrator. This is required to support accessibility features such as screen readers that are transmitting user interfaces to alternative forms. A process that is started with UIAccess rights has the following abilities:
+
+- To set the foreground window.
+
+- To drive any application window using SendInput function.
+
+- To use read input for all integrity levels using low-level hooks, raw input, GetKeyState, GetAsyncKeyState, and GetKeyboardInput.
+
+- To set journal hooks.
+
+- To uses AttachThreadInput to attach a thread to a higher integrity input queue.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableSecureUIAPaths
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Only elevate UIAccess applications that are installed in secure locations
+```
+
+#### Default Value
+
+Enabled. (If an application resides in a secure location in the file system, it runs only with UIAccess integrity.)
+
+#### References
+
+1. GRID: MS-00000124
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-17-6"></a>
+
+### 2.3.17.6 Ensure 'User Account Control: Run all administrators in Admin Approval Mode' is set to 'Enabled' (Automated)
+
+*PDF pages 313-314*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the behavior of all User Account Control (UAC) policy settings for the computer. If you change this policy setting, you must restart your computer.
+
+The recommended state for this setting is: `Enabled`.
+
+**Note:** If this policy setting is disabled, the Security Center notifies you that the overall security of the operating system has been reduced.
+
+#### Rationale
+
+This is the setting that turns on or off UAC. If this setting is disabled, UAC will not be used and any security benefits and risk mitigations that are dependent on UAC will not be present on the system.
+
+#### Impact
+
+None - this is the default behavior. Users and administrators will need to learn to work with UAC prompts and adjust their work habits to use least privilege operations.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableLUA
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Run all administrators in Admin Approval Mode
+```
+
+#### Default Value
+
+Enabled. (Admin Approval Mode is enabled. This policy must be enabled and related UAC policy settings must also be set appropriately to allow the built-in Administrator account and all other users who are members of the Administrators group to run in Admin Approval Mode.)
+
+#### References
+
+1. GRID: MS-00000125
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-17-7"></a>
+
+### 2.3.17.7 Ensure 'User Account Control: Switch to the secure desktop when prompting for elevation' is set to 'Enabled' (Automated)
+
+*PDF pages 315-316*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls whether the elevation request prompt is displayed on the interactive user's desktop or the secure desktop.
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Standard elevation prompt dialog boxes can be spoofed, which may cause users to disclose their passwords to malicious software. The secure desktop presents a very distinct appearance when prompting for elevation, where the user desktop dims, and the elevation prompt UI is more prominent. This increases the likelihood that users who become accustomed to the secure desktop will recognize a spoofed elevation prompt dialog box and not fall for the trick.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:PromptOnSecureDesktop
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Switch to the secure desktop when prompting for elevation
+```
+
+#### Default Value
+
+Enabled. (All elevation requests go to the secure desktop regardless of prompt behavior policy settings for administrators and standard users.)
+
+#### References
+
+1. GRID: MS-00000126
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+
+<a id="rec-2-3-17-8"></a>
+
+### 2.3.17.8 Ensure 'User Account Control: Virtualize file and registry write failures to per-user locations' is set to 'Enabled' (Automated)
+
+*PDF pages 317-318*
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls whether application write failures are redirected to defined registry and file system locations. This policy setting mitigates applications that run as administrator and write run-time application data to:
+
+- `%ProgramFiles%`
+
+- `%windir%`
+
+- `%windir%\System32`
+
+- `HKEY_LOCAL_MACHINE\SOFTWARE`
+
+The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+This setting reduces vulnerabilities by ensuring that legacy applications only write data to permitted locations.
+
+#### Impact
+
+None - this is the default behavior.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location with a `REG_DWORD` value of `1`.
+
+```
+HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableVirtualization
+```
+
+#### Remediation
+
+To establish the recommended configuration via GP, set the following UI path to `Enabled`:
+
+```
+Computer Configuration\Policies\Windows Settings\Security Settings\Local Policies\Security Options\User Account Control: Virtualize file and registry write failures to per-user locations
+```
+
+#### Default Value
+
+Enabled. (Application write failures are redirected at run time to defined user locations for both the file system and registry.)
+
+#### References
+
+1. GRID: MS-00000127
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |
+| v7 | 0.0 Explicitly Not Mapped<br>Explicitly Not Mapped |  |  |  |

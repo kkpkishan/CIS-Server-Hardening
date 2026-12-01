@@ -1,0 +1,110 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "This PDF does not state the CIS Controls version of its mappings; version is null"
+ ],
+ "title_mismatches": [],
+ "summary_table_count": 216,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 35,
+ "line_accounting": {
+  "lines_total": 6632,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 38,
+  "lines_section_intro": 283,
+  "lines_rec_title": 241,
+  "lines_field_heading": 1305,
+  "lines_rec_body": 4764
+ },
+ "shell_syntax": {
+  "checked": 212,
+  "passed": 204,
+  "failed_with_placeholders": [
+   {
+    "id": "3.4.1",
+    "field": "remediation",
+    "page": 161,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `|'"
+   },
+   {
+    "id": "5.4.1.1",
+    "field": "remediation",
+    "page": 281,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.2",
+    "field": "remediation",
+    "page": 282,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.3",
+    "field": "remediation",
+    "page": 284,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.1.4",
+    "field": "remediation",
+    "page": 286,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "5.4.2",
+    "field": "remediation",
+    "page": 289,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "6.1.1",
+    "field": "audit",
+    "page": 298,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "6.2.1",
+    "field": "remediation",
+    "page": 313,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   }
+  ],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 216,
+  "sections": 38,
+  "automated": 0,
+  "manual": 0,
+  "level1": 181,
+  "level2": 35,
+  "with_profile_applicability": 216,
+  "with_description": 216,
+  "with_rationale": 216,
+  "with_impact": 14,
+  "with_audit": 216,
+  "with_remediation": 216,
+  "with_default_value": 0,
+  "with_references": 19,
+  "with_cis_controls": 192,
+  "with_additional_information": 0,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "expected_output": 101,
+   "file_content": 101,
+   "command": 276,
+   "script": 15
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 44815,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

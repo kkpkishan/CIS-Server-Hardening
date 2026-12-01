@@ -1,0 +1,87 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "5 titles differ from the Summary Table (see title_mismatches)"
+ ],
+ "title_mismatches": [
+  {
+   "id": "1.1.1.2.1.27",
+   "summary_table": "Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM &amp; NTLM' (Automated)",
+   "extracted": "Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (Automated)"
+  },
+  {
+   "id": "1.1.1.2.1.58",
+   "summary_table": "Set 'MSS: (TcpMaxConnectResponseRetransmissions) SYN-ACK retransmissions when a connection request is not acknowledged' to '3 &amp; 6 seconds, half-open connections dropped after 21 seconds' (Automated)",
+   "extracted": "Set 'MSS: (TcpMaxConnectResponseRetransmissions) SYN-ACK retransmissions when a connection request is not acknowledged' to '3 & 6 seconds, half-open connections dropped after 21 seconds' (Automated)"
+  },
+  {
+   "id": "1.2.2.2.1.6",
+   "summary_table": "Configure 'Turn off the &quot;Publish to Web&quot; task for files and folders' (Manual)",
+   "extracted": "Configure 'Turn off the \"Publish to Web\" task for files and folders' (Manual)"
+  },
+  {
+   "id": "1.2.3.2.6",
+   "summary_table": "Configure 'Do not display &#39;Install Updates and Shut Down&#39; option in Shut Down Windows dialog box' (Manual)",
+   "extracted": "Configure 'Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box' (Manual)"
+  },
+  {
+   "id": "1.2.3.2.7",
+   "summary_table": "Configure 'Do not adjust default option to &#39;Install Updates and Shut Down&#39; in Shut Down Windows dialog box' (Manual)",
+   "extracted": "Configure 'Do not adjust default option to 'Install Updates and Shut Down' in Shut Down Windows dialog box' (Manual)"
+  }
+ ],
+ "summary_table_count": 220,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {
+  "1.1.1.2.3.19": [
+   "description"
+  ]
+ },
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 0,
+ "line_accounting": {
+  "lines_total": 9030,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 40,
+  "lines_rec_title": 444,
+  "lines_field_heading": 1634,
+  "lines_rec_body": 6911
+ },
+ "shell_syntax": {
+  "checked": 0,
+  "passed": 0,
+  "failed_with_placeholders": [],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 220,
+  "sections": 40,
+  "automated": 119,
+  "manual": 101,
+  "level1": 220,
+  "level2": 0,
+  "with_profile_applicability": 220,
+  "with_description": 220,
+  "with_rationale": 220,
+  "with_impact": 220,
+  "with_audit": 220,
+  "with_remediation": 220,
+  "with_default_value": 94,
+  "with_references": 220,
+  "with_cis_controls": 0,
+  "with_additional_information": 0,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "other": 363
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 67906,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

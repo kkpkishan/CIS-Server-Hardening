@@ -1,0 +1,343 @@
+id,title,assessment_status,profiles,section,page_start,page_end,has_impact,audit_scripts,audit_commands,audit_expected_outputs,remediation_scripts,remediation_commands,cis_v8,cis_v7
+1.1.1.1,Ensure overlay kernel module is not available,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.1 Configure Filesystem Kernel Modules,23,25,True,1,1,3,0,3,0.0,0.0
+1.1.1.2,Ensure squashfs kernel module is not available,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.1 Configure Filesystem Kernel Modules,26,28,True,1,1,3,0,3,0.0,0.0
+1.1.1.3,Ensure udf kernel module is not available,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.1 Configure Filesystem Kernel Modules,29,31,True,1,1,3,0,3,0.0,0.0
+1.1.1.4,Ensure usb-storage kernel module is not available,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.1 Configure Filesystem Kernel Modules,32,35,True,1,1,3,0,3,0.0,13.8
+1.1.1.5,Ensure unused filesystems kernel modules are not available,Manual,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.1 Configure Filesystem Kernel Modules,36,42,True,2,3,1,1,2,4.8,0.0
+1.1.2.1.1,Ensure /tmp is tmpfs or a separate partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.1 Configure /tmp,45,48,True,0,1,3,0,1,0.0,0.0
+1.1.2.1.2,Ensure nodev option set on /tmp partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.1 Configure /tmp,49,50,True,0,1,0,0,1,0.0,0.0
+1.1.2.1.3,Ensure nosuid option set on /tmp partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.1 Configure /tmp,51,52,True,0,1,0,0,1,0.0,0.0
+1.1.2.1.4,Ensure noexec option set on /tmp partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.1 Configure /tmp,53,54,True,0,1,0,0,1,2.5,0.0
+1.1.2.2.1,Ensure /dev/shm is tmpfs or a separate partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.2 Configure /dev/shm,56,57,True,0,0,2,0,0,0.0,0.0
+1.1.2.2.2,Ensure nodev option set on /dev/shm partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.2 Configure /dev/shm,58,59,True,0,1,0,0,1,0.0,0.0
+1.1.2.2.3,Ensure nosuid option set on /dev/shm partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.2 Configure /dev/shm,60,61,True,0,1,0,0,1,0.0,0.0
+1.1.2.2.4,Ensure noexec option set on /dev/shm partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.2 Configure /dev/shm,62,63,True,0,1,0,0,1,2.5,0.0
+1.1.2.3.1,Ensure separate partition exists for /home,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.3 Configure /home,65,67,True,0,1,1,0,1,0.0,0.0
+1.1.2.3.2,Ensure nodev option set on /home partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.3 Configure /home,68,69,True,0,1,0,0,1,0.0,0.0
+1.1.2.3.3,Ensure nosuid option set on /home partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.3 Configure /home,70,71,True,0,1,0,0,1,0.0,0.0
+1.1.2.4.1,Ensure separate partition exists for /var,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.4 Configure /var,73,75,True,0,1,1,0,1,0.0,0.0
+1.1.2.4.2,Ensure nodev option set on /var partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.4 Configure /var,76,77,True,0,1,0,0,1,0.0,0.0
+1.1.2.4.3,Ensure nosuid option set on /var partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.4 Configure /var,78,79,True,0,1,0,0,1,0.0,0.0
+1.1.2.5.1,Ensure separate partition exists for /var/tmp,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.5 Configure /var/tmp,81,83,True,0,1,1,0,1,0.0,0.0
+1.1.2.5.2,Ensure nodev option set on /var/tmp partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.5 Configure /var/tmp,84,85,True,0,1,0,0,1,0.0,0.0
+1.1.2.5.3,Ensure nosuid option set on /var/tmp partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.5 Configure /var/tmp,86,87,True,0,1,0,0,1,0.0,0.0
+1.1.2.5.4,Ensure noexec option set on /var/tmp partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.5 Configure /var/tmp,88,89,True,0,1,0,0,1,2.5,2.7
+1.1.2.6.1,Ensure separate partition exists for /var/log,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.6 Configure /var/log,91,93,True,0,1,1,0,1,8.3,6.4
+1.1.2.6.2,Ensure nodev option set on /var/log partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.6 Configure /var/log,94,95,True,0,1,0,0,1,0.0,0.0
+1.1.2.6.3,Ensure nosuid option set on /var/log partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.6 Configure /var/log,96,97,True,0,1,0,0,1,0.0,0.0
+1.1.2.6.4,Ensure noexec option set on /var/log partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.6 Configure /var/log,98,99,True,0,1,0,0,1,0.0,0.0
+1.1.2.7.1,Ensure separate partition exists for /var/log/audit,Automated,Level 2 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.7 Configure /var/log/audit,101,103,True,0,1,1,0,1,8.3,6.4
+1.1.2.7.2,Ensure nodev option set on /var/log/audit partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.7 Configure /var/log/audit,104,105,True,0,1,0,0,1,0.0,0.0
+1.1.2.7.3,Ensure nosuid option set on /var/log/audit partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.7 Configure /var/log/audit,106,107,True,0,1,0,0,1,0.0,0.0
+1.1.2.7.4,Ensure noexec option set on /var/log/audit partition,Automated,Level 1 - Server,1 Initial Setup > 1.1 Filesystem > 1.1.2 Configure Filesystem Partitions > 1.1.2.7 Configure /var/log/audit,108,109,True,0,1,0,0,1,0.0,0.0
+1.2.1.1,Ensure GPG keys are configured,Manual,Level 1 - Server,1 Initial Setup > 1.2 Package Management > 1.2.1 Configure Package Repositories,111,113,False,0,3,1,0,0,0.0,0.0
+1.2.1.2,Ensure gpgcheck is configured,Automated,Level 1 - Server,1 Initial Setup > 1.2 Package Management > 1.2.1 Configure Package Repositories,114,116,False,0,3,0,0,0,0.0,0.0
+1.2.1.3,Ensure repo_gpgcheck is configured,Automated,Level 2 - Server,1 Initial Setup > 1.2 Package Management > 1.2.1 Configure Package Repositories,117,119,True,0,2,1,0,0,0.0,0.0
+1.2.1.4,Ensure package manager repositories are configured,Manual,Level 1 - Server,1 Initial Setup > 1.2 Package Management > 1.2.1 Configure Package Repositories,120,122,False,0,2,2,0,0,7.3,3.4
+1.2.1.5,Ensure weak dependencies are configured,Automated,Level 2 - Server,1 Initial Setup > 1.2 Package Management > 1.2.1 Configure Package Repositories,123,125,True,0,1,2,1,0,4.8,0.0
+1.2.2.1,"Ensure updates, patches, and additional security software are installed",Manual,Level 1 - Server,1 Initial Setup > 1.2 Package Management > 1.2.2 Configure Package Updates,127,130,True,0,3,2,0,5,7.3,3.4
+1.3.1.1,Ensure SELinux is installed,Automated,Level 1 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,133,134,False,0,1,1,0,1,0.0,8.3
+1.3.1.2,Ensure SELinux is not disabled in bootloader configuration,Automated,Level 1 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,135,137,True,0,3,0,0,2,10.5,8.3
+1.3.1.3,Ensure SELinux policy is configured,Automated,Level 1 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,138,139,False,0,1,1,0,0,10.5,8.3
+1.3.1.4,Ensure the SELinux mode is not disabled,Automated,Level 1 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,140,142,True,0,2,2,0,4,0.0,0.0
+1.3.1.5,Ensure the SELinux mode is enforcing,Automated,Level 2 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,143,146,True,0,2,2,0,4,10.5,8.3
+1.3.1.6,Ensure no unconfined services exist,Manual,Level 2 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,147,149,True,0,1,0,0,5,10.5,8.3
+1.3.1.7,Ensure the MCS Translation Service (mcstrans) is not installed,Automated,Level 1 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,150,151,False,0,1,1,0,1,4.8,9.2
+1.3.1.8,Ensure SETroubleshoot is not installed,Automated,Level 1 - Server,1 Initial Setup > 1.3 Mandatory Access Control > 1.3.1 Configure SELinux,152,153,False,0,1,1,0,1,4.8,2.6
+1.4.1,Ensure bootloader password is set,Automated,Level 2 - Server,1 Initial Setup > 1.4 Configure Bootloader,156,157,True,0,1,1,0,1,0.0,0.0
+1.4.2,Ensure access to bootloader config is configured,Automated,Level 2 - Server,1 Initial Setup > 1.4 Configure Bootloader,158,160,True,0,1,1,0,1,3.3,14.6
+1.4.3,Ensure authentication is required when booting into rescue mode,Automated,Level 2 - Server,1 Initial Setup > 1.4 Configure Bootloader,161,162,True,0,1,1,0,1,0.0,0.0
+1.4.4,Ensure authentication is required when booting into emergency mode,Automated,Level 2 - Server,1 Initial Setup > 1.4 Configure Bootloader,163,164,True,0,1,1,0,1,0.0,0.0
+1.4.5,Ensure systemd ability to spawn an interactive boot process is disabled,Automated,Level 1 - Server,1 Initial Setup > 1.4 Configure Bootloader,165,166,True,0,1,0,0,1,0.0,0.0
+1.5.1,Ensure fs.protected_hardlinks is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,169,172,True,1,1,2,1,2,10.5,8.3
+1.5.2,Ensure fs.protected_symlinks is configured,Automated,Level 2 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,173,176,True,1,1,2,1,2,10.5,8.3
+1.5.3,Ensure fs.suid_dumpable is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,177,180,True,1,1,2,1,2,0.0,0.0
+1.5.4,Ensure kernel.dmesg_restrict is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,181,184,True,1,1,2,1,2,0.0,0.0
+1.5.5,Ensure kernel.kptr_restrict is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,185,188,True,1,1,2,1,2,10.5,8.3
+1.5.6,Ensure kernel.randomize_va_space is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,189,192,True,1,1,2,1,2,10.5,8.3
+1.5.7,Ensure kernel.yama.ptrace_scope is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,193,197,True,1,1,2,1,2,10.5,8.3
+1.5.8,Ensure core file size is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,198,200,True,0,2,1,0,2,0.0,0.0
+1.5.9,Ensure systemd-coredump ProcessSizeMax is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,201,203,True,0,1,1,2,1,4.8,0.0
+1.5.10,Ensure systemd-coredump Storage is configured,Automated,Level 1 - Server,1 Initial Setup > 1.5 Configure Additional Process Hardening,204,206,True,0,1,1,2,1,4.8,0.0
+1.6.1,Ensure system wide crypto policy is not legacy,Automated,Level 1 - Server,1 Initial Setup > 1.6 Configure system wide crypto policy,210,212,True,0,1,0,0,3,3.10,18.5
+1.6.2,Ensure system wide crypto policy disables sha1 hash and signature support,Automated,Level 1 - Server,1 Initial Setup > 1.6 Configure system wide crypto policy,213,216,True,0,3,1,0,3,0.0,18.5
+1.6.3,Ensure system wide crypto policy macs are configured,Automated,Level 1 - Server,1 Initial Setup > 1.6 Configure system wide crypto policy,217,219,True,0,1,0,0,3,0.0,18.5
+1.6.4,Ensure system wide crypto policy disables cbc for ssh,Automated,Level 1 - Server,1 Initial Setup > 1.6 Configure system wide crypto policy,220,222,True,0,1,1,0,4,3.10,18.5
+1.6.5,Ensure system wide crypto policy disables chacha20- poly1305 for ssh,Manual,Level 1 - Server,1 Initial Setup > 1.6 Configure system wide crypto policy,223,225,True,0,1,1,0,4,7.7,0.0
+1.6.6,Ensure system wide crypto policy disables EtM for ssh,Manual,Level 1 - Server,1 Initial Setup > 1.6 Configure system wide crypto policy,226,228,True,0,1,2,0,4,7.7,0.0
+1.6.7,Ensure system wide crypto policy enables post-quantum algorithms,Automated,Level 2 - Server,1 Initial Setup > 1.6 Configure system wide crypto policy,229,231,True,0,0,2,0,2,0.0,0.0
+1.7.1,Ensure /etc/motd is configured,Automated,Level 1 - Server,1 Initial Setup > 1.7 Configure Command Line Warning Banners,233,236,False,1,0,0,0,3,0.0,0.0
+1.7.2,Ensure /etc/issue is configured,Automated,Level 1 - Server,1 Initial Setup > 1.7 Configure Command Line Warning Banners,237,238,False,0,0,2,0,1,0.0,0.0
+1.7.3,Ensure /etc/issue.net is configured,Automated,Level 1 - Server,1 Initial Setup > 1.7 Configure Command Line Warning Banners,239,240,False,0,0,2,0,1,0.0,0.0
+1.7.4,Ensure access to /etc/motd is configured,Automated,Level 1 - Server,1 Initial Setup > 1.7 Configure Command Line Warning Banners,241,242,False,0,1,1,0,2,3.3,14.6
+1.7.5,Ensure access to /etc/issue is configured,Automated,Level 1 - Server,1 Initial Setup > 1.7 Configure Command Line Warning Banners,243,244,False,0,1,1,0,1,3.3,14.6
+1.7.6,Ensure access to /etc/issue.net is configured,Automated,Level 1 - Server,1 Initial Setup > 1.7 Configure Command Line Warning Banners,245,246,False,0,1,1,0,1,3.3,14.6
+1.8.1,Ensure GDM login banner is configured,Automated,Level 1 - Server,1 Initial Setup > 1.8 Configure GNOME Display Manager,248,252,False,0,4,4,3,3,0.0,0.0
+1.8.2,Ensure GDM disable-user-list is configured,Automated,Level 1 - Server,1 Initial Setup > 1.8 Configure GNOME Display Manager,253,256,False,0,2,2,3,3,0.0,0.0
+1.8.3,Ensure GDM screen lock is configured,Automated,Level 1 - Server,1 Initial Setup > 1.8 Configure GNOME Display Manager,257,262,True,0,4,4,3,3,4.3,16.11
+1.8.4,Ensure GDM automount is configured,Automated,Level 1 - Server,1 Initial Setup > 1.8 Configure GNOME Display Manager,263,267,True,0,4,4,3,3,4.8,0.0
+1.8.5,Ensure GDM autorun-never is configured,Automated,Level 1 - Server,1 Initial Setup > 1.8 Configure GNOME Display Manager,268,270,False,0,2,2,3,3,10.3,8.5
+1.8.6,Ensure XDMCP is not enabled,Automated,Level 1 - Server,1 Initial Setup > 1.8 Configure GNOME Display Manager,271,273,False,1,0,0,0,0,4.8,9.2
+1.8.7,Ensure Wayland is configured,Automated,Level 1 - Server,1 Initial Setup > 1.8 Configure GNOME Display Manager,274,275,True,0,1,0,0,1,0.0,0.0
+2.1.1,Ensure autofs services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,278,280,True,0,3,1,0,2,4.8,0.0
+2.1.2,Ensure avahi daemon services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,281,283,True,0,3,1,0,2,4.8,9.2
+2.1.3,Ensure dns server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,284,286,True,0,3,1,0,2,4.8,9.2
+2.1.4,Ensure dnsmasq services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,287,289,True,0,3,1,0,2,4.8,9.2
+2.1.5,Ensure samba file server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,290,292,True,0,3,1,0,2,4.8,9.2
+2.1.6,Ensure ftp server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,293,295,True,0,3,1,0,2,4.8,9.2
+2.1.7,Ensure message access server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,296,298,True,0,3,1,0,2,4.8,9.2
+2.1.8,Ensure network file system services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,299,301,True,0,3,1,0,2,4.8,9.2
+2.1.9,Ensure print server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,302,304,True,0,3,1,0,2,4.8,9.2
+2.1.10,Ensure rpcbind services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,305,307,True,0,3,1,0,2,4.8,9.2
+2.1.11,Ensure rsync services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,308,310,True,0,3,1,0,2,4.8,9.2
+2.1.12,Ensure snmp services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,311,313,True,0,3,1,0,2,4.8,9.2
+2.1.13,Ensure telnet server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,314,316,True,0,3,1,0,2,4.8,9.2
+2.1.14,Ensure tftp server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,317,319,True,0,3,1,0,2,4.8,9.2
+2.1.15,Ensure web proxy server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,320,322,True,0,3,1,0,2,4.8,9.2
+2.1.16,Ensure web server services are not in use,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,323,326,True,0,5,1,0,4,4.8,9.2
+2.1.17,Ensure mail transfer agents are configured for local-only mode,Automated,Level 1 - Server,2 Services > 2.1 Configure Server Services,327,329,True,0,2,0,0,1,4.8,9.2
+2.1.18,Ensure a graphical user interface is not in use,Automated,Level 2 - Server,2 Services > 2.1 Configure Server Services,330,333,True,0,2,2,0,3,4.8,0.0
+2.1.19,Ensure X window server services are not in use,Automated,Level 2 - Server,2 Services > 2.1 Configure Server Services,334,335,True,0,1,1,0,1,4.8,9.2
+2.1.20,Ensure Xwayland is not in use,Automated,Level 2 - Server,2 Services > 2.1 Configure Server Services,336,337,True,0,2,1,0,2,4.8,9.2
+2.1.21,Ensure only approved services are listening on a network interface,Manual,Level 1 - Server,2 Services > 2.1 Configure Server Services,338,340,True,0,1,0,0,2,4.8,9.2
+2.2.1,Ensure ftp client is not installed,Automated,Level 1 - Server,2 Services > 2.2 Configure Client Services,342,343,True,0,1,1,0,1,2.3,2.6
+2.2.2,Ensure ldap client is not installed,Automated,Level 2 - Server,2 Services > 2.2 Configure Client Services,344,345,True,0,1,1,0,1,0.0,0.0
+2.2.3,Ensure telnet client is not installed,Automated,Level 1 - Server,2 Services > 2.2 Configure Client Services,346,347,True,0,1,1,0,1,4.6,2.6
+2.2.4,Ensure tftp client is not installed,Automated,Level 1 - Server,2 Services > 2.2 Configure Client Services,348,349,True,0,1,1,0,1,2.3,2.6
+2.3.1,Ensure time synchronization is in use,Automated,Level 1 - Server,2 Services > 2.3 Configure Time Synchronization,351,352,True,0,1,1,0,1,8.4,6.1
+2.3.2,Ensure chrony is configured,Automated,Level 1 - Server,2 Services > 2.3 Configure Time Synchronization,353,356,True,0,3,0,0,1,8.4,6.1
+2.3.3,Ensure chrony is not run as the root user,Automated,Level 1 - Server,2 Services > 2.3 Configure Time Synchronization,357,358,True,0,3,1,0,1,0.0,0.0
+2.4.1.1,Ensure cron daemon is enabled and active,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,360,361,True,0,2,2,0,1,0.0,0.0
+2.4.1.2,Ensure access to /etc/crontab is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,362,363,True,0,1,1,0,1,3.3,14.6
+2.4.1.3,Ensure access to /etc/cron.hourly is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,364,365,True,0,1,1,0,1,3.3,14.6
+2.4.1.4,Ensure access to /etc/cron.daily is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,366,367,True,0,1,1,0,1,3.3,14.6
+2.4.1.5,Ensure access to /etc/cron.weekly is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,368,369,True,0,1,1,0,1,3.3,14.6
+2.4.1.6,Ensure access to /etc/cron.monthly is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,370,371,True,0,1,1,0,1,3.3,14.6
+2.4.1.7,Ensure access to /etc/cron.yearly is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,372,373,True,0,1,1,0,1,3.3,14.6
+2.4.1.8,Ensure access to /etc/cron.d is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,374,375,True,0,1,1,0,1,3.3,14.6
+2.4.1.9,Ensure access to crontab is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.1 Configure cron,376,380,True,0,2,3,2,0,3.3,14.6
+2.4.2.1,Ensure access to at is configured,Automated,Level 1 - Server,2 Services > 2.4 Job Schedulers > 2.4.2 Configure at,382,385,True,0,2,2,1,0,3.3,14.6
+3.1.1,Ensure IPv6 status is identified,Manual,Level 1 - Server,3 Network > 3.1 Configure Network Devices,387,389,True,1,0,0,0,0,4.8,9.2
+3.1.2,Ensure bluetooth services are not in use,Automated,Level 2 - Server,3 Network > 3.1 Configure Network Devices,390,392,True,0,3,1,0,2,4.8,15.9
+3.2.1,Ensure rds kernel module is not available,Automated,Level 1 - Server,3 Network > 3.2 Configure Network Kernel Modules,394,397,True,1,1,3,0,3,4.8,9.2
+3.2.2,Ensure sctp kernel module is not available,Automated,Level 1 - Server,3 Network > 3.2 Configure Network Kernel Modules,398,401,True,1,1,3,0,3,4.8,9.2
+3.2.3,Ensure can kernel module is not available,Automated,Level 1 - Server,3 Network > 3.2 Configure Network Kernel Modules,402,405,True,1,1,3,0,3,4.8,9.2
+3.3.1.1,Ensure net.ipv4.ip_forward is configured,Automated,Level 2 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,408,411,True,1,1,2,1,2,4.8,0.0
+3.3.1.2,Ensure net.ipv4.conf.all.forwarding is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,412,415,True,1,1,2,1,2,4.8,0.0
+3.3.1.3,Ensure net.ipv4.conf.default.forwarding is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,416,419,True,1,1,2,1,2,4.8,0.0
+3.3.1.4,Ensure net.ipv4.conf.all.send_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,420,423,True,1,1,2,1,2,4.8,0.0
+3.3.1.5,Ensure net.ipv4.conf.default.send_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,424,427,True,1,1,2,1,2,4.8,0.0
+3.3.1.6,Ensure net.ipv4.icmp_ignore_bogus_error_responses is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,428,431,False,1,1,2,1,2,8.3,6.4
+3.3.1.7,Ensure net.ipv4.icmp_echo_ignore_broadcasts is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,432,435,True,1,1,2,1,2,4.8,0.0
+3.3.1.8,Ensure net.ipv4.conf.all.accept_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,436,439,False,1,1,2,1,2,4.8,0.0
+3.3.1.9,Ensure net.ipv4.conf.default.accept_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,440,443,False,1,1,2,1,2,4.8,0.0
+3.3.1.10,Ensure net.ipv4.conf.all.secure_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,444,447,False,1,1,2,1,2,4.8,0.0
+3.3.1.11,Ensure net.ipv4.conf.default.secure_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,448,451,False,1,1,2,1,2,4.8,0.0
+3.3.1.12,Ensure net.ipv4.conf.all.rp_filter is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,452,456,True,1,2,2,1,2,0.0,0.0
+3.3.1.13,Ensure net.ipv4.conf.default.rp_filter is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,457,461,True,1,2,2,1,2,0.0,0.0
+3.3.1.14,Ensure net.ipv4.conf.all.accept_source_route is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,462,465,False,1,1,2,1,2,4.8,0.0
+3.3.1.15,Ensure net.ipv4.conf.default.accept_source_route is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,466,469,False,1,1,2,1,2,4.8,0.0
+3.3.1.16,Ensure net.ipv4.conf.all.log_martians is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,470,473,True,1,1,2,1,2,8.2,6.2
+3.3.1.17,Ensure net.ipv4.conf.default.log_martians is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,474,477,True,1,1,2,1,2,8.2,6.2
+3.3.1.18,Ensure net.ipv4.tcp_syncookies is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,478,481,True,1,1,2,1,2,0.0,0.0
+3.3.1.19,Ensure net.ipv4.conf.all.route_localnet is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,482,485,True,1,1,2,1,2,4.8,0.0
+3.3.1.20,Ensure net.ipv4.conf.default.route_localnet is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.1 Configure IPv4 parameters,486,489,True,1,1,2,1,2,4.8,0.0
+3.3.2.1,Ensure net.ipv6.conf force_forwarding is not enabled,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,491,494,True,1,0,0,1,1,4.8,0.0
+3.3.2.2,Ensure net.ipv6.conf.all.forwarding is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,495,498,True,1,1,2,1,2,4.8,0.0
+3.3.2.3,Ensure net.ipv6.conf.default.forwarding is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,499,502,True,1,1,2,1,2,4.8,0.0
+3.3.2.4,Ensure net.ipv6.conf.all.accept_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,503,506,False,1,1,2,1,2,0.0,0.0
+3.3.2.5,Ensure net.ipv6.conf.default.accept_redirects is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,507,510,False,1,1,2,1,2,4.8,0.0
+3.3.2.6,Ensure net.ipv6.conf.all.accept_source_route is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,511,514,False,1,1,2,1,2,4.8,0.0
+3.3.2.7,Ensure net.ipv6.conf.default.accept_source_route is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,515,518,False,1,1,2,1,2,4.8,0.0
+3.3.2.8,Ensure net.ipv6.conf.all.accept_ra is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,519,523,True,1,1,2,1,2,4.8,0.0
+3.3.2.9,Ensure net.ipv6.conf.default.accept_ra is configured,Automated,Level 1 - Server,3 Network > 3.3 Configure Network Kernel Parameters > 3.3.2 Configure IPv6 parameters,524,528,True,1,1,2,1,2,4.8,0.0
+4.1.1,Ensure firewalld is installed,Automated,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,533,534,True,0,1,1,0,1,4.4,9.4
+4.1.2,Ensure firewalld backend is configured,Automated,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,535,536,True,0,1,0,0,0,0.0,0.0
+4.1.3,Ensure firewalld.service is configured,Automated,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,537,538,True,0,2,2,0,2,4.4,9.4
+4.1.4,Ensure firewalld active zone target is configured,Automated,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,539,542,True,1,0,0,0,4,4.4,9.4
+4.1.5,Ensure firewalld loopback traffic is configured,Manual,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,543,544,False,0,2,2,0,3,4.4,9.4
+4.1.6,Ensure firewalld loopback source address traffic is configured,Manual,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,545,547,False,1,0,1,1,2,4.4,9.4
+4.1.7,Ensure firewalld services and ports are configured,Manual,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,548,549,True,0,1,0,0,5,4.4,9.4
+4.1.8,Ensure firewalld default zone is set to drop,Manual,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,550,551,True,0,1,0,0,3,4.4,9.4
+4.1.9,Ensure conflicting firewall utilities are not in use with firewalld,Automated,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,552,554,True,0,3,0,0,4,4.4,9.4
+4.1.10,Ensure firewalld logs denied packets,Automated,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,555,556,True,0,1,0,0,2,8.2,6.2
+4.1.11,Ensure firewalld blocks ICMP timestamp requests and replies,Automated,Level 2 - Server,4 Host Based Firewall > 4.1 Configure firewalld,557,559,True,0,4,0,0,3,4.4,9.4
+5.1.1,Ensure access to /etc/ssh/sshd_config is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,563,564,True,0,0,2,1,0,3.3,14.6
+5.1.2,Ensure access to /etc/ssh/sshd_config.d/ directory is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,565,567,True,0,2,0,0,1,3.3,14.6
+5.1.3,Ensure access to SSH private host key files is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,568,570,True,1,0,0,2,0,3.3,14.6
+5.1.4,Ensure access to SSH public host key files is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,571,573,True,1,0,0,1,0,3.3,14.6
+5.1.5,Ensure sshd Ciphers are configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,574,576,True,1,0,0,0,1,3.10,18.5
+5.1.6,Ensure sshd KexAlgorithms is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,577,579,True,1,0,0,0,1,3.10,14.4
+5.1.7,Ensure sshd MACs are configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,580,582,True,1,0,0,0,1,0.0,18.5
+5.1.8,Ensure sshd access is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,583,585,True,0,0,1,0,0,0.0,0.0
+5.1.9,Ensure sshd Banner is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,586,587,True,0,1,2,0,1,0.0,0.0
+5.1.10,Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,588,590,True,0,1,1,0,0,0.0,0.0
+5.1.11,Ensure sshd DisableForwarding is enabled,Automated,Level 2 - Server,5 Access Control > 5.1 Configure SSH Server,591,592,True,0,1,1,0,0,4.8,9.2
+5.1.12,Ensure sshd GSSAPIAuthentication is disabled,Automated,Level 2 - Server,5 Access Control > 5.1 Configure SSH Server,593,594,True,0,1,1,0,0,4.8,0.0
+5.1.13,Ensure sshd HostbasedAuthentication is disabled,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,595,596,True,0,1,1,0,0,4.8,0.0
+5.1.14,Ensure sshd IgnoreRhosts is enabled,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,597,598,True,0,1,1,0,0,0.0,0.0
+5.1.15,Ensure sshd LoginGraceTime is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,599,600,True,0,0,2,0,0,0.0,0.0
+5.1.16,Ensure sshd LogLevel is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,601,602,True,0,0,2,0,0,8.2,6.3
+5.1.17,Ensure sshd MaxAuthTries is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,603,604,True,0,1,1,0,0,0.0,0.0
+5.1.18,Ensure sshd MaxStartups is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,605,606,True,0,1,0,0,0,0.0,0.0
+5.1.19,Ensure sshd MaxSessions is configured,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,607,608,True,0,1,2,0,0,0.0,0.0
+5.1.20,Ensure sshd PermitEmptyPasswords is disabled,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,609,610,True,0,1,1,0,1,0.0,0.0
+5.1.21,Ensure sshd PermitRootLogin is disabled,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,611,612,True,0,1,1,0,0,4.7,0.0
+5.1.22,Ensure sshd PermitUserEnvironment is disabled,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,613,614,True,0,1,1,0,0,0.0,0.0
+5.1.23,Ensure sshd UsePAM is enabled,Automated,Level 1 - Server,5 Access Control > 5.1 Configure SSH Server,615,616,True,0,1,1,0,0,0.0,0.0
+5.2.1,Ensure sudo is installed,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,618,619,False,0,1,1,0,1,0.0,0.0
+5.2.2,Ensure access on sudoers configuration files is configured,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,620,621,False,0,1,0,0,1,3.3,14.6
+5.2.3,Ensure access on the /etc/sudoers.d directory is configured,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,622,623,False,0,1,0,0,1,3.3,14.6
+5.2.4,Ensure sudo commands use pty,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,624,626,False,0,1,0,0,0,0.0,0.0
+5.2.5,Ensure sudo log file exists,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,627,629,True,0,1,1,0,0,8.8,6.2
+5.2.6,Ensure users must provide password for escalation,Automated,Level 2 - Server,5 Access Control > 5.2 Configure privilege escalation,630,631,True,0,1,0,0,0,0.0,0.0
+5.2.7,Ensure re-authentication for privilege escalation is not disabled globally,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,632,633,True,0,1,0,0,0,0.0,0.0
+5.2.8,Ensure sudo pwfeedback is configured,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,634,635,False,0,1,0,0,1,0.0,0.0
+5.2.9,Ensure sudo visiblepw is configured,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,636,637,True,0,1,0,0,1,0.0,0.0
+5.2.10,Ensure sudo timestamp_timeout is configured,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,638,639,True,0,1,0,0,0,0.0,0.0
+5.2.11,Ensure sudo timestamp_type is configured,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,640,641,True,0,1,0,0,1,0.0,0.0
+5.2.12,Ensure access to the su command is restricted,Automated,Level 1 - Server,5 Access Control > 5.2 Configure privilege escalation,642,644,True,0,1,3,0,1,0.0,0.0
+5.3.1.1,Ensure latest version of pam is installed,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.1 Configure PAM software packages,646,647,False,0,1,1,0,1,7.3,3.4
+5.3.1.2,Ensure latest version of authselect is installed,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.1 Configure PAM software packages,648,650,True,0,1,1,0,1,0.0,0.0
+5.3.1.3,Ensure latest version of libpwquality is installed,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.1 Configure PAM software packages,651,652,False,0,1,1,0,1,5.2,0.0
+5.3.2.1,Ensure PAM is managed by an active authselect profile,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.2 Configure authselect,655,658,True,0,2,2,0,2,4.6,5.4
+5.3.2.2,Ensure pam_faillock module is enabled,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.2 Configure authselect,659,661,True,0,2,2,0,1,0.0,0.0
+5.3.2.3,Ensure pam_pwquality module is enabled,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.2 Configure authselect,662,664,True,0,2,2,0,1,5.2,0.0
+5.3.2.4,Ensure pam_pwhistory module is enabled,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.2 Configure authselect,665,668,True,0,2,2,1,0,0.0,0.0
+5.3.2.5,Ensure pam_unix module is enabled,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.2 Configure authselect,669,671,True,0,2,2,0,1,0.0,0.0
+5.3.3.1.1,Ensure password failed attempts lockout is configured,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.1 Configure pam_faillock module,674,675,False,0,2,1,1,0,4.10; 20,0.0
+5.3.3.1.2,Ensure password unlock time is configured,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.1 Configure pam_faillock module,676,678,True,0,2,1,1,0,0.0,0.0
+5.3.3.1.3,Ensure password failed attempts lockout includes root account,Automated,Level 2 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.1 Configure pam_faillock module,679,682,True,0,3,2,1,0,0.0,0.0
+5.3.3.2.1,Ensure password number of changed characters is configured,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.2 Configure pam_pwquality module,684,686,False,0,2,1,1,1,0.0,0.0
+5.3.3.2.2,Ensure password length is configured,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.2 Configure pam_pwquality module,687,689,False,0,2,1,1,1,5.2,0.0
+5.3.3.2.3,Ensure password complexity is configured,Manual,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.2 Configure pam_pwquality module,690,694,True,0,2,2,1,2,0.0,0.0
+5.3.3.2.4,Ensure password same consecutive characters is configured,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.2 Configure pam_pwquality module,695,696,False,0,2,1,1,1,0.0,0.0
+5.3.3.2.5,Ensure password maximum sequential characters is configured,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.2 Configure pam_pwquality module,697,698,False,0,2,1,1,1,0.0,0.0
+5.3.3.2.6,Ensure password dictionary check is enabled,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.2 Configure pam_pwquality module,699,700,False,0,2,0,1,1,0.0,0.0
+5.3.3.2.7,Ensure password quality is enforced for the root user,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.2 Configure pam_pwquality module,701,702,False,0,1,1,0,1,5.2,0.0
+5.3.3.3.1,Ensure password history remember is configured,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.3 Configure pam_pwhistory module,705,706,False,0,1,1,1,0,0.0,0.0
+5.3.3.3.2,Ensure password history is enforced for the root user,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.3 Configure pam_pwhistory module,707,708,False,0,1,1,1,0,0.0,0.0
+5.3.3.3.3,Ensure pam_pwhistory includes use_authtok,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.3 Configure pam_pwhistory module,709,710,False,0,1,1,0,2,0.0,0.0
+5.3.3.4.1,Ensure pam_unix does not include nullok,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.4 Configure pam_unix module,713,714,False,0,0,1,0,2,0.0,0.0
+5.3.3.4.2,Ensure pam_unix does not include remember,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.4 Configure pam_unix module,715,716,False,0,0,1,0,1,0.0,18.5
+5.3.3.4.3,Ensure pam_unix includes a strong password hashing algorithm,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.4 Configure pam_unix module,717,719,False,0,1,1,0,2,0.0,18.5
+5.3.3.4.4,Ensure pam_unix includes use_authtok,Automated,Level 1 - Server,5 Access Control > 5.3 Pluggable Authentication Modules > 5.3.3 Configure PAM Arguments > 5.3.3.4 Configure pam_unix module,720,721,False,0,1,1,0,1,5.2,0.0
+5.4.1.1,Ensure password expiration is configured,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.1 Configure shadow password suite parameters,723,725,True,0,1,2,0,2,0.0,0.0
+5.4.1.2,Ensure minimum password days is configured,Manual,Level 2 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.1 Configure shadow password suite parameters,726,728,True,0,1,2,0,2,0.0,0.0
+5.4.1.3,Ensure password expiration warning days is configured,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.1 Configure shadow password suite parameters,729,730,False,0,2,1,0,2,0.0,0.0
+5.4.1.4,Ensure strong password hashing algorithm is configured,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.1 Configure shadow password suite parameters,731,733,False,0,1,2,0,0,0.0,18.5
+5.4.1.5,Ensure inactive password lock is configured,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.1 Configure shadow password suite parameters,734,735,False,0,2,1,0,4,5.3,16.9
+5.4.1.6,Ensure all users last password change date is in the past,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.1 Configure shadow password suite parameters,736,737,True,0,0,1,0,2,0.0,0.0
+5.4.2.1,Ensure root is the only UID 0 account,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,739,740,False,0,1,0,0,3,5.4,4.1
+5.4.2.2,Ensure root is the only GID 0 account,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,741,742,False,0,1,0,0,3,3.3,14.6
+5.4.2.3,Ensure group root is the only GID 0 group,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,743,744,False,0,1,0,0,3,0.0,0.0
+5.4.2.4,Ensure root account access is controlled,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,745,747,True,0,1,2,0,2,4.7,4.2
+5.4.2.5,Ensure root path integrity,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,748,751,False,1,0,0,0,3,0.0,0.0
+5.4.2.6,Ensure root user umask is configured,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,752,753,False,0,1,0,0,0,3.3,14.6
+5.4.2.7,Ensure system accounts do not have a valid login shell,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,754,755,False,1,0,0,1,1,4.7,0.0
+5.4.2.8,Ensure accounts without a valid login shell are locked,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.2 Configure root and system accounts and environment,756,757,False,1,0,0,1,1,4.7,0.0
+5.4.3.1,Ensure nologin is not listed in /etc/shells,Automated,Level 2 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.3 Configure user default environment,759,760,False,0,1,0,0,0,4.7,0.0
+5.4.3.2,Ensure default user shell timeout is configured,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.3 Configure user default environment,761,763,False,1,0,0,0,2,4.3,16.11
+5.4.3.3,Ensure default user umask is configured in /etc/login.defs,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.3 Configure user default environment,764,765,False,0,0,2,0,0,3.3,14.6
+5.4.3.4,Ensure default user umask is configured,Automated,Level 1 - Server,5 Access Control > 5.4 User Accounts and Environment > 5.4.3 Configure user default environment,766,770,False,1,0,0,0,1,3.3,14.6
+6.1.1.1,Ensure journald service is active,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.1 Configure journald,774,775,False,0,1,1,0,1,8.2,6.2
+6.1.1.2,Ensure systemd-journal-remote is not in use,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.1 Configure journald,776,777,False,0,1,0,0,1,4.8,9.2
+6.1.1.3,Ensure journald is configured to send logs to rsyslog,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.1 Configure journald,778,780,True,0,1,1,0,3,8.2,6.2
+6.1.1.4,Ensure journald log file rotation is configured,Manual,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.1 Configure journald,781,783,False,0,1,0,0,0,8.3,6.4
+6.1.1.5,Ensure journald log file access is configured,Manual,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.1 Configure journald,784,786,False,0,2,0,0,3,3.3,14.6
+6.1.2.1,Ensure rsyslog is installed,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,789,790,True,0,1,1,0,1,8.2,6.2
+6.1.2.2,Ensure rsyslog service is enabled and active,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,791,792,True,0,2,2,0,1,8.2,6.2
+6.1.2.3,Ensure rsyslog log file creation mode is configured,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,793,796,True,1,0,1,0,2,3.3,14.6
+6.1.2.4,Ensure access to rsyslog configuration files is configured,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,797,799,True,0,2,0,0,1,3.3,14.6
+6.1.2.5,Ensure access to the /etc/rsyslog.d directory is configured,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,800,801,True,0,1,0,0,1,3.3,14.6
+6.1.2.6,Ensure access to the rsyslog work directory is configured,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,802,804,True,0,2,0,0,1,3.3,14.6
+6.1.2.7,Ensure rsyslog is not configured as a log server,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,805,808,True,1,0,0,0,1,4.8,9.2
+6.1.2.8,Ensure rsyslog logging rules are configured,Manual,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,809,811,False,1,1,2,0,1,8.2,6.2
+6.1.2.9,Ensure rsyslog is configured to send logs to a remote log host,Manual,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,812,814,True,1,0,1,0,1,8.9,6.5
+6.1.2.10,Ensure a rsyslog TLS network stream driver is installed,Automated,Level 2 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,815,816,True,0,1,1,0,1,3.10,14.4
+6.1.2.11,Ensure rsyslog network forwarding uses TLS,Automated,Level 2 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,817,820,True,0,5,0,0,2,3.10,14.4
+6.1.2.12,Ensure rsyslog TLS CA certificate is configured,Manual,Level 2 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,821,824,True,0,3,0,0,2,3.10,14.4
+6.1.2.13,Ensure rsyslog TLS client certificate is configured,Manual,Level 2 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,825,827,True,0,4,0,0,2,0.0,1.8
+6.1.2.14,Ensure logrotate is configured,Manual,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.2 Configure rsyslog,828,830,True,0,1,1,0,0,8.3,6.4
+6.1.3.1,Ensure access to all logfiles has been configured,Automated,Level 1 - Server,6 Logging and Auditing > 6.1 System Logging > 6.1.3 Configure Logfiles,832,837,True,0,1,1,0,1,3.3,14.6
+6.2.1.1,Ensure auditd packages are installed,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.1 Configure auditd Service,841,842,True,0,1,1,0,1,8.2,6.2
+6.2.1.2,Ensure auditing for processes that start prior to auditd is enabled,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.1 Configure auditd Service,843,845,True,0,2,2,0,1,8.2,6.2
+6.2.1.3,Ensure audit_backlog_limit is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.1 Configure auditd Service,846,848,True,0,2,2,0,2,8.2,6.4
+6.2.1.4,Ensure auditd service is enabled and active,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.1 Configure auditd Service,849,850,True,0,2,2,0,1,8.2,6.2
+6.2.2.1,Ensure audit log storage size is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.2 Configure Data Retention,852,853,True,0,1,1,0,0,8.3,6.4
+6.2.2.2,Ensure audit logs are not automatically deleted,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.2 Configure Data Retention,854,855,True,0,1,1,0,0,8.10,0.0
+6.2.2.3,Ensure system is disabled when audit logs are full,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.2 Configure Data Retention,856,858,True,0,2,2,0,0,0.0,0.0
+6.2.2.4,Ensure system warns when audit logs are low on space,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.2 Configure Data Retention,859,861,True,0,2,2,0,0,8.3,6.4
+6.2.3.1,Ensure modification of the /etc/sudoers file is collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,866,868,False,0,0,4,1,2,8.2,4.8
+6.2.3.2,Ensure actions as another user are always logged,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,869,871,False,0,0,4,0,2,8.8,8.8
+6.2.3.3,Ensure events that modify the sudo log file are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,872,875,False,0,1,5,0,2,8.5,6.3
+6.2.3.4,Ensure events that modify date and time information are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,876,879,False,0,0,4,0,2,8.2,6.2
+6.2.3.5,Ensure events that modify sethostname and setdomainname are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,880,882,False,0,0,4,1,2,8.2,6.2
+6.2.3.6,Ensure events that modify /etc/issue and /etc/issue.net are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,883,885,False,0,0,4,1,2,8.2,6.2
+6.2.3.7,Ensure events that modify /etc/hosts and /etc/hostname are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,886,888,False,0,0,4,1,2,8.2,6.2
+6.2.3.8,Ensure events that modify /etc/sysconfig/network and /etc/NetworkManager/system-connections/ are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,889,891,False,0,0,4,1,2,8.2,6.2
+6.2.3.9,Ensure events that modify the /etc/systemd/network directory are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,892,893,False,0,0,4,1,2,8.2,6.2
+6.2.3.10,Ensure use of privileged commands are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,894,898,True,2,0,0,1,2,8.8,8.8
+6.2.3.11,Ensure unsuccessful file access attempts are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,899,902,False,0,0,4,1,2,8.2,6.2
+6.2.3.12,Ensure events that modify /etc/group information are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,903,905,False,0,0,4,1,2,8.2,4.8
+6.2.3.13,Ensure events that modify /etc/passwd information are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,906,907,False,0,0,4,1,2,8.2,6.2
+6.2.3.14,Ensure events that modify /etc/shadow and /etc/gshadow are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,908,910,False,0,0,4,1,2,3.14,14.9
+6.2.3.15,Ensure events that modify /etc/security/opasswd are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,911,912,False,0,0,4,1,2,3.14,14.9
+6.2.3.16,Ensure events that modify /etc/nsswitch.conf file are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,913,914,False,0,0,4,1,2,8.2,6.2
+6.2.3.17,Ensure events that modify /etc/pam.conf and /etc/pam.d/ information are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,915,917,False,0,0,4,1,2,8.2,6.2
+6.2.3.18,"Ensure discretionary access control permission modification events chmod,fchmod,fchmodat are collected",Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,918,920,False,0,0,4,1,2,8.2,6.2
+6.2.3.19,"Ensure discretionary access control permission modification events chown,fchown,lchown,fchownat are collected",Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,921,923,False,0,0,4,1,2,8.2,6.2
+6.2.3.20,"Ensure discretionary access control permission modification events setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr collected",Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,924,926,False,0,0,4,1,2,8.2,6.2
+6.2.3.21,Ensure successful file system mounts are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,927,929,False,0,0,4,1,2,8.2,6.2
+6.2.3.22,Ensure session initiation information is collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,930,932,False,0,0,4,1,2,8.2,6.2
+6.2.3.23,Ensure login and logout events are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,933,935,False,0,0,4,1,2,8.2,6.2
+6.2.3.24,Ensure unlink file deletion events by users are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,936,938,False,0,0,4,1,2,8.2,6.2
+6.2.3.25,Ensure rename file deletion events by users are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,939,941,False,0,0,4,1,2,3.14,14.9
+6.2.3.26,Ensure events that modify the system's Mandatory Access Controls are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,942,944,False,0,0,4,1,2,8.2,6.2
+6.2.3.27,Ensure successful and unsuccessful attempts to use the chcon command are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,945,946,False,0,0,4,1,2,8.8,6.2
+6.2.3.28,Ensure successful and unsuccessful attempts to use the setfacl command are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,947,949,False,0,0,4,1,2,8.2,6.2
+6.2.3.29,Ensure successful and unsuccessful attempts to use the chacl command are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,950,951,False,0,0,4,1,2,8.2,6.2
+6.2.3.30,Ensure successful and unsuccessful attempts to use the usermod command are collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,952,954,False,0,0,4,1,2,8.2,6.2
+6.2.3.31,Ensure kernel module loading unloading and modification is collected,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,955,956,False,0,0,4,1,2,8.2,6.2
+6.2.3.32,"Ensure kernel ""init_module"" and ""finit_module"" loading unloading and modification is collected",Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,957,959,False,0,0,4,1,2,8.2,6.2
+6.2.3.33,"Ensure kernel ""delete_module"" loading unloading and modification is collected",Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,960,962,False,0,0,4,1,2,8.2,6.2
+6.2.3.34,Ensure the audit task list is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,963,964,True,0,2,0,0,2,8.2,6.2
+6.2.3.35,Ensure the audit configuration is loaded regardless of errors,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,965,966,False,0,1,1,0,3,8.2,6.2
+6.2.3.36,Ensure the audit configuration is immutable,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,967,969,True,0,2,2,0,3,0.0,0.0
+6.2.3.37,Ensure the running and on disk configuration is the same,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.3 Configure auditd Rules,970,971,False,0,1,1,0,2,8.2,6.2
+6.2.4.1,Ensure the audit log file directory mode is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,973,974,True,0,1,1,0,1,3.3,14.6
+6.2.4.2,Ensure audit log files mode is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,975,976,True,0,1,0,0,1,3.3,14.6
+6.2.4.3,Ensure audit log files owner is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,977,978,True,0,1,0,0,1,3.3,14.6
+6.2.4.4,Ensure audit log files group owner is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,979,981,True,0,2,0,0,3,3.3,14.6
+6.2.4.5,Ensure audit configuration files mode is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,982,983,True,0,1,0,0,1,3.3,14.6
+6.2.4.6,Ensure audit configuration files owner is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,984,985,True,0,1,0,0,1,3.3,14.6
+6.2.4.7,Ensure audit configuration files group owner is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,986,987,True,0,1,0,0,1,3.3,14.6
+6.2.4.8,Ensure audit tools mode is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,988,989,True,0,1,1,0,1,0.0,0.0
+6.2.4.9,Ensure audit tools owner is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,990,991,True,0,1,0,0,1,3.3,14.6
+6.2.4.10,Ensure audit tools group owner is configured,Automated,Level 2 - Server,6 Logging and Auditing > 6.2 System Auditing > 6.2.4 Configure auditd File Access,992,993,True,0,1,0,0,1,3.3,14.6
+6.3.1,Ensure AIDE is installed,Automated,Level 1 - Server,6 Logging and Auditing > 6.3 Configure Integrity Checking,995,996,True,0,1,1,0,3,13.2,0.0
+6.3.2,Ensure filesystem integrity is regularly checked,Automated,Level 1 - Server,6 Logging and Auditing > 6.3 Configure Integrity Checking,997,1000,True,1,1,2,0,1,13.2,5.5
+6.3.3,Ensure cryptographic mechanisms are used to protect the integrity of audit tools,Automated,Level 1 - Server,6 Logging and Auditing > 6.3 Configure Integrity Checking,1001,1004,True,0,1,1,0,2,13.2,0.0
+6.3.4,Ensure report_url is configured,Automated,Level 1 - Server,6 Logging and Auditing > 6.3 Configure Integrity Checking,1005,1007,True,0,1,1,0,0,8.2,6.2
+7.1.1,Ensure access to /etc/passwd is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1009,1010,False,0,1,1,0,1,3.3,14.6
+7.1.2,Ensure access to /etc/passwd- is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1011,1012,False,0,1,1,0,1,3.3,14.6
+7.1.3,Ensure access to /etc/group is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1013,1014,False,0,1,1,0,1,3.3,14.6
+7.1.4,Ensure access to /etc/group- is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1015,1016,False,0,1,1,0,1,3.3,14.6
+7.1.5,Ensure access to /etc/shadow is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1017,1018,False,0,1,1,0,1,3.3,14.6
+7.1.6,Ensure access to /etc/shadow- is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1019,1020,False,0,1,1,0,1,3.3,14.6
+7.1.7,Ensure access to /etc/gshadow is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1021,1022,False,0,1,1,0,1,3.3,14.6
+7.1.8,Ensure access to /etc/gshadow- is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1023,1024,False,0,1,1,0,1,3.3,14.6
+7.1.9,Ensure access to /etc/shells is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1025,1026,False,0,1,1,0,1,3.3,14.6
+7.1.10,Ensure access to /etc/security/opasswd is configured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1027,1028,False,0,2,2,0,1,3.3,14.6
+7.1.11,Ensure world writable files and directories are secured,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1029,1032,True,1,0,0,1,0,3.3,14.6
+7.1.12,Ensure no files or directories without an owner and a group exist,Automated,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1033,1034,False,1,0,0,0,0,3.3,14.6
+7.1.13,Ensure SUID and SGID files are reviewed,Manual,Level 1 - Server,7 System Maintenance > 7.1 Configure system file and directory access,1035,1036,False,1,0,0,0,0,2.3,2.6
+7.2.1,Ensure accounts in /etc/passwd use shadowed passwords,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1038,1039,False,0,0,1,0,1,3.3,14.6
+7.2.2,Ensure /etc/shadow password fields are not empty,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1040,1041,False,0,0,1,0,1,5.2,0.0
+7.2.3,Ensure all groups in /etc/passwd exist in /etc/group,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1042,1043,False,1,0,0,0,2,0.0,0.0
+7.2.4,Ensure no duplicate UIDs exist,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1044,1045,False,1,0,0,0,1,0.0,0.0
+7.2.5,Ensure no duplicate GIDs exist,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1046,1047,False,1,0,0,0,1,0.0,0.0
+7.2.6,Ensure no duplicate user names exist,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1048,1049,False,1,0,0,0,1,0.0,0.0
+7.2.7,Ensure no duplicate group names exist,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1050,1051,False,1,0,0,0,1,0.0,0.0
+7.2.8,Ensure local interactive user home directories are configured,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1052,1054,False,1,0,0,0,3,3.3,14.6
+7.2.9,Ensure local interactive user dot files access is configured,Automated,Level 1 - Server,7 System Maintenance > 7.2 Local User and Group Settings,1055,1058,False,1,0,0,0,4,3.3,14.6

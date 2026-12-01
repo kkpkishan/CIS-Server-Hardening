@@ -1,0 +1,99 @@
+{
+ "status": "PASS_WITH_WARNINGS",
+ "errors": [],
+ "warnings": [
+  "Formatting repaired: {'heading_in_code_font': 7}"
+ ],
+ "title_mismatches": [],
+ "summary_table_count": 193,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {},
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 0,
+ "line_accounting": {
+  "lines_total": 4514,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 27,
+  "lines_rec_title": 203,
+  "lines_field_heading": 981,
+  "lines_rec_body": 3170,
+  "lines_section_intro": 132
+ },
+ "shell_syntax": {
+  "checked": 175,
+  "passed": 169,
+  "failed_with_placeholders": [
+   {
+    "id": "7.4.1",
+    "field": "remediation",
+    "page": 76,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `|'"
+   },
+   {
+    "id": "8.2.4",
+    "field": "audit",
+    "page": 108,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "8.2.4",
+    "field": "remediation",
+    "page": 109,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "8.2.4",
+    "field": "remediation",
+    "page": 109,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   },
+   {
+    "id": "12.1",
+    "field": "audit",
+    "page": 149,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
+   },
+   {
+    "id": "13.1",
+    "field": "remediation",
+    "page": 157,
+    "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
+   }
+  ],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 193,
+  "sections": 27,
+  "automated": 0,
+  "manual": 0,
+  "level1": 153,
+  "level2": 40,
+  "with_profile_applicability": 193,
+  "with_description": 193,
+  "with_rationale": 193,
+  "with_impact": 0,
+  "with_audit": 193,
+  "with_remediation": 193,
+  "with_default_value": 0,
+  "with_references": 16,
+  "with_cis_controls": 0,
+  "with_additional_information": 0,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "command": 257,
+   "other": 12,
+   "file_content": 79,
+   "expected_output": 29,
+   "script": 20
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 29208,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}

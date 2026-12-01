@@ -1,0 +1,100 @@
+{
+ "status": "PASS",
+ "errors": [],
+ "warnings": [],
+ "title_mismatches": [],
+ "summary_table_count": 361,
+ "missing_fields": {},
+ "sections_absent_in_pdf": {},
+ "empty_fields": {},
+ "cis_controls_crosscheck": {
+  "Appendix: CIS Controls v7 IG 1 Mapped Recommendations": {
+   "listed": 63,
+   "extracted": 63,
+   "only_in_appendix": [],
+   "only_in_extraction": []
+  },
+  "Appendix: CIS Controls v7 IG 2 Mapped Recommendations": {
+   "listed": 228,
+   "extracted": 228,
+   "only_in_appendix": [],
+   "only_in_extraction": []
+  },
+  "Appendix: CIS Controls v7 IG 3 Mapped Recommendations": {
+   "listed": 235,
+   "extracted": 235,
+   "only_in_appendix": [],
+   "only_in_extraction": []
+  },
+  "Appendix: CIS Controls v7 Unmapped Recommendations": {
+   "listed": 57,
+   "extracted": 57,
+   "only_in_appendix": [],
+   "only_in_extraction": []
+  },
+  "Appendix: CIS Controls v8 IG 1 Mapped Recommendations": {
+   "listed": 45,
+   "extracted": 45,
+   "only_in_appendix": [],
+   "only_in_extraction": []
+  },
+  "Appendix: CIS Controls v8 IG 2 Mapped Recommendations": {
+   "listed": 212,
+   "extracted": 212,
+   "only_in_appendix": [],
+   "only_in_extraction": []
+  },
+  "Appendix: CIS Controls v8 IG 3 Mapped Recommendations": {
+   "listed": 250,
+   "extracted": 250,
+   "only_in_appendix": [],
+   "only_in_extraction": []
+  }
+ },
+ "cis_controls_inconsistent": {},
+ "cis_controls_distinct": 69,
+ "line_accounting": {
+  "lines_total": 22800,
+  "lines_doc_heading": 1,
+  "lines_section_heading": 368,
+  "lines_section_intro": 1637,
+  "lines_rec_title": 796,
+  "lines_field_heading": 3251,
+  "lines_rec_body": 16747
+ },
+ "shell_syntax": {
+  "checked": 0,
+  "passed": 0,
+  "failed_with_placeholders": [],
+  "failed": []
+ },
+ "counts": {
+  "recommendations": 361,
+  "sections": 357,
+  "automated": 359,
+  "manual": 2,
+  "level1": 277,
+  "level2": 77,
+  "with_profile_applicability": 361,
+  "with_description": 361,
+  "with_rationale": 361,
+  "with_impact": 361,
+  "with_audit": 361,
+  "with_remediation": 361,
+  "with_default_value": 361,
+  "with_references": 361,
+  "with_cis_controls": 361,
+  "with_additional_information": 2,
+  "with_mitre_attack_mappings": 0,
+  "code_blocks": {
+   "other": 644,
+   "command": 28
+  }
+ },
+ "text_coverage": {
+  "pdf_words": 133706,
+  "missing_words": 0,
+  "coverage_percent": 100.0,
+  "missing_sample": {}
+ }
+}
