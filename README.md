@@ -5,35 +5,42 @@ official CIS Benchmark PDFs, one operating system at a time.
 
 ## Approach
 
-1. **Extract**: read the official CIS Benchmark PDF and extract every
+1. **Extract**: read each official CIS Benchmark PDF and extract every
    recommendation with all its sections (Profile Applicability, Description,
    Rationale, Impact, Audit with its commands and expected output, Remediation,
-   Default Value, References, CIS Controls). The extraction is checked against
-   the PDF's own appendices and word-for-word coverage, so nothing is missed.
-   See [tools/cis_extractor](tools/cis_extractor/README.md).
-2. **Build**: write the Ansible role for that benchmark from the extracted data,
+   Default Value, References, CIS Controls). Each extraction is checked against
+   the PDF's own Summary Table / Table of Contents and word for word, so nothing
+   is missed. See [tools/cis_extractor](tools/cis_extractor/README.md).
+2. **Build**: write the Ansible role for a benchmark from its extracted data,
    one task per recommendation, tagged by recommendation id and profile level.
 3. **Test**: run the role against a real instance of the OS, then audit.
 
 ## Status
 
-| Operating system | Benchmark | Extraction | Ansible role |
+Extraction is done for every benchmark PDF: 80 PDFs, 25,037 recommendations,
+all passing validation with 100% word coverage. Per-benchmark details are in
+[extracted/README.md](extracted/README.md).
+
+| Operating system | PDFs | Recommendations | Ansible role |
 |---|---|---|---|
-| Amazon Linux 2023 | CIS v2.0.0 | done: 342 / 342 recommendations, validation PASS | not started |
-| Amazon Linux 2 | CIS v4.0.0 | done: 287 / 287 recommendations, validation PASS | not started |
-| Other OSes (RHEL, Rocky, Ubuntu, Debian, SUSE, Windows Server, ...) | | next | |
+| Amazon Linux (2023, 2, 2 STIG, older) | 8 | 2,224 | next: Amazon Linux 2023 and 2 |
+| Bottlerocket | 1 | 28 | not started |
+| Debian Linux (9 to 13, 11 STIG) | 8 | 2,387 | not started |
+| Microsoft Windows Server (2003 to 2025, STIG, Stand-alone) | 34 | 12,008 | not started |
+| Red Hat Enterprise Linux (8, 9, 10, STIG) | 5 | 2,010 | not started |
+| Rocky Linux (8, 9, 10) | 3 | 1,002 | not started |
+| SUSE Linux Enterprise Server (11, 12, 15, 16) | 9 | 2,153 | not started |
+| Ubuntu Linux (12.04 to 26.04, STIG) | 12 | 3,225 | not started |
 
 ## Repository layout
 
 ```
 tools/cis_extractor/   CIS Benchmark PDF -> JSON / Markdown / CSV extractor
-extracted/             extractor output (local only, not committed: see below)
+extracted/             extractor output, one folder per OS and benchmark
 ```
 
-## CIS Benchmark content
+To regenerate `extracted/`, download the PDFs from
+[cisecurity.org](https://www.cisecurity.org/cis-benchmarks) into one folder per
+OS and run the extractor (see its README).
 
-The CIS Benchmark PDFs are free for non-commercial use from
-[cisecurity.org](https://www.cisecurity.org/cis-benchmarks), and their terms of
-use do not allow hosting a Benchmark, in any format, on a non-CIS site. For that
-reason the PDFs and the full extracted text (`extracted/`) are not committed.
-Download the PDFs from CIS and run the extractor locally to recreate them.
+CIS Benchmark content is © Center for Internet Security, Inc.

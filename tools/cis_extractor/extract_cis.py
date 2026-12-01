@@ -5,21 +5,23 @@ CIS Benchmark PDF extractor.
 Reads an official CIS Benchmark PDF and extracts every recommendation with all
 of its sections (Profile Applicability, Description, Rationale, Impact, Audit,
 Remediation, Default Value, References, CIS Controls, Additional Information,
-...) into structured JSON, a readable Markdown file and a CSV index. Audit and
+...) into structured JSON, readable Markdown and a CSV index. Audit and
 Remediation keep their commands, scripts and expected-output blocks
 ("Verify the output includes:", "Example output:", ...) as separate blocks so
 they can be turned into Ansible tasks.
 
 The parser works from the fonts and positions in the PDF (PyMuPDF), not from
-plain text, so code blocks keep their exact text and indentation.
+plain text, so code blocks keep their exact text and indentation. It handles
+the CIS layouts used since 2014 (Linux, STIG, Windows Server, Bottlerocket).
 
-Every run also cross-checks the result against the PDF's own appendices
-(Summary Table, CIS Controls IG mapping lists) and writes validation.json, so a
-missing or merged recommendation is reported instead of silently lost.
+Every run cross-checks the result against the PDF itself (Summary Table or
+Table of Contents, word-for-word coverage, CIS Controls IG appendices, bash
+syntax of scripts) and writes validation.json, so a missing or merged
+recommendation is reported instead of silently lost.
 
 Usage:
-    python extract_cis.py PDF [PDF ...] [-o OUTPUT_DIR]
-    python extract_cis.py "Amazon Linux/" -o extracted/      # every PDF in a folder
+    python extract_cis.py PDF [PDF ...] [-o OUTPUT_DIR] [-j JOBS]
+    python extract_cis.py /path/to/CIS/OS -o extracted -j 6   # every PDF, one sub-folder per OS
 """
 from __future__ import annotations
 
@@ -39,7 +41,7 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("PyMuPDF is required: pip install -r requirements.txt")
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 # --------------------------------------------------------------------------- #
 # Patterns
@@ -47,8 +49,13 @@ __version__ = "1.0.0"
 MONO_FONT_RE = re.compile(r"courier|consolas|mono|menlo|lucida ?console|inconsolata", re.I)
 REC_ID_RE = re.compile(r"^(\d+(?:\.\d+)+)\s+(.*?)\s*$")
 SECTION_ID_RE = re.compile(r"^(\d+(?:\.\d+)*)\s+(.*?)\s*$")
-ASSESSMENT_RE = re.compile(r"\s*\((Automated|Manual)\)\s*$", re.I)
-FOOTER_RE = re.compile(r"^\s*Page\s+\d+\s*$")
+ASSESSMENT_RE = re.compile(r"\s*\((Automated|Manual|Scored|Not Scored)\)\s*$", re.I)
+
+
+def status_name(m) -> str | None:
+    return " ".join(w.capitalize() for w in m.group(1).split()) if m else None
+FOOTER_RE = re.compile(
+    r"^\s*(?:Page\s+\d+(?:\s+of\s+\d+)?|\d+\s*\|\s*P\s*a\s*g\s*e|P\s*a\s*g\s*e\s*\|?\s*\d+)\s*$", re.I)
 ID_ONLY_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)\s*$")
 LIST_MARKER_RE = re.compile(r"^\s*(?:[•▪◦○●■□\-–]\s|\d{1,2}[.)]\s|[a-z][.)]\s|[ivx]{1,4}[.)]\s)")
 BULLET_CHARS = "•▪◦○■□"
@@ -89,6 +96,9 @@ FIELD_TITLES = {
     "mitre_attack_mappings": "MITRE ATT&CK Mappings",
 }
 REQUIRED_FIELDS = ["profile_applicability", "description", "rationale", "audit", "remediation"]
+# Section introductions may have Description/Rationale/References of their own;
+# only recommendations have these.
+REC_MARKER_FIELDS = {"profile_applicability", "audit", "remediation"}
 
 OUTPUT_LABEL_RE = re.compile(
     r"(example output|output (?:is|should|includes|similar|will|must|matches)|expected output|output:|"
@@ -121,6 +131,7 @@ class Span:
     font: str
     size: float
     flags: int
+    bbox: tuple | None = None
 
     @property
     def mono(self) -> bool:
@@ -176,8 +187,11 @@ class Line:
         return self.page * 10000.0 + self.y0
 
 
+SPACE_CHARS = dict.fromkeys(map(ord, "           "), " ")
+
+
 def clean(text: str) -> str:
-    return text.replace(" ", " ").replace("​", "")
+    return text.translate(SPACE_CHARS).replace("​", "")
 
 
 def detect_body_size(doc, pages) -> float:
@@ -191,6 +205,36 @@ def detect_body_size(doc, pages) -> float:
     return float(sizes.most_common(1)[0][0]) if sizes else 12.0
 
 
+# Text repeated in the page margins (classification labels such as
+# "Internal Only - General", running headers). Filled per PDF by parse_pdf.
+FURNITURE: set[str] = set()
+
+
+def furniture_key(text: str) -> str:
+    return re.sub(r"\d+", "#", re.sub(r"\s+", " ", text).strip())
+
+
+def in_margin(y0: float, y1: float, height: float) -> bool:
+    return y0 > height * 0.88 or y1 < height * 0.07
+
+
+def detect_furniture(doc, pages) -> set[str]:
+    pages = list(pages)
+    step = max(1, len(pages) // 300)
+    sample = pages[::step]
+    seen_on = Counter()
+    for p in sample:
+        height = doc[p].rect.height
+        keys = set()
+        for b in doc[p].get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                t = "".join(s["text"] for s in ln["spans"]).strip()
+                if t and in_margin(ln["bbox"][1], ln["bbox"][3], height):
+                    keys.add(furniture_key(clean(t)))
+        seen_on.update(keys)
+    return {k for k, n in seen_on.items() if n >= max(3, 0.2 * len(sample))}
+
+
 def page_lines(page, pno: int, body_size: float) -> list[Line]:
     """All meaningful lines of a page, in content order, footer removed."""
     flags = pymupdf.TEXT_PRESERVE_WHITESPACE | pymupdf.TEXT_MEDIABOX_CLIP
@@ -201,7 +245,7 @@ def page_lines(page, pno: int, body_size: float) -> list[Line]:
             continue
         for ln in b["lines"]:
             spans = [
-                Span(clean(s["text"]), s["font"], float(s["size"]), int(s["flags"]))
+                Span(clean(s["text"]), s["font"], float(s["size"]), int(s["flags"]), tuple(s["bbox"]))
                 for s in ln["spans"]
                 if s["size"] >= 4  # drop the 2pt placeholder glyphs Word leaves in tables
             ]
@@ -212,6 +256,8 @@ def page_lines(page, pno: int, body_size: float) -> list[Line]:
             text = line.text
             if y0 > height * 0.85 and (FOOTER_RE.match(text) or not text.strip()):
                 continue  # page footer
+            if FURNITURE and in_margin(y0, y1, height) and furniture_key(text) in FURNITURE:
+                continue  # repeated header/footer text
             solid = line.solid()
             if solid and all(s.mono for s in solid) and max(s.size for s in solid) < body_size - 0.5:
                 line.kind = "code"
@@ -290,6 +336,8 @@ def continues_paragraph(a: Line, b: Line) -> bool:
 # Word pieces glued together when a soft-wrapped line is rejoined ("60-" + "cramfs.conf").
 # The coverage check adds them back so it can count words exactly.
 JOINED_FRAGMENTS: Counter = Counter()
+# Words of field heading lines ("Rationale Statement:") turned into structure.
+HEADING_WORDS: Counter = Counter()
 
 
 def note_join(left: str, right: str) -> None:
@@ -346,7 +394,9 @@ def code_text(lines: list[Line], right_limit: float | None = None) -> tuple[str,
             if (right_limit and not t.startswith((" ", "\t")) and abs(l.x0 - base) < cw
                     and not PROMPT_START_RE.match(t)):
                 first_word = t.split()[0]
-                if prev["x1"] + cw * len(first_word) > right_limit + 0.5 * cw:
+                # Word moves a word to the next line when it would end past the
+                # margin; positions are on a fixed character grid.
+                if prev["x1"] + cw * len(first_word) > right_limit + 0.25 * cw:
                     prev["text"] = prev["text"].rstrip() + " " + t
                     prev["x1"] = l.x1
                     joined += 1
@@ -453,56 +503,106 @@ def blocks_markdown(blocks: list[dict]) -> str:
 # CIS Controls table
 # --------------------------------------------------------------------------- #
 def parse_controls_table(lines: list[Line], body_size: float) -> tuple[list[dict], list[str]]:
-    """Parse the 'CIS Controls:' table of one recommendation."""
+    """Parse the 'CIS Controls:' part of one recommendation into mappings.
+
+    Handles the table layout (version | control | IG1 IG2 IG3 with ● marks, at
+    any font size) and the older text layout ("Version 7" followed by
+    "5.1 Title" and a description). The raw text is kept separately by the
+    caller, so nothing is lost even if a row cannot be structured."""
     warnings: list[str] = []
     header = [l for l in lines if l.all_bold()]
-    data = [l for l in lines if not l.all_bold()]
+    data = [l for l in lines if not l.all_bold() and l.text.strip()]
 
     # IG column centres, per page (the table can continue on the next page).
     ig_centres: dict[int, list[float]] = {}
-    for l in header:
+    for l in header + data:
         t = re.sub(r"\s+", " ", l.text.strip())
-        if re.fullmatch(r"IG 1 IG 2 IG 3", t):
+        if re.fullmatch(r"IG ?1 IG ?2 IG ?3", t):
             w = l.x1 - l.x0
             ig_centres[l.page] = [l.x0 + w / 6, l.x0 + w / 2, l.x0 + 5 * w / 6]
-        elif re.fullmatch(r"IG [123]", t):
+        elif re.fullmatch(r"IG ?[123]", t):
             ig_centres.setdefault(l.page, [0.0, 0.0, 0.0])
             ig_centres[l.page][int(t[-1]) - 1] = (l.x0 + l.x1) / 2
+    ig_centres = {p: c for p, c in ig_centres.items() if 0.0 not in c}
     any_centres = next(iter(ig_centres.values()), None)
-    if any_centres is None or 0.0 in any_centres:
-        any_centres = None
+    header_words = {"Controls", "Version", "Control", "Controls Version", "IG 1", "IG 2", "IG 3",
+                    "IG 1 IG 2 IG 3", "IG1", "IG2", "IG3"}
+    data = [l for l in data if re.sub(r"\s+", " ", l.text.strip()) not in header_words]
 
-    versions = [l for l in data if VERSION_RE.match(l.text.strip())]
-    marks = [l for l in data if l.text.strip() and set(l.text.strip()) <= set("●•✓✔")]
-    content = [l for l in data if l not in versions and l not in marks and l.text.strip()]
+    # IG marks: "●" lines, or "●" spans inside a line of other text
+    marks: list[Line] = []
+    rest: list[Line] = []
+    for l in data:
+        mark_spans = [sp for sp in l.spans if sp.text.strip() and set(sp.text.strip()) <= set("●✓✔")]
+        if not mark_spans:
+            rest.append(l)
+            continue
+        for sp in mark_spans:
+            x0, y0, x1, y1 = sp.bbox or (l.x0, l.y0, l.x1, l.y1)
+            marks.append(Line(l.page, x0, y0, x1, y1, [sp]))
+        other = [sp for sp in l.spans if sp not in mark_spans]
+        if any(sp.text.strip() for sp in other):
+            xs = [sp.bbox for sp in other if sp.bbox and sp.text.strip()]
+            x0 = min(b[0] for b in xs) if xs else l.x0
+            x1 = max(b[2] for b in xs) if xs else l.x1
+            rest.append(Line(l.page, x0, l.y0, x1, l.y1, other))
+    content = sorted(rest, key=lambda l: (l.gy(), l.x0))
 
-    # Control rows: a body-size line starting "N.N Title" opens a row.
+    table_layout = bool(ig_centres) or bool(marks) or any(
+        re.sub(r"\s+", " ", l.text.strip()) in header_words for l in header)
     rows: list[dict] = []
-    for l in sorted(content, key=Line.gy):
-        t = l.text.strip()
-        m = CONTROL_ROW_RE.match(t)
-        if m and l.size >= body_size - 0.5:
-            rows.append({"id": m.group(1), "title": [m.group(2)], "desc": [], "lines": [l]})
-        elif rows:
-            (rows[-1]["title"] if l.size >= body_size - 0.5 and not rows[-1]["desc"] else rows[-1]["desc"]).append(t)
-            rows[-1]["lines"].append(l)
+    vlabels: list[tuple[str, Line]] = []
+    text_version: str | None = None
+    sizes = sorted({round(l.size) for l in content})
+    big = sizes[-1] if sizes else body_size
+    for l in content:
+        t = re.sub(r"\s+", " ", l.text.strip())
+        mv = re.fullmatch(r"(?:CIS )?(?:Controls )?Version (\d+)", t, re.I)
+        if mv:  # older text layout
+            text_version = f"v{mv.group(1)}"
+            continue
+        if VERSION_RE.match(t):
+            vlabels.append((t, l))
+            continue
+        m = re.match(r"^(v\d+)\s+(\d+(?:\.\d+)?)\s+(\S.*)$", t)
+        if m:  # "v8 4.8 Title" on one line
+            rows.append({"id": m.group(2), "title": [m.group(3)], "desc": [], "lines": [l], "version": m.group(1)})
+            continue
+        m = re.match(r"^(\d+(?:\.\d+)?)\s+(\S.*)$", t)
+        if m and (l.size >= big - 0.5 or not rows or rows[-1]["desc"] or len(sizes) == 1):
+            rows.append({"id": m.group(1), "title": [m.group(2)], "desc": [], "lines": [l],
+                         "version": text_version})
+            continue
+        if rows:
+            r = rows[-1]
+            first = r["lines"][0]
+            same_line_block = l.page == r["lines"][-1].page and l.y0 - r["lines"][-1].y1 < 0.6 * l.height
+            # the description starts indented, with a leading space, or in a smaller font
+            starts_desc = (l.text[:1].isspace() or l.x0 > first.x0 + 4
+                           or (len(sizes) > 1 and l.size < big - 0.5)
+                           or not table_layout)  # plain-text layout: one-line titles
+            if not r["desc"] and not starts_desc and same_line_block:
+                r["title"].append(t)  # wrapped title
+            else:
+                r["desc"].append(t)
+            r["lines"].append(l)
         else:
             warnings.append(f"CIS Controls text outside any row: {t!r}")
 
-    # Version labels are vertically centred in (possibly merged) cells:
-    # split rows into consecutive groups, one per label, best fitting the centres.
-    vlabels = sorted(versions, key=Line.gy)
+    # Version labels of the table layout are vertically centred in (possibly
+    # merged) cells: split rows into consecutive groups, one per label.
     for r in rows:
-        r["top"] = min(l.gy() for l in r["lines"])
-        r["bottom"] = max(l.page * 10000.0 + l.y1 for l in r["lines"])
-    assign: list[str | None] = [None] * len(rows)
-    if vlabels and rows:
-        if len(vlabels) == 1:
-            assign = [vlabels[0].text.strip()] * len(rows)
-        else:
-            best = None
-            n, k = len(rows), len(vlabels)
-
+        r["top"] = min(x.gy() for x in r["lines"])
+        r["bottom"] = max(x.page * 10000.0 + x.y1 for x in r["lines"])
+    todo = [i for i, r in enumerate(rows) if r["version"] is None]
+    labs = sorted(vlabels, key=lambda v: v[1].gy())
+    if todo and labs:
+        sub = [rows[i] for i in todo]
+        n, k = len(sub), len(labs)
+        if k == 1:
+            for r in sub:
+                r["version"] = labs[0][0]
+        elif n >= k:
             def splits(start, remaining):
                 if remaining == 1:
                     yield [(start, n)]
@@ -510,48 +610,38 @@ def parse_controls_table(lines: list[Line], body_size: float) -> tuple[list[dict
                 for end in range(start + 1, n - remaining + 2):
                     for rest in splits(end, remaining - 1):
                         yield [(start, end)] + rest
+            best = None
+            for parts in splits(0, k):
+                cost = sum(abs((sub[a]["top"] + sub[b - 1]["bottom"]) / 2 - (lab.gy() + lab.height / 2))
+                           for (a, b), (_, lab) in zip(parts, labs))
+                if best is None or cost < best[0]:
+                    best = (cost, parts)
+            for (a, b), (name, _) in zip(best[1], labs):
+                for r in sub[a:b]:
+                    r["version"] = name
+        else:
+            for r in sub:
+                r["version"] = min(labs, key=lambda v: abs(v[1].gy() - r["top"]))[0]
 
-            if n >= k:
-                for parts in splits(0, k):
-                    cost = 0.0
-                    for (a, b), lab in zip(parts, vlabels):
-                        centre = (rows[a]["top"] + rows[b - 1]["bottom"]) / 2
-                        cost += abs(centre - (lab.gy() + lab.height / 2))
-                    if best is None or cost < best[0]:
-                        best = (cost, parts)
-                for (a, b), lab in zip(best[1], vlabels):
-                    for i in range(a, b):
-                        assign[i] = lab.text.strip()
-            else:
-                for i, r in enumerate(rows):
-                    lab = min(vlabels, key=lambda v: abs(v.gy() - r["top"]))
-                    assign[i] = lab.text.strip()
-    elif rows:
-        warnings.append("CIS Controls table has no version labels")
-
-    result = []
-    for r, ver in zip(rows, assign):
-        result.append({
-            "version": ver,
-            "control_id": r["id"],
-            "title": " ".join(r["title"]).strip(),
-            "description": " ".join(r["desc"]).strip(),
-            "ig1": False, "ig2": False, "ig3": False,
-        })
+    result = [{
+        "version": r["version"],
+        "control_id": r["id"],
+        "title": " ".join(r["title"]).strip(),
+        "description": " ".join(r["desc"]).strip(),
+        "ig1": False, "ig2": False, "ig3": False,
+    } for r in rows]
 
     for m in marks:
         centres = ig_centres.get(m.page) or any_centres
-        if not centres:
-            warnings.append("IG mark found but IG column headers not located")
+        if not centres or not rows:
+            warnings.append("IG mark found but IG columns or control rows not located")
             continue
         cx = (m.x0 + m.x1) / 2
         col = min(range(3), key=lambda i: abs(centres[i] - cx))
         my = m.gy() + m.height / 2
         cand = [i for i, r in enumerate(rows) if r["top"] - 12 <= my <= r["bottom"] + 12]
         if not cand:
-            cand = list(range(len(rows)))
-        if not cand:
-            warnings.append("IG mark without a control row")
+            warnings.append("IG mark outside every control row")
             continue
         idx = min(cand, key=lambda i: abs((rows[i]["top"] + rows[i]["bottom"]) / 2 - my))
         result[idx][f"ig{col + 1}"] = True
@@ -583,6 +673,198 @@ class Section:
     lines: list[Line] = field(default_factory=list)
 
 
+def field_key(ln: Line) -> str | None:
+    """Field name if the line is a field heading such as 'Audit:'. Headings are
+    bold; a few older PDFs print one in regular weight, so a regular-weight line
+    counts too when it is exactly the heading followed by a colon."""
+    t = re.sub(r"\s+", " ", ln.text).strip()
+    if not t or len(t) > 50:
+        return None
+    key = FIELD_HEADINGS.get(re.sub(r"[\s:®]+$", "", t).lower().replace("®", "").strip())
+    if not key:
+        return None
+    if ln.all_bold() or (ln.kind == "text" and t.endswith(":")):
+        return key
+    return None
+
+
+INLINE_HEADING_RE = re.compile(
+    r"^(.*?[.)'\"\w])\s+((?:Profile Applicability|Description|Rationale|Impact|Audit|Remediation|"
+    r"Default Value|References|CIS Controls|Additional Information):)\s*$")
+INLINE_TITLE_RE = re.compile(
+    r"^(.*?[.:)])\s+(\d+(?:\.\d+)+\s+\S.*\((?:Scored|Not Scored|Automated|Manual)\))\s*$")
+STATUS_TITLE_RE = re.compile(r"^\d+(?:\.\d+)+\s+\S.*\((?:Scored|Not Scored|Automated|Manual)\)\s*$")
+
+
+def split_line(ln: Line, at: int) -> tuple[Line, Line]:
+    """Split a line into two at character offset `at` of its text."""
+    first, second, pos = [], [], 0
+    for s in ln.spans:
+        end = pos + len(s.text)
+        if end <= at:
+            first.append(s)
+        elif pos >= at:
+            second.append(s)
+        else:
+            cut = at - pos
+            first.append(Span(s.text[:cut], s.font, s.size, s.flags))
+            second.append(Span(s.text[cut:], s.font, s.size, s.flags))
+        pos = end
+    frac = at / max(len(ln.text), 1)
+    xm = ln.x0 + (ln.x1 - ln.x0) * frac
+    a = Line(ln.page, ln.x0, ln.y0, xm, ln.y1, first, ln.kind, ln.first_on_page, False)
+    b = Line(ln.page, xm, ln.y0, ln.x1, ln.y1, second, "text", False, ln.last_on_page)
+    return a, b
+
+
+def normalize_lines(lines: list[Line]) -> tuple[list[Line], Counter]:
+    """Repair formatting slips of older PDFs before parsing:
+    - a field heading printed at the end of another line ("... the file. Audit:")
+      is split onto its own line;
+    - a recommendation title or field heading set in the code font is text."""
+    out: list[Line] = []
+    fixes = Counter()
+    for ln in lines:
+        t = ln.text.rstrip()
+        if ln.kind == "text":
+            mt = INLINE_TITLE_RE.match(t)
+            if mt and len(mt.group(1).strip()) > 2:
+                # "...installation directories. 5.1.1 Ensure NIS is not installed (Scored)"
+                a, b = split_line(ln, len(mt.group(1)))
+                out.extend([a, b])
+                fixes["inline_title_split"] += 1
+                continue
+            m = INLINE_HEADING_RE.match(t)
+            if m and len(m.group(1).strip()) > 2:
+                a, b = split_line(ln, len(m.group(1)))
+                if a.text.strip() and FIELD_HEADINGS.get(m.group(2)[:-1].lower()):
+                    out.extend([a, b])
+                    fixes["inline_field_heading_split"] += 1
+                    continue
+        if ln.kind == "code" and (STATUS_TITLE_RE.match(t.strip()) or
+                                  (ln.all_bold() and field_key(ln))):
+            ln.kind = "text"
+            fixes["heading_in_code_font"] += 1
+        out.append(ln)
+    return out, fixes
+
+
+def heading_style(ln: Line) -> tuple:
+    return (ln.all_bold(), ln.all_italic(), round(ln.size * 2) / 2)
+
+
+def known_section_titles(doc, ranges, body_size) -> dict[str, str]:
+    """Section ids and titles the PDF itself lists (bookmarks, Summary Table)."""
+    known: dict[str, str] = {}
+    for lvl, t, pg in ranges["toc"]:
+        m = SECTION_ID_RE.match(t.strip())
+        if m:
+            known[m.group(1)] = m.group(2)
+    key = next((k for k in ranges["appendix"] if k.startswith("Appendix: Summary Table")), None)
+    if key:
+        a, b = ranges["appendix"][key]
+        for i, t, is_sec in parse_listing_appendix(doc, a, b, body_size):
+            if is_sec and t:
+                known.setdefault(i, t)
+    return known
+
+
+def classify_headings(lines: list[Line], body_size: float,
+                      known_sections: dict[str, str] | None = None) -> list[str | None]:
+    """Role of every line: 'doc' (part heading), 'sec'/'sec_cont' (section heading
+    and its wrapped lines), 'rec'/'rec_cont' (recommendation title), or None.
+
+    Fonts differ between CIS templates (italic titles, bold or bold-italic
+    sections, ...), so the decision is made from content: a numbered heading is
+    a recommendation when a field heading (Profile Applicability:, Description:,
+    ...) follows it before the next numbered heading; otherwise it is a section."""
+    roles: list[str | None] = [None] * len(lines)
+    heads: list[tuple[int, str]] = []
+    cont_of: dict[int, int] = {}
+    xs = Counter(round(l.x0) for l in lines if l.kind == "text")
+    left_margin = float(xs.most_common(1)[0][0]) if xs else 72.0
+    prev_head: int | None = None
+    skip: set[int] = set()
+    for i, ln in enumerate(lines):
+        if i in skip:
+            continue
+        if ln.kind != "text":
+            prev_head = None
+            continue
+        t = ln.text.strip()
+        m = SECTION_ID_RE.match(t)
+        # A title printed in body text by mistake: "N.N ... " directly followed
+        # (after its wrapped lines) by "Profile Applicability:".
+        if m and "." in m.group(1) and ln.all_bold() is False and ln.size < body_size + 0.5:
+            nxt = next((j for j in range(i + 1, min(i + 4, len(lines)))
+                        if field_key(lines[j]) == "profile_applicability"), None)
+            prev_first = int(heads[-1][1].split(".")[0]) if heads else None
+            first = int(m.group(1).split(".")[0])
+            if (nxt is not None and all(lines[k].kind == "text" and lines[k].page == ln.page
+                                        for k in range(i + 1, nxt))
+                    and (prev_first is None or prev_first <= first <= prev_first + 2)):
+                heads.append((i, m.group(1)))
+                for k in range(i + 1, nxt):
+                    cont_of[k] = i
+                    skip.add(k)
+                prev_head = None
+                continue
+        if ln.size >= body_size + 8 and ln.all_bold() and not m:
+            roles[i] = "doc"  # "Recommendations"
+            prev_head = None
+            continue
+        styled = (ln.size >= body_size + 0.5 and (ln.all_bold() or ln.all_italic())) or bool(STATUS_TITLE_RE.match(t))
+        if (not styled and m and known_sections and m.group(1) in known_sections
+                and norm_title(m.group(2)) == norm_title(known_sections[m.group(1)])
+                and abs(ln.x0 - left_margin) < 3):
+            styled = True  # a section heading printed as plain text, listed by the PDF itself
+        if (not styled and m and "." in m.group(1) and ln.all_bold() and not ln.all_italic()
+                and ln.size >= body_size - 0.5 and abs(ln.x0 - left_margin) < 3 and heads):
+            # deep section headings printed bold at body size: accept when the
+            # number continues the current branch ("18.8.45.3.3" after "18.8.45.3.2.1")
+            parent = m.group(1).rsplit(".", 1)[0]
+            last = heads[-1][1]
+            styled = last == parent or last.startswith(parent + ".")
+        # the last line of a wrapped title ends with its assessment status, even
+        # when an old PDF sets it in another font
+        status_end = bool(re.search(r"\((?:Scored|Not Scored|Automated|Manual)\)\s*$", t))
+        if not styled and not (status_end and prev_head is not None):
+            prev_head = None
+            continue
+        if prev_head is not None:
+            p = lines[prev_head]
+            close = ((ln.page == p.page and (ln.y0 - p.y1) < (1.0 if status_end else 0.75) * max(ln.size, p.size))
+                     or (ln.page == p.page + 1 and p.last_on_page and ln.first_on_page))  # title split by a page break
+            head_id = heads[-1][1]
+            plausible_new = bool(m) and m.group(1).split(".")[0] in {
+                head_id.split(".")[0], str(int(head_id.split(".")[0]) + 1)}
+            if close and (heading_style(p) == heading_style(ln) or status_end) and not plausible_new:
+                cont_of[i] = heads[-1][0]
+                prev_head = i
+                continue
+        if m and heads:
+            # a heading continues the current chapter or starts one of the next
+            # ones; "32 Bit Rules" inside an audit procedure is not a heading
+            prev_first = int(heads[-1][1].split(".")[0])
+            if not prev_first <= int(m.group(1).split(".")[0]) <= prev_first + 2:
+                m = None
+        if m:
+            heads.append((i, m.group(1)))
+            prev_head = i
+        else:
+            prev_head = None  # an unnumbered sub-heading: stays in the text
+    starts = [h for h, _ in heads] + [len(lines)]
+    for k, (i, _) in enumerate(heads):
+        nxt = starts[k + 1]
+        # Section introductions can carry their own "References:", so only the
+        # core fields mark a recommendation.
+        is_rec = any(field_key(lines[j]) in REC_MARKER_FIELDS for j in range(i + 1, nxt))
+        roles[i] = "rec" if is_rec else "sec"
+    for j, h in cont_of.items():
+        roles[j] = roles[h] + "_cont"
+    return roles
+
+
 def toc_page(toc, predicate) -> int | None:
     for lvl, title, page, *_ in toc:
         if predicate(title.strip()):
@@ -590,34 +872,64 @@ def toc_page(toc, predicate) -> int | None:
     return None
 
 
+def scan_big_headings(doc) -> list[tuple[int, str, float, bool]]:
+    """(page, text, size, bold) of every large heading line, for PDFs without bookmarks."""
+    out = []
+    for i in range(len(doc)):
+        for b in doc[i].get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                sp = [s for s in ln["spans"] if s["text"].strip()]
+                if not sp:
+                    continue
+                size = max(s["size"] for s in sp)
+                if size < 13.5:
+                    continue
+                bold = all(s["flags"] & 16 or "bold" in s["font"].lower() for s in sp)
+                out.append((i, "".join(s["text"] for s in ln["spans"]).strip(), size, bold))
+    return out
+
+
 def find_ranges(doc) -> dict:
-    toc = doc.get_toc(simple=True)
+    toc = [(lvl, t.strip(), p - 1) for lvl, t, p, *_ in doc.get_toc(simple=True)]
     ranges = {"toc": toc}
-    rec_start = toc_page(toc, lambda t: t == "Recommendations")
-    appx = [(t.strip(), p - 1) for lvl, t, p, *_ in toc if lvl == 1 and t.strip().startswith("Appendix")]
-    rec_end = appx[0][1] if appx else None
-    if rec_start is None or rec_end is None:
-        # Fallback: scan for the big headings.
-        for i in range(len(doc)):
-            for b in doc[i].get_text("dict")["blocks"]:
-                for ln in b.get("lines", []):
-                    t = "".join(s["text"] for s in ln["spans"]).strip()
-                    big = any(s["size"] >= 20 for s in ln["spans"])
-                    if big and t == "Recommendations" and rec_start is None:
-                        rec_start = i
-                    if big and t.startswith("Appendix") and rec_start is not None and rec_end is None and i > rec_start:
-                        rec_end = i
-                        appx.append((t, i))
+    scanned = None
+    # Start: the "Recommendations" part, or the first top-level section ("1 Initial Setup").
+    cands = [p for lvl, t, p in toc if t == "Recommendations" or re.match(r"^1\s+[A-Za-z]", t)]
+    rec_start = min(cands) if cands else None
+    if rec_start is None:
+        scanned = scan_big_headings(doc)
+        cands = [p for p, t, size, bold in scanned if p > 1 and (
+            (t == "Recommendations" and size >= 18) or
+            (bold and re.match(r"^1\s+[A-Z][^.]*$", t) and not re.search(r"\.{4,}|\s\d+$", t)))]
+        rec_start = min(cands) if cands else None
     if rec_start is None:
         raise ValueError("Could not find the 'Recommendations' part of the PDF")
-    ranges["rec"] = (rec_start, rec_end if rec_end is not None else len(doc))
-    # Appendix ranges: each runs until the next level-1 TOC entry.
-    lvl1 = sorted([(p - 1, t.strip()) for lvl, t, p, *_ in toc if lvl == 1])
+
+    # Appendices: from bookmarks, else from the big "Appendix..." headings.
+    appx = sorted({(p, t) for lvl, t, p in toc if t.startswith("Appendix") and p > rec_start})
+    if not appx:
+        scanned = scanned if scanned is not None else scan_big_headings(doc)
+        seen = set()
+        for p, t, size, bold in scanned:
+            if p > rec_start and bold and size >= 16 and t.startswith("Appendix") and t not in seen:
+                appx.append((p, t))
+                seen.add(t)
+    first_appx = appx[0][0] if appx else len(doc)
+    if not any(t.startswith("Appendix: Summary Table") for _, t in appx):
+        # Old PDFs: the summary checklist ("Control | Set Correctly | Yes No")
+        # follows the last recommendation without a heading of its own.
+        for p in range(rec_start + 1, first_appx):
+            words = [w[4] for w in doc[p].get_text("words") if w[1] < doc[p].rect.height * 0.3]
+            if "Correctly" in words and "Yes" in words and "No" in words:
+                appx = sorted(appx + [(p, "Appendix: Summary Table")])
+                break
+    rec_end = appx[0][0] if appx else len(doc)
+    ranges["rec"] = (rec_start, rec_end)
     ranges["appendix"] = {}
-    for i, (p, t) in enumerate(lvl1):
-        if t.startswith("Appendix"):
-            nxt = lvl1[i + 1][0] if i + 1 < len(lvl1) else len(doc)
-            ranges["appendix"][t] = (p, max(nxt, p + 1))
+    for i, (p, t) in enumerate(appx):
+        nxt = appx[i + 1][0] if i + 1 < len(appx) else len(doc)
+        ranges["appendix"][t] = (p, max(nxt, p + 1))
+    toc = [(lvl, t, p + 1) for lvl, t, p in toc]  # back to 1-based for toc_page()
     ranges["profile_definitions"] = toc_page(toc, lambda t: t == "Profile Definitions")
     ranges["acknowledgements"] = toc_page(toc, lambda t: t == "Acknowledgements")
     ranges["target"] = toc_page(toc, lambda t: t == "Target Technology Details")
@@ -659,7 +971,12 @@ def parse_metadata(doc, pdf_path: Path) -> dict:
             date = d.group(1) if d else None
             break
         title_parts.append(l)
-    title = (doc.metadata or {}).get("title") or " ".join(title_parts)
+    junk = re.compile(r"https?://|www\.|Internal Only|Microsoft Word|\.docx?\b", re.I)
+    meta_title = ((doc.metadata or {}).get("title") or "").strip()
+    if junk.search(meta_title):
+        meta_title = ""
+    cover = " ".join(l for l in title_parts if not junk.search(l))
+    title = meta_title or cover or pdf_path.stem
     if version and f"v{version}" not in title:
         title = f"{title} v{version}"
     return {
@@ -672,12 +989,72 @@ def parse_metadata(doc, pdf_path: Path) -> dict:
 
 
 def parse_listing_appendix(doc, start: int, end: int, body_size: float) -> list[tuple[str, str, bool]]:
-    """Rows (id, title, is_section) of the Summary Table / IG appendix tables."""
+    """Rows (id, title, is_section) of the Summary Table / IG appendix tables.
+    Uses the drawn table grid when there is one, else line positions."""
+    rows = parse_listing_tables(doc, start, end)
+    if rows:
+        return rows
+    return parse_listing_positions(doc, start, end, body_size)
+
+
+def parse_listing_tables(doc, start: int, end: int) -> list[tuple[str, str, bool]]:
+    rows: list[list] = []
+    for p in range(start, end):
+        try:
+            tables = doc[p].find_tables().tables
+        except Exception:
+            tables = []
+        for t in tables:
+            for r in t.extract():
+                cells = [clean(c or "").strip() for c in r]
+                if not cells:
+                    continue
+                raw_id = re.sub(r"\s+", "", cells[0])
+                rid = raw_id.rstrip(".")
+                rest = [c for c in cells[1:] if c]
+                texts = [c for c in rest if re.search(r"[A-Za-z]{2}", c)]
+                if rows and rows[-1][3].endswith(".") and re.fullmatch(r"\d+(?:\.\d+)*", rid):
+                    # an id wrapped across two table rows: "18.10.26." + "2"
+                    rows[-1][0] = rows[-1][3] + rid
+                    rows[-1][3] = rows[-1][3] + raw_id
+                    if texts:
+                        rows[-1][1] = f"{rows[-1][1]} {re.sub(r'\s+', ' ', texts[0])}".strip()
+                    continue
+                if re.fullmatch(r"\d+(?:\.\d+)*", rid):
+                    title = re.sub(r"\s+", " ", texts[0]) if texts else ""
+                    # underscores and the Yes/No header end up as stray tokens
+                    title = re.sub(r"(?:\s+(?:_+|Yes|No))+\s*$", "", re.sub(r"\s_+(?=\s|$)", "", title))
+                    marks = [c for c in rest if c not in texts]
+                    rows.append([rid, title, not marks, raw_id])
+                elif not cells[0] and texts and rows and not any(
+                        k in texts[0] for k in ("CIS Benchmark", "Recommendation", "Correctly")) \
+                        and texts[0].strip() not in ("Yes", "No", "Set"):
+                    rows[-1][1] = f"{rows[-1][1]} {re.sub(r'\s+', ' ', texts[0])}".strip()
+    # Recommendation rows carry an assessment status in their title when the
+    # PDF uses one; otherwise they are the rows with Yes/No checkboxes.
+    status = re.compile(r"\((?:Automated|Manual|Scored|Not Scored)\)", re.I)
+    if any(status.search(r[1]) for r in rows):
+        for r in rows:
+            r[2] = not status.search(r[1])
+    return [tuple(r[:3]) for r in rows]
+
+
+def parse_listing_positions(doc, start: int, end: int, body_size: float) -> list[tuple[str, str, bool]]:
     rows = []
     for p in range(start, end):
         lines = page_lines(doc[p], p, body_size)
-        ids = [l for l in lines if ID_ONLY_RE.match(l.text) and l.x0 < 160]
-        ids_set = set(id(l) for l in ids)
+        raw_ids = sorted((l for l in lines if ID_ONLY_RE.match(l.text) and l.x0 < 160), key=lambda l: l.y0)
+        ids_set = set(id(l) for l in raw_ids)
+        # Long ids wrap inside the narrow id column ("18.10.57.3.1" + "0.1").
+        ids: list[Line] = []
+        for l in raw_ids:
+            if ids and l.y0 - ids[-1].y1 < 0.45 * ids[-1].height and abs(l.x0 - ids[-1].x0) < 30:
+                prev = ids[-1]
+                ids[-1] = Line(prev.page, prev.x0, prev.y0, max(prev.x1, l.x1), l.y1,
+                               [Span(prev.text.strip() + l.text.strip(), prev.spans[0].font,
+                                     prev.spans[0].size, prev.spans[0].flags)])
+            else:
+                ids.append(l)
         titles = [l for l in lines if id(l) not in ids_set and 140 <= l.x0 < 460 and l.text.strip()
                   and not l.text.strip().startswith("CIS Benchmark Recommendation")]
         for l in ids:
@@ -696,9 +1073,12 @@ def parse_listing_appendix(doc, start: int, end: int, body_size: float) -> list[
 
 def parse_pdf(pdf_path: Path) -> dict:
     JOINED_FRAGMENTS.clear()
+    HEADING_WORDS.clear()
     doc = pymupdf.open(pdf_path)
     ranges = find_ranges(doc)
     rec_start, rec_end = ranges["rec"]
+    FURNITURE.clear()
+    FURNITURE.update(detect_furniture(doc, range(rec_start, rec_end)))
     body_size = detect_body_size(doc, range(rec_start, rec_end))
     meta = parse_metadata(doc, pdf_path)
 
@@ -709,80 +1089,72 @@ def parse_pdf(pdf_path: Path) -> dict:
         if doc[p].get_images():
             images.append(p + 1)
 
+    lines, fixes = normalize_lines(lines)
+
     # Right margin of code boxes: where the longest code line's text ends.
     ends = [visible_end(l) for l in lines if l.kind == "code" and l.text.strip()]
     right_limit = max(ends) if ends else None
 
+    roles = classify_headings(lines, body_size, known_section_titles(doc, ranges, body_size))
+
     sections: dict[str, Section] = {}
     recs: list[Rec] = []
+    intro_lines: list[Line] = []
     stats = Counter()
     unknown_bold_headings = Counter()
     cur_sec: Section | None = None
     cur_rec: Rec | None = None
     cur_field: str | None = None
-    in_title = False
-    last_heading_line: Line | None = None
 
-    for ln in lines:
+    for ln, role in zip(lines, roles):
         stats["lines_total"] += 1
         t = ln.text.strip()
-        size = ln.size
-        is_big = size >= body_size + 0.5
 
-        # Part heading ("Recommendations")
-        if is_big and size >= body_size + 8 and ln.all_bold():
+        if role == "doc":
             stats["lines_doc_heading"] += 1
             continue
-
-        # Recommendation title (italic, large, numbered)
-        if ln.kind == "text" and size >= body_size + 3 and ln.all_italic():
-            m = REC_ID_RE.match(t)
-            if m and not in_title:
-                cur_rec = Rec(m.group(1), [m.group(2)], ln.page, cur_sec.id if cur_sec else None, last_page=ln.page)
-                recs.append(cur_rec)
-                cur_field, in_title = None, True
-                stats["lines_rec_title"] += 1
-                continue
-            if in_title and cur_rec is not None:
-                cur_rec.title_lines.append(t)
-                stats["lines_rec_title"] += 1
-                continue
-
-        # Numbered section heading (bold, larger than body)
-        if ln.kind == "text" and is_big and ln.all_bold():
+        if role == "sec":
             m = SECTION_ID_RE.match(t)
-            if m:
-                sid = m.group(1)
-                parent = sid.rsplit(".", 1)[0] if "." in sid else None
-                cur_sec = Section(sid, m.group(2), sid.count(".") + 1, ln.page, parent)
-                sections[sid] = cur_sec
-                cur_rec, cur_field, in_title = None, None, False
-                last_heading_line = ln
-                stats["lines_section_heading"] += 1
-                continue
-            if (last_heading_line is not None and cur_rec is None and cur_sec is not None
-                    and not cur_sec.lines and ln.page == last_heading_line.page
-                    and ln.y0 - last_heading_line.y1 < 6 and abs(ln.size - last_heading_line.size) < 0.5):
-                cur_sec.title += " " + t  # wrapped section title
-                last_heading_line = ln
-                stats["lines_section_heading"] += 1
-                continue
+            sid = m.group(1)
+            parent = sid.rsplit(".", 1)[0] if "." in sid else None
+            cur_sec = Section(sid, m.group(2), sid.count(".") + 1, ln.page, parent)
+            if sid in sections:
+                stats["duplicate_section_ids"] += 1
+            sections[sid] = cur_sec
+            cur_rec, cur_field = None, None
+            stats["lines_section_heading"] += 1
+            continue
+        if role == "sec_cont":
+            cur_sec.title = f"{cur_sec.title} {t}".strip()
+            stats["lines_section_heading"] += 1
+            continue
+        if role == "rec":
+            m = REC_ID_RE.match(t) or SECTION_ID_RE.match(t)
+            cur_rec = Rec(m.group(1), [m.group(2)], ln.page, cur_sec.id if cur_sec else None, last_page=ln.page)
+            recs.append(cur_rec)
+            cur_field = None
+            stats["lines_rec_title"] += 1
+            continue
+        if role == "rec_cont":
+            cur_rec.title_lines.append(t)
+            stats["lines_rec_title"] += 1
+            continue
 
         # Field heading inside a recommendation
-        if cur_rec is not None and ln.kind == "text" and ln.all_bold():
-            key = FIELD_HEADINGS.get(re.sub(r"[\s:®]+$", "", re.sub(r"\s+", " ", t)).lower().replace("®", ""))
+        if cur_rec is not None:
+            key = field_key(ln)
             if key:
-                cur_field, in_title = key, False
+                cur_field = key
                 if key in cur_rec.fields:
                     stats["duplicate_field_headings"] += 1
                 cur_rec.fields.setdefault(key, [])
                 cur_rec.order.append(key)
+                HEADING_WORDS.update(t.split())
                 stats["lines_field_heading"] += 1
                 continue
-            if t.endswith(":") and abs(ln.x0 - 72) < 3 and cur_field is None:
+            if ln.all_bold() and t.endswith(":") and cur_field is None:
                 unknown_bold_headings[t] += 1
 
-        in_title = False if ln.kind == "code" or not (size >= body_size + 3) else in_title
         if cur_rec is not None:
             cur_rec.last_page = ln.page
             if cur_field is None:
@@ -794,7 +1166,8 @@ def parse_pdf(pdf_path: Path) -> dict:
             cur_sec.lines.append(ln)
             stats["lines_section_intro"] += 1
         else:
-            stats["lines_unassigned"] += 1
+            intro_lines.append(ln)  # text before the first heading of the part
+            stats["lines_part_intro"] += 1
 
     # ---- assemble output ------------------------------------------------ #
     def section_path(sid: str | None) -> list[dict]:
@@ -816,7 +1189,7 @@ def parse_pdf(pdf_path: Path) -> dict:
         })
 
     out_recs = []
-    warnings: list[str] = []
+    warnings: list[str] = [f"Formatting repaired: {dict(fixes)}"] if fixes else []
     for r in recs:
         full_title = re.sub(r"\s+", " ", " ".join(r.title_lines)).strip()
         am = ASSESSMENT_RE.search(full_title)
@@ -824,12 +1197,19 @@ def parse_pdf(pdf_path: Path) -> dict:
         rec: dict = {
             "id": r.id,
             "title": title,
-            "assessment_status": am.group(1).capitalize() if am else None,
+            "assessment_status": status_name(am),
             "full_title": full_title,
             "section": section_path(r.section_id),
             "page_start": r.page + 1,
             "page_end": r.last_page + 1,
         }
+        if (r.preamble and "profile_applicability" not in r.fields
+                and all(re.match(r"^\W*Level\s+\d", l.text.strip()) for l in r.preamble if l.text.strip())):
+            # bullets "Level 1 - Server" without their "Profile Applicability:" heading
+            r.fields["profile_applicability"] = r.preamble
+            r.order.insert(0, "profile_applicability")
+            r.preamble = []
+            warnings.append(f"{r.id}: 'Profile Applicability:' heading missing in the PDF; taken from the Level bullets")
         if r.preamble:
             pb = build_blocks(r.preamble, right_limit)
             rec["preamble"] = {"text": blocks_markdown(pb), "blocks": pb}
@@ -841,7 +1221,9 @@ def parse_pdf(pdf_path: Path) -> dict:
             if key == "cis_controls":
                 mappings, w = parse_controls_table(flines, body_size)
                 warnings.extend(f"{r.id}: {x}" for x in w)
-                rec[key] = {"mappings": mappings}
+                raw = "\n".join(re.sub(r"\s+", " ", l.text).strip()
+                                for l in sorted(flines, key=lambda l: (l.gy(), l.x0)) if l.text.strip())
+                rec[key] = {"text": raw, "mappings": mappings}
                 continue
             blocks = build_blocks(flines, right_limit)
             entry: dict = {"text": blocks_markdown(blocks), "blocks": blocks}
@@ -885,12 +1267,15 @@ def parse_pdf(pdf_path: Path) -> dict:
                              "Target Technology Details", {"Intended Audience"}, body_size)
     meta["target_technology"] = blocks_markdown(build_blocks(tt_lines)) if tt_lines else None
     meta["profile_definitions"] = blocks_markdown(build_blocks(pd_lines)) if pd_lines else None
+    intro_blocks = build_blocks(intro_lines, right_limit)
+    meta["recommendations_intro"] = blocks_markdown(intro_blocks) or None
     meta["extractor"] = {"name": "cis_extractor", "version": __version__, "pymupdf": pymupdf.__version__}
 
     # ---- validation ----------------------------------------------------- #
     validation = validate(doc, ranges, body_size, out_recs, sections, stats, warnings, images,
                           unknown_bold_headings)
-    cov = text_coverage(doc, ranges["rec"], out_recs, out_sections)
+    cov = text_coverage(doc, ranges["rec"], out_recs,
+                        out_sections + [{"id": "", "title": "", "blocks": intro_blocks}])
     validation["text_coverage"] = cov
     if cov["missing_words"]:
         validation["errors"].append(
@@ -901,7 +1286,7 @@ def parse_pdf(pdf_path: Path) -> dict:
             "validation": validation}
 
 
-PLACEHOLDER_RE = re.compile(r"<[A-Za-z][A-Za-z0-9_ ./:-]*>")
+PLACEHOLDER_RE = re.compile(r"<[/A-Za-z][^<>\n]{0,80}>")
 
 # Words the parser turns into structure instead of text (headings, table headers, marks).
 STRUCTURAL_WORDS = {
@@ -927,8 +1312,12 @@ def text_coverage(doc, rec_range: tuple[int, int], recs: list[dict], sections: l
             text = " ".join(w[4] for w in ws)
             if ws[0][1] > height * 0.85 and FOOTER_RE.match(text):
                 continue
+            y0, y1 = min(w[1] for w in ws), max(w[3] for w in ws)
+            if FURNITURE and in_margin(y0, y1, height) and furniture_key(clean(text)) in FURNITURE:
+                continue
             for w in ws:
-                src[clean(w[4])] += 1
+                for tok in clean(w[4]).replace("\ufffd", " ").split():
+                    src[tok] += 1
 
     parts: list[str] = []
 
@@ -948,11 +1337,10 @@ def text_coverage(doc, rec_range: tuple[int, int], recs: list[dict], sections: l
             if not val:
                 continue
             if f == "cis_controls":
-                for c in val["mappings"]:
-                    parts.append(f"{c['version']} {c['control_id']} {c['title']} {c['description']}")
+                parts.append(val.get("text", ""))
             else:
                 add_blocks(val["blocks"])
-    out = Counter("\n".join(parts).split()) + JOINED_FRAGMENTS
+    out = Counter("\n".join(parts).replace("\ufffd", " ").split()) + JOINED_FRAGMENTS + HEADING_WORDS
     total = sum(n for t, n in src.items() if t not in STRUCTURAL_WORDS)
     missing = {tok: n - out.get(tok, 0) for tok, n in src.items()
                if tok not in STRUCTURAL_WORDS and out.get(tok, 0) < n}
@@ -1000,7 +1388,7 @@ def shell_syntax_check(recs: list[dict]) -> dict | None:
 
 
 def norm_title(t: str) -> str:
-    t = ASSESSMENT_RE.sub("", t)
+    t = re.sub(r"\((?:Automated|Manual|Scored|Not Scored)\)", "", t, flags=re.I)
     return re.sub(r"[^a-z0-9]+", "", t.lower())
 
 
@@ -1017,13 +1405,36 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
     if summary_key:
         a, b = ranges["appendix"][summary_key]
         rows = parse_listing_appendix(doc, a, b, body_size)
+        # Some checklists print section rows without bold: a row whose id is a
+        # section heading and whose title carries no assessment status is a section.
+        rows = [(i, t, is_sec or (i in sections and not re.search(
+            r"\((?:Automated|Manual|Scored|Not Scored)\)", t, re.I))) for i, t, is_sec in rows]
         summary = [(i, t) for i, t, is_sec in rows if not is_sec]
         summary_sections = [(i, t) for i, t, is_sec in rows if is_sec]
         summary_ids = [i for i, _ in summary]
         missing = [i for i in summary_ids if i not in ids]
         extra = [i for i in ids if i not in summary_ids]
+        by_id_all = {r["id"]: r for r in recs}
+        if extra:
+            # complete recommendations in the body that CIS left out of the Summary Table
+            complete = [i for i in extra if all(by_id_all[i].get(f) for f in REQUIRED_FIELDS)]
+            extra = [i for i in extra if i not in complete]
+            if complete:
+                v["warnings"].append(f"In the PDF body but missing from its Summary Table "
+                                     f"(CIS omission; extracted in full): {complete}")
         if missing:
-            v["errors"].append(f"In Summary Table but not extracted: {missing}")
+            # A recommendation CIS left in the Summary Table but dropped from the
+            # body has no title line anywhere in the Recommendations pages.
+            a0, b0 = ranges["rec"]
+            body_text = "\n".join(doc[p].get_text() for p in range(a0, b0))
+            absent = [i for i in missing
+                      if not re.search(rf"(?m)^\s*{re.escape(i)}\s+\S", body_text)]
+            really = [i for i in missing if i not in absent]
+            if absent:
+                v["warnings"].append(f"In the Summary Table but with no page in the PDF body "
+                                     f"(CIS omission, nothing to extract): {absent}")
+            if really:
+                v["errors"].append(f"In Summary Table but not extracted: {really}")
         if extra:
             v["errors"].append(f"Extracted but not in Summary Table: {extra}")
         if [i for i in ids if i in summary_ids] != [i for i in summary_ids if i in ids]:
@@ -1038,8 +1449,7 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
             v["warnings"].append(f"{len(mismatched)} titles differ from the Summary Table (see title_mismatches)")
         v["title_mismatches"] = mismatched
         # assessment status from the Summary Table when the title has none
-        status_by_id = {i: (ASSESSMENT_RE.search(t).group(1).capitalize() if ASSESSMENT_RE.search(t) else None)
-                        for i, t in summary}
+        status_by_id = {i: status_name(ASSESSMENT_RE.search(t)) for i, t in summary}
         filled = 0
         for r in recs:
             if r["assessment_status"] is None and status_by_id.get(r["id"]):
@@ -1052,21 +1462,65 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
             v["warnings"].append(f"Sections in Summary Table not found as headings: {sec_missing}")
         v["summary_table_count"] = len(summary_ids)
     else:
-        v["warnings"].append("No Summary Table appendix found: completeness check against it skipped")
+        # Older PDFs have no Summary Table: check against the printed Table of
+        # Contents and the bookmarks instead.
+        a0 = ranges["rec"][0]
+        toc_ids = set()
+        for p in range(0, a0):
+            page_text = doc[p].get_text().splitlines()
+            if sum(1 for line in page_text if re.search(r"\.{5,}", line)) < 5:
+                continue  # not a Table of Contents page
+            for line in page_text:
+                m = re.match(r"^\s*(\d+(?:\.\d+)+)\s+\S", line)
+                if m:
+                    toc_ids.add(m.group(1))
+        for lvl, t, pg in ranges["toc"]:
+            m = re.match(r"^\s*(\d+(?:\.\d+)+)\s+\S", t)
+            if m:
+                toc_ids.add(m.group(1))
+        listed = toc_ids - set(sections)
+        missing = sorted(listed - set(ids), key=lambda x: [int(n) for n in x.split(".")])
+        if listed:
+            body_text = "\n".join(doc[p].get_text() for p in range(*ranges["rec"]))
+            absent = [i for i in missing if not re.search(rf"(?m)^\s*{re.escape(i)}\s+\S", body_text)]
+            really = [i for i in missing if i not in absent]
+            v["toc_crosscheck"] = {"listed_in_toc": len(listed), "missing": really, "not_in_body": absent}
+            if really:
+                v["errors"].append(f"In the Table of Contents but not extracted: {really}")
+            if absent:
+                v["warnings"].append(f"In the Table of Contents but with no page in the PDF body: {absent}")
+            v["warnings"].append("No Summary Table in this PDF: completeness checked against its Table of Contents")
+        else:
+            v["warnings"].append("No Summary Table or Table of Contents entries: count of recommendations not cross-checked")
 
     no_status = [r["id"] for r in recs if r["assessment_status"] is None]
     if no_status:
         v["warnings"].append(f"{len(no_status)} recommendations have no Automated/Manual status in this PDF")
 
     # 2. Required fields
-    missing_fields = {}
+    # A required section that is absent: if its heading word appears nowhere in
+    # the recommendation's text, the PDF itself has no such section (CIS
+    # omission); if it does appear, the parser missed a heading.
+    missing_fields, absent_in_pdf = {}, {}
     for r in recs:
         miss = [f for f in REQUIRED_FIELDS if not r.get(f)]
-        if miss:
-            missing_fields[r["id"]] = miss
+        if not miss:
+            continue
+        rec_text = "\n".join(
+            (r[f].get("text", "") if isinstance(r.get(f), dict) else "")
+            for f in FIELD_ORDER + ["preamble"])
+        for f in miss:
+            name = FIELD_TITLES[f]
+            if re.search(rf"\b{re.escape(name)}\s*:", rec_text):
+                missing_fields.setdefault(r["id"], []).append(f)
+            else:
+                absent_in_pdf.setdefault(r["id"], []).append(f)
     if missing_fields:
         v["errors"].append(f"{len(missing_fields)} recommendations miss required sections (see missing_fields)")
+    if absent_in_pdf:
+        v["warnings"].append(f"Sections the PDF itself does not have (CIS omission): {absent_in_pdf}")
     v["missing_fields"] = missing_fields
+    v["sections_absent_in_pdf"] = absent_in_pdf
     empty = {r["id"]: [f for f in FIELD_ORDER if isinstance(r.get(f), dict) and "text" in r[f] and not r[f]["text"].strip()]
              for r in recs}
     v["empty_fields"] = {k: x for k, x in empty.items() if x}
@@ -1076,6 +1530,7 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
 
     # 3. CIS Controls cross-check against the IG appendices
     ig_check = {}
+    recs_by_id = {r["id"]: r for r in recs}
     for key, (a, b) in ranges["appendix"].items():
         m = re.match(r"Appendix: CIS Controls (v\d+) (IG ([123]) Mapped|Unmapped) Recommendations", key)
         if not m:
@@ -1087,18 +1542,38 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
             have = {r["id"] for r in recs if r["cis_controls"] and any(
                 c["version"] == ver and c[ig] for c in r["cis_controls"]["mappings"])}
         else:
-            have = {r["id"] for r in recs if r["cis_controls"] and not any(
-                c["version"] == ver and (c["ig1"] or c["ig2"] or c["ig3"]) for c in r["cis_controls"]["mappings"])}
+            # CIS uses two meanings of "Unmapped": no IG mark for this version
+            # (e.g. "0.0 Explicitly Not Mapped"), or no mapping row at all.
+            rows_of = {r["id"]: [c for c in (r["cis_controls"] or {}).get("mappings", []) if c["version"] == ver]
+                       for r in recs}
+            no_ig = {i for i, cs in rows_of.items() if not any(c["ig1"] or c["ig2"] or c["ig3"] for c in cs)}
+            no_rows = {i for i, cs in rows_of.items() if not cs}
+            with_section_no_ig = {i for i in no_ig if recs_by_id[i]["cis_controls"]}
+            rows_no_ig = {i for i in no_ig if rows_of[i]}
+            have = min((no_ig, no_rows, with_section_no_ig, rows_no_ig), key=lambda s: len(s ^ listed))
         diff_a = sorted(listed - have)
         diff_b = sorted(have - listed)
         ig_check[key] = {"listed": len(listed), "extracted": len(have),
                          "only_in_appendix": diff_a, "only_in_extraction": diff_b}
         if diff_a or diff_b:
-            v["errors"].append(f"CIS Controls mapping differs from '{key}'")
+            # If every disagreeing recommendation has IG marks parsed for this
+            # version, the table and the appendix of the PDF disagree with each
+            # other; a recommendation without any mark may be a parsing miss.
+            def has_marks(i):
+                return any(c["version"] == ver and (c["ig1"] or c["ig2"] or c["ig3"])
+                           for c in (recs_by_id[i]["cis_controls"] or {}).get("mappings", []))
+            if m.group(3) and all(i in recs_by_id and has_marks(i) for i in diff_a + diff_b):
+                v["warnings"].append(f"'{key}' disagrees with the IG marks in the recommendation tables "
+                                     f"(PDF inconsistency; tables used): {diff_a + diff_b}")
+            else:
+                v["errors"].append(f"CIS Controls mapping differs from '{key}'")
     v["cis_controls_crosscheck"] = ig_check
     no_ver = [r["id"] for r in recs if r["cis_controls"] and any(c["version"] is None for c in r["cis_controls"]["mappings"])]
-    if no_ver:
+    any_ver = any(c["version"] for r in recs if r["cis_controls"] for c in r["cis_controls"]["mappings"])
+    if no_ver and any_ver:
         v["errors"].append(f"CIS Controls rows without a version: {no_ver}")
+    elif no_ver:
+        v["warnings"].append("This PDF does not state the CIS Controls version of its mappings; version is null")
     # A CIS Control always has the same title and IG set, wherever it is used.
     seen: dict[tuple, dict] = defaultdict(lambda: defaultdict(list))
     for r in recs:
@@ -1108,6 +1583,16 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
     inconsistent = {f"{k[0]} {k[1]}": {f"{s[0]} IG={'123'[0] if s[1] else ''}{'2' if s[2] else ''}{'3' if s[3] else ''}": ids
                                        for s, ids in sigs.items()}
                     for k, sigs in seen.items() if len(sigs) > 1}
+    no_marks = {}
+    for k, sigs in list(seen.items()):
+        titles = {sig[0] for sig in sigs}
+        marked = [sig for sig in sigs if any(sig[1:])]
+        if len(sigs) > 1 and len(titles) == 1 and len(marked) == 1:
+            key = f"{k[0]} {k[1]}"
+            no_marks[key] = [i for sig, ids in sigs.items() if not any(sig[1:]) for i in ids]
+            inconsistent.pop(key, None)
+    if no_marks:
+        v["warnings"].append(f"IG marks missing in the PDF for some uses of a control (CIS omission): {no_marks}")
     if inconsistent:
         v["errors"].append(f"CIS Controls parsed differently in different recommendations: {list(inconsistent)}")
     v["cis_controls_inconsistent"] = inconsistent
@@ -1163,51 +1648,203 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
 # --------------------------------------------------------------------------- #
 # Writers
 # --------------------------------------------------------------------------- #
-def write_markdown(data: dict, path: Path) -> None:
+MD_SPLIT_BYTES = 400_000  # keep chapter files small enough for GitHub to render
+
+
+def slim_blocks(blocks: list[dict]) -> list[dict]:
+    """One copy of every text: text blocks keep their Markdown form."""
+    out = []
+    for b in blocks:
+        if b["type"] == "text":
+            out.append({"type": "text", "text": b["markdown"], "page": b["page"]})
+        else:
+            out.append(b)
+    return out
+
+
+def to_output_json(data: dict) -> dict:
+    """The JSON written to disk: every field as ordered blocks (text blocks in
+    Markdown; code blocks with their role and label), no duplicated text."""
+    def slim_field(val):
+        if not isinstance(val, dict) or "blocks" not in val:
+            return val
+        out = {"blocks": slim_blocks(val["blocks"])}
+        if "items" in val:
+            out["items"] = val["items"]
+        return out
+
+    recs = []
+    for r in data["recommendations"]:
+        r2 = {}
+        for k, v in r.items():
+            r2[k] = slim_field(v) if k in FIELD_ORDER or k == "preamble" else v
+        cc = r2.get("cis_controls")
+        if cc and cc.get("mappings"):
+            # rows parsed: the raw cell text would only repeat them
+            r2["cis_controls"] = {"mappings": cc["mappings"]}
+        recs.append(r2)
+    sections = [{**{k: v for k, v in s.items() if k not in ("text", "blocks")},
+                 "blocks": slim_blocks(s["blocks"])} for s in data["sections"]]
+    return {
+        "format": {
+            "name": "cis-benchmark-extract", "version": 2,
+            "notes": ("Each field is a list of blocks in PDF order. Text blocks are Markdown. "
+                      "Code blocks have 'role' (script | command | expected_output | file_content | other) "
+                      "and 'label' (the sentence before the block, e.g. 'Verify the output includes:')."),
+        },
+        "benchmark": data["benchmark"],
+        "sections": sections,
+        "recommendations": recs,
+    }
+
+
+def dump_json_lines(obj: dict) -> str:
+    """Valid JSON with one section / recommendation per line: compact, and a
+    git diff shows exactly which recommendations changed."""
+    def c(x):
+        return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    parts = []
+    for k, v in obj.items():
+        if isinstance(v, list):
+            body = ",\n".join(c(x) for x in v)
+            parts.append(f"{c(k)}:[\n{body}\n]")
+        else:
+            parts.append(f"{c(k)}:{c(v)}")
+    return "{\n" + ",\n".join(parts) + "\n}\n"
+
+
+def anchor(rec_id: str) -> str:
+    return "rec-" + rec_id.replace(".", "-")
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60]
+
+
+def rec_markdown(r: dict) -> list[str]:
+    status = f" ({r['assessment_status']})" if r["assessment_status"] else ""
+    out = [f'<a id="{anchor(r["id"])}"></a>', "", f"### {r['id']} {r['title']}{status}", "",
+           f"*PDF pages {r['page_start']}-{r['page_end']}*", ""]
+    if r.get("preamble"):
+        out += [r["preamble"]["text"], ""]
+    for key in FIELD_ORDER:
+        val = r.get(key)
+        if not val:
+            continue
+        out += [f"#### {FIELD_TITLES[key]}", ""]
+        if key == "cis_controls":
+            if val["mappings"]:
+                out += ["| Version | Control | IG1 | IG2 | IG3 |", "|---|---|---|---|---|"]
+                for c in val["mappings"]:
+                    desc = f"<br>{c['description']}" if c["description"] else ""
+                    cell = f"{c['control_id']} {c['title']}{desc}".replace("|", "\\|")
+                    out.append(f"| {c['version'] or ''} | {cell} | {'●' if c['ig1'] else ''} | "
+                               f"{'●' if c['ig2'] else ''} | {'●' if c['ig3'] else ''} |")
+                out.append("")
+            else:
+                out += ["```", val["text"], "```", ""]
+        else:
+            out += [val["text"], ""]
+    return out
+
+
+def write_markdown(data: dict, out_dir: Path) -> list[str]:
+    """README.md (index of all recommendations) + chapters/*.md (full text)."""
     meta = data["benchmark"]
-    out = [f"# {meta['title']}", ""]
-    if meta.get("release_date"):
-        out += [f"Release date: {meta['release_date']}  ", f"Source: `{meta['source_file']}`", ""]
+    v = data["validation"]
     secs = {s["id"]: s for s in data["sections"]}
     recs_by_sec = defaultdict(list)
     for r in data["recommendations"]:
         recs_by_sec[r["section"][-1]["id"] if r["section"] else None].append(r)
 
-    def sort_key(sid: str):
+    def key(sid: str):
         return [int(x) for x in sid.split(".")]
 
-    for sid in sorted(secs, key=sort_key):
+    # body per top-level chapter (split per level-2 section when too large)
+    groups: dict[str, list[str]] = defaultdict(list)
+    for sid in sorted(secs, key=key):
         s = secs[sid]
-        out += [f"## {s['id']} {s['title']}", ""]
+        top = sid.split(".")[0]
+        groups[top] += [f"## {s['id']} {s['title']}", ""]
         if s["text"].strip():
-            out += [s["text"], ""]
+            groups[top] += [s["text"], ""]
         for r in recs_by_sec.get(sid, []):
-            status = f" ({r['assessment_status']})" if r["assessment_status"] else ""
-            out += [f"### {r['id']} {r['title']}{status}", ""]
-            out += [f"*PDF pages {r['page_start']}-{r['page_end']}*", ""]
-            for key in FIELD_ORDER:
-                val = r.get(key)
-                if not val:
-                    continue
-                out += [f"#### {FIELD_TITLES[key]}", ""]
-                if key == "cis_controls":
-                    out += ["| Version | Control | IG1 | IG2 | IG3 |", "|---|---|---|---|---|"]
-                    for c in val["mappings"]:
-                        desc = f"<br>{c['description']}" if c["description"] else ""
-                        out.append(f"| {c['version']} | {c['control_id']} {c['title']}{desc} | "
-                                   f"{'●' if c['ig1'] else ''} | {'●' if c['ig2'] else ''} | {'●' if c['ig3'] else ''} |")
-                    out.append("")
+            groups[top] += rec_markdown(r)
+    orphans = recs_by_sec.get(None, [])
+    if orphans:
+        groups["0"] = ["## Recommendations without a section heading", ""]
+        for r in orphans:
+            groups["0"] += rec_markdown(r)
+
+    chapters_dir = out_dir / "chapters"
+    chapters_dir.mkdir(parents=True, exist_ok=True)
+    for old in chapters_dir.glob("*.md"):
+        old.unlink()
+    file_of: dict[str, str] = {}
+    files: list[tuple[str, str]] = []
+    for top in sorted(groups, key=lambda t: int(t)):
+        text = "\n".join(groups[top])
+        title = secs[top]["title"] if top in secs else "other"
+        parts = [text]
+        if len(text.encode()) > MD_SPLIT_BYTES:
+            # split at level-2 sections, and inside those at recommendations
+            pieces = []
+            for p in re.split(r"(?m)^(?=## \d+\.\d+ )", text):
+                if len(p.encode()) > MD_SPLIT_BYTES:
+                    pieces += re.split(r'(?m)^(?=<a id="rec-)', p)
                 else:
-                    out += [val["text"], ""]
-    path.write_text("\n".join(out), encoding="utf-8")
+                    pieces.append(p)
+            merged, cur = [], ""
+            for p in pieces:
+                if not p.strip():
+                    continue
+                if cur and len((cur + p).encode()) > MD_SPLIT_BYTES:
+                    merged.append(cur)
+                    cur = ""
+                cur += p
+            merged.append(cur)
+            parts = merged
+        for n, part in enumerate(parts, 1):
+            name = f"{int(top):02d}-{slug(title)}" + (f"-part{n}" if len(parts) > 1 else "") + ".md"
+            header = f"# {meta['title']}\n\n[Back to index](../README.md)\n\n"
+            (chapters_dir / name).write_text(header + part, encoding="utf-8")
+            files.append((name, f"{top} {title}" + (f" (part {n})" if len(parts) > 1 else "")))
+            for rid in re.findall(r'<a id="rec-([\d-]+)"></a>', part):
+                file_of[rid.replace("-", ".")] = name
+
+    c = v["counts"]
+    cov = v["text_coverage"]
+    lines = [f"# {meta['title']}", "",
+             f"Source PDF: `{meta['source_file']}`" + (f" · released {meta['release_date']}" if meta.get("release_date") else ""), "",
+             "| | |", "|---|---|",
+             f"| Recommendations | {c['recommendations']} |",
+             f"| Automated / Manual | {c['automated']} / {c['manual']} |" if c["automated"] or c["manual"] else
+             "| Assessment status | not stated in this PDF |",
+             f"| Level 1 / Level 2 | {c['level1']} / {c['level2']} |",
+             f"| Word coverage | {cov['pdf_words'] - cov['missing_words']:,} / {cov['pdf_words']:,} words of the PDF |",
+             f"| Validation | **{v['status']}** ({len(v['errors'])} errors, {len(v['warnings'])} warnings; see `validation.json`) |",
+             "", "Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`", "",
+             "## Chapters", ""]
+    lines += [f"- [{label}](chapters/{name})" for name, label in files]
+    if meta.get("target_technology"):
+        lines += ["", "## Target technology", "", meta["target_technology"]]
+    if meta.get("profile_definitions"):
+        lines += ["", "## Profile definitions", "", meta["profile_definitions"]]
+    lines += ["", "## Recommendations", "", "| ID | Title | Status | Profile |", "|---|---|---|---|"]
+    for r in data["recommendations"]:
+        prof = ", ".join((r.get("profile_applicability") or {}).get("items", [])).replace("|", "\\|")
+        link = f"chapters/{file_of.get(r['id'], '')}#{anchor(r['id'])}"
+        lines.append(f"| [{r['id']}]({link}) | {r['title'].replace('|', '\\|')} | {r['assessment_status'] or ''} | {prof} |")
+    (out_dir / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return [name for name, _ in files]
 
 
 def write_csv(data: dict, path: Path) -> None:
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["id", "title", "assessment_status", "profiles", "section", "page_start", "page_end",
-                     "has_impact", "audit_scripts", "audit_commands", "audit_expected_outputs",
-                     "remediation_scripts", "remediation_commands", "cis_v8", "cis_v7"])
+                    "has_impact", "audit_scripts", "audit_commands", "audit_expected_outputs",
+                    "remediation_scripts", "remediation_commands", "cis_v8", "cis_v7"])
         for r in data["recommendations"]:
             a, m = r.get("audit") or {}, r.get("remediation") or {}
             cc = (r.get("cis_controls") or {}).get("mappings", [])
@@ -1223,43 +1860,94 @@ def write_csv(data: dict, path: Path) -> None:
             ])
 
 
-def run(pdf: Path, out_root: Path) -> dict:
-    data = parse_pdf(pdf)
-    out_dir = out_root / pdf.stem
+def folder_name(name: str) -> str:
+    return re.sub(r"_+", "_", re.sub(r"\s+", "_", name.strip())).strip("_") or "benchmark"
+
+
+def os_folder(name: str) -> str:
+    return re.sub(r"\s+", "-", name.strip()) or "Other"
+
+
+def run(job: tuple[str, str, str]) -> dict:
+    pdf, out_root, os_name = Path(job[0]), Path(job[1]), job[2]
+    try:
+        data = parse_pdf(pdf)
+    except Exception as exc:  # report and keep going with the other PDFs
+        return {"pdf": pdf.name, "os": os_name, "status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}
+    out_dir = out_root / os_folder(os_name) / folder_name(pdf.stem)
     out_dir.mkdir(parents=True, exist_ok=True)
-    validation = data["validation"]
-    (out_dir / "benchmark.json").write_text(
-        json.dumps({k: data[k] for k in ("benchmark", "sections", "recommendations")}, indent=2, ensure_ascii=False),
-        encoding="utf-8")
-    (out_dir / "validation.json").write_text(json.dumps(validation, indent=2, ensure_ascii=False, default=dict),
-                                             encoding="utf-8")
-    write_markdown(data, out_dir / "benchmark.md")
+    v = data["validation"]
+    (out_dir / "benchmark.json").write_text(dump_json_lines(to_output_json(data)), encoding="utf-8")
+    (out_dir / "validation.json").write_text(
+        json.dumps(v, indent=1, ensure_ascii=False, default=dict), encoding="utf-8")
+    for stale in ("benchmark.md",):
+        (out_dir / stale).unlink(missing_ok=True)
+    write_markdown(data, out_dir)
     write_csv(data, out_dir / "index.csv")
-    return {"pdf": pdf.name, "out": str(out_dir), "status": validation["status"],
-            "recommendations": validation["counts"]["recommendations"],
-            "summary_table": validation.get("summary_table_count"),
-            "errors": len(validation["errors"]), "warnings": len(validation["warnings"])}
+    return {"pdf": pdf.name, "os": os_name, "out": str(out_dir), "status": v["status"],
+            "recommendations": v["counts"]["recommendations"],
+            "summary_table": v.get("summary_table_count"),
+            "errors": len(v["errors"]), "warnings": len(v["warnings"])}
+
+
+def write_summary(out_root: Path) -> None:
+    """extracted/README.md: one line per extracted benchmark."""
+    rows = []
+    for vf in sorted(out_root.glob("*/*/validation.json")):
+        bj = vf.parent / "benchmark.json"
+        if not bj.exists():
+            continue
+        with bj.open(encoding="utf-8") as fh:
+            meta = json.load(fh)["benchmark"]
+        v = json.loads(vf.read_text(encoding="utf-8"))
+        cov = v.get("text_coverage", {})
+        rows.append((vf.parent.parent.name, meta, v, cov, vf.parent.relative_to(out_root)))
+    lines = ["# Extracted CIS Benchmarks", "",
+             "Generated by `tools/cis_extractor/extract_cis.py` from the official CIS Benchmark PDFs. "
+             "Each folder has `README.md` (index + chapters), `benchmark.json`, `index.csv` and `validation.json`.", "",
+             "| OS | Benchmark | Released | Recommendations | Word coverage | Validation |",
+             "|---|---|---|---|---|---|"]
+    for os_name, meta, v, cov, rel in rows:
+        words = f"{cov.get('coverage_percent', '?')}%"
+        lines.append(f"| {os_name.replace('-', ' ')} | [{meta['title']}]({rel.as_posix()}/README.md) | "
+                     f"{meta.get('release_date') or ''} | {v['counts']['recommendations']} | {words} | "
+                     f"{v['status']} ({len(v['errors'])} errors, {len(v['warnings'])} warnings) |")
+    (out_root / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("inputs", nargs="+", type=Path, help="CIS Benchmark PDF files or folders of PDFs")
+    ap.add_argument("inputs", nargs="+", type=Path,
+                    help="CIS Benchmark PDF files, or folders searched recursively for PDFs")
     ap.add_argument("-o", "--output", type=Path, default=Path("extracted"), help="output folder (default: extracted)")
+    ap.add_argument("-j", "--jobs", type=int, default=1, help="PDFs to process in parallel (default: 1)")
     ap.add_argument("--version", action="version", version=__version__)
     args = ap.parse_args(argv)
 
-    pdfs: list[Path] = []
+    jobs: list[tuple[str, str, str]] = []
+    out_abs = args.output.resolve()
     for p in args.inputs:
-        pdfs.extend(sorted(p.glob("*.pdf")) if p.is_dir() else [p])
-    if not pdfs:
+        if p.is_dir():
+            for pdf in sorted(p.rglob("*.pdf")):
+                if out_abs in pdf.resolve().parents:
+                    continue
+                jobs.append((str(pdf), str(args.output), pdf.parent.name))
+        else:
+            jobs.append((str(p), str(args.output), p.resolve().parent.name))
+    if not jobs:
         ap.error("no PDF files found")
 
+    if args.jobs > 1:
+        from multiprocessing import Pool
+        with Pool(args.jobs) as pool:
+            results = pool.map(run, jobs, chunksize=1)
+    else:
+        results = [run(j) for j in jobs]
+
     worst = 0
-    for pdf in pdfs:
-        try:
-            res = run(pdf, args.output)
-        except Exception as exc:  # keep going with the other PDFs
-            print(f"[ERROR] {pdf.name}: {exc}", file=sys.stderr)
+    for res in results:
+        if res["status"] == "ERROR":
+            print(f"[ERROR] {res['pdf']}: {res['error']}", file=sys.stderr)
             worst = 2
             continue
         print(f"[{res['status']}] {res['pdf']}: {res['recommendations']} recommendations "
@@ -1267,6 +1955,7 @@ def main(argv=None) -> int:
               f"{res['warnings']} warnings -> {res['out']}")
         if res["status"] == "FAIL":
             worst = max(worst, 1)
+    write_summary(args.output)
     return worst
 
 

@@ -3,11 +3,8 @@
 __pycache__/
 *.pyc
 
-# CIS Benchmark PDFs and the text extracted from them.
-# CIS terms of use do not allow hosting a Benchmark, in any format, on a
-# non-CIS site, so the source PDFs and the full extracted text stay local.
+# Source CIS Benchmark PDFs (download them from cisecurity.org)
 *.pdf
-extracted/
 
 # OS / editor
 .DS_Store
