@@ -1,0 +1,750 @@
+{
+ "benchmark": "CIS Ubuntu Linux 22.04 LTS STIG Benchmark v1.0.0",
+ "source": "extracted/Ubuntu-Linux/CIS_Ubuntu_Linux_22.04_LTS_STIG_Benchmark_v1.0.0",
+ "generated_by": "tools/cloud_review/cloud_review.py",
+ "statuses": {
+  "APPLY": "apply as written",
+  "ADJUST": "apply with cloud-specific settings",
+  "CONDITIONAL": "apply unless the workload condition is true",
+  "SKIP": "do not apply on this cloud",
+  "IMAGE": "do at image build / instance launch",
+  "NOT_RELEVANT": "the hardware/component does not exist on cloud VMs; harmless to apply"
+ },
+ "conditions": {
+  "key_only_admins": {
+   "description": "Admins log in with SSH keys only and have no password (the cloud default)",
+   "ansible": "cis_admins_have_passwords: false"
+  }
+ },
+ "rules": {
+  "host-firewall": {
+   "name": "Host firewall policy (firewalld / nftables / iptables / ufw)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A default-deny host firewall that does not allow the cloud platform endpoints and the management path cuts off SSH, the instance agents, DNS and time sync. Container runtimes and kube-proxy write their own iptables/nftables rules, which 'flush' controls remove.",
+   "how": [
+    "Allow the management path before switching to default deny: SSH from the admin/bastion ranges (EC2 Instance Connect, Azure Bastion subnet, GCP IAP 35.235.240.0/20), or rely on SSM Session Manager / Azure Run Command / serial console.",
+    "Allow outbound to the platform endpoints (see the endpoint table in cloud/README.md): instance metadata 169.254.169.254, DHCP (UDP 67/68), DNS and NTP.",
+    "AWS: also 169.254.169.123 (time), 169.254.169.253 (DNS) and HTTPS to SSM/CloudWatch endpoints. Azure: 168.63.129.16 (WireServer: agent, DNS, health probes; TCP 80/32526, UDP/TCP 53). GCP: health-check ranges 35.191.0.0/16 and 130.211.0.0/22 inbound for load balancers.",
+    "Container hosts: do not flush rules managed by Docker/kube-proxy/the CNI; use the security group / NSG / VPC firewall plus Kubernetes network policies, and record the exception.",
+    "Security groups, NSGs and VPC firewall rules are the first network layer; the host firewall is defence in depth, not a replacement."
+   ]
+  },
+  "time-sync": {
+   "name": "Time synchronization server",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Each cloud provides a local, highly available time source; CIS asks for an 'authorized' server.",
+   "how": [
+    "AWS: Amazon Time Sync Service `server 169.254.169.123 prefer iburst` (IPv6 fd00:ec2::123); on instances with the PTP hardware clock add `refclock PHC /dev/ptp0 poll 0 delay 0.000010 prefer` (CIS AL2023 mentions this). Amazon Linux ships this by default.",
+    "Azure: use the host clock through PTP: `refclock PHC /dev/ptp_hyperv poll 3 dpoll -2 offset 0` (Azure images ship it); NTP servers as a second source.",
+    "Google Cloud: `server metadata.google.internal iburst` (169.254.169.254).",
+    "Put the provider source in the authorized-timeserver list the CIS audit checks."
+   ]
+  },
+  "sshd-config": {
+   "name": "sshd settings and cloud-init",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init writes sshd settings at first boot (e.g. /etc/ssh/sshd_config.d/50-cloud-init.conf with PasswordAuthentication) and sshd uses the first value it reads for a keyword, so a CIS value written later in the files is ignored.",
+   "how": [
+    "Write the CIS sshd settings to a drop-in that is read first, e.g. `/etc/ssh/sshd_config.d/00-cis.conf` (the `Include` line must be at the top of sshd_config), or above the Include line; check the effective value with `sshd -T`.",
+    "Set the matching cloud-init options so they do not fight the hardening: `ssh_pwauth: false`, `disable_root: true`.",
+    "Keep the provider login paths working: EC2 Instance Connect and GCP OS Login add an `AuthorizedKeysCommand`; Azure and GCP agents manage `authorized_keys`."
+   ]
+  },
+  "sudo-password": {
+   "name": "sudo password requirement (NOPASSWD)",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "key_only_admins"
+   ],
+   "why": "Cloud default users log in with SSH keys, have no password and get passwordless sudo from the platform: /etc/sudoers.d/90-cloud-init-users (ec2-user, ubuntu, ...), /etc/sudoers.d/ssm-agent-users (SSM Session Manager), the google-sudoers group / OS Login admin role. Removing NOPASSWD leaves nobody able to use sudo, and Ansible `become` fails.",
+   "how": [
+    "Either give the admin accounts passwords (stored in Secrets Manager / Key Vault / Secret Manager) and pass them to Ansible as `ansible_become_password`, then remove NOPASSWD;",
+    "or keep NOPASSWD for one automation/admin group, remove it everywhere else, and record the exception. Do this in the image and re-check after first boot, because cloud-init writes its sudoers file when it creates the user."
+   ]
+  },
+  "password-aging": {
+   "name": "Password expiry and inactivity for key-only cloud users",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init and the guest agents create users with useradd, so they get PASS_MAX_DAYS and the inactivity lock from login.defs / useradd defaults. When that (unused) password ages out, PAM's account check refuses or forces a password change even for SSH-key logins (CIS AL2023 notes this for ec2-user).",
+   "how": [
+    "Apply the policy to accounts that have passwords. For key-only users keep the password field locked (`!` or `*`) and clear the aging: `chage -M 99999 -I -1 <user>`; the CIS audit only checks accounts with a password hash.",
+    "Or give these users passwords and include them in normal rotation."
+   ]
+  },
+  "root-recovery": {
+   "name": "Root password, single-user mode and bootloader password",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud images ship with root locked; the serial console (EC2 Serial Console, Azure Serial Console, GCP serial port) is the recovery path, and emergency mode then needs the root password and GRUB editing needs the bootloader password.",
+   "how": [
+    "Generate a unique root and GRUB password per image or instance, store them in Secrets Manager / Key Vault / Secret Manager, and document the break-glass procedure.",
+    "Keep the provider console arguments on the kernel command line (e.g. console=ttyS0) when editing GRUB."
+   ]
+  },
+  "audit-disk-full": {
+   "name": "auditd action when the disk is full",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "`single` or `halt` on a full audit disk makes a cloud instance unreachable or stopped (an Auto Scaling group then replaces it), and `keep_logs` fills the disk.",
+   "how": [
+    "Give /var/log/audit its own volume (see separate-volumes), alarm on its free space, and ship audit logs off the instance (CloudWatch agent, Azure Monitor Agent, Google Ops Agent, or rsyslog/audisp-remote).",
+    "Then decide per risk: keep the CIS values (accepting the outage) or use `SYSLOG`/`SUSPEND` with alerting, and record the decision."
+   ]
+  },
+  "remote-logging": {
+   "name": "Remote log host / log off-loading",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "On cloud the usual collector is the provider's log service, which CIS checks do not recognise.",
+   "how": [
+    "Either point rsyslog / systemd-journal-upload / audisp at your central collector (as CIS checks), or use CloudWatch agent / Azure Monitor Agent / Google Ops Agent and record it as the compensating control.",
+    "Allow the collector endpoint in the host firewall."
+   ]
+  },
+  "aide": {
+   "name": "AIDE file integrity",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A database built in the image does not match the instance after cloud-init and the agents change files on first boot; agent updates then raise alerts every day.",
+   "how": [
+    "Initialise the database after first boot (or re-baseline it) and exclude paths the platform changes: /var/lib/cloud, /var/log, /var/lib/amazon/ssm, /var/lib/waagent, /var/lib/google, /etc/sudoers.d/90-cloud-init-users.",
+    "Run the check off-peak: on burstable instances (t3, B-series, e2) a full scan uses CPU credits. Send the report to your log service."
+   ]
+  },
+  "fips": {
+   "name": "FIPS mode",
+   "status": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "why": "FIPS mode must be enabled before keys are generated and needs a reboot.",
+   "how": [
+    "Use the provider's FIPS images or enable FIPS at image build (`fips-mode-setup --enable`, reboot), then use the provider's FIPS endpoints for API calls."
+   ]
+  },
+  "mfa-smartcard": {
+   "name": "Smart card / multifactor login (STIG)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud VMs have no smart card reader on a console; administrators reach them over SSH, the agent shell or the serial console.",
+   "how": [
+    "Put the multifactor step in front of the VM: IAM Identity Center/IAM with MFA for SSM Session Manager and EC2 Instance Connect, Microsoft Entra ID login with MFA (Conditional Access) on Azure, OS Login with 2-step verification on Google Cloud; or SSH certificates from a CA that requires MFA.",
+    "Install the PIV/PKCS#11 packages only where users really sign in with smart cards (VDI), and record the compensating control elsewhere."
+   ]
+  },
+  "no-hardware": {
+   "name": "Hardware that cloud VMs do not have",
+   "status": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "why": "Cloud VMs have no Wi-Fi, Bluetooth or USB devices and server images have no desktop.",
+   "how": [
+    "Harmless to apply; the audit passes because the component is absent."
+   ]
+  }
+ },
+ "controls": [
+  {
+   "id": "1.2",
+   "title": "UBTU-22-212010: The operating system, when booted, must require authentication upon booting into single-user and maintenance modes.",
+   "rules": [
+    "root-recovery"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.47",
+   "title": "UBTU-22-251015: The operating system must enable and run the Uncomplicated Firewall (ufw).",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.48",
+   "title": "UBTU-22-251020: The operating system must have an application firewall enabled.",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.49",
+   "title": "UBTU-22-251025: The operating system must configure the Uncomplicated Firewall (ufw) to rate-limit impacted network interfaces.",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.51",
+   "title": "UBTU-22-252010: The operating system must, for networked systems, compare internal information system clocks at least every 24 hours with a server synchronized to one of the redundant United States Naval Observatory (USNO) time servers, or a time server designated for the appropriate DOD network (NIPRNet/SIPRNet), and/or the Global Positioning System (GPS).",
+   "rules": [
+    "time-sync"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.52",
+   "title": "UBTU-22-252015: The operating system must synchronize internal information system clocks to the authoritative time source when the time difference is greater than one second.",
+   "rules": [
+    "time-sync"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.58",
+   "title": "UBTU-22-255025: The operating system must not allow unattended or automatic login via SSH.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.59",
+   "title": "UBTU-22-255030: The operating system must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.60",
+   "title": "UBTU-22-255035: The operating system must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.62",
+   "title": "UBTU-22-255045: The operating system SSH daemon must prevent remote hosts from connecting to the proxy display.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.63",
+   "title": "UBTU-22-255050: The operating system must configure the SSH daemon to use FIPS 140-3-approved ciphers to prevent the unauthorized disclosure of information and/or detect changes to information during transmission.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.64",
+   "title": "UBTU-22-255055: The operating system must configure the SSH daemon to use Message Authentication Codes (MACs) employing FIPS 140-3-approved cryptographic hashes to prevent the unauthorized disclosure of information and/or detect changes to information during transmission.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.65",
+   "title": "UBTU-22-255060: The operating system SSH server must be configured to use only FIPS-validated key exchange algorithms.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.67",
+   "title": "UBTU-22-271010: The operating system must enable the graphical user logon banner to display the Standard Mandatory DOD Notice and Consent Banner before granting local access to the system via a graphical user logon.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.68",
+   "title": "UBTU-22-271015: The operating system must display the Standard Mandatory DOD Notice and Consent Banner before granting local access to the system via a graphical user logon.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.70",
+   "title": "UBTU-22-271025: The operating system must initiate a graphical session lock after 15 minutes of inactivity.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.71",
+   "title": "UBTU-22-271030: The operating system must disable the x86 Ctrl-Alt-Delete key sequence if a graphical user interface is installed.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.72",
+   "title": "UBTU-22-291010: The operating system must disable automatic mounting of Universal Serial Bus (USB) mass storage driver.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.73",
+   "title": "UBTU-22-291015: The operating system must disable all wireless network adapters.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.77",
+   "title": "UBTU-22-411030: The operating system must enforce a 60-day maximum password lifetime restriction. Passwords for new users must have a 60-day maximum password lifetime restriction.",
+   "rules": [
+    "password-aging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.78",
+   "title": "UBTU-22-411035: The operating system must disable account identifiers (individuals, groups, roles, and devices) after 35 days of inactivity.",
+   "rules": [
+    "password-aging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.88",
+   "title": "UBTU-22-432010: The operating system must require users to reauthenticate for privilege escalation or when changing roles.",
+   "rules": [
+    "sudo-password"
+   ],
+   "when": [
+    "key_only_admins"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.102",
+   "title": "UBTU-22-612010: The operating system must implement multifactor authentication for remote access to privileged accounts in such a way that one of the factors is provided by a device separate from the system gaining access.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.103",
+   "title": "UBTU-22-612015: The operating system must accept personal identity verification (PIV) credentials.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.104",
+   "title": "UBTU-22-612020: The operating system must implement smart card logins for multifactor authentication for local and network access to privileged and nonprivileged accounts.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.105",
+   "title": "UBTU-22-612025: The operating system must electronically verify personal identity verification (PIV) credentials.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.111",
+   "title": "UBTU-22-651010: The operating system must use a file integrity tool to verify correct operation of all security functions.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.112",
+   "title": "UBTU-22-651015: The operating system must configure AIDE to perform file integrity checking on the file system.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.113",
+   "title": "UBTU-22-651020: The operating system must notify designated personnel if baseline configurations are changed in an unauthorized manner. The file integrity tool must notify the system administrator when changes to the baseline configuration or anomalies in the operation of any security functions are discovered.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.114",
+   "title": "UBTU-22-651025: The operating system must be configured so that the script that runs each 30 days or less to check file integrity is the default.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.115",
+   "title": "UBTU-22-651030: The operating system must use cryptographic mechanisms to protect the integrity of audit tools.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.116",
+   "title": "UBTU-22-651035: The operating system must have a crontab script running weekly to offload audit events of standalone systems.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.121",
+   "title": "UBTU-22-653020: The operating system audit event multiplexor must be configured to offload audit logs onto a different system from the system being audited.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.122",
+   "title": "UBTU-22-653025: The operating system must alert the information system security officer (ISSO) and system administrator (SA) in the event of an audit processing failure.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.123",
+   "title": "UBTU-22-653030: The operating system must shut down by default upon audit failure.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.124",
+   "title": "UBTU-22-653035: The operating system must allocate audit record storage capacity to store at least one weeks' worth of audit records, when audit records are not immediately sent to a central audit record storage facility.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.125",
+   "title": "UBTU-22-653040: The operating system must immediately notify the system administrator (SA) and information system security officer (ISSO) when the audit record storage volume reaches 25 percent remaining of the allocated capacity.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.179",
+   "title": "UBTU-22-671010: The operating system must implement NIST FIPS-validated cryptography to protect classified information and for the following: To provision digital signatures, to generate cryptographic hashes, and to protect unclassified information requiring confidentiality and cryptographic protection in accordance with applicable federal laws, Executive Orders, directives, policies, regulations, and standards.",
+   "rules": [
+    "fips"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  }
+ ],
+ "apply_as_written": [
+  "1.1",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8",
+  "1.9",
+  "1.10",
+  "1.11",
+  "1.12",
+  "1.13",
+  "1.14",
+  "1.15",
+  "1.16",
+  "1.17",
+  "1.18",
+  "1.19",
+  "1.20",
+  "1.21",
+  "1.22",
+  "1.23",
+  "1.24",
+  "1.25",
+  "1.26",
+  "1.27",
+  "1.28",
+  "1.29",
+  "1.30",
+  "1.31",
+  "1.32",
+  "1.33",
+  "1.34",
+  "1.35",
+  "1.36",
+  "1.37",
+  "1.38",
+  "1.39",
+  "1.40",
+  "1.41",
+  "1.42",
+  "1.43",
+  "1.44",
+  "1.45",
+  "1.46",
+  "1.50",
+  "1.53",
+  "1.54",
+  "1.55",
+  "1.56",
+  "1.57",
+  "1.61",
+  "1.66",
+  "1.69",
+  "1.74",
+  "1.75",
+  "1.76",
+  "1.79",
+  "1.80",
+  "1.81",
+  "1.82",
+  "1.83",
+  "1.84",
+  "1.85",
+  "1.86",
+  "1.87",
+  "1.89",
+  "1.90",
+  "1.91",
+  "1.92",
+  "1.93",
+  "1.94",
+  "1.95",
+  "1.96",
+  "1.97",
+  "1.98",
+  "1.99",
+  "1.100",
+  "1.101",
+  "1.106",
+  "1.107",
+  "1.108",
+  "1.109",
+  "1.110",
+  "1.117",
+  "1.118",
+  "1.119",
+  "1.120",
+  "1.126",
+  "1.127",
+  "1.128",
+  "1.129",
+  "1.130",
+  "1.131",
+  "1.132",
+  "1.133",
+  "1.134",
+  "1.135",
+  "1.136",
+  "1.137",
+  "1.138",
+  "1.139",
+  "1.140",
+  "1.141",
+  "1.142",
+  "1.143",
+  "1.144",
+  "1.145",
+  "1.146",
+  "1.147",
+  "1.148",
+  "1.149",
+  "1.150",
+  "1.151",
+  "1.152",
+  "1.153",
+  "1.154",
+  "1.155",
+  "1.156",
+  "1.157",
+  "1.158",
+  "1.159",
+  "1.160",
+  "1.161",
+  "1.162",
+  "1.163",
+  "1.164",
+  "1.165",
+  "1.166",
+  "1.167",
+  "1.168",
+  "1.169",
+  "1.170",
+  "1.171",
+  "1.172",
+  "1.173",
+  "1.174",
+  "1.175",
+  "1.176",
+  "1.177",
+  "1.178"
+ ],
+ "cis_cloud_notes": {}
+}

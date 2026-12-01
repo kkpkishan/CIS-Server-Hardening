@@ -1,0 +1,502 @@
+{
+ "benchmark": "CIS Microsoft Windows Server 2012 R2 v1.0.0",
+ "source": "extracted/Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v1.0.0",
+ "generated_by": "tools/cloud_review/cloud_review.py",
+ "statuses": {
+  "APPLY": "apply as written",
+  "ADJUST": "apply with cloud-specific settings",
+  "CONDITIONAL": "apply unless the workload condition is true",
+  "SKIP": "do not apply on this cloud",
+  "IMAGE": "do at image build / instance launch",
+  "NOT_RELEVANT": "the hardware/component does not exist on cloud VMs; harmless to apply"
+ },
+ "conditions": {
+  "not_domain_joined": {
+   "description": "Windows VM is not joined to an AD domain (workgroup / stand-alone)",
+   "ansible": "cis_domain_joined: false"
+  }
+ },
+ "rules": {
+  "win-deny-local-accounts": {
+   "name": "Deny network / RDP logon to local accounts",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "not_domain_joined"
+   ],
+   "why": "On a workgroup VM every administrator is a local account, so this blocks RDP and network logons (WinRM, SMB admin shares). CIS's own caution: a standalone or cloud-hosted (Azure) system configured this way cannot be administered remotely.",
+   "how": [
+    "Non-domain-joined VMs: use the CIS Stand-alone benchmark for these settings (it has no 'Local account' entry), or leave 'Local account' out and record the exception.",
+    "Domain-joined VMs (AWS Managed Microsoft AD, Microsoft Entra Domain Services, Managed Microsoft AD on GCP): apply as written."
+   ]
+  },
+  "win-admin-rename": {
+   "name": "Rename the Administrator account",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "The provisioning and password-reset tools act on the admin account (EC2Launch setAdminAccount and 'Get Windows password', Azure VMAccess reset, GCP reset-windows-password).",
+   "how": [
+    "Rename it at image build and check that password retrieval/reset still targets the renamed account on a test instance before rolling out."
+   ]
+  },
+  "win-firewall-local-rules": {
+   "name": "Firewall: ignore locally created rules",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "With 'Apply local firewall rules = No' only rules delivered by policy count; rules created on the VM (RDP, the WinRM listener for Ansible, OpenSSH, agent rules) are ignored. A non-domain cloud VM usually has its network in the Public profile.",
+   "how": [
+    "Define the RDP / WinRM (5986) / SSH and agent rules in the same policy (GPO or local security policy import) before applying; check the profile with `Get-NetConnectionProfile`."
+   ]
+  },
+  "win-firewall-inbound": {
+   "name": "Firewall on, inbound blocked",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Block-by-default needs explicit allow rules for the management path and the platform endpoints.",
+   "how": [
+    "Allow RDP/WinRM/SSH only from the admin/bastion ranges (or use SSM / Azure Run Command / IAP), and outbound to 169.254.169.254 (metadata); Azure also 168.63.129.16 (VM agent).",
+    "Security groups / NSGs / VPC firewall rules remain the first layer."
+   ]
+  },
+  "win-updates": {
+   "name": "Automatic Updates schedule",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A daily Windows Update schedule competes with the cloud patch service and its maintenance windows and reboots.",
+   "how": [
+    "Use one orchestrator: AWS Systems Manager Patch Manager, Azure Update Manager or GCP VM Manager OS patch management, and set Automatic Updates to match it (record the deviation)."
+   ]
+  },
+  "win-lockout": {
+   "name": "Account lockout including the Administrator",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "An internet-exposed RDP port lets anyone lock the only admin account.",
+   "how": [
+    "Do not expose RDP to the internet (Bastion / Fleet Manager / IAP, security groups); keep a break-glass path (SSM Run Command, Azure Run Command, serial console SAC)."
+   ]
+  },
+  "win-no-hardware": {
+   "name": "Hardware that cloud VMs do not have",
+   "status": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "why": "Cloud VMs do not sleep and have no camera, Bluetooth or removable drives.",
+   "how": [
+    "Harmless to apply."
+   ]
+  }
+ },
+ "controls": [
+  {
+   "id": "1.2.2",
+   "title": "Set 'Account lockout threshold' to '5 or fewer but not 0 invalid logon attempt(s)'",
+   "rules": [
+    "win-lockout"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "2.2.21",
+   "title": "Set 'Deny log on through Remote Desktop Services' to include 'Guests, Local account'",
+   "rules": [
+    "win-deny-local-accounts"
+   ],
+   "when": [
+    "not_domain_joined"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "2.3.1.2",
+   "title": "Configure 'Accounts: Rename administrator account'",
+   "rules": [
+    "win-admin-rename"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "2.3.4.1",
+   "title": "Set 'Devices: Allowed to format and eject removable media' to 'Administrators'",
+   "rules": [
+    "win-no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "9.1.1",
+   "title": "Set 'Windows Firewall: Domain: Firewall state' to 'On (recommended)'",
+   "rules": [
+    "win-firewall-inbound"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "9.1.2",
+   "title": "Set 'Windows Firewall: Domain: Inbound connections' to 'Block (default)'",
+   "rules": [
+    "win-firewall-inbound"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "9.2.1",
+   "title": "Set 'Windows Firewall: Private: Firewall state' to 'On (recommended)'",
+   "rules": [
+    "win-firewall-inbound"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "9.2.2",
+   "title": "Set 'Windows Firewall: Private: Inbound connections' to 'Block (default)'",
+   "rules": [
+    "win-firewall-inbound"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "9.3.1",
+   "title": "Set 'Windows Firewall: Public: Firewall state' to 'On (recommended)'",
+   "rules": [
+    "win-firewall-inbound"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "9.3.2",
+   "title": "Set 'Windows Firewall: Public: Inbound connections' to 'Block (default)'",
+   "rules": [
+    "win-firewall-inbound"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "9.3.7",
+   "title": "Set 'Windows Firewall: Public: Apply local connection security rules' to 'No'",
+   "rules": [
+    "win-firewall-local-rules"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "17.6.4",
+   "title": "Set 'Audit Policy: Object Access: Removable Storage' to 'No Auditing'",
+   "rules": [
+    "win-no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "18.1.1.1",
+   "title": "Set 'Prevent enabling lock screen camera' to 'Enabled'",
+   "rules": [
+    "win-no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "18.8.71.1",
+   "title": "Set 'Configure Automatic Updates' to 'Enabled'",
+   "rules": [
+    "win-updates"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "18.8.71.2",
+   "title": "Set 'Configure Automatic Updates: Scheduled install day' to '0 - Every day'",
+   "rules": [
+    "win-updates"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "18.8.71.5",
+   "title": "Set 'No auto-restart with logged on users for scheduled automatic updates installations' to 'Disabled'",
+   "rules": [
+    "win-updates"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "18.8.71.6",
+   "title": "Set 'Reschedule Automatic Updates scheduled installations' to 'Enabled'",
+   "rules": [
+    "win-updates"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  }
+ ],
+ "apply_as_written": [
+  "1.1.1",
+  "1.1.2",
+  "1.1.3",
+  "1.1.4",
+  "1.1.5",
+  "1.1.6",
+  "1.2.1",
+  "1.2.3",
+  "2.2.1",
+  "2.2.2",
+  "2.2.3",
+  "2.2.4",
+  "2.2.5",
+  "2.2.6",
+  "2.2.7",
+  "2.2.8",
+  "2.2.9",
+  "2.2.10",
+  "2.2.11",
+  "2.2.12",
+  "2.2.13",
+  "2.2.14",
+  "2.2.15",
+  "2.2.16",
+  "2.2.17",
+  "2.2.18",
+  "2.2.19",
+  "2.2.20",
+  "2.2.22",
+  "2.2.23",
+  "2.2.24",
+  "2.2.25",
+  "2.2.26",
+  "2.2.27",
+  "2.2.28",
+  "2.2.29",
+  "2.2.30",
+  "2.2.31",
+  "2.2.32",
+  "2.2.33",
+  "2.2.34",
+  "2.2.35",
+  "2.2.36",
+  "2.2.37",
+  "2.2.38",
+  "2.2.39",
+  "2.3.1.1",
+  "2.3.1.3",
+  "2.3.2.1",
+  "2.3.2.2",
+  "2.3.4.2",
+  "2.3.5.1",
+  "2.3.5.2",
+  "2.3.5.3",
+  "2.3.6.1",
+  "2.3.6.2",
+  "2.3.6.3",
+  "2.3.6.4",
+  "2.3.6.5",
+  "2.3.6.6",
+  "2.3.7.1",
+  "2.3.7.2",
+  "2.3.7.3",
+  "2.3.7.4",
+  "2.3.7.5",
+  "2.3.7.6",
+  "2.3.7.7",
+  "2.3.7.8",
+  "2.3.8.1",
+  "2.3.8.2",
+  "2.3.8.3",
+  "2.3.9.1",
+  "2.3.9.2",
+  "2.3.9.3",
+  "2.3.9.4",
+  "2.3.9.5",
+  "2.3.10.1",
+  "2.3.10.2",
+  "2.3.10.3",
+  "2.3.10.4",
+  "2.3.10.5",
+  "2.3.10.6",
+  "2.3.11.1",
+  "2.3.11.2",
+  "2.3.11.3",
+  "2.3.11.4",
+  "2.3.11.5",
+  "2.3.11.6",
+  "2.3.11.7",
+  "2.3.11.8",
+  "2.3.12.1",
+  "2.3.12.2",
+  "2.3.12.3",
+  "2.3.12.4",
+  "2.3.12.5",
+  "2.3.12.6",
+  "2.3.12.7",
+  "2.3.12.8",
+  "2.3.13.1",
+  "2.3.13.2",
+  "2.3.14.1",
+  "2.3.14.2",
+  "2.3.16.1",
+  "2.3.16.2",
+  "2.3.18.1",
+  "2.3.18.2",
+  "2.3.18.3",
+  "2.3.18.4",
+  "2.3.18.5",
+  "2.3.18.6",
+  "2.3.18.7",
+  "2.3.18.8",
+  "2.3.18.9",
+  "2.3.18.10",
+  "9.1.3",
+  "9.1.4",
+  "9.1.5",
+  "9.1.6",
+  "9.1.7",
+  "9.1.8",
+  "9.1.9",
+  "9.1.10",
+  "9.1.11",
+  "9.2.3",
+  "9.2.4",
+  "9.2.5",
+  "9.2.6",
+  "9.2.7",
+  "9.2.8",
+  "9.2.9",
+  "9.2.10",
+  "9.2.11",
+  "9.3.3",
+  "9.3.4",
+  "9.3.5",
+  "9.3.6",
+  "9.3.8",
+  "9.3.9",
+  "9.3.10",
+  "9.3.11",
+  "17.1.1",
+  "17.2.1",
+  "17.2.2",
+  "17.2.3",
+  "17.2.4",
+  "17.2.5",
+  "17.2.6",
+  "17.3.1",
+  "17.4.1",
+  "17.4.2",
+  "17.5.1",
+  "17.5.2",
+  "17.5.3",
+  "17.5.4",
+  "17.5.5",
+  "17.6.1",
+  "17.6.2",
+  "17.6.3",
+  "17.7.1",
+  "17.7.2",
+  "17.8.1",
+  "17.9.1",
+  "17.9.2",
+  "17.9.3",
+  "17.9.4",
+  "17.9.5",
+  "18.1.1.2",
+  "18.4.1",
+  "18.4.2",
+  "18.7.23.1",
+  "18.8.5.1",
+  "18.8.7.1",
+  "18.8.17.1",
+  "18.8.17.2",
+  "18.8.17.3",
+  "18.8.17.4",
+  "18.8.17.5",
+  "18.8.17.6",
+  "18.8.17.7",
+  "18.8.19.1.1",
+  "18.8.19.1.2",
+  "18.8.19.2.1",
+  "18.8.19.2.2",
+  "18.8.19.3.1",
+  "18.8.19.3.2",
+  "18.8.19.4.1",
+  "18.8.19.4.2",
+  "18.8.39.3.9.1",
+  "18.8.41.1",
+  "18.8.56.1",
+  "18.8.57.1",
+  "18.8.71.3",
+  "18.8.71.4",
+  "19.1.3.1",
+  "19.1.3.2",
+  "19.1.3.3",
+  "19.1.3.4",
+  "19.5.1.1"
+ ],
+ "cis_cloud_notes": {}
+}

@@ -48,11 +48,23 @@ Ready for building the roles:
 | SUSE Linux Enterprise Server (11, 12, 15, 16) | 9 | 2,153 | not started |
 | Ubuntu Linux (12.04 to 26.04, STIG) | 12 | 3,225 | not started |
 
+## Running on AWS, Azure and Google Cloud
+
+[cloud/README.md](cloud/README.md) lists, for every benchmark, the
+recommendations that need different handling on cloud VMs: separate partitions
+on a single-disk instance, cloud-init and sshd/sudo, the udf module on Azure,
+vfat on UEFI instances, IP forwarding on container hosts, host firewalls and the
+platform endpoints, time sync, Windows local-account and WinRM settings, and
+more. Each has a status per cloud and how to implement it; the JSON next to each
+file drives the Ansible roles.
+
 ## Repository layout
 
 ```
 tools/cis_extractor/   CIS Benchmark PDF -> JSON / Markdown / CSV extractor
+tools/cloud_review/    extracted benchmarks -> cloud deployment notes
 extracted/             extractor output, one folder per OS and benchmark
+cloud/                 cloud deployment notes (AWS, Azure, GCP), one file per benchmark
 ```
 
 To regenerate `extracted/`, download the PDFs from

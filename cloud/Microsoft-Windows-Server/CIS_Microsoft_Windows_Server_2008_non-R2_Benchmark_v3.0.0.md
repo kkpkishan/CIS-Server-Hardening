@@ -1,0 +1,501 @@
+# Cloud deployment notes: CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.0.0
+
+How to apply this benchmark on **AWS, Azure and Google Cloud** VMs: which recommendations apply as written, which need cloud-specific settings, and which conflict with a cloud feature. Read [the cloud guide](../README.md) first for the statuses, the hardening workflow and the platform reference.
+
+Source: [`extracted/Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.0.0`](../../extracted/Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.0.0/README.md) · 293 recommendations · machine-readable: [`CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.0.0.json`](CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.0.0.json)
+
+| Status | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| **Conditional**: apply unless the workload condition is true | 9 | 9 | 9 |
+| **Adjust**: apply with cloud-specific settings | 20 | 20 | 20 |
+| **N/A**: the hardware/component does not exist on cloud VMs; harmless to apply | 3 | 3 | 3 |
+| **Apply**: apply as written | 261 | 261 | 261 |
+
+## Workload conditions
+
+`Conditional` recommendations depend on what the server does. Set these variables per host group in the Ansible inventory:
+
+| Condition | Ansible variable |
+|---|---|
+| Managed with Ansible over WinRM | `ansible_connection: winrm` |
+| Uses IPv6 (dual-stack or IPv6-only subnet) | `cis_ipv6_enabled: true` |
+| Windows VM is not joined to an AD domain (workgroup / stand-alone) | `cis_domain_joined: false` |
+| Stores network credentials (cmdkey for Azure Files, scheduled tasks) | `cis_stored_network_credentials: true` |
+
+## Recommendations that need attention on cloud
+
+| ID | Title | AWS | Azure | GCP | Rule |
+|---|---|---|---|---|---|
+| 1.2.2 | (L1) Ensure 'Account lockout threshold' is set to '10 or fewer invalid logon attempt(s), but not 0' | Adjust | Adjust | Adjust | [Account lockout including the Administrator](#win-lockout) |
+| 2.3.1.1 | (L1) Ensure 'Accounts: Administrator account status' is set to 'Disabled' | Conditional | Conditional | Conditional | [Built-in Administrator account disabled](#win-admin-disabled) |
+| 2.3.1.4 | (L1) Configure 'Accounts: Rename administrator account' | Adjust | Adjust | Adjust | [Rename the Administrator account](#win-admin-rename) |
+| 2.3.4.1 | (L1) Ensure 'Devices: Allowed to format and eject removable media' is set to 'Administrators' | N/A | N/A | N/A | [Hardware that cloud VMs do not have](#win-no-hardware) |
+| 2.3.10.4 | (L2) Ensure 'Network access: Do not allow storage of passwords and credentials for network authentication' is set to 'Enabled' | Conditional | Conditional | Conditional | [No stored network credentials](#win-stored-creds) |
+| 9.1.1 | (L1) Ensure 'Windows Firewall: Domain: Firewall state' is set to 'On (recommended)' | Adjust | Adjust | Adjust | [Firewall on, inbound blocked](#win-firewall-inbound) |
+| 9.1.2 | (L1) Ensure 'Windows Firewall: Domain: Inbound connections' is set to 'Block (default)' | Adjust | Adjust | Adjust | [Firewall on, inbound blocked](#win-firewall-inbound) |
+| 9.2.1 | (L1) Ensure 'Windows Firewall: Private: Firewall state' is set to 'On (recommended)' | Adjust | Adjust | Adjust | [Firewall on, inbound blocked](#win-firewall-inbound) |
+| 9.2.2 | (L1) Ensure 'Windows Firewall: Private: Inbound connections' is set to 'Block (default)' | Adjust | Adjust | Adjust | [Firewall on, inbound blocked](#win-firewall-inbound) |
+| 9.3.1 | (L1) Ensure 'Windows Firewall: Public: Firewall state' is set to 'On (recommended)' | Adjust | Adjust | Adjust | [Firewall on, inbound blocked](#win-firewall-inbound) |
+| 9.3.2 | (L1) Ensure 'Windows Firewall: Public: Inbound connections' is set to 'Block (default)' | Adjust | Adjust | Adjust | [Firewall on, inbound blocked](#win-firewall-inbound) |
+| 9.3.5 | (L1) Ensure 'Windows Firewall: Public: Settings: Apply local firewall rules' is set to 'No' | Adjust | Adjust | Adjust | [Firewall: ignore locally created rules](#win-firewall-local-rules) |
+| 9.3.6 | (L1) Ensure 'Windows Firewall: Public: Settings: Apply local connection security rules' is set to 'No' | Adjust | Adjust | Adjust | [Firewall: ignore locally created rules](#win-firewall-local-rules) |
+| 18.2.1 | (L1) Ensure LAPS AdmPwd GPO Extension / CSE is installed (MS only) | Conditional | Conditional | Conditional | [LAPS](#win-laps) |
+| 18.2.2 | (L1) Ensure 'Do not allow password expiration time longer than required by policy' is set to 'Enabled' (MS only) | Conditional | Conditional | Conditional | [LAPS](#win-laps) |
+| 18.2.4 | (L1) Ensure 'Password Settings: Password Complexity' is set to 'Enabled: Large letters + small letters + numbers + special characters' (MS only) | Conditional | Conditional | Conditional | [LAPS](#win-laps) |
+| 18.2.5 | (L1) Ensure 'Password Settings: Password Length' is set to 'Enabled: 15 or more' (MS only) | Conditional | Conditional | Conditional | [LAPS](#win-laps) |
+| 18.2.6 | (L1) Ensure 'Password Settings: Password Age (Days)' is set to 'Enabled: 30 or fewer' (MS only) | Conditional | Conditional | Conditional | [LAPS](#win-laps) |
+| 18.4.18.2.1 | (L2) Disable IPv6 (Ensure TCPIP6 Parameter 'DisabledComponents' is set to '0xff (255)') | Conditional | Conditional | Conditional | [Disable IPv6 (DisabledComponents 0xff)](#win-ipv6-disable) |
+| 18.8.28.4.1 | (L2) Ensure 'Require a password when a computer wakes (on battery)' is set to 'Enabled' | N/A | N/A | N/A | [Hardware that cloud VMs do not have](#win-no-hardware) |
+| 18.8.28.4.2 | (L2) Ensure 'Require a password when a computer wakes (plugged in)' is set to 'Enabled' | N/A | N/A | N/A | [Hardware that cloud VMs do not have](#win-no-hardware) |
+| 18.8.43.1.1 | (L2) Ensure 'Enable Windows NTP Client' is set to 'Enabled' | Adjust | Adjust | Adjust | [Windows time source](#win-time) |
+| 18.9.81.1.1 | (L1) Ensure 'Allow Basic authentication' is set to 'Disabled' | Adjust | Adjust | Adjust | [WinRM authentication and encryption](#win-winrm-auth) |
+| 18.9.81.1.2 | (L1) Ensure 'Allow unencrypted traffic' is set to 'Disabled' | Adjust | Adjust | Adjust | [WinRM authentication and encryption](#win-winrm-auth) |
+| 18.9.81.1.3 | (L1) Ensure 'Disallow Digest authentication' is set to 'Enabled' | Adjust | Adjust | Adjust | [WinRM authentication and encryption](#win-winrm-auth) |
+| 18.9.81.2.1 | (L1) Ensure 'Allow Basic authentication' is set to 'Disabled' | Adjust | Adjust | Adjust | [WinRM authentication and encryption](#win-winrm-auth) |
+| 18.9.81.2.2 | (L1) Ensure 'Allow unencrypted traffic' is set to 'Disabled' | Adjust | Adjust | Adjust | [WinRM authentication and encryption](#win-winrm-auth) |
+| 18.9.82.1 | (L2) Ensure 'Allow Remote Shell Access' is set to 'Disabled' | Conditional | Conditional | Conditional | [WinRM service management and remote shell disabled](#win-winrm-off) |
+| 18.9.85.1 | (L1) Ensure 'Configure Automatic Updates' is set to 'Enabled' | Adjust | Adjust | Adjust | [Automatic Updates schedule](#win-updates) |
+| 18.9.85.2 | (L1) Ensure 'Configure Automatic Updates: Scheduled install day' is set to '0 - Every day' | Adjust | Adjust | Adjust | [Automatic Updates schedule](#win-updates) |
+| 18.9.85.5 | (L1) Ensure 'No auto-restart with logged on users for scheduled automatic updates installations' is set to 'Disabled' | Adjust | Adjust | Adjust | [Automatic Updates schedule](#win-updates) |
+| 18.9.85.6 | (L1) Ensure 'Reschedule Automatic Updates scheduled installations' is set to 'Enabled: 1 minute' | Adjust | Adjust | Adjust | [Automatic Updates schedule](#win-updates) |
+
+## What to do, by rule
+
+### Built-in Administrator account disabled
+
+<a id="win-admin-disabled"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Conditional**
+
+**When it conflicts:** Windows VM is not joined to an AD domain (workgroup / stand-alone) (`cis_domain_joined: false`)
+
+**Why:** On workgroup VMs the provisioning agent sets up the built-in Administrator (EC2Launch) or the deployment admin; disabling it can leave no usable administrator.
+
+**How:**
+
+- Create and test another administrator (or domain join) first; AWS can re-enable it with EC2Rescue through Systems Manager, Azure with the VMAccess extension / Run Command.
+
+Recommendations: 2.3.1.1
+
+### Rename the Administrator account
+
+<a id="win-admin-rename"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+
+**Why:** The provisioning and password-reset tools act on the admin account (EC2Launch setAdminAccount and 'Get Windows password', Azure VMAccess reset, GCP reset-windows-password).
+
+**How:**
+
+- Rename it at image build and check that password retrieval/reset still targets the renamed account on a test instance before rolling out.
+
+Recommendations: 2.3.1.4
+
+### Firewall: ignore locally created rules
+
+<a id="win-firewall-local-rules"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+
+**Why:** With 'Apply local firewall rules = No' only rules delivered by policy count; rules created on the VM (RDP, the WinRM listener for Ansible, OpenSSH, agent rules) are ignored. A non-domain cloud VM usually has its network in the Public profile.
+
+**How:**
+
+- Define the RDP / WinRM (5986) / SSH and agent rules in the same policy (GPO or local security policy import) before applying; check the profile with `Get-NetConnectionProfile`.
+
+Recommendations: 9.3.5, 9.3.6
+
+### Firewall on, inbound blocked
+
+<a id="win-firewall-inbound"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+
+**Why:** Block-by-default needs explicit allow rules for the management path and the platform endpoints.
+
+**How:**
+
+- Allow RDP/WinRM/SSH only from the admin/bastion ranges (or use SSM / Azure Run Command / IAP), and outbound to 169.254.169.254 (metadata); Azure also 168.63.129.16 (VM agent).
+- Security groups / NSGs / VPC firewall rules remain the first layer.
+
+Recommendations: 9.1.1, 9.1.2, 9.2.1, 9.2.2, 9.3.1, 9.3.2
+
+### WinRM service management and remote shell disabled
+
+<a id="win-winrm-off"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Conditional**
+
+**When it conflicts:** Managed with Ansible over WinRM (`ansible_connection: winrm`)
+
+**Why:** Ansible's WinRM connection uses the WinRM service and the remote shell (WinRS); both settings stop it.
+
+**How:**
+
+- Manage these VMs with Ansible over OpenSSH, or through AWS SSM / Azure Run Command, then apply as written; otherwise record the exception for the Ansible management hosts only.
+
+Recommendations: 18.9.82.1
+
+### WinRM authentication and encryption
+
+<a id="win-winrm-auth"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+
+**Why:** Basic authentication and unencrypted traffic are turned off.
+
+**How:**
+
+- Ansible: use an HTTPS listener (5986) with NTLM, Kerberos or certificate authentication (`ansible_winrm_transport: ntlm|kerberos|certificate`), not Basic over HTTP.
+
+Recommendations: 18.9.81.1.1, 18.9.81.1.2, 18.9.81.1.3, 18.9.81.2.1, 18.9.81.2.2
+
+### Disable IPv6 (DisabledComponents 0xff)
+
+<a id="win-ipv6-disable"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Conditional**
+
+**When it conflicts:** Uses IPv6 (dual-stack or IPv6-only subnet) (`cis_ipv6_enabled: true`)
+
+**Why:** Dual-stack and IPv6-only subnets and the IPv6 metadata endpoint need IPv6.
+
+**How:**
+
+- Apply only on IPv4-only VMs.
+
+Recommendations: 18.4.18.2.1
+
+### Windows time source
+
+<a id="win-time"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+
+**Why:** Each cloud provides the time source.
+
+**How:**
+
+- AWS: 169.254.169.123 (EC2Launch sets it). Azure: the Hyper-V time provider (VMICTimeProvider) plus time.windows.com. GCP: metadata.google.internal. Domain members: NT5DS (domain hierarchy) as CIS says.
+
+Recommendations: 18.8.43.1.1
+
+### Automatic Updates schedule
+
+<a id="win-updates"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+
+**Why:** A daily Windows Update schedule competes with the cloud patch service and its maintenance windows and reboots.
+
+**How:**
+
+- Use one orchestrator: AWS Systems Manager Patch Manager, Azure Update Manager or GCP VM Manager OS patch management, and set Automatic Updates to match it (record the deviation).
+
+Recommendations: 18.9.85.1, 18.9.85.2, 18.9.85.5, 18.9.85.6
+
+### LAPS
+
+<a id="win-laps"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Conditional**
+
+**When it conflicts:** Windows VM is not joined to an AD domain (workgroup / stand-alone) (`cis_domain_joined: false`)
+
+**Why:** CIS notes that Windows LAPS does not support standalone computers: they must be joined to AD or Microsoft Entra ID.
+
+**How:**
+
+- Domain/Entra-joined VMs: apply. Workgroup VMs: rotate the local admin password with the cloud (EC2Launch + Secrets Manager rotation, Azure Key Vault, GCP Secret Manager) and record it as the compensating control.
+
+Recommendations: 18.2.1, 18.2.2, 18.2.4, 18.2.5, 18.2.6
+
+### No stored network credentials
+
+<a id="win-stored-creds"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Conditional**
+
+**When it conflicts:** Stores network credentials (cmdkey for Azure Files, scheduled tasks) (`cis_stored_network_credentials: true`)
+
+**Why:** Persistent Azure Files mounts store the storage key with cmdkey, and scheduled tasks may store credentials; this setting blocks both.
+
+**How:**
+
+- Use identity-based access (AD/Entra Kerberos for Azure Files, gMSA for tasks) and apply as written; otherwise record the exception.
+
+Recommendations: 2.3.10.4
+
+### Account lockout including the Administrator
+
+<a id="win-lockout"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+
+**Why:** An internet-exposed RDP port lets anyone lock the only admin account.
+
+**How:**
+
+- Do not expose RDP to the internet (Bastion / Fleet Manager / IAP, security groups); keep a break-glass path (SSM Run Command, Azure Run Command, serial console SAC).
+
+Recommendations: 1.2.2
+
+### Hardware that cloud VMs do not have
+
+<a id="win-no-hardware"></a>AWS: **N/A** · Azure: **N/A** · Google Cloud: **N/A**
+
+**Why:** Cloud VMs do not sleep and have no camera, Bluetooth or removable drives.
+
+**How:**
+
+- Harmless to apply.
+
+Recommendations: 2.3.4.1, 18.8.28.4.1, 18.8.28.4.2
+
+## Recommendations that apply as written (261)
+
+No cloud-specific handling is needed for these on AWS, Azure or Google Cloud.
+
+<details><summary>Show the list</summary>
+
+| ID | Title |
+|---|---|
+| 1.1.1 | (L1) Ensure 'Enforce password history' is set to '24 or more password(s)' |
+| 1.1.2 | (L1) Ensure 'Maximum password age' is set to '60 or fewer days, but not 0' |
+| 1.1.3 | (L1) Ensure 'Minimum password age' is set to '1 or more day(s)' |
+| 1.1.4 | (L1) Ensure 'Minimum password length' is set to '14 or more character(s)' |
+| 1.1.5 | (L1) Ensure 'Password must meet complexity requirements' is set to 'Enabled' |
+| 1.1.6 | (L1) Ensure 'Store passwords using reversible encryption' is set to 'Disabled' |
+| 1.2.1 | (L1) Ensure 'Account lockout duration' is set to '15 or more minute(s)' |
+| 1.2.3 | (L1) Ensure 'Reset account lockout counter after' is set to '15 or more minute(s)' |
+| 2.2.1 | (L1) Ensure 'Access Credential Manager as a trusted caller' is set to 'No One' |
+| 2.2.2 | (L1) Configure 'Access this computer from the network' |
+| 2.2.3 | (L1) Ensure 'Act as part of the operating system' is set to 'No One' |
+| 2.2.4 | (L1) Ensure 'Add workstations to domain' is set to 'Administrators' (DC only) |
+| 2.2.5 | (L1) Ensure 'Adjust memory quotas for a process' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE' |
+| 2.2.6 | (L1) Configure 'Allow log on locally' |
+| 2.2.7 | (L1) Configure 'Allow log on through Remote Desktop Services' |
+| 2.2.8 | (L1) Ensure 'Back up files and directories' is set to 'Administrators' |
+| 2.2.9 | (L1) Ensure 'Change the system time' is set to 'Administrators, LOCAL SERVICE' |
+| 2.2.10 | (L1) Ensure 'Change the time zone' is set to 'Administrators, LOCAL SERVICE' |
+| 2.2.11 | (L1) Ensure 'Create a pagefile' is set to 'Administrators' |
+| 2.2.12 | (L1) Ensure 'Create a token object' is set to 'No One' |
+| 2.2.13 | (L1) Ensure 'Create global objects' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' |
+| 2.2.14 | (L1) Ensure 'Create permanent shared objects' is set to 'No One' |
+| 2.2.15 | (L1) Ensure 'Create symbolic links' is set to 'Administrators' |
+| 2.2.16 | (L1) Ensure 'Debug programs' is set to 'Administrators' |
+| 2.2.17 | (L1) Ensure 'Deny access to this computer from the network' to include 'Guests' |
+| 2.2.18 | (L1) Ensure 'Deny log on as a batch job' to include 'Guests' |
+| 2.2.19 | (L1) Ensure 'Deny log on as a service' to include 'Guests' |
+| 2.2.20 | (L1) Ensure 'Deny log on locally' to include 'Guests' |
+| 2.2.21 | (L1) Ensure 'Deny log on through Remote Desktop Services' to include 'Guests' |
+| 2.2.22 | (L1) Configure 'Enable computer and user accounts to be trusted for delegation' |
+| 2.2.23 | (L1) Ensure 'Force shutdown from a remote system' is set to 'Administrators' |
+| 2.2.24 | (L1) Ensure 'Generate security audits' is set to 'LOCAL SERVICE, NETWORK SERVICE' |
+| 2.2.25 | (L1) Configure 'Impersonate a client after authentication' |
+| 2.2.26 | (L1) Ensure 'Increase scheduling priority' is set to 'Administrators' |
+| 2.2.27 | (L1) Ensure 'Load and unload device drivers' is set to 'Administrators' |
+| 2.2.28 | (L1) Ensure 'Lock pages in memory' is set to 'No One' |
+| 2.2.29 | (L2) Ensure 'Log on as a batch job' is set to 'Administrators' (DC Only) |
+| 2.2.30 | (L1) Configure 'Manage auditing and security log' |
+| 2.2.31 | (L1) Ensure 'Modify an object label' is set to 'No One' |
+| 2.2.32 | (L1) Ensure 'Modify firmware environment values' is set to 'Administrators' |
+| 2.2.33 | (L1) Ensure 'Perform volume maintenance tasks' is set to 'Administrators' |
+| 2.2.34 | (L1) Ensure 'Profile single process' is set to 'Administrators' |
+| 2.2.35 | (L1) Ensure 'Profile system performance' is set to 'Administrators, NT SERVICE\WdiServiceHost' |
+| 2.2.36 | (L1) Ensure 'Replace a process level token' is set to 'LOCAL SERVICE, NETWORK SERVICE' |
+| 2.2.37 | (L1) Ensure 'Restore files and directories' is set to 'Administrators' |
+| 2.2.38 | (L1) Ensure 'Shut down the system' is set to 'Administrators' |
+| 2.2.39 | (L1) Ensure 'Synchronize directory service data' is set to 'No One' (DC only) |
+| 2.2.40 | (L1) Ensure 'Take ownership of files or other objects' is set to 'Administrators' |
+| 2.3.1.2 | (L1) Ensure 'Accounts: Guest account status' is set to 'Disabled' |
+| 2.3.1.3 | (L1) Ensure 'Accounts: Limit local account use of blank passwords to console logon only' is set to 'Enabled' |
+| 2.3.1.5 | (L1) Configure 'Accounts: Rename guest account' |
+| 2.3.2.1 | (L1) Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings' is set to 'Enabled' |
+| 2.3.2.2 | (L1) Ensure 'Audit: Shut down system immediately if unable to log security audits' is set to 'Disabled' |
+| 2.3.4.2 | (L1) Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled' |
+| 2.3.5.1 | (L1) Ensure 'Domain controller: Allow server operators to schedule tasks' is set to 'Disabled' (DC only) |
+| 2.3.5.2 | (L1) Ensure 'Domain controller: LDAP server signing requirements' is set to 'Require signing' (DC only) |
+| 2.3.5.3 | (L1) Ensure 'Domain controller: Refuse machine account password changes' is set to 'Disabled' (DC only) |
+| 2.3.6.1 | (L1) Ensure 'Domain member: Digitally encrypt or sign secure channel data (always)' is set to 'Enabled' |
+| 2.3.6.2 | (L1) Ensure 'Domain member: Digitally encrypt secure channel data (when possible)' is set to 'Enabled' |
+| 2.3.6.3 | (L1) Ensure 'Domain member: Digitally sign secure channel data (when possible)' is set to 'Enabled' |
+| 2.3.6.4 | (L1) Ensure 'Domain member: Disable machine account password changes' is set to 'Disabled' |
+| 2.3.6.5 | (L1) Ensure 'Domain member: Maximum machine account password age' is set to '30 or fewer days, but not 0' |
+| 2.3.6.6 | (L1) Ensure 'Domain member: Require strong (Windows 2000 or later) session key' is set to 'Enabled' |
+| 2.3.7.1 | (L1) Ensure 'Interactive logon: Do not display last user name' is set to 'Enabled' |
+| 2.3.7.2 | (L1) Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled' |
+| 2.3.7.3 | (L1) Configure 'Interactive logon: Message text for users attempting to log on' |
+| 2.3.7.4 | (L1) Configure 'Interactive logon: Message title for users attempting to log on' |
+| 2.3.7.5 | (L2) Ensure 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)' is set to '4 or fewer logon(s)' (MS only) |
+| 2.3.7.6 | (L1) Ensure 'Interactive logon: Prompt user to change password before expiration' is set to 'between 5 and 14 days' |
+| 2.3.7.7 | (L1) Ensure 'Interactive logon: Require Domain Controller Authentication to unlock workstation' is set to 'Enabled' (MS only) |
+| 2.3.7.8 | (L1) Ensure 'Interactive logon: Smart card removal behavior' is set to 'Lock Workstation' or higher |
+| 2.3.8.1 | (L1) Ensure 'Microsoft network client: Digitally sign communications (always)' is set to 'Enabled' |
+| 2.3.8.2 | (L1) Ensure 'Microsoft network client: Digitally sign communications (if server agrees)' is set to 'Enabled' |
+| 2.3.8.3 | (L1) Ensure 'Microsoft network client: Send unencrypted password to third-party SMB servers' is set to 'Disabled' |
+| 2.3.9.1 | (L1) Ensure 'Microsoft network server: Amount of idle time required before suspending session' is set to '15 or fewer minute(s), but not 0' |
+| 2.3.9.2 | (L1) Ensure 'Microsoft network server: Digitally sign communications (always)' is set to 'Enabled' |
+| 2.3.9.3 | (L1) Ensure 'Microsoft network server: Digitally sign communications (if client agrees)' is set to 'Enabled' |
+| 2.3.9.4 | (L1) Ensure 'Microsoft network server: Disconnect clients when logon hours expire' is set to 'Enabled' |
+| 2.3.9.5 | (L1) Ensure 'Microsoft network server: Server SPN target name validation level' is set to 'Accept if provided by client' or higher |
+| 2.3.10.1 | (L1) Ensure 'Network access: Allow anonymous SID/Name translation' is set to 'Disabled' |
+| 2.3.10.2 | (L1) Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts' is set to 'Enabled' |
+| 2.3.10.3 | (L1) Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' is set to 'Enabled' |
+| 2.3.10.5 | (L1) Ensure 'Network access: Let Everyone permissions apply to anonymous users' is set to 'Disabled' |
+| 2.3.10.6 | (L1) Configure 'Network access: Named Pipes that can be accessed anonymously' |
+| 2.3.10.7 | (L1) Ensure 'Network access: Remotely accessible registry paths' |
+| 2.3.10.8 | (L1) Ensure 'Network access: Remotely accessible registry paths and sub-paths' |
+| 2.3.10.9 | (L1) Ensure 'Network access: Restrict anonymous access to Named Pipes and Shares' is set to 'Enabled' |
+| 2.3.10.10 | (L1) Ensure 'Network access: Shares that can be accessed anonymously' is set to 'None' |
+| 2.3.10.11 | (L1) Ensure 'Network access: Sharing and security model for local accounts' is set to 'Classic - local users authenticate as themselves' |
+| 2.3.11.1 | (L1) Ensure 'Network security: Allow Local System to use computer identity for NTLM' is set to 'Enabled' |
+| 2.3.11.2 | (L1) Ensure 'Network security: Allow LocalSystem NULL session fallback' is set to 'Disabled' |
+| 2.3.11.3 | (L1) Ensure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' is set to 'Disabled' |
+| 2.3.11.4 | (L1) Ensure 'Network Security: Configure encryption types allowed for Kerberos' is set to 'RC4_HMAC_MD5, AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types' |
+| 2.3.11.5 | (L1) Ensure 'Network security: Do not store LAN Manager hash value on next password change' is set to 'Enabled' |
+| 2.3.11.6 | (L1) Ensure 'Network security: Force logoff when logon hours expire' is set to 'Enabled' |
+| 2.3.11.7 | (L1) Ensure 'Network security: LAN Manager authentication level' is set to 'Send NTLMv2 response only. Refuse LM & NTLM' |
+| 2.3.11.8 | (L1) Ensure 'Network security: LDAP client signing requirements' is set to 'Negotiate signing' or higher |
+| 2.3.11.9 | (L1) Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' is set to 'Require NTLMv2 session security, Require 128-bit encryption' |
+| 2.3.11.10 | (L1) Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) servers' is set to 'Require NTLMv2 session security, Require 128-bit encryption' |
+| 2.3.13.1 | (L1) Ensure 'Shutdown: Allow system to be shut down without having to log on' is set to 'Disabled' |
+| 2.3.15.1 | (L1) Ensure 'System objects: Require case insensitivity for non- Windows subsystems' is set to 'Enabled' |
+| 2.3.15.2 | (L1) Ensure 'System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)' is set to 'Enabled' |
+| 2.3.16.1 | (L1) Ensure 'System settings: Optional subsystems' is set to 'Defined: (blank)' |
+| 2.3.17.1 | (L1) Ensure 'User Account Control: Admin Approval Mode for the Built-in Administrator account' is set to 'Enabled' |
+| 2.3.17.2 | (L1) Ensure 'User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop' is set to 'Disabled' |
+| 2.3.17.3 | (L1) Ensure 'User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode' is set to 'Prompt for consent on the secure desktop' |
+| 2.3.17.4 | (L1) Ensure 'User Account Control: Behavior of the elevation prompt for standard users' is set to 'Automatically deny elevation requests' |
+| 2.3.17.5 | (L1) Ensure 'User Account Control: Detect application installations and prompt for elevation' is set to 'Enabled' |
+| 2.3.17.6 | (L1) Ensure 'User Account Control: Only elevate UIAccess applications that are installed in secure locations' is set to 'Enabled' |
+| 2.3.17.7 | (L1) Ensure 'User Account Control: Run all administrators in Admin Approval Mode' is set to 'Enabled' |
+| 2.3.17.8 | (L1) Ensure 'User Account Control: Switch to the secure desktop when prompting for elevation' is set to 'Enabled' |
+| 2.3.17.9 | (L1) Ensure 'User Account Control: Virtualize file and registry write failures to per-user locations' is set to 'Enabled' |
+| 9.1.3 | (L1) Ensure 'Windows Firewall: Domain: Outbound connections' is set to 'Allow (default)' |
+| 9.1.4 | (L1) Ensure 'Windows Firewall: Domain: Settings: Display a notification' is set to 'No' |
+| 9.1.5 | (L1) Ensure 'Windows Firewall: Domain: Settings: Apply local firewall rules' is set to 'Yes (default)' |
+| 9.1.6 | (L1) Ensure 'Windows Firewall: Domain: Settings: Apply local connection security rules' is set to 'Yes (default)' |
+| 9.1.7 | (L1) Ensure 'Windows Firewall: Domain: Logging: Name' is set to '%SYSTEMROOT%\System32\logfiles\firewall\domainfw.log' |
+| 9.1.8 | (L1) Ensure 'Windows Firewall: Domain: Logging: Size limit (KB)' is set to '16,384 KB or greater' |
+| 9.1.9 | (L1) Ensure 'Windows Firewall: Domain: Logging: Log dropped packets' is set to 'Yes' |
+| 9.1.10 | (L1) Ensure 'Windows Firewall: Domain: Logging: Log successful connections' is set to 'Yes' |
+| 9.2.3 | (L1) Ensure 'Windows Firewall: Private: Outbound connections' is set to 'Allow (default)' |
+| 9.2.4 | (L1) Ensure 'Windows Firewall: Private: Settings: Display a notification' is set to 'No' |
+| 9.2.5 | (L1) Ensure 'Windows Firewall: Private: Settings: Apply local firewall rules' is set to 'Yes (default)' |
+| 9.2.6 | (L1) Ensure 'Windows Firewall: Private: Settings: Apply local connection security rules' is set to 'Yes (default)' |
+| 9.2.7 | (L1) Ensure 'Windows Firewall: Private: Logging: Name' is set to '%SYSTEMROOT%\System32\logfiles\firewall\privatefw.log' |
+| 9.2.8 | (L1) Ensure 'Windows Firewall: Private: Logging: Size limit (KB)' is set to '16,384 KB or greater' |
+| 9.2.9 | (L1) Ensure 'Windows Firewall: Private: Logging: Log dropped packets' is set to 'Yes' |
+| 9.2.10 | (L1) Ensure 'Windows Firewall: Private: Logging: Log successful connections' is set to 'Yes' |
+| 9.3.3 | (L1) Ensure 'Windows Firewall: Public: Outbound connections' is set to 'Allow (default)' |
+| 9.3.4 | (L1) Ensure 'Windows Firewall: Public: Settings: Display a notification' is set to 'Yes' |
+| 9.3.7 | (L1) Ensure 'Windows Firewall: Public: Logging: Name' is set to '%SYSTEMROOT%\System32\logfiles\firewall\publicfw.log' |
+| 9.3.8 | (L1) Ensure 'Windows Firewall: Public: Logging: Size limit (KB)' is set to '16,384 KB or greater' |
+| 9.3.9 | (L1) Ensure 'Windows Firewall: Public: Logging: Log dropped packets' is set to 'Yes' |
+| 9.3.10 | (L1) Ensure 'Windows Firewall: Public: Logging: Log successful connections' is set to 'Yes' |
+| 17.1.1 | (L1) Ensure 'Audit Credential Validation' is set to 'Success and Failure' |
+| 17.2.1 | (L1) Ensure 'Audit Application Group Management' is set to 'Success and Failure' |
+| 17.2.2 | (L1) Ensure 'Audit Computer Account Management' is set to 'Success and Failure' |
+| 17.2.3 | (L1) Ensure 'Audit Distribution Group Management' is set to 'Success and Failure' (DC only) |
+| 17.2.4 | (L1) Ensure 'Audit Other Account Management Events' is set to 'Success and Failure' |
+| 17.2.5 | (L1) Ensure 'Audit Security Group Management' is set to 'Success and Failure' |
+| 17.2.6 | (L1) Ensure 'Audit User Account Management' is set to 'Success and Failure' |
+| 17.3.1 | (L1) Ensure 'Audit Process Creation' is set to 'Success' |
+| 17.4.1 | (L1) Ensure 'Audit Directory Service Access' is set to 'Success and Failure' (DC only) |
+| 17.4.2 | (L1) Ensure 'Audit Directory Service Changes' is set to 'Success and Failure' (DC only) |
+| 17.5.1 | (L1) Ensure 'Audit Account Lockout' is set to 'Success' |
+| 17.5.2 | (L1) Ensure 'Audit Logoff' is set to 'Success' |
+| 17.5.3 | (L1) Ensure 'Audit Logon' is set to 'Success and Failure' |
+| 17.5.4 | (L1) Ensure 'Audit Other Logon/Logoff Events' is set to 'Success and Failure' |
+| 17.5.5 | (L1) Ensure 'Audit Special Logon' is set to 'Success' |
+| 17.7.1 | (L1) Ensure 'Audit Audit Policy Change' is set to 'Success and Failure' |
+| 17.7.2 | (L1) Ensure 'Audit Authentication Policy Change' is set to 'Success' |
+| 17.8.1 | (L1) Ensure 'Audit Sensitive Privilege Use' is set to 'Success and Failure' |
+| 17.9.1 | (L1) Ensure 'Audit IPsec Driver' is set to 'Success and Failure' |
+| 17.9.2 | (L1) Ensure 'Audit Other System Events' is set to 'Success and Failure' |
+| 17.9.3 | (L1) Ensure 'Audit Security State Change' is set to 'Success' |
+| 17.9.4 | (L1) Ensure 'Audit Security System Extension' is set to 'Success and Failure' |
+| 17.9.5 | (L1) Ensure 'Audit System Integrity' is set to 'Success and Failure' |
+| 18.2.3 | (L1) Ensure 'Enable Local Admin Password Management' is set to 'Enabled' (MS only) |
+| 18.3.1 | (L1) Ensure 'MSS: (AutoAdminLogon) Enable Automatic Logon (not recommended)' is set to 'Disabled' |
+| 18.3.2 | (L1) Ensure 'MSS: (DisableIPSourceRouting IPv6) IP source routing protection level (protects against packet spoofing)' is set to 'Enabled: Highest protection, source routing is completely disabled' |
+| 18.3.3 | (L1) Ensure 'MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing)' is set to 'Enabled: Highest protection, source routing is completely disabled' |
+| 18.3.4 | (L1) Ensure 'MSS: (EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes' is set to 'Disabled' |
+| 18.3.5 | (L2) Ensure 'MSS: (KeepAliveTime) How often keep-alive packets are sent in milliseconds' is set to 'Enabled: 300,000 or 5 minutes (recommended)' |
+| 18.3.6 | (L1) Ensure 'MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers' is set to 'Enabled' |
+| 18.3.7 | (L2) Ensure 'MSS: (PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses (could lead to DoS)' is set to 'Disabled' |
+| 18.3.8 | (L1) Ensure 'MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended)' is set to 'Enabled' |
+| 18.3.9 | (L1) Ensure 'MSS: (ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires (0 recommended)' is set to 'Enabled: 5 or fewer seconds' |
+| 18.3.10 | (L2) Ensure 'MSS: (TcpMaxDataRetransmissions IPv6) How many times unacknowledged data is retransmitted' is set to 'Enabled: 3' |
+| 18.3.11 | (L2) Ensure 'MSS: (TcpMaxDataRetransmissions) How many times unacknowledged data is retransmitted' is set to 'Enabled: 3' |
+| 18.3.12 | (L1) Ensure 'MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning' is set to 'Enabled: 90% or less' |
+| 18.4.8.1 | (L2) Ensure 'Turn on Mapper I/O (LLTDIO) driver' is set to 'Disabled' |
+| 18.4.8.2 | (L2) Ensure 'Turn on Responder (RSPNDR) driver' is set to 'Disabled' |
+| 18.4.9.2 | (L2) Ensure 'Turn off Microsoft Peer-to-Peer Networking Services' is set to 'Enabled' |
+| 18.4.10.2 | (L1) Ensure 'Prohibit installation and configuration of Network Bridge on your DNS domain network' is set to 'Enabled' |
+| 18.4.13.1 | (L1) Ensure 'Hardened UNC Paths' is set to 'Enabled, with "Require Mutual Authentication" and "Require Integrity" set for all NETLOGON and SYSVOL shares' |
+| 18.4.19.1 | (L2) Ensure 'Configuration of wireless settings using Windows Connect Now' is set to 'Disabled' |
+| 18.4.19.2 | (L2) Ensure 'Prohibit access of the Windows Connect Now wizards' is set to 'Enabled' |
+| 18.6.1 | (L1) Ensure 'Apply UAC restrictions to local accounts on network logons' is set to 'Enabled' (MS only) |
+| 18.8.5.2 | (L1) Ensure 'Allow remote access to the Plug and Play interface' is set to 'Disabled' |
+| 18.8.18.2 | (L1) Ensure 'Configure registry policy processing: Do not apply during periodic background processing' is set to 'Enabled: FALSE' |
+| 18.8.18.3 | (L1) Ensure 'Configure registry policy processing: Process even if the Group Policy objects have not changed' is set to 'Enabled: TRUE' |
+| 18.8.18.4 | (L1) Ensure 'Turn off background refresh of Group Policy' is set to 'Disabled' |
+| 18.8.19.1.1 | (L2) Ensure 'Turn off downloading of print drivers over HTTP' is set to 'Enabled' |
+| 18.8.19.1.2 | (L2) Ensure 'Turn off handwriting recognition error reporting' is set to 'Enabled' |
+| 18.8.19.1.3 | (L2) Ensure 'Turn off Internet Connection Wizard if URL connection is referring to Microsoft.com' is set to 'Enabled' |
+| 18.8.19.1.4 | (L2) Ensure 'Turn off Internet download for Web publishing and online ordering wizards' is set to 'Enabled' |
+| 18.8.19.1.5 | (L2) Ensure 'Turn off Internet File Association service' is set to 'Enabled' |
+| 18.8.19.1.6 | (L2) Ensure 'Turn off printing over HTTP' is set to 'Enabled' |
+| 18.8.19.1.7 | (L2) Ensure 'Turn off Registration if URL connection is referring to Microsoft.com' is set to 'Enabled' |
+| 18.8.19.1.8 | (L2) Ensure 'Turn off Search Companion content file updates' is set to 'Enabled' |
+| 18.8.19.1.9 | (L2) Ensure 'Turn off the "Order Prints" picture task' is set to 'Enabled' |
+| 18.8.19.1.10 | (L2) Ensure 'Turn off the "Publish to Web" task for files and folders' is set to 'Enabled' |
+| 18.8.19.1.11 | (L2) Ensure 'Turn off the Windows Messenger Customer Experience Improvement Program' is set to 'Enabled' |
+| 18.8.19.1.12 | (L2) Ensure 'Turn off Windows Customer Experience Improvement Program' is set to 'Enabled' |
+| 18.8.19.1.13 | (L2) Ensure 'Turn off Windows Error Reporting' is set to 'Enabled' |
+| 18.8.24.1 | (L1) Ensure 'Always use classic logon' is set to 'Enabled' |
+| 18.8.30.1 | (L1) Ensure 'Configure Offer Remote Assistance' is set to 'Disabled' |
+| 18.8.30.2 | (L1) Ensure 'Configure Solicited Remote Assistance' is set to 'Disabled' |
+| 18.8.31.1 | (L1) Ensure 'Enable RPC Endpoint Mapper Client Authentication' is set to 'Enabled' (MS only) |
+| 18.8.31.2 | (L2) Ensure 'Restrict Unauthenticated RPC clients' is set to 'Enabled: Authenticated' (MS only) |
+| 18.8.38.5.1 | (L2) Ensure 'Microsoft Support Diagnostic Tool: Turn on MSDT interactive communication with support provider' is set to 'Disabled' |
+| 18.8.38.11.1 | (L2) Ensure 'Enable/Disable PerfTrack' is set to 'Disabled' |
+| 18.8.43.1.2 | (L2) Ensure 'Enable Windows NTP Server' is set to 'Disabled' (MS only) |
+| 18.9.8.1 | (L1) Ensure 'Set the default behavior for AutoRun' is set to 'Enabled: Do not execute any autorun commands' |
+| 18.9.8.2 | (L1) Ensure 'Turn off Autoplay' is set to 'Enabled: All drives' |
+| 18.9.13.1 | (L1) Ensure 'Enumerate administrator accounts on elevation' is set to 'Disabled' |
+| 18.9.16.1 | (L1) Ensure 'Turn off desktop gadgets' is set to 'Enabled' |
+| 18.9.16.2 | (L1) Ensure 'Turn Off user-installed desktop gadgets' is set to 'Enabled' |
+| 18.9.22.1 | (L1) Ensure 'EMET 5.5' or higher is installed |
+| 18.9.22.2 | (L1) Ensure 'Default Action and Mitigation Settings' is set to 'Enabled' (plus subsettings) |
+| 18.9.22.3 | (L1) Ensure 'Default Protections for Internet Explorer' is set to 'Enabled' |
+| 18.9.22.4 | (L1) Ensure 'Default Protections for Popular Software' is set to 'Enabled' |
+| 18.9.22.5 | (L1) Ensure 'Default Protections for Recommended Software' is set to 'Enabled' |
+| 18.9.22.6 | (L1) Ensure 'System ASLR' is set to 'Enabled: Application Opt- In' |
+| 18.9.22.7 | (L1) Ensure 'System DEP' is set to 'Enabled: Application Opt- Out' |
+| 18.9.22.8 | (L1) Ensure 'System SEHOP' is set to 'Enabled: Application Opt- Out' |
+| 18.9.24.1.1 | (L1) Ensure 'Application: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' |
+| 18.9.24.1.2 | (L1) Ensure 'Application: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' |
+| 18.9.24.2.1 | (L1) Ensure 'Security: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' |
+| 18.9.24.2.2 | (L1) Ensure 'Security: Specify the maximum log file size (KB)' is set to 'Enabled: 196,608 or greater' |
+| 18.9.24.3.1 | (L1) Ensure 'Setup: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' |
+| 18.9.24.3.2 | (L1) Ensure 'Setup: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' |
+| 18.9.24.4.1 | (L1) Ensure 'System: Control Event Log behavior when the log file reaches its maximum size' is set to 'Disabled' |
+| 18.9.24.4.2 | (L1) Ensure 'System: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' |
+| 18.9.28.2 | (L1) Ensure 'Turn off heap termination on corruption' is set to 'Disabled' |
+| 18.9.28.3 | (L1) Ensure 'Turn off shell protocol protected mode' is set to 'Disabled' |
+| 18.9.48.2.2 | (L1) Ensure 'Do not allow passwords to be saved' is set to 'Enabled' |
+| 18.9.48.3.2.1 | (L2) Ensure 'Restrict Remote Desktop Services users to a single Remote Desktop Services session' is set to 'Enabled' |
+| 18.9.48.3.3.1 | (L2) Ensure 'Do not allow COM port redirection' is set to 'Enabled' |
+| 18.9.48.3.3.2 | (L1) Ensure 'Do not allow drive redirection' is set to 'Enabled' |
+| 18.9.48.3.3.3 | (L2) Ensure 'Do not allow LPT port redirection' is set to 'Enabled' |
+| 18.9.48.3.3.4 | (L2) Ensure 'Do not allow supported Plug and Play device redirection' is set to 'Enabled' |
+| 18.9.48.3.9.1 | (L1) Ensure 'Always prompt for password upon connection' is set to 'Enabled' |
+| 18.9.48.3.9.2 | (L1) Ensure 'Require secure RPC communication' is set to 'Enabled' |
+| 18.9.48.3.9.3 | (L1) Ensure 'Set client connection encryption level' is set to 'Enabled: High Level' |
+| 18.9.48.3.10.1 | (L2) Ensure 'Set time limit for active but idle Remote Desktop Services sessions' is set to 'Enabled: 15 minutes or less' |
+| 18.9.48.3.10.2 | (L2) Ensure 'Set time limit for disconnected sessions' is set to 'Enabled: 1 minute' |
+| 18.9.48.3.11.1 | (L1) Ensure 'Do not delete temp folders upon exit' is set to 'Disabled' |
+| 18.9.48.3.11.2 | (L1) Ensure 'Do not use temporary folders per session' is set to 'Disabled' |
+| 18.9.49.1 | (L1) Ensure 'Prevent downloading of enclosures' is set to 'Enabled' |
+| 18.9.50.2 | (L1) Ensure 'Allow indexing of encrypted files' is set to 'Disabled' |
+| 18.9.66.3.1 | (L2) Ensure 'Join Microsoft MAPS' is set to 'Disabled' |
+| 18.9.67.2.1 | (L1) Ensure 'Configure Default consent' is set to 'Enabled: Always ask before sending data' |
+| 18.9.69.1 | (L1) Ensure 'Allow user control over installs' is set to 'Disabled' |
+| 18.9.69.2 | (L1) Ensure 'Always install with elevated privileges' is set to 'Disabled' |
+| 18.9.69.3 | (L2) Ensure 'Prevent Internet Explorer security prompt for Windows Installer scripts' is set to 'Disabled' |
+| 18.9.79.1 | (L1) Ensure 'Turn on PowerShell Script Block Logging' is set to 'Disabled' |
+| 18.9.79.2 | (L1) Ensure 'Turn on PowerShell Transcription' is set to 'Disabled' |
+| 18.9.81.2.3 | (L1) Ensure 'Disallow WinRM from storing RunAs credentials' is set to 'Enabled' |
+| 18.9.85.3 | (L1) Ensure 'Do not adjust default option to 'Install Updates and Shut Down' in Shut Down Windows dialog box' is set to 'Disabled' |
+| 18.9.85.4 | (L1) Ensure 'Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box' is set to 'Disabled' |
+| 19.1.3.1 | (L1) Ensure 'Enable screen saver' is set to 'Enabled' |
+| 19.1.3.2 | (L1) Ensure 'Force specific screen saver: Screen saver executable name' is set to 'Enabled: scrnsave.scr' |
+| 19.1.3.3 | (L1) Ensure 'Password protect the screen saver' is set to 'Enabled' |
+| 19.1.3.4 | (L1) Ensure 'Screen saver timeout' is set to 'Enabled: 900 seconds or fewer, but not 0' |
+| 19.6.5.1.1 | (L2) Ensure 'Turn off Help Experience Improvement Program' is set to 'Enabled' |
+| 19.7.4.1 | (L1) Ensure 'Do not preserve zone information in file attachments' is set to 'Disabled' |
+| 19.7.4.2 | (L1) Ensure 'Notify antivirus programs when opening attachments' is set to 'Enabled' |
+| 19.7.25.1 | (L1) Ensure 'Prevent users from sharing files within their profile.' is set to 'Enabled' |
+| 19.7.37.1 | (L1) Ensure 'Always install with elevated privileges' is set to 'Disabled' |
+| 19.7.41.2.1 | (L2) Ensure 'Prevent Codec Download' is set to 'Enabled' |
+
+</details>

@@ -1,0 +1,2050 @@
+{
+ "benchmark": "CIS Red Hat Enterprise Linux 9 STIG Benchmark v1.0.0",
+ "source": "extracted/Red-Hat-Enterprise-Linux/CIS_Red_Hat_Enterprise_Linux_9_STIG_Benchmark_v1.0.0",
+ "generated_by": "tools/cloud_review/cloud_review.py",
+ "statuses": {
+  "APPLY": "apply as written",
+  "ADJUST": "apply with cloud-specific settings",
+  "CONDITIONAL": "apply unless the workload condition is true",
+  "SKIP": "do not apply on this cloud",
+  "IMAGE": "do at image build / instance launch",
+  "NOT_RELEVANT": "the hardware/component does not exist on cloud VMs; harmless to apply"
+ },
+ "conditions": {
+  "container_host": {
+   "description": "Runs containers or Kubernetes (Docker, containerd, EKS/AKS/GKE nodes)",
+   "ansible": "cis_container_host: true"
+  },
+  "routes_traffic": {
+   "description": "Routes or NATs traffic (NAT instance, VPN gateway, firewall appliance)",
+   "ansible": "cis_routes_traffic: true"
+  },
+  "multi_nic": {
+   "description": "Has several network interfaces or asymmetric routing (secondary ENI / NIC)",
+   "ansible": "cis_multi_nic: true"
+  },
+  "ipv6_enabled": {
+   "description": "Uses IPv6 (dual-stack or IPv6-only subnet)",
+   "ansible": "cis_ipv6_enabled: true"
+  },
+  "uses_nfs": {
+   "description": "Mounts NFS shares (Amazon EFS, Azure Files NFS, Azure NetApp Files, Filestore)",
+   "ansible": "cis_uses_nfs: true"
+  },
+  "key_only_admins": {
+   "description": "Admins log in with SSH keys only and have no password (the cloud default)",
+   "ansible": "cis_admins_have_passwords: false"
+  }
+ },
+ "rules": {
+  "tmp-shm-mount": {
+   "name": "/tmp and /dev/shm mounts and their options",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud images have a single root volume, so /tmp is usually a directory on `/`, not a partition. /dev/shm is always a tmpfs mount.",
+   "how": [
+    "Mount /tmp as tmpfs with systemd: `systemctl enable tmp.mount` (copy it from /usr/share/systemd/tmp.mount on Debian/Ubuntu) and a drop-in `/etc/systemd/system/tmp.mount.d/options.conf` with `[Mount]` `Options=mode=1777,strictatime,nosuid,nodev,noexec,size=1G`. Check first with `findmnt /tmp`: some cloud images already mount /tmp as tmpfs and only need the options.",
+    "tmpfs uses RAM: size it for small instances (t3.micro, B1s, e2-micro). For a large /tmp attach a data disk (EBS / Managed Disk / Persistent Disk) and mount it with `nofail`.",
+    "/dev/shm: add `tmpfs /dev/shm tmpfs defaults,rw,nosuid,nodev,noexec,relatime 0 0` to /etc/fstab and `mount -o remount /dev/shm`.",
+    "`noexec` on /tmp breaks installers and agents that run files from /tmp (the AWS CLI v2 installer, some vendor agents and package scriptlets): test them, and point them at another TMPDIR if needed. cloud-init user-data scripts run from /var/lib/cloud and are not affected."
+   ]
+  },
+  "separate-volumes": {
+   "name": "Separate partitions (/var, /var/tmp, /var/log, /var/log/audit, /home) and their options",
+   "status": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "why": "A running cloud instance has one root volume; the partitions cannot be created in place.",
+   "how": [
+    "Build the golden image with an LVM layout (Packer, EC2 Image Builder, Azure Image Builder, a GCP image pipeline): one volume group on the root disk with logical volumes for /var, /var/tmp, /var/log, /var/log/audit and /home, mounted with the CIS options (`nodev,nosuid,noexec` as each control says).",
+    "Or attach data disks at launch and let cloud-init (`disk_setup`, `fs_setup`, `mounts`) create and mount them. Use UUID or LABEL in /etc/fstab (NVMe device names change on Nitro instances) and `nofail,x-systemd.device-timeout=10` so the instance still boots if a volume is missing.",
+    "Azure: never use the temporary resource disk (/mnt, /dev/sdb1) for these paths, it is wiped on redeploy. GCP: use /dev/disk/by-id/google-<disk-name>.",
+    "Size /var/log/audit for your retention and alarm on disk use (CloudWatch, Azure Monitor, Cloud Monitoring)."
+   ]
+  },
+  "ip-forwarding": {
+   "name": "IP forwarding",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "container_host",
+    "routes_traffic"
+   ],
+   "why": "Kubernetes and Docker networking, NAT instances and VPN/firewall appliances need net.ipv4.ip_forward=1 (and IPv6 forwarding for IPv6 pods).",
+   "how": [
+    "Container hosts and routing appliances: keep forwarding on and record the exception; the cloud's security groups / NSGs / VPC firewall rules and network policies carry the control.",
+    "AWS: a NAT instance also needs source/destination check disabled on the ENI. Azure: IP forwarding must be enabled on the NIC. GCP: `canIpForward` on the instance.",
+    "Other servers: apply as written."
+   ]
+  },
+  "rp-filter": {
+   "name": "Reverse path filtering",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "multi_nic",
+    "container_host"
+   ],
+   "why": "Strict mode (1) drops replies that arrive on a different interface than the route back: instances with secondary ENIs/NICs and asymmetric routes, and Kubernetes nodes (the AWS VPC CNI sets eth0 to loose mode, rp_filter=2).",
+   "how": [
+    "Multi-NIC instances and Kubernetes nodes: use loose mode `net.ipv4.conf.all.rp_filter = 2` (and the per-interface values the CNI sets); record that the CIS audit expects 1.",
+    "Single-NIC servers: apply as written."
+   ]
+  },
+  "ipv6-ra": {
+   "name": "IPv6 router advertisements",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "ipv6_enabled"
+   ],
+   "why": "In cloud VPCs/VNets the IPv6 default route comes from router advertisements (CIS AL2023 notes that amazon-ec2-net-utils takes it from RAs); accept_ra=0 removes IPv6 routing.",
+   "how": [
+    "IPv6 in use: keep accept_ra on the cloud interfaces (or configure static IPv6 routes) and record the exception.",
+    "IPv4-only subnets: apply as written."
+   ]
+  },
+  "host-firewall": {
+   "name": "Host firewall policy (firewalld / nftables / iptables / ufw)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A default-deny host firewall that does not allow the cloud platform endpoints and the management path cuts off SSH, the instance agents, DNS and time sync. Container runtimes and kube-proxy write their own iptables/nftables rules, which 'flush' controls remove.",
+   "how": [
+    "Allow the management path before switching to default deny: SSH from the admin/bastion ranges (EC2 Instance Connect, Azure Bastion subnet, GCP IAP 35.235.240.0/20), or rely on SSM Session Manager / Azure Run Command / serial console.",
+    "Allow outbound to the platform endpoints (see the endpoint table in cloud/README.md): instance metadata 169.254.169.254, DHCP (UDP 67/68), DNS and NTP.",
+    "AWS: also 169.254.169.123 (time), 169.254.169.253 (DNS) and HTTPS to SSM/CloudWatch endpoints. Azure: 168.63.129.16 (WireServer: agent, DNS, health probes; TCP 80/32526, UDP/TCP 53). GCP: health-check ranges 35.191.0.0/16 and 130.211.0.0/22 inbound for load balancers.",
+    "Container hosts: do not flush rules managed by Docker/kube-proxy/the CNI; use the security group / NSG / VPC firewall plus Kubernetes network policies, and record the exception.",
+    "Security groups, NSGs and VPC firewall rules are the first network layer; the host firewall is defence in depth, not a replacement."
+   ]
+  },
+  "time-sync": {
+   "name": "Time synchronization server",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Each cloud provides a local, highly available time source; CIS asks for an 'authorized' server.",
+   "how": [
+    "AWS: Amazon Time Sync Service `server 169.254.169.123 prefer iburst` (IPv6 fd00:ec2::123); on instances with the PTP hardware clock add `refclock PHC /dev/ptp0 poll 0 delay 0.000010 prefer` (CIS AL2023 mentions this). Amazon Linux ships this by default.",
+    "Azure: use the host clock through PTP: `refclock PHC /dev/ptp_hyperv poll 3 dpoll -2 offset 0` (Azure images ship it); NTP servers as a second source.",
+    "Google Cloud: `server metadata.google.internal iburst` (169.254.169.254).",
+    "Put the provider source in the authorized-timeserver list the CIS audit checks."
+   ]
+  },
+  "sshd-config": {
+   "name": "sshd settings and cloud-init",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init writes sshd settings at first boot (e.g. /etc/ssh/sshd_config.d/50-cloud-init.conf with PasswordAuthentication) and sshd uses the first value it reads for a keyword, so a CIS value written later in the files is ignored.",
+   "how": [
+    "Write the CIS sshd settings to a drop-in that is read first, e.g. `/etc/ssh/sshd_config.d/00-cis.conf` (the `Include` line must be at the top of sshd_config), or above the Include line; check the effective value with `sshd -T`.",
+    "Set the matching cloud-init options so they do not fight the hardening: `ssh_pwauth: false`, `disable_root: true`.",
+    "Keep the provider login paths working: EC2 Instance Connect and GCP OS Login add an `AuthorizedKeysCommand`; Azure and GCP agents manage `authorized_keys`."
+   ]
+  },
+  "ssh-host-keys": {
+   "name": "SSH host key files",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init deletes and regenerates SSH host keys on the first boot of every instance, so permissions set in the image are not what the running instance has.",
+   "how": [
+    "Re-apply and audit these controls after first boot (Ansible from user-data, SSM State Manager, Azure Machine Configuration, GCP OS Config), not only at image build."
+   ]
+  },
+  "sudo-password": {
+   "name": "sudo password requirement (NOPASSWD)",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "key_only_admins"
+   ],
+   "why": "Cloud default users log in with SSH keys, have no password and get passwordless sudo from the platform: /etc/sudoers.d/90-cloud-init-users (ec2-user, ubuntu, ...), /etc/sudoers.d/ssm-agent-users (SSM Session Manager), the google-sudoers group / OS Login admin role. Removing NOPASSWD leaves nobody able to use sudo, and Ansible `become` fails.",
+   "how": [
+    "Either give the admin accounts passwords (stored in Secrets Manager / Key Vault / Secret Manager) and pass them to Ansible as `ansible_become_password`, then remove NOPASSWD;",
+    "or keep NOPASSWD for one automation/admin group, remove it everywhere else, and record the exception. Do this in the image and re-check after first boot, because cloud-init writes its sudoers file when it creates the user."
+   ]
+  },
+  "password-aging": {
+   "name": "Password expiry and inactivity for key-only cloud users",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init and the guest agents create users with useradd, so they get PASS_MAX_DAYS and the inactivity lock from login.defs / useradd defaults. When that (unused) password ages out, PAM's account check refuses or forces a password change even for SSH-key logins (CIS AL2023 notes this for ec2-user).",
+   "how": [
+    "Apply the policy to accounts that have passwords. For key-only users keep the password field locked (`!` or `*`) and clear the aging: `chage -M 99999 -I -1 <user>`; the CIS audit only checks accounts with a password hash.",
+    "Or give these users passwords and include them in normal rotation."
+   ]
+  },
+  "root-recovery": {
+   "name": "Root password, single-user mode and bootloader password",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud images ship with root locked; the serial console (EC2 Serial Console, Azure Serial Console, GCP serial port) is the recovery path, and emergency mode then needs the root password and GRUB editing needs the bootloader password.",
+   "how": [
+    "Generate a unique root and GRUB password per image or instance, store them in Secrets Manager / Key Vault / Secret Manager, and document the break-glass procedure.",
+    "Keep the provider console arguments on the kernel command line (e.g. console=ttyS0) when editing GRUB."
+   ]
+  },
+  "kernel-cmdline": {
+   "name": "Kernel boot parameters (audit=1, audit_backlog_limit, SELinux/AppArmor, ...)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud images add their own kernel arguments, and Ubuntu cloud images override GRUB_CMDLINE_LINUX_DEFAULT from /etc/default/grub.d/50-cloudimg-settings.cfg, so edits to /etc/default/grub alone have no effect there.",
+   "how": [
+    "RHEL family / Amazon Linux: `grubby --update-kernel ALL --args 'audit=1 audit_backlog_limit=8192'`.",
+    "Ubuntu/Debian cloud images: add a later file, e.g. /etc/default/grub.d/99-cis.cfg that appends to `GRUB_CMDLINE_LINUX`, then `update-grub`; keep the console arguments.",
+    "Reboot and check /proc/cmdline. Bake it into the image so every instance boots with it."
+   ]
+  },
+  "audit-disk-full": {
+   "name": "auditd action when the disk is full",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "`single` or `halt` on a full audit disk makes a cloud instance unreachable or stopped (an Auto Scaling group then replaces it), and `keep_logs` fills the disk.",
+   "how": [
+    "Give /var/log/audit its own volume (see separate-volumes), alarm on its free space, and ship audit logs off the instance (CloudWatch agent, Azure Monitor Agent, Google Ops Agent, or rsyslog/audisp-remote).",
+    "Then decide per risk: keep the CIS values (accepting the outage) or use `SYSLOG`/`SUSPEND` with alerting, and record the decision."
+   ]
+  },
+  "remote-logging": {
+   "name": "Remote log host / log off-loading",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "On cloud the usual collector is the provider's log service, which CIS checks do not recognise.",
+   "how": [
+    "Either point rsyslog / systemd-journal-upload / audisp at your central collector (as CIS checks), or use CloudWatch agent / Azure Monitor Agent / Google Ops Agent and record it as the compensating control.",
+    "Allow the collector endpoint in the host firewall."
+   ]
+  },
+  "aide": {
+   "name": "AIDE file integrity",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A database built in the image does not match the instance after cloud-init and the agents change files on first boot; agent updates then raise alerts every day.",
+   "how": [
+    "Initialise the database after first boot (or re-baseline it) and exclude paths the platform changes: /var/lib/cloud, /var/log, /var/lib/amazon/ssm, /var/lib/waagent, /var/lib/google, /etc/sudoers.d/90-cloud-init-users.",
+    "Run the check off-peak: on burstable instances (t3, B-series, e2) a full scan uses CPU credits. Send the report to your log service."
+   ]
+  },
+  "nfs-client": {
+   "name": "NFS client and rpcbind",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "uses_nfs"
+   ],
+   "why": "Amazon EFS (amazon-efs-utils), Azure Files NFS / Azure NetApp Files and Filestore mounts need the NFS client package; NFSv3 mounts (some Filestore and NetApp volumes) also need rpcbind for locking.",
+   "how": [
+    "NFS clients: keep nfs-utils / nfs-common and mask only `nfs-server`; keep rpcbind only for NFSv3 mounts. Other servers: apply as written."
+   ]
+  },
+  "fips": {
+   "name": "FIPS mode",
+   "status": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "why": "FIPS mode must be enabled before keys are generated and needs a reboot.",
+   "how": [
+    "Use the provider's FIPS images or enable FIPS at image build (`fips-mode-setup --enable`, reboot), then use the provider's FIPS endpoints for API calls."
+   ]
+  },
+  "mfa-smartcard": {
+   "name": "Smart card / multifactor login (STIG)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud VMs have no smart card reader on a console; administrators reach them over SSH, the agent shell or the serial console.",
+   "how": [
+    "Put the multifactor step in front of the VM: IAM Identity Center/IAM with MFA for SSM Session Manager and EC2 Instance Connect, Microsoft Entra ID login with MFA (Conditional Access) on Azure, OS Login with 2-step verification on Google Cloud; or SSH certificates from a CA that requires MFA.",
+    "Install the PIV/PKCS#11 packages only where users really sign in with smart cards (VDI), and record the compensating control elsewhere."
+   ]
+  },
+  "no-hardware": {
+   "name": "Hardware that cloud VMs do not have",
+   "status": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "why": "Cloud VMs have no Wi-Fi, Bluetooth or USB devices and server images have no desktop.",
+   "how": [
+    "Harmless to apply; the audit passes because the component is absent."
+   ]
+  },
+  "cis-cloud-na": {
+   "name": "Not applicable on cloud (CIS note)",
+   "status": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "why": "The benchmark itself marks the control Not Applicable when the cloud provides one highly available DNS address.",
+   "how": [
+    "Use the provider resolver (AWS VPC+2 / 169.254.169.253, Azure 168.63.129.16, GCP 169.254.169.254)."
+   ]
+  }
+ },
+ "controls": [
+  {
+   "id": "1.1",
+   "title": "RHEL-09-171011: RHEL 9 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a graphical user logon.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.11",
+   "title": "RHEL-09-212010: RHEL 9 must require a boot loader superuser password.",
+   "rules": [
+    "root-recovery"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.13",
+   "title": "RHEL-09-212020: RHEL 9 must require a unique superusers name upon booting into single-user and maintenance modes.",
+   "rules": [
+    "root-recovery"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.20",
+   "title": "RHEL-09-212055: RHEL 9 must enable auditing of processes that start prior to the audit daemon.",
+   "rules": [
+    "kernel-cmdline"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.52",
+   "title": "RHEL-09-215025: RHEL 9 must not have the nfs-utils package installed.",
+   "rules": [
+    "nfs-client"
+   ],
+   "when": [
+    "uses_nfs"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.72",
+   "title": "RHEL-09-231020: RHEL 9 must use a separate file system for /var.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.73",
+   "title": "RHEL-09-231025: RHEL 9 must use a separate file system for /var/log.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.74",
+   "title": "RHEL-09-231030: RHEL 9 must use a separate file system for the system audit data path.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.75",
+   "title": "RHEL-09-231035: RHEL 9 must use a separate file system for /var/tmp.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.83",
+   "title": "RHEL-09-231080: RHEL 9 must prevent code from being executed on file systems that are used with removable media.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.84",
+   "title": "RHEL-09-231085: RHEL 9 must prevent special devices on file systems that are used with removable media.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.85",
+   "title": "RHEL-09-231090: RHEL 9 must prevent files with the setuid and setgid bit set from being executed on file systems that are used with removable media.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.89",
+   "title": "RHEL-09-231110: RHEL 9 must mount /dev/shm with the nodev option.",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.90",
+   "title": "RHEL-09-231115: RHEL 9 must mount /dev/shm with the noexec option.",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.91",
+   "title": "RHEL-09-231120: RHEL 9 must mount /dev/shm with the nosuid option.",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.92",
+   "title": "RHEL-09-231125: RHEL 9 must mount /tmp with the nodev option.",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.93",
+   "title": "RHEL-09-231130: RHEL 9 must mount /tmp with the noexec option.",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.94",
+   "title": "RHEL-09-231135: RHEL 9 must mount /tmp with the nosuid option.",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.95",
+   "title": "RHEL-09-231140: RHEL 9 must mount /var with the nodev option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.96",
+   "title": "RHEL-09-231145: RHEL 9 must mount /var/log with the nodev option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.97",
+   "title": "RHEL-09-231150: RHEL 9 must mount /var/log with the noexec option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.98",
+   "title": "RHEL-09-231155: RHEL 9 must mount /var/log with the nosuid option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.99",
+   "title": "RHEL-09-231160: RHEL 9 must mount /var/log/audit with the nodev option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.100",
+   "title": "RHEL-09-231165: RHEL 9 must mount /var/log/audit with the noexec option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.101",
+   "title": "RHEL-09-231170: RHEL 9 must mount /var/log/audit with the nosuid option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.102",
+   "title": "RHEL-09-231175: RHEL 9 must mount /var/tmp with the nodev option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.103",
+   "title": "RHEL-09-231180: RHEL 9 must mount /var/tmp with the noexec option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.104",
+   "title": "RHEL-09-231185: RHEL 9 must mount /var/tmp with the nosuid option.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.107",
+   "title": "RHEL-09-231200: RHEL 9 must prevent special devices on non-root local partitions.",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.164",
+   "title": "RHEL-09-251020: A RHEL 9 firewall must employ a deny-all, allow-by-exception policy for allowing connections to other systems.",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.171",
+   "title": "RHEL-09-252020: RHEL 9 must securely compare internal information system clocks at least every 24 hours.",
+   "rules": [
+    "time-sync"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.174",
+   "title": "RHEL-09-252035: RHEL 9 systems using Domain Name Servers (DNS) resolution must have at least two name servers configured.",
+   "rules": [
+    "cis-cloud-na"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.187",
+   "title": "RHEL-09-253035: RHEL 9 must use reverse path filtering on all IPv4 interfaces.",
+   "rules": [
+    "rp-filter"
+   ],
+   "when": [
+    "container_host",
+    "multi_nic"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.195",
+   "title": "RHEL-09-253075: RHEL 9 must not enable IPv4 packet forwarding unless the system is a router.",
+   "rules": [
+    "ip-forwarding"
+   ],
+   "when": [
+    "container_host",
+    "routes_traffic"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.196",
+   "title": "RHEL-09-254010: RHEL 9 must not accept router advertisements on all IPv6 interfaces.",
+   "rules": [
+    "ipv6-ra"
+   ],
+   "when": [
+    "ipv6_enabled"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.199",
+   "title": "RHEL-09-254025: RHEL 9 must not enable IPv6 packet forwarding unless the system is a router.",
+   "rules": [
+    "ip-forwarding"
+   ],
+   "when": [
+    "container_host",
+    "routes_traffic"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.200",
+   "title": "RHEL-09-254030: RHEL 9 must not accept router advertisements on all IPv6 interfaces by default.",
+   "rules": [
+    "ipv6-ra"
+   ],
+   "when": [
+    "ipv6_enabled"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.205",
+   "title": "RHEL-09-255020: RHEL 9 must have the openssh-clients package installed.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.207",
+   "title": "RHEL-09-255030: RHEL 9 must log SSH connection attempts and failures to the server.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.208",
+   "title": "RHEL-09-255035: RHEL 9 SSHD must accept public key authentication.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.209",
+   "title": "RHEL-09-255040: RHEL 9 SSHD must not allow blank passwords.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.210",
+   "title": "RHEL-09-255045: RHEL 9 must not permit direct logons to the root account using remote access via SSH.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.211",
+   "title": "RHEL-09-255050: RHEL 9 must enable the Pluggable Authentication Module (PAM) interface for SSHD.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.212",
+   "title": "RHEL-09-255055: RHEL 9 SSH daemon must be configured to use system-wide crypto policies",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.213",
+   "title": "RHEL-09-255060: RHEL 9 must implement DOD-approved encryption ciphers to protect the confidentiality of SSH connections.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.214",
+   "title": "RHEL-09-255064: The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.215",
+   "title": "RHEL-09-255065: The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.216",
+   "title": "RHEL-09-255070: The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connections.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.217",
+   "title": "RHEL-09-255075: The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connections.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.218",
+   "title": "RHEL-09-255080: RHEL 9 must not allow a noncertificate trusted host SSH logon to the system.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.219",
+   "title": "RHEL-09-255085: RHEL 9 must not allow users to override SSH environment variables.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.220",
+   "title": "RHEL-09-255090: RHEL 9 must force a frequent session key renegotiation for SSH connections to the server.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.221",
+   "title": "RHEL-09-255095: RHEL 9 must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.222",
+   "title": "RHEL-09-255100: RHEL 9 must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.225",
+   "title": "RHEL-09-255115: RHEL 9 SSH server configuration files' permissions must not be modified.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.226",
+   "title": "RHEL-09-255120: RHEL 9 SSH private host key files must have mode 0640 or less permissive.",
+   "rules": [
+    "ssh-host-keys"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.227",
+   "title": "RHEL-09-255125: RHEL 9 SSH public host key files must have mode 0644 or less permissive.",
+   "rules": [
+    "ssh-host-keys"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.228",
+   "title": "RHEL-09-255130: RHEL 9 SSH daemon must not allow compression or must only allow compression after successful authentication.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.229",
+   "title": "RHEL-09-255135: RHEL 9 SSH daemon must not allow GSSAPI authentication.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.230",
+   "title": "RHEL-09-255140: RHEL 9 SSH daemon must not allow Kerberos authentication.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.231",
+   "title": "RHEL-09-255145: RHEL 9 SSH daemon must not allow rhosts authentication.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.232",
+   "title": "RHEL-09-255150: RHEL 9 SSH daemon must not allow known hosts authentication.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.233",
+   "title": "RHEL-09-255155: RHEL 9 SSH daemon must disable remote X connections for interactive users.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.234",
+   "title": "RHEL-09-255160: RHEL 9 SSH daemon must perform strict mode checking of home directory configuration files.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.235",
+   "title": "RHEL-09-255165: RHEL 9 SSH daemon must display the date and time of the last successful account logon upon an SSH logon.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.236",
+   "title": "RHEL-09-255175: RHEL 9 SSH daemon must prevent remote hosts from connecting to the proxy display.",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.237",
+   "title": "RHEL-09-271010: RHEL 9 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a graphical user logon.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.238",
+   "title": "RHEL-09-271015: RHEL 9 must prevent a user from overriding the banner-message-enable setting for the graphical user interface.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.239",
+   "title": "RHEL-09-271020: RHEL 9 must disable the graphical user interface automount function unless required.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.240",
+   "title": "RHEL-09-271025: RHEL 9 must prevent a user from overriding the disabling of the graphical user interface automount function.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.241",
+   "title": "RHEL-09-271030: RHEL 9 must disable the graphical user interface autorun function unless required.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.242",
+   "title": "RHEL-09-271035: RHEL 9 must prevent a user from overriding the disabling of the graphical user interface autorun function.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.243",
+   "title": "RHEL-09-271040: RHEL 9 must not allow unattended or automatic logon via the graphical user interface.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.244",
+   "title": "RHEL-09-271045: RHEL 9 must be able to initiate directly a session lock for all connection types using smart card when the smart card is removed.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.245",
+   "title": "RHEL-09-271050: RHEL 9 must prevent a user from overriding the disabling of the graphical user smart card removal action.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.247",
+   "title": "RHEL-09-271060: RHEL 9 must prevent a user from overriding the screensaver lock-enabled setting for the graphical user interface.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.249",
+   "title": "RHEL-09-271070: RHEL 9 must prevent a user from overriding the session idle-delay setting for the graphical user interface.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.250",
+   "title": "RHEL-09-271075: RHEL 9 must initiate a session lock for graphical user interfaces when the screensaver is activated.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.251",
+   "title": "RHEL-09-271080: RHEL 9 must prevent a user from overriding the session lock-delay setting for the graphical user interface.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.255",
+   "title": "RHEL-09-271100: RHEL 9 must prevent a user from overriding the disable-restart-buttons setting for the graphical user interface.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.257",
+   "title": "RHEL-09-271110: RHEL 9 must prevent a user from overriding the Ctrl-Alt-Del sequence settings for the graphical user interface.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.258",
+   "title": "RHEL-09-271115: RHEL 9 must disable the user list at logon for graphical user interfaces.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.259",
+   "title": "RHEL-09-291010: RHEL 9 must be configured to disable USB mass storage.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.260",
+   "title": "RHEL-09-291015: RHEL 9 must have the USBGuard package installed.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.261",
+   "title": "RHEL-09-291020: RHEL 9 must have the USBGuard package enabled.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.262",
+   "title": "RHEL-09-291025: RHEL 9 must enable Linux audit logging for the USBGuard daemon.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.264",
+   "title": "RHEL-09-291035: RHEL 9 Bluetooth must be disabled.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.265",
+   "title": "RHEL-09-291040: RHEL 9 wireless network adapters must be disabled.",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.266",
+   "title": "RHEL-09-411010: RHEL 9 user account passwords for new users or password changes must have a 60-day maximum password lifetime restriction in /etc/login.defs.",
+   "rules": [
+    "password-aging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.267",
+   "title": "RHEL-09-411015: RHEL 9 user account passwords must have a 60-day maximum password lifetime restriction.",
+   "rules": [
+    "password-aging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.274",
+   "title": "RHEL-09-411050: RHEL 9 must disable account identifiers (individuals, groups, roles, and devices) after 35 days of inactivity.",
+   "rules": [
+    "password-aging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.306",
+   "title": "RHEL-09-432020: RHEL 9 must use the invoking user's password for privilege escalation when using \"sudo\".",
+   "rules": [
+    "sudo-password"
+   ],
+   "when": [
+    "key_only_admins"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.307",
+   "title": "RHEL-09-432025: RHEL 9 must require users to reauthenticate for privilege escalation.",
+   "rules": [
+    "sudo-password"
+   ],
+   "when": [
+    "key_only_admins"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.326",
+   "title": "RHEL-09-611085: RHEL 9 must require users to provide a password for privilege escalation.",
+   "rules": [
+    "sudo-password"
+   ],
+   "when": [
+    "key_only_admins"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.339",
+   "title": "RHEL-09-611160: RHEL 9 must use the common access card (CAC) smart card driver.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.340",
+   "title": "RHEL-09-611165: RHEL 9 must enable certificate based smart card authentication.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.341",
+   "title": "RHEL-09-611170: RHEL 9 must implement certificate status checking for multifactor authentication.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.344",
+   "title": "RHEL-09-611185: RHEL 9 must have the opensc package installed.",
+   "rules": [
+    "mfa-smartcard"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.346",
+   "title": "RHEL-09-611195: RHEL 9 must require authentication to access emergency mode.",
+   "rules": [
+    "root-recovery"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.347",
+   "title": "RHEL-09-611200: RHEL 9 must require authentication to access single-user mode.",
+   "rules": [
+    "root-recovery"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.351",
+   "title": "RHEL-09-651010: RHEL 9 must have the AIDE package installed.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.353",
+   "title": "RHEL-09-651020: RHEL 9 must use a file integrity tool that is configured to use FIPS 140-3-approved cryptographic hashes for validating file contents and directories.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.354",
+   "title": "RHEL-09-651025: RHEL 9 must use cryptographic mechanisms to protect the integrity of audit tools.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.355",
+   "title": "RHEL-09-651030: RHEL 9 must be configured so that the file integrity tool verifies Access Control Lists (ACLs).",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.356",
+   "title": "RHEL-09-651035: RHEL 9 must be configured so that the file integrity tool verifies extended attributes.",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.358",
+   "title": "RHEL-09-652015: RHEL 9 must have the packages required for encrypting offloaded audit logs installed.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.362",
+   "title": "RHEL-09-652040: RHEL 9 must authenticate the remote logging server for offloading audit logs via rsyslog.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.363",
+   "title": "RHEL-09-652045: RHEL 9 must encrypt the transfer of audit records offloaded onto a different system or media from the system being audited via rsyslog.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.364",
+   "title": "RHEL-09-652050: RHEL 9 must encrypt via the gtls driver the transfer of audit records offloaded onto a different system or media from the system being audited via rsyslog.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.365",
+   "title": "RHEL-09-652055: RHEL 9 must be configured to forward audit records via TCP to a different system or media from the system being audited via rsyslog.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.370",
+   "title": "RHEL-09-653025: RHEL 9 audit system must take appropriate action when the audit storage volume is full.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.371",
+   "title": "RHEL-09-653030: RHEL 9 must allocate audit record storage capacity to store at least one week's worth of audit records.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.372",
+   "title": "RHEL-09-653035: RHEL 9 must take action when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.373",
+   "title": "RHEL-09-653040: RHEL 9 must notify the system administrator (SA) and information system security officer (ISSO) (at a minimum) when allocated audit record storage volume 75 percent utilization.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.374",
+   "title": "RHEL-09-653045: RHEL 9 must take action when allocated audit record storage volume reaches 95 percent of the audit record storage capacity.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.375",
+   "title": "RHEL-09-653050: RHEL 9 must take action when allocated audit record storage volume reaches 95 percent of the repository maximum audit record storage capacity.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.377",
+   "title": "RHEL-09-653060: RHEL 9 must label all offloaded audit logs before sending them to the central log server.",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.378",
+   "title": "RHEL-09-653065: RHEL 9 must take appropriate action when the internal event queue is full.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.379",
+   "title": "RHEL-09-653070: RHEL 9 System Administrator (SA) and/or information system security officer (ISSO) (at a minimum) must be alerted of an audit processing failure event.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.389",
+   "title": "RHEL-09-653120: RHEL 9 must allocate an audit_backlog_limit of sufficient size to capture processes that start prior to the audit daemon.",
+   "rules": [
+    "kernel-cmdline"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.390",
+   "title": "RHEL-09-653125: RHEL 9 must have mail aliases to notify the information system security officer (ISSO) and system administrator (SA) (at a minimum) in the event of an audit processing failure.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.443",
+   "title": "RHEL-09-654265: RHEL 9 must take appropriate action when a critical audit processing failure occurs.",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.446",
+   "title": "RHEL-09-671010: RHEL 9 must enable FIPS mode.",
+   "rules": [
+    "fips"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  }
+ ],
+ "apply_as_written": [
+  "1.2",
+  "1.3",
+  "1.4",
+  "1.5",
+  "1.6",
+  "1.7",
+  "1.8",
+  "1.9",
+  "1.10",
+  "1.12",
+  "1.14",
+  "1.15",
+  "1.16",
+  "1.17",
+  "1.18",
+  "1.19",
+  "1.21",
+  "1.22",
+  "1.23",
+  "1.24",
+  "1.25",
+  "1.26",
+  "1.27",
+  "1.28",
+  "1.29",
+  "1.30",
+  "1.31",
+  "1.32",
+  "1.33",
+  "1.34",
+  "1.35",
+  "1.36",
+  "1.37",
+  "1.38",
+  "1.39",
+  "1.40",
+  "1.41",
+  "1.42",
+  "1.43",
+  "1.44",
+  "1.45",
+  "1.46",
+  "1.47",
+  "1.48",
+  "1.49",
+  "1.50",
+  "1.51",
+  "1.53",
+  "1.54",
+  "1.55",
+  "1.56",
+  "1.57",
+  "1.58",
+  "1.59",
+  "1.60",
+  "1.61",
+  "1.62",
+  "1.63",
+  "1.64",
+  "1.65",
+  "1.66",
+  "1.67",
+  "1.68",
+  "1.69",
+  "1.70",
+  "1.71",
+  "1.76",
+  "1.77",
+  "1.78",
+  "1.79",
+  "1.80",
+  "1.81",
+  "1.82",
+  "1.86",
+  "1.87",
+  "1.88",
+  "1.105",
+  "1.106",
+  "1.108",
+  "1.109",
+  "1.110",
+  "1.111",
+  "1.112",
+  "1.113",
+  "1.114",
+  "1.115",
+  "1.116",
+  "1.117",
+  "1.118",
+  "1.119",
+  "1.120",
+  "1.121",
+  "1.122",
+  "1.123",
+  "1.124",
+  "1.125",
+  "1.126",
+  "1.127",
+  "1.128",
+  "1.129",
+  "1.130",
+  "1.131",
+  "1.132",
+  "1.133",
+  "1.134",
+  "1.135",
+  "1.136",
+  "1.137",
+  "1.138",
+  "1.139",
+  "1.140",
+  "1.141",
+  "1.142",
+  "1.143",
+  "1.144",
+  "1.145",
+  "1.146",
+  "1.147",
+  "1.148",
+  "1.149",
+  "1.150",
+  "1.151",
+  "1.152",
+  "1.153",
+  "1.154",
+  "1.155",
+  "1.156",
+  "1.157",
+  "1.158",
+  "1.159",
+  "1.160",
+  "1.161",
+  "1.162",
+  "1.163",
+  "1.165",
+  "1.166",
+  "1.167",
+  "1.168",
+  "1.169",
+  "1.170",
+  "1.172",
+  "1.173",
+  "1.175",
+  "1.176",
+  "1.177",
+  "1.178",
+  "1.179",
+  "1.180",
+  "1.181",
+  "1.182",
+  "1.183",
+  "1.184",
+  "1.185",
+  "1.186",
+  "1.188",
+  "1.189",
+  "1.190",
+  "1.191",
+  "1.192",
+  "1.193",
+  "1.194",
+  "1.197",
+  "1.198",
+  "1.201",
+  "1.202",
+  "1.203",
+  "1.204",
+  "1.206",
+  "1.223",
+  "1.224",
+  "1.246",
+  "1.248",
+  "1.252",
+  "1.253",
+  "1.254",
+  "1.256",
+  "1.263",
+  "1.268",
+  "1.269",
+  "1.270",
+  "1.271",
+  "1.272",
+  "1.273",
+  "1.275",
+  "1.276",
+  "1.277",
+  "1.278",
+  "1.279",
+  "1.280",
+  "1.281",
+  "1.282",
+  "1.283",
+  "1.284",
+  "1.285",
+  "1.286",
+  "1.287",
+  "1.288",
+  "1.289",
+  "1.290",
+  "1.291",
+  "1.292",
+  "1.293",
+  "1.294",
+  "1.295",
+  "1.296",
+  "1.297",
+  "1.298",
+  "1.299",
+  "1.300",
+  "1.301",
+  "1.302",
+  "1.303",
+  "1.304",
+  "1.305",
+  "1.308",
+  "1.309",
+  "1.310",
+  "1.311",
+  "1.312",
+  "1.313",
+  "1.314",
+  "1.315",
+  "1.316",
+  "1.317",
+  "1.318",
+  "1.319",
+  "1.320",
+  "1.321",
+  "1.322",
+  "1.323",
+  "1.324",
+  "1.325",
+  "1.327",
+  "1.328",
+  "1.329",
+  "1.330",
+  "1.331",
+  "1.332",
+  "1.333",
+  "1.334",
+  "1.335",
+  "1.336",
+  "1.337",
+  "1.338",
+  "1.342",
+  "1.343",
+  "1.345",
+  "1.348",
+  "1.349",
+  "1.350",
+  "1.352",
+  "1.357",
+  "1.359",
+  "1.360",
+  "1.361",
+  "1.366",
+  "1.367",
+  "1.368",
+  "1.369",
+  "1.376",
+  "1.380",
+  "1.381",
+  "1.382",
+  "1.383",
+  "1.384",
+  "1.385",
+  "1.386",
+  "1.387",
+  "1.388",
+  "1.391",
+  "1.392",
+  "1.393",
+  "1.394",
+  "1.395",
+  "1.396",
+  "1.397",
+  "1.398",
+  "1.399",
+  "1.400",
+  "1.401",
+  "1.402",
+  "1.403",
+  "1.404",
+  "1.405",
+  "1.406",
+  "1.407",
+  "1.408",
+  "1.409",
+  "1.410",
+  "1.411",
+  "1.412",
+  "1.413",
+  "1.414",
+  "1.415",
+  "1.416",
+  "1.417",
+  "1.418",
+  "1.419",
+  "1.420",
+  "1.421",
+  "1.422",
+  "1.423",
+  "1.424",
+  "1.425",
+  "1.426",
+  "1.427",
+  "1.428",
+  "1.429",
+  "1.430",
+  "1.431",
+  "1.432",
+  "1.433",
+  "1.434",
+  "1.435",
+  "1.436",
+  "1.437",
+  "1.438",
+  "1.439",
+  "1.440",
+  "1.441",
+  "1.442",
+  "1.444",
+  "1.445",
+  "1.447",
+  "1.448",
+  "1.449",
+  "1.450",
+  "1.451",
+  "1.452"
+ ],
+ "cis_cloud_notes": {
+  "1.174": [
+   "Note: If the system is running in a cloud platform and the cloud provider gives a single, highly available IP address for DNS configuration, this control is Not Applicable."
+  ]
+ }
+}

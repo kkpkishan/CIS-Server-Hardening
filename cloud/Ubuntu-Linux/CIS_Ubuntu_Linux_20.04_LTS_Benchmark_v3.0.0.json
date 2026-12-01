@@ -1,0 +1,1805 @@
+{
+ "benchmark": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0",
+ "source": "extracted/Ubuntu-Linux/CIS_Ubuntu_Linux_20.04_LTS_Benchmark_v3.0.0",
+ "generated_by": "tools/cloud_review/cloud_review.py",
+ "statuses": {
+  "APPLY": "apply as written",
+  "ADJUST": "apply with cloud-specific settings",
+  "CONDITIONAL": "apply unless the workload condition is true",
+  "SKIP": "do not apply on this cloud",
+  "IMAGE": "do at image build / instance launch",
+  "NOT_RELEVANT": "the hardware/component does not exist on cloud VMs; harmless to apply"
+ },
+ "conditions": {
+  "container_host": {
+   "description": "Runs containers or Kubernetes (Docker, containerd, EKS/AKS/GKE nodes)",
+   "ansible": "cis_container_host: true"
+  },
+  "routes_traffic": {
+   "description": "Routes or NATs traffic (NAT instance, VPN gateway, firewall appliance)",
+   "ansible": "cis_routes_traffic: true"
+  },
+  "multi_nic": {
+   "description": "Has several network interfaces or asymmetric routing (secondary ENI / NIC)",
+   "ansible": "cis_multi_nic: true"
+  },
+  "ipv6_enabled": {
+   "description": "Uses IPv6 (dual-stack or IPv6-only subnet)",
+   "ansible": "cis_ipv6_enabled: true"
+  },
+  "uses_snaps": {
+   "description": "Uses snaps (e.g. the amazon-ssm-agent snap on Ubuntu AMIs)",
+   "ansible": "cis_uses_snaps: true"
+  },
+  "uses_nfs": {
+   "description": "Mounts NFS shares (Amazon EFS, Azure Files NFS, Azure NetApp Files, Filestore)",
+   "ansible": "cis_uses_nfs: true"
+  },
+  "ssh_forwarding": {
+   "description": "Is an SSH bastion/jump host or needs SSH port forwarding (ProxyJump, IDE remote)",
+   "ansible": "cis_ssh_forwarding_needed: true"
+  },
+  "key_only_admins": {
+   "description": "Admins log in with SSH keys only and have no password (the cloud default)",
+   "ansible": "cis_admins_have_passwords: false"
+  }
+ },
+ "rules": {
+  "tmp-shm-mount": {
+   "name": "/tmp and /dev/shm mounts and their options",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud images have a single root volume, so /tmp is usually a directory on `/`, not a partition. /dev/shm is always a tmpfs mount.",
+   "how": [
+    "Mount /tmp as tmpfs with systemd: `systemctl enable tmp.mount` (copy it from /usr/share/systemd/tmp.mount on Debian/Ubuntu) and a drop-in `/etc/systemd/system/tmp.mount.d/options.conf` with `[Mount]` `Options=mode=1777,strictatime,nosuid,nodev,noexec,size=1G`. Check first with `findmnt /tmp`: some cloud images already mount /tmp as tmpfs and only need the options.",
+    "tmpfs uses RAM: size it for small instances (t3.micro, B1s, e2-micro). For a large /tmp attach a data disk (EBS / Managed Disk / Persistent Disk) and mount it with `nofail`.",
+    "/dev/shm: add `tmpfs /dev/shm tmpfs defaults,rw,nosuid,nodev,noexec,relatime 0 0` to /etc/fstab and `mount -o remount /dev/shm`.",
+    "`noexec` on /tmp breaks installers and agents that run files from /tmp (the AWS CLI v2 installer, some vendor agents and package scriptlets): test them, and point them at another TMPDIR if needed. cloud-init user-data scripts run from /var/lib/cloud and are not affected."
+   ]
+  },
+  "separate-volumes": {
+   "name": "Separate partitions (/var, /var/tmp, /var/log, /var/log/audit, /home) and their options",
+   "status": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "why": "A running cloud instance has one root volume; the partitions cannot be created in place.",
+   "how": [
+    "Build the golden image with an LVM layout (Packer, EC2 Image Builder, Azure Image Builder, a GCP image pipeline): one volume group on the root disk with logical volumes for /var, /var/tmp, /var/log, /var/log/audit and /home, mounted with the CIS options (`nodev,nosuid,noexec` as each control says).",
+    "Or attach data disks at launch and let cloud-init (`disk_setup`, `fs_setup`, `mounts`) create and mount them. Use UUID or LABEL in /etc/fstab (NVMe device names change on Nitro instances) and `nofail,x-systemd.device-timeout=10` so the instance still boots if a volume is missing.",
+    "Azure: never use the temporary resource disk (/mnt, /dev/sdb1) for these paths, it is wiped on redeploy. GCP: use /dev/disk/by-id/google-<disk-name>.",
+    "Size /var/log/audit for your retention and alarm on disk use (CloudWatch, Azure Monitor, Cloud Monitoring)."
+   ]
+  },
+  "kmod-udf": {
+   "name": "udf kernel module (Azure provisioning)",
+   "status": {
+    "aws": "APPLY",
+    "azure": "SKIP",
+    "gcp": "APPLY"
+   },
+   "why": "Azure delivers its provisioning data on a UDF-formatted virtual DVD; the CIS impact note itself says udf should not be disabled on Microsoft Azure.",
+   "how": [
+    "Azure: do not install `install udf /bin/false` / `blacklist udf`; record the exception. Applying it to a VM that is later captured as an image breaks provisioning of every VM created from that image.",
+    "AWS and Google Cloud: apply as written."
+   ]
+  },
+  "kmod-squashfs": {
+   "name": "squashfs kernel module (snaps)",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "uses_snaps"
+   ],
+   "why": "Snaps are squashfs images. On Ubuntu cloud images the AWS SSM Agent (and other tools) are installed as snaps; blocking squashfs stops them from mounting.",
+   "how": [
+    "Check `snap list`. If snaps are in use keep squashfs and record the exception, or replace the snaps with .deb packages first (e.g. install amazon-ssm-agent from the .deb).",
+    "Amazon Linux, RHEL, Rocky, SUSE, Debian without snaps: apply as written."
+   ]
+  },
+  "kmod-overlay": {
+   "name": "overlay / overlayfs kernel module (containers)",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "container_host"
+   ],
+   "why": "Docker, containerd and Kubernetes nodes (EKS, AKS, GKE) store container layers on overlayfs.",
+   "how": [
+    "Container hosts: keep overlay and record the exception. Other servers: apply as written."
+   ]
+  },
+  "ip-forwarding": {
+   "name": "IP forwarding",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "container_host",
+    "routes_traffic"
+   ],
+   "why": "Kubernetes and Docker networking, NAT instances and VPN/firewall appliances need net.ipv4.ip_forward=1 (and IPv6 forwarding for IPv6 pods).",
+   "how": [
+    "Container hosts and routing appliances: keep forwarding on and record the exception; the cloud's security groups / NSGs / VPC firewall rules and network policies carry the control.",
+    "AWS: a NAT instance also needs source/destination check disabled on the ENI. Azure: IP forwarding must be enabled on the NIC. GCP: `canIpForward` on the instance.",
+    "Other servers: apply as written."
+   ]
+  },
+  "rp-filter": {
+   "name": "Reverse path filtering",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "multi_nic",
+    "container_host"
+   ],
+   "why": "Strict mode (1) drops replies that arrive on a different interface than the route back: instances with secondary ENIs/NICs and asymmetric routes, and Kubernetes nodes (the AWS VPC CNI sets eth0 to loose mode, rp_filter=2).",
+   "how": [
+    "Multi-NIC instances and Kubernetes nodes: use loose mode `net.ipv4.conf.all.rp_filter = 2` (and the per-interface values the CNI sets); record that the CIS audit expects 1.",
+    "Single-NIC servers: apply as written."
+   ]
+  },
+  "ipv6-ra": {
+   "name": "IPv6 router advertisements",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "ipv6_enabled"
+   ],
+   "why": "In cloud VPCs/VNets the IPv6 default route comes from router advertisements (CIS AL2023 notes that amazon-ec2-net-utils takes it from RAs); accept_ra=0 removes IPv6 routing.",
+   "how": [
+    "IPv6 in use: keep accept_ra on the cloud interfaces (or configure static IPv6 routes) and record the exception.",
+    "IPv4-only subnets: apply as written."
+   ]
+  },
+  "host-firewall": {
+   "name": "Host firewall policy (firewalld / nftables / iptables / ufw)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A default-deny host firewall that does not allow the cloud platform endpoints and the management path cuts off SSH, the instance agents, DNS and time sync. Container runtimes and kube-proxy write their own iptables/nftables rules, which 'flush' controls remove.",
+   "how": [
+    "Allow the management path before switching to default deny: SSH from the admin/bastion ranges (EC2 Instance Connect, Azure Bastion subnet, GCP IAP 35.235.240.0/20), or rely on SSM Session Manager / Azure Run Command / serial console.",
+    "Allow outbound to the platform endpoints (see the endpoint table in cloud/README.md): instance metadata 169.254.169.254, DHCP (UDP 67/68), DNS and NTP.",
+    "AWS: also 169.254.169.123 (time), 169.254.169.253 (DNS) and HTTPS to SSM/CloudWatch endpoints. Azure: 168.63.129.16 (WireServer: agent, DNS, health probes; TCP 80/32526, UDP/TCP 53). GCP: health-check ranges 35.191.0.0/16 and 130.211.0.0/22 inbound for load balancers.",
+    "Container hosts: do not flush rules managed by Docker/kube-proxy/the CNI; use the security group / NSG / VPC firewall plus Kubernetes network policies, and record the exception.",
+    "Security groups, NSGs and VPC firewall rules are the first network layer; the host firewall is defence in depth, not a replacement."
+   ]
+  },
+  "time-sync": {
+   "name": "Time synchronization server",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Each cloud provides a local, highly available time source; CIS asks for an 'authorized' server.",
+   "how": [
+    "AWS: Amazon Time Sync Service `server 169.254.169.123 prefer iburst` (IPv6 fd00:ec2::123); on instances with the PTP hardware clock add `refclock PHC /dev/ptp0 poll 0 delay 0.000010 prefer` (CIS AL2023 mentions this). Amazon Linux ships this by default.",
+    "Azure: use the host clock through PTP: `refclock PHC /dev/ptp_hyperv poll 3 dpoll -2 offset 0` (Azure images ship it); NTP servers as a second source.",
+    "Google Cloud: `server metadata.google.internal iburst` (169.254.169.254).",
+    "Put the provider source in the authorized-timeserver list the CIS audit checks."
+   ]
+  },
+  "sshd-config": {
+   "name": "sshd settings and cloud-init",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init writes sshd settings at first boot (e.g. /etc/ssh/sshd_config.d/50-cloud-init.conf with PasswordAuthentication) and sshd uses the first value it reads for a keyword, so a CIS value written later in the files is ignored.",
+   "how": [
+    "Write the CIS sshd settings to a drop-in that is read first, e.g. `/etc/ssh/sshd_config.d/00-cis.conf` (the `Include` line must be at the top of sshd_config), or above the Include line; check the effective value with `sshd -T`.",
+    "Set the matching cloud-init options so they do not fight the hardening: `ssh_pwauth: false`, `disable_root: true`.",
+    "Keep the provider login paths working: EC2 Instance Connect and GCP OS Login add an `AuthorizedKeysCommand`; Azure and GCP agents manage `authorized_keys`."
+   ]
+  },
+  "sshd-access": {
+   "name": "sshd AllowUsers / AllowGroups",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "The cloud creates the login users: ec2-user / ubuntu / admin on AWS, the admin user chosen at creation on Azure, users from metadata SSH keys or OS Login on Google Cloud. A list that leaves them out locks everyone out.",
+   "how": [
+    "Prefer `AllowGroups` with a group that the provisioning adds users to, and add the default user to it in the image or with cloud-init (`groups:`).",
+    "AWS: include the AMI default user and `ssm-user` is not needed (Session Manager does not use sshd). Azure: include the deployment admin user / the Microsoft Entra login groups. Google Cloud: include `google-sudoers` members or the OS Login users.",
+    "Test from a second session before closing the first one; keep the serial console as a recovery path."
+   ]
+  },
+  "sshd-forwarding": {
+   "name": "SSH port forwarding",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "ssh_forwarding"
+   ],
+   "why": "Bastion/jump hosts (ProxyJump uses TCP forwarding), database tunnels and IDE remote sessions need forwarding. SSM Session Manager port forwarding and GCP IAP TCP forwarding do not use sshd forwarding.",
+   "how": [
+    "Bastions: allow forwarding only there (a `Match Group` block) and record the exception; elsewhere apply as written. Consider replacing bastions with SSM Session Manager, Azure Bastion or IAP."
+   ]
+  },
+  "ssh-host-keys": {
+   "name": "SSH host key files",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init deletes and regenerates SSH host keys on the first boot of every instance, so permissions set in the image are not what the running instance has.",
+   "how": [
+    "Re-apply and audit these controls after first boot (Ansible from user-data, SSM State Manager, Azure Machine Configuration, GCP OS Config), not only at image build."
+   ]
+  },
+  "sudo-password": {
+   "name": "sudo password requirement (NOPASSWD)",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "key_only_admins"
+   ],
+   "why": "Cloud default users log in with SSH keys, have no password and get passwordless sudo from the platform: /etc/sudoers.d/90-cloud-init-users (ec2-user, ubuntu, ...), /etc/sudoers.d/ssm-agent-users (SSM Session Manager), the google-sudoers group / OS Login admin role. Removing NOPASSWD leaves nobody able to use sudo, and Ansible `become` fails.",
+   "how": [
+    "Either give the admin accounts passwords (stored in Secrets Manager / Key Vault / Secret Manager) and pass them to Ansible as `ansible_become_password`, then remove NOPASSWD;",
+    "or keep NOPASSWD for one automation/admin group, remove it everywhere else, and record the exception. Do this in the image and re-check after first boot, because cloud-init writes its sudoers file when it creates the user."
+   ]
+  },
+  "password-aging": {
+   "name": "Password expiry and inactivity for key-only cloud users",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "cloud-init and the guest agents create users with useradd, so they get PASS_MAX_DAYS and the inactivity lock from login.defs / useradd defaults. When that (unused) password ages out, PAM's account check refuses or forces a password change even for SSH-key logins (CIS AL2023 notes this for ec2-user).",
+   "how": [
+    "Apply the policy to accounts that have passwords. For key-only users keep the password field locked (`!` or `*`) and clear the aging: `chage -M 99999 -I -1 <user>`; the CIS audit only checks accounts with a password hash.",
+    "Or give these users passwords and include them in normal rotation."
+   ]
+  },
+  "root-recovery": {
+   "name": "Root password, single-user mode and bootloader password",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud images ship with root locked; the serial console (EC2 Serial Console, Azure Serial Console, GCP serial port) is the recovery path, and emergency mode then needs the root password and GRUB editing needs the bootloader password.",
+   "how": [
+    "Generate a unique root and GRUB password per image or instance, store them in Secrets Manager / Key Vault / Secret Manager, and document the break-glass procedure.",
+    "Keep the provider console arguments on the kernel command line (e.g. console=ttyS0) when editing GRUB."
+   ]
+  },
+  "kernel-cmdline": {
+   "name": "Kernel boot parameters (audit=1, audit_backlog_limit, SELinux/AppArmor, ...)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Cloud images add their own kernel arguments, and Ubuntu cloud images override GRUB_CMDLINE_LINUX_DEFAULT from /etc/default/grub.d/50-cloudimg-settings.cfg, so edits to /etc/default/grub alone have no effect there.",
+   "how": [
+    "RHEL family / Amazon Linux: `grubby --update-kernel ALL --args 'audit=1 audit_backlog_limit=8192'`.",
+    "Ubuntu/Debian cloud images: add a later file, e.g. /etc/default/grub.d/99-cis.cfg that appends to `GRUB_CMDLINE_LINUX`, then `update-grub`; keep the console arguments.",
+    "Reboot and check /proc/cmdline. Bake it into the image so every instance boots with it."
+   ]
+  },
+  "audit-disk-full": {
+   "name": "auditd action when the disk is full",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "`single` or `halt` on a full audit disk makes a cloud instance unreachable or stopped (an Auto Scaling group then replaces it), and `keep_logs` fills the disk.",
+   "how": [
+    "Give /var/log/audit its own volume (see separate-volumes), alarm on its free space, and ship audit logs off the instance (CloudWatch agent, Azure Monitor Agent, Google Ops Agent, or rsyslog/audisp-remote).",
+    "Then decide per risk: keep the CIS values (accepting the outage) or use `SYSLOG`/`SUSPEND` with alerting, and record the decision."
+   ]
+  },
+  "remote-logging": {
+   "name": "Remote log host / log off-loading",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "On cloud the usual collector is the provider's log service, which CIS checks do not recognise.",
+   "how": [
+    "Either point rsyslog / systemd-journal-upload / audisp at your central collector (as CIS checks), or use CloudWatch agent / Azure Monitor Agent / Google Ops Agent and record it as the compensating control.",
+    "Allow the collector endpoint in the host firewall."
+   ]
+  },
+  "aide": {
+   "name": "AIDE file integrity",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A database built in the image does not match the instance after cloud-init and the agents change files on first boot; agent updates then raise alerts every day.",
+   "how": [
+    "Initialise the database after first boot (or re-baseline it) and exclude paths the platform changes: /var/lib/cloud, /var/log, /var/lib/amazon/ssm, /var/lib/waagent, /var/lib/google, /etc/sudoers.d/90-cloud-init-users.",
+    "Run the check off-peak: on burstable instances (t3, B-series, e2) a full scan uses CPU credits. Send the report to your log service."
+   ]
+  },
+  "nfs-client": {
+   "name": "NFS client and rpcbind",
+   "status": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "when": [
+    "uses_nfs"
+   ],
+   "why": "Amazon EFS (amazon-efs-utils), Azure Files NFS / Azure NetApp Files and Filestore mounts need the NFS client package; NFSv3 mounts (some Filestore and NetApp volumes) also need rpcbind for locking.",
+   "how": [
+    "NFS clients: keep nfs-utils / nfs-common and mask only `nfs-server`; keep rpcbind only for NFSv3 mounts. Other servers: apply as written."
+   ]
+  },
+  "faillock-root": {
+   "name": "Account lockout that includes root",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "On a cloud VM the serial console root login is the last recovery path; locking root after failed attempts can block it.",
+   "how": [
+    "Set `root_unlock_time` (e.g. 60 s) and keep the root password in the secret store."
+   ]
+  },
+  "no-hardware": {
+   "name": "Hardware that cloud VMs do not have",
+   "status": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "why": "Cloud VMs have no Wi-Fi, Bluetooth or USB devices and server images have no desktop.",
+   "how": [
+    "Harmless to apply; the audit passes because the component is absent."
+   ]
+  }
+ },
+ "controls": [
+  {
+   "id": "1.1.1.6",
+   "title": "Ensure overlay kernel module is not available",
+   "rules": [
+    "kmod-overlay"
+   ],
+   "when": [
+    "container_host"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.1.1.7",
+   "title": "Ensure squashfs kernel module is not available",
+   "rules": [
+    "kmod-squashfs"
+   ],
+   "when": [
+    "uses_snaps"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "1.1.1.8",
+   "title": "Ensure udf kernel module is not available",
+   "rules": [
+    "kmod-udf"
+   ],
+   "when": [],
+   "aws": "APPLY",
+   "azure": "SKIP",
+   "gcp": "APPLY"
+  },
+  {
+   "id": "1.1.1.9",
+   "title": "Ensure usb-storage kernel module is not available",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.1.2.1.1",
+   "title": "Ensure /tmp is a separate partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.1.2",
+   "title": "Ensure nodev option set on /tmp partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.1.3",
+   "title": "Ensure nosuid option set on /tmp partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.1.4",
+   "title": "Ensure noexec option set on /tmp partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.2.1",
+   "title": "Ensure /dev/shm is a separate partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.2.2",
+   "title": "Ensure nodev option set on /dev/shm partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.2.3",
+   "title": "Ensure nosuid option set on /dev/shm partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.2.4",
+   "title": "Ensure noexec option set on /dev/shm partition",
+   "rules": [
+    "tmp-shm-mount"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.1.2.3.1",
+   "title": "Ensure separate partition exists for /home",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.3.2",
+   "title": "Ensure nodev option set on /home partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.3.3",
+   "title": "Ensure nosuid option set on /home partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.4.1",
+   "title": "Ensure separate partition exists for /var",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.4.2",
+   "title": "Ensure nodev option set on /var partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.4.3",
+   "title": "Ensure nosuid option set on /var partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.5.1",
+   "title": "Ensure separate partition exists for /var/tmp",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.5.2",
+   "title": "Ensure nodev option set on /var/tmp partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.5.3",
+   "title": "Ensure nosuid option set on /var/tmp partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.5.4",
+   "title": "Ensure noexec option set on /var/tmp partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.6.1",
+   "title": "Ensure separate partition exists for /var/log",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.6.2",
+   "title": "Ensure nodev option set on /var/log partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.6.3",
+   "title": "Ensure nosuid option set on /var/log partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.6.4",
+   "title": "Ensure noexec option set on /var/log partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.7.1",
+   "title": "Ensure separate partition exists for /var/log/audit",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.7.2",
+   "title": "Ensure nodev option set on /var/log/audit partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.7.3",
+   "title": "Ensure nosuid option set on /var/log/audit partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.1.2.7.4",
+   "title": "Ensure noexec option set on /var/log/audit partition",
+   "rules": [
+    "separate-volumes"
+   ],
+   "when": [],
+   "aws": "IMAGE",
+   "azure": "IMAGE",
+   "gcp": "IMAGE"
+  },
+  {
+   "id": "1.3.1.2",
+   "title": "Ensure AppArmor is enabled in the bootloader configuration",
+   "rules": [
+    "kernel-cmdline"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.4.1",
+   "title": "Ensure bootloader password is set",
+   "rules": [
+    "root-recovery"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "1.7.1",
+   "title": "Ensure GDM is removed",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.2",
+   "title": "Ensure GDM login banner is configured",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.3",
+   "title": "Ensure GDM disable-user-list option is enabled",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.4",
+   "title": "Ensure GDM screen locks when the user is idle",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.5",
+   "title": "Ensure GDM screen locks cannot be overridden",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.6",
+   "title": "Ensure GDM automatic mounting of removable media is disabled",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.7",
+   "title": "Ensure GDM disabling automatic mounting of removable media is not overridden",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.8",
+   "title": "Ensure GDM autorun-never is enabled",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "1.7.9",
+   "title": "Ensure GDM autorun-never is not overridden",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "2.1.12",
+   "title": "Ensure rpcbind services are not in use",
+   "rules": [
+    "nfs-client"
+   ],
+   "when": [
+    "uses_nfs"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "2.1.20",
+   "title": "Ensure X window server services are not in use",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "2.3.2.1",
+   "title": "Ensure systemd-timesyncd configured with authorized timeserver",
+   "rules": [
+    "time-sync"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "2.3.3.1",
+   "title": "Ensure chrony is configured with authorized timeserver",
+   "rules": [
+    "time-sync"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "3.1.2",
+   "title": "Ensure wireless interfaces are not available",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "3.1.3",
+   "title": "Ensure bluetooth services are not in use",
+   "rules": [
+    "no-hardware"
+   ],
+   "when": [],
+   "aws": "NOT_RELEVANT",
+   "azure": "NOT_RELEVANT",
+   "gcp": "NOT_RELEVANT"
+  },
+  {
+   "id": "3.3.1",
+   "title": "Ensure ip forwarding is disabled",
+   "rules": [
+    "ip-forwarding"
+   ],
+   "when": [
+    "container_host",
+    "routes_traffic"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "3.3.7",
+   "title": "Ensure reverse path filtering is enabled",
+   "rules": [
+    "rp-filter"
+   ],
+   "when": [
+    "container_host",
+    "multi_nic"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "3.3.11",
+   "title": "Ensure ipv6 router advertisements are not accepted",
+   "rules": [
+    "ipv6-ra"
+   ],
+   "when": [
+    "ipv6_enabled"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "4.2.4",
+   "title": "Ensure ufw service is enabled",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.2.5",
+   "title": "Ensure ufw loopback traffic is configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.2.6",
+   "title": "Ensure ufw outbound connections are configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.2.7",
+   "title": "Ensure ufw firewall rules exist for all open ports",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.2.8",
+   "title": "Ensure ufw default deny firewall policy",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.3",
+   "title": "Ensure iptables are flushed with nftables",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.4",
+   "title": "Ensure a nftables table exists",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.5",
+   "title": "Ensure nftables base chains exist",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.6",
+   "title": "Ensure nftables loopback traffic is configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.7",
+   "title": "Ensure nftables outbound and established connections are configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.8",
+   "title": "Ensure nftables default deny firewall policy",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.9",
+   "title": "Ensure nftables service is enabled",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.3.10",
+   "title": "Ensure nftables rules are permanent",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.2.1",
+   "title": "Ensure iptables default deny firewall policy",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.2.2",
+   "title": "Ensure iptables loopback traffic is configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.2.3",
+   "title": "Ensure iptables outbound and established connections are configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.2.4",
+   "title": "Ensure iptables firewall rules exist for all open ports",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.3.1",
+   "title": "Ensure ip6tables default deny firewall policy",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.3.2",
+   "title": "Ensure ip6tables loopback traffic is configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.3.3",
+   "title": "Ensure ip6tables outbound and established connections are configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "4.4.3.4",
+   "title": "Ensure ip6tables firewall rules exist for all open ports",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.2",
+   "title": "Ensure access to SSH private host key files is configured",
+   "rules": [
+    "ssh-host-keys"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.3",
+   "title": "Ensure access to SSH public host key files is configured",
+   "rules": [
+    "ssh-host-keys"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.4",
+   "title": "Ensure sshd access is configured",
+   "rules": [
+    "sshd-access"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.5",
+   "title": "Ensure sshd Banner is configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.6",
+   "title": "Ensure sshd Ciphers are configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.7",
+   "title": "Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.8",
+   "title": "Ensure sshd DisableForwarding is enabled",
+   "rules": [
+    "sshd-forwarding"
+   ],
+   "when": [
+    "ssh_forwarding"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "5.1.9",
+   "title": "Ensure sshd GSSAPIAuthentication is disabled",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.10",
+   "title": "Ensure sshd HostbasedAuthentication is disabled",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.11",
+   "title": "Ensure sshd IgnoreRhosts is enabled",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.12",
+   "title": "Ensure sshd KexAlgorithms is configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.13",
+   "title": "Ensure sshd LoginGraceTime is configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.14",
+   "title": "Ensure sshd LogLevel is configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.15",
+   "title": "Ensure sshd MACs are configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.16",
+   "title": "Ensure sshd MaxAuthTries is configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.17",
+   "title": "Ensure sshd MaxSessions is configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.18",
+   "title": "Ensure sshd MaxStartups is configured",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.19",
+   "title": "Ensure sshd PermitEmptyPasswords is disabled",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.20",
+   "title": "Ensure sshd PermitRootLogin is disabled",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.21",
+   "title": "Ensure sshd PermitUserEnvironment is disabled",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.1.22",
+   "title": "Ensure sshd UsePAM is enabled",
+   "rules": [
+    "sshd-config"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.2.4",
+   "title": "Ensure users must provide password for privilege escalation",
+   "rules": [
+    "sudo-password"
+   ],
+   "when": [
+    "key_only_admins"
+   ],
+   "aws": "CONDITIONAL",
+   "azure": "CONDITIONAL",
+   "gcp": "CONDITIONAL"
+  },
+  {
+   "id": "5.3.3.1.3",
+   "title": "Ensure password failed attempts lockout includes root account",
+   "rules": [
+    "faillock-root"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.4.1.1",
+   "title": "Ensure password expiration is configured",
+   "rules": [
+    "password-aging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "5.4.1.5",
+   "title": "Ensure inactive password lock is configured",
+   "rules": [
+    "password-aging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.1.1",
+   "title": "Ensure AIDE is installed",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.1.2",
+   "title": "Ensure filesystem integrity is regularly checked",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.1.3",
+   "title": "Ensure cryptographic mechanisms are used to protect the integrity of audit tools",
+   "rules": [
+    "aide"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.2.2.1.1",
+   "title": "Ensure systemd-journal-remote is installed",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.2.2.1.4",
+   "title": "Ensure systemd-journal-remote service is not in use",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.2.3.6",
+   "title": "Ensure rsyslog is configured to send logs to a remote log host",
+   "rules": [
+    "remote-logging"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.3.1.3",
+   "title": "Ensure auditing for processes that start prior to auditd is enabled",
+   "rules": [
+    "kernel-cmdline"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.3.1.4",
+   "title": "Ensure audit_backlog_limit is configured",
+   "rules": [
+    "kernel-cmdline"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.3.2.2",
+   "title": "Ensure audit logs are not automatically deleted",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.3.2.3",
+   "title": "Ensure system is disabled when audit logs are full",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "6.3.2.4",
+   "title": "Ensure system warns when audit logs are low on space",
+   "rules": [
+    "audit-disk-full"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  }
+ ],
+ "apply_as_written": [
+  "1.1.1.1",
+  "1.1.1.2",
+  "1.1.1.3",
+  "1.1.1.4",
+  "1.1.1.5",
+  "1.1.1.10",
+  "1.2.1.1",
+  "1.2.1.2",
+  "1.2.2.1",
+  "1.3.1.1",
+  "1.3.1.3",
+  "1.3.1.4",
+  "1.4.2",
+  "1.5.1",
+  "1.5.2",
+  "1.5.3",
+  "1.5.4",
+  "1.5.5",
+  "1.6.1",
+  "1.6.2",
+  "1.6.3",
+  "1.6.4",
+  "1.6.5",
+  "1.6.6",
+  "1.7.10",
+  "2.1.1",
+  "2.1.2",
+  "2.1.3",
+  "2.1.4",
+  "2.1.5",
+  "2.1.6",
+  "2.1.7",
+  "2.1.8",
+  "2.1.9",
+  "2.1.10",
+  "2.1.11",
+  "2.1.13",
+  "2.1.14",
+  "2.1.15",
+  "2.1.16",
+  "2.1.17",
+  "2.1.18",
+  "2.1.19",
+  "2.1.21",
+  "2.1.22",
+  "2.2.1",
+  "2.2.2",
+  "2.2.3",
+  "2.2.4",
+  "2.2.5",
+  "2.2.6",
+  "2.3.1.1",
+  "2.3.2.2",
+  "2.3.3.2",
+  "2.3.3.3",
+  "2.4.1.1",
+  "2.4.1.2",
+  "2.4.1.3",
+  "2.4.1.4",
+  "2.4.1.5",
+  "2.4.1.6",
+  "2.4.1.7",
+  "2.4.1.8",
+  "2.4.1.9",
+  "2.4.2.1",
+  "3.1.1",
+  "3.2.1",
+  "3.2.2",
+  "3.2.3",
+  "3.2.4",
+  "3.3.2",
+  "3.3.3",
+  "3.3.4",
+  "3.3.5",
+  "3.3.6",
+  "3.3.8",
+  "3.3.9",
+  "3.3.10",
+  "4.1.1",
+  "4.2.1",
+  "4.2.2",
+  "4.2.3",
+  "4.3.1",
+  "4.3.2",
+  "4.4.1.1",
+  "4.4.1.2",
+  "4.4.1.3",
+  "5.1.1",
+  "5.2.1",
+  "5.2.2",
+  "5.2.3",
+  "5.2.5",
+  "5.2.6",
+  "5.2.7",
+  "5.3.1.1",
+  "5.3.1.2",
+  "5.3.1.3",
+  "5.3.2.1",
+  "5.3.2.2",
+  "5.3.2.3",
+  "5.3.2.4",
+  "5.3.3.1.1",
+  "5.3.3.1.2",
+  "5.3.3.2.1",
+  "5.3.3.2.2",
+  "5.3.3.2.3",
+  "5.3.3.2.4",
+  "5.3.3.2.5",
+  "5.3.3.2.6",
+  "5.3.3.2.7",
+  "5.3.3.2.8",
+  "5.3.3.3.1",
+  "5.3.3.3.2",
+  "5.3.3.3.3",
+  "5.3.3.4.1",
+  "5.3.3.4.2",
+  "5.3.3.4.3",
+  "5.3.3.4.4",
+  "5.4.1.2",
+  "5.4.1.3",
+  "5.4.1.4",
+  "5.4.1.6",
+  "5.4.2.1",
+  "5.4.2.2",
+  "5.4.2.3",
+  "5.4.2.4",
+  "5.4.2.5",
+  "5.4.2.6",
+  "5.4.2.7",
+  "5.4.2.8",
+  "5.4.3.1",
+  "5.4.3.2",
+  "5.4.3.3",
+  "6.2.1.1",
+  "6.2.1.2",
+  "6.2.1.3",
+  "6.2.2.1.2",
+  "6.2.2.1.3",
+  "6.2.2.2",
+  "6.2.2.3",
+  "6.2.2.4",
+  "6.2.3.1",
+  "6.2.3.2",
+  "6.2.3.3",
+  "6.2.3.4",
+  "6.2.3.5",
+  "6.2.3.7",
+  "6.2.3.8",
+  "6.2.4.1",
+  "6.3.1.1",
+  "6.3.1.2",
+  "6.3.2.1",
+  "6.3.3.1",
+  "6.3.3.2",
+  "6.3.3.3",
+  "6.3.3.4",
+  "6.3.3.5",
+  "6.3.3.6",
+  "6.3.3.7",
+  "6.3.3.8",
+  "6.3.3.9",
+  "6.3.3.10",
+  "6.3.3.11",
+  "6.3.3.12",
+  "6.3.3.13",
+  "6.3.3.14",
+  "6.3.3.15",
+  "6.3.3.16",
+  "6.3.3.17",
+  "6.3.3.18",
+  "6.3.3.19",
+  "6.3.3.20",
+  "6.3.3.21",
+  "6.3.4.1",
+  "6.3.4.2",
+  "6.3.4.3",
+  "6.3.4.4",
+  "6.3.4.5",
+  "6.3.4.6",
+  "6.3.4.7",
+  "6.3.4.8",
+  "6.3.4.9",
+  "6.3.4.10",
+  "7.1.1",
+  "7.1.2",
+  "7.1.3",
+  "7.1.4",
+  "7.1.5",
+  "7.1.6",
+  "7.1.7",
+  "7.1.8",
+  "7.1.9",
+  "7.1.10",
+  "7.1.11",
+  "7.1.12",
+  "7.1.13",
+  "7.2.1",
+  "7.2.2",
+  "7.2.3",
+  "7.2.4",
+  "7.2.5",
+  "7.2.6",
+  "7.2.7",
+  "7.2.8",
+  "7.2.9",
+  "7.2.10"
+ ],
+ "cis_cloud_notes": {
+  "1.1.1.8": [
+   "Microsoft Azure requires the usage of `udf`.",
+   "`udf` **should not** be disabled on systems run on Microsoft Azure."
+  ]
+ }
+}

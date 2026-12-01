@@ -1,0 +1,173 @@
+{
+ "benchmark": "CIS Bottlerocket Benchmark v1.0.0",
+ "source": "extracted/Bottlerocket/CIS_BottleRocket_Benchmark_V1.0.0_PDF",
+ "generated_by": "tools/cloud_review/cloud_review.py",
+ "statuses": {
+  "APPLY": "apply as written",
+  "ADJUST": "apply with cloud-specific settings",
+  "CONDITIONAL": "apply unless the workload condition is true",
+  "SKIP": "do not apply on this cloud",
+  "IMAGE": "do at image build / instance launch",
+  "NOT_RELEVANT": "the hardware/component does not exist on cloud VMs; harmless to apply"
+ },
+ "conditions": {},
+ "rules": {
+  "kmod-udf": {
+   "name": "udf kernel module (Azure provisioning)",
+   "status": {
+    "aws": "APPLY",
+    "azure": "SKIP",
+    "gcp": "APPLY"
+   },
+   "why": "Azure delivers its provisioning data on a UDF-formatted virtual DVD; the CIS impact note itself says udf should not be disabled on Microsoft Azure.",
+   "how": [
+    "Azure: do not install `install udf /bin/false` / `blacklist udf`; record the exception. Applying it to a VM that is later captured as an image breaks provisioning of every VM created from that image.",
+    "AWS and Google Cloud: apply as written."
+   ]
+  },
+  "host-firewall": {
+   "name": "Host firewall policy (firewalld / nftables / iptables / ufw)",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "A default-deny host firewall that does not allow the cloud platform endpoints and the management path cuts off SSH, the instance agents, DNS and time sync. Container runtimes and kube-proxy write their own iptables/nftables rules, which 'flush' controls remove.",
+   "how": [
+    "Allow the management path before switching to default deny: SSH from the admin/bastion ranges (EC2 Instance Connect, Azure Bastion subnet, GCP IAP 35.235.240.0/20), or rely on SSM Session Manager / Azure Run Command / serial console.",
+    "Allow outbound to the platform endpoints (see the endpoint table in cloud/README.md): instance metadata 169.254.169.254, DHCP (UDP 67/68), DNS and NTP.",
+    "AWS: also 169.254.169.123 (time), 169.254.169.253 (DNS) and HTTPS to SSM/CloudWatch endpoints. Azure: 168.63.129.16 (WireServer: agent, DNS, health probes; TCP 80/32526, UDP/TCP 53). GCP: health-check ranges 35.191.0.0/16 and 130.211.0.0/22 inbound for load balancers.",
+    "Container hosts: do not flush rules managed by Docker/kube-proxy/the CNI; use the security group / NSG / VPC firewall plus Kubernetes network policies, and record the exception.",
+    "Security groups, NSGs and VPC firewall rules are the first network layer; the host firewall is defence in depth, not a replacement."
+   ]
+  },
+  "time-sync": {
+   "name": "Time synchronization server",
+   "status": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "why": "Each cloud provides a local, highly available time source; CIS asks for an 'authorized' server.",
+   "how": [
+    "AWS: Amazon Time Sync Service `server 169.254.169.123 prefer iburst` (IPv6 fd00:ec2::123); on instances with the PTP hardware clock add `refclock PHC /dev/ptp0 poll 0 delay 0.000010 prefer` (CIS AL2023 mentions this). Amazon Linux ships this by default.",
+    "Azure: use the host clock through PTP: `refclock PHC /dev/ptp_hyperv poll 3 dpoll -2 offset 0` (Azure images ship it); NTP servers as a second source.",
+    "Google Cloud: `server metadata.google.internal iburst` (169.254.169.254).",
+    "Put the provider source in the authorized-timeserver list the CIS audit checks."
+   ]
+  }
+ },
+ "controls": [
+  {
+   "id": "1.1.1.1",
+   "title": "Ensure mounting of udf filesystems is disabled",
+   "rules": [
+    "kmod-udf"
+   ],
+   "when": [],
+   "aws": "APPLY",
+   "azure": "SKIP",
+   "gcp": "APPLY"
+  },
+  {
+   "id": "2.1.1.1",
+   "title": "Ensure chrony is configured",
+   "rules": [
+    "time-sync"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "3.4.1.1",
+   "title": "Ensure IPv4 default deny firewall policy",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "3.4.1.2",
+   "title": "Ensure IPv4 loopback traffic is configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "3.4.1.3",
+   "title": "Ensure IPv4 outbound and established connections are configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "3.4.2.1",
+   "title": "Ensure IPv6 default deny firewall policy",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "3.4.2.2",
+   "title": "Ensure IPv6 loopback traffic is configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  },
+  {
+   "id": "3.4.2.3",
+   "title": "Ensure IPv6 outbound and established connections are configured",
+   "rules": [
+    "host-firewall"
+   ],
+   "when": [],
+   "aws": "ADJUST",
+   "azure": "ADJUST",
+   "gcp": "ADJUST"
+  }
+ ],
+ "apply_as_written": [
+  "1.2.1",
+  "1.3.1",
+  "1.4.1",
+  "1.4.2",
+  "1.4.3",
+  "1.4.4",
+  "1.5.1",
+  "1.5.2",
+  "1.6",
+  "3.1.1",
+  "3.2.1",
+  "3.2.2",
+  "3.2.3",
+  "3.2.4",
+  "3.2.5",
+  "3.2.6",
+  "3.2.7",
+  "3.3.1",
+  "4.1.1.1",
+  "4.1.2"
+ ],
+ "cis_cloud_notes": {}
+}
