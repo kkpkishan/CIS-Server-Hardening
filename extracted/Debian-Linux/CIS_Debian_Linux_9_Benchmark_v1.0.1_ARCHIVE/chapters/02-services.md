@@ -20,6 +20,8 @@ To reduce the surface attack area of the system; initd and xinedt should not be 
 
 *PDF pages 117-118*
 
+> **Derived for automation** (not CIS text): packages query: xinetd; packages remove: xinetd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -124,6 +126,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 ### 2.2.1.1 Ensure time synchronization is in use (Not Scored)
 
 *PDF pages 122-123*
+
+> **Derived for automation** (not CIS text): packages query: ntp chrony; packages install: ntp chrony
 
 #### Profile Applicability
 
@@ -333,6 +337,8 @@ apt-get remove xserver-xorg*
 
 *PDF pages 128-128*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: avahi-daemon; systemctl disable: avahi-daemon
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -377,6 +383,8 @@ Run the following command to disable `avahi-daemon`:
 ### 2.2.4 Ensure CUPS is not enabled (Scored)
 
 *PDF pages 129-130*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: cups; systemctl disable: cups
 
 #### Profile Applicability
 
@@ -431,6 +439,8 @@ Run the following command to disable `cups`:
 
 *PDF pages 131-132*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: isc-dhcp-server isc-dhcp-server6; systemctl disable: isc-dhcp-server isc-dhcp-server6
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -483,6 +493,8 @@ Run the following commands to disable dhcpd:
 
 *PDF pages 133-133*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: slapd; systemctl disable: slapd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -531,6 +543,8 @@ Run the following command to disable `slapd`:
 ### 2.2.7 Ensure NFS and RPC are not enabled (Scored)
 
 *PDF pages 134-135*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: nfs-server; systemctl disable: nfs-server rpcbind
 
 #### Profile Applicability
 
@@ -585,6 +599,8 @@ Run the following commands to disable `nfs` and `rpcbind`:
 
 *PDF pages 136-136*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: bind9; systemctl disable: bind9
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -629,6 +645,8 @@ Run the following command to disable `named`:
 ### 2.2.9 Ensure FTP Server is not enabled (Scored)
 
 *PDF pages 137-137*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: vsftpd; systemctl disable: vsftpd
 
 #### Profile Applicability
 
@@ -679,6 +697,8 @@ Additional FTP servers also exist and should be audited.
 
 *PDF pages 138-138*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: apache2; systemctl disable: apache2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -723,6 +743,8 @@ Run the following command to disable `apache2`:
 ### 2.2.11 Ensure IMAP and POP3 server is not enabled (Scored)
 
 *PDF pages 139-140*
+
+> **Derived for automation** (not CIS text): packages query: exim4; packages remove: exim4
 
 #### Profile Applicability
 
@@ -779,6 +801,8 @@ Several IMAP/POP3 servers exist and can use other service names. `dovecot` and `
 
 *PDF pages 141-141*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: smbd; systemctl disable: smbd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -824,6 +848,8 @@ Run the following command to disable `smbd`:
 
 *PDF pages 142-142*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: squid; systemctl disable: squid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -868,6 +894,8 @@ Run the following command to disable `squid`:
 ### 2.2.14 Ensure SNMP Server is not enabled (Scored)
 
 *PDF pages 143-144*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: snmpd; systemctl disable: snmpd
 
 #### Profile Applicability
 
@@ -917,6 +945,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.15 Ensure mail transfer agent is configured for local-only mode (Scored)
 
 *PDF pages 145-146*
+
+> **Derived for automation** (not CIS text): systemctl restart: postfix
 
 #### Profile Applicability
 
@@ -971,6 +1001,8 @@ This recommendation is designed around the postfix mail server, depending on you
 
 *PDF pages 147-147*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsync; systemctl disable: rsync
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1015,6 +1047,8 @@ Run the following command to disable `rsync`:
 ### 2.2.17 Ensure NIS Server is not enabled (Scored)
 
 *PDF pages 148-148*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: nis; systemctl disable: nis
 
 #### Profile Applicability
 
@@ -1207,6 +1241,8 @@ apt-get remove talk
 
 *PDF pages 155-156*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1253,6 +1289,8 @@ Run the following command to uninstall `telnet`:
 ### 2.3.5 Ensure LDAP client is not installed (Scored)
 
 *PDF pages 157-157*
+
+> **Derived for automation** (not CIS text): packages query: ldap-utils; packages remove: ldap-utils
 
 #### Profile Applicability
 

@@ -20,6 +20,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 
 *PDF pages 36-37*
 
+> **Derived for automation** (not CIS text): systemctl is-active: chronyd
+
 #### Profile Applicability
 
 - Level 1 - Server

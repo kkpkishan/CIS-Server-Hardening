@@ -76,6 +76,8 @@ Any changes made to the systemd-journald configuration will require a restart of
 
 *PDF pages 793-794*
 
+> **Derived for automation** (not CIS text): systemctl is-active: systemd-journald.service; systemctl unmask: systemd-journald.service; systemctl start: systemd-journald.service; STIG RHEL-09-211040
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -139,6 +141,8 @@ Run the following commands to unmask and start systemd-journald.service:
 
 *PDF pages 795-796*
 
+> **Derived for automation** (not CIS text): systemctl stop: systemd-journal-remote.socket systemd-journal-remote.service; systemctl mask: systemd-journal-remote.socket systemd-journal-remote.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -190,6 +194,8 @@ Run the following commands to stop and mask `systemd-journal-remote.socket` and 
 ### 6.1.1.3 Ensure journald is configured to send logs to rsyslog (Automated)
 
 *PDF pages 797-799*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald.service
 
 #### Profile Applicability
 
@@ -455,6 +461,8 @@ rsyslog configuration may be written in three formats: the basic (sysklogd) form
 
 *PDF pages 806-807*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -526,6 +534,8 @@ Installed
 ### 6.1.2.2 Ensure rsyslog service is enabled and active (Automated)
 
 *PDF pages 808-809*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog.service; systemctl is-active: rsyslog.service; systemctl unmask: rsyslog.service; systemctl enable: rsyslog.service; systemctl start: rsyslog.service
 
 #### Profile Applicability
 
@@ -600,6 +610,8 @@ Run the following commands to unmask, enable, and start `rsyslog.service`:
 ### 6.1.2.3 Ensure rsyslog log file creation mode is configured (Automated)
 
 *PDF pages 810-813*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -698,6 +710,8 @@ The legacy directive `$FileCreateMode 0640` is equivalent and remains supported 
 
 *PDF pages 814-816*
 
+> **Derived for automation** (not CIS text): /etc/rsyslog.conf owner=root group=root; /etc/rsyslog.conf mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -776,6 +790,8 @@ The target mode 0640 (owner read and write, group read, no access for other acco
 
 *PDF pages 817-818*
 
+> **Derived for automation** (not CIS text): /etc/rsyslog.d owner=root group=root; /etc/rsyslog.d mode=g-w,o-w
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -839,6 +855,8 @@ Run the following commands to set ownership to root:root and remove group and ot
 ### 6.1.2.6 Ensure access to the rsyslog work directory is configured (Automated)
 
 *PDF pages 819-821*
+
+> **Derived for automation** (not CIS text): /var/lib/rsyslog owner=root group=root; /var/lib/rsyslog mode=go-rwx
 
 #### Profile Applicability
 
@@ -911,6 +929,8 @@ Run the following commands to set ownership to root:root and remove all group an
 ### 6.1.2.7 Ensure rsyslog is not configured as a log server (Automated)
 
 *PDF pages 822-825*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -1009,6 +1029,8 @@ $InputRELPServerRun 2514
 ### 6.1.2.8 Ensure rsyslog logging rules are configured (Manual)
 
 *PDF pages 826-828*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -1120,6 +1142,8 @@ local0,local1.*                         -/var/log/localmessages local2,local3.* 
 
 *PDF pages 829-831*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1208,6 +1232,8 @@ Note: `@@` denotes a TCP connection; a single `@` denotes UDP, which does not me
 
 *PDF pages 832-833*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog-gnutls rsyslog-openssl; packages install: rsyslog-gnutls rsyslog-openssl
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1282,6 +1308,8 @@ Not installed. rsyslog is installed by default; the rsyslog-gnutls and rsyslog-o
 ### 6.1.2.11 Ensure rsyslog network forwarding uses TLS (Automated)
 
 *PDF pages 834-837*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -1407,6 +1435,8 @@ No TLS driver configured; forwarding, if any, is plain TCP or UDP in clear text.
 
 *PDF pages 838-840*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1503,6 +1533,8 @@ On EL-family systems the default MAC framework is SELinux, and rsyslogd runs con
 ### 6.1.2.13 Ensure rsyslog TLS client certificate is configured (Manual)
 
 *PDF pages 841-843*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog; /etc/pki/tls/private/rsyslog-client.key mode=0600
 
 #### Profile Applicability
 
@@ -1860,6 +1892,8 @@ The `audit=1` and `audit_backlog_limit=` settings are kernel boot parameters. Th
 
 *PDF pages 856-857*
 
+> **Derived for automation** (not CIS text): packages query: audit audit-libs; packages install: audit audit-libs
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2109,6 +2143,8 @@ Refer to the "Configure auditd Service" section overview for bootloader guidance
 ### 6.2.1.4 Ensure auditd service is enabled and active (Automated)
 
 *PDF pages 862-863*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl is-active: auditd; systemctl unmask: auditd; systemctl enable: auditd; systemctl start: auditd
 
 #### Profile Applicability
 
@@ -2624,6 +2660,8 @@ f_audit_rules_format_chk
 
 *PDF pages 879-881*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2711,6 +2749,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.2 Ensure actions as another user are always logged (Automated)
 
 *PDF pages 882-884*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -2807,6 +2847,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.3 Ensure events that modify the sudo log file are collected (Automated)
 
 *PDF pages 885-888*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -2919,6 +2961,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 889-892*
 
+> **Derived for automation** (not CIS text): 10 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3030,6 +3074,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 893-895*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3123,6 +3169,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 896-898*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3212,6 +3260,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.7 Ensure events that modify /etc/hosts and /etc/hostname are collected (Automated)
 
 *PDF pages 899-901*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -3305,6 +3355,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 902-905*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3396,6 +3448,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.9 Ensure events that modify /etc/NetworkManager directory are collected (Automated)
 
 *PDF pages 906-907*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -3640,6 +3694,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 913-916*
 
+> **Derived for automation** (not CIS text): 8 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3762,6 +3818,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 917-918*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3849,6 +3907,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 919-920*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3935,6 +3995,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.14 Ensure events that modify /etc/shadow and /etc/gshadow are collected (Automated)
 
 *PDF pages 921-923*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -4028,6 +4090,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 924-926*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4115,6 +4179,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 927-928*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4201,6 +4267,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.17 Ensure events that modify /etc/pam.conf and /etc/pam.d/ information are collected (Automated)
 
 *PDF pages 929-931*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -4293,6 +4361,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.18 Ensure discretionary access control permission modification events chmod,fchmod,fchmodat are collected (Automated)
 
 *PDF pages 932-935*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -4392,6 +4462,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.19 Ensure discretionary access control permission modification events chown,fchown,lchown,fchownat are collected (Automated)
 
 *PDF pages 936-939*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -4493,6 +4565,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.20 Ensure discretionary access control permission modification events setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr collected (Automated)
 
 *PDF pages 940-943*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -4599,6 +4673,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 944-947*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4700,6 +4776,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.22 Ensure session initiation information is collected (Automated)
 
 *PDF pages 948-951*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -4807,6 +4885,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 952-954*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4913,6 +4993,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 955-958*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5009,6 +5091,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.25 Ensure rename file deletion events by users are collected (Automated)
 
 *PDF pages 959-962*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -5109,6 +5193,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 963-966*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5205,6 +5291,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.27 Ensure successful and unsuccessful attempts to use the chcon command are collected (Automated)
 
 *PDF pages 967-969*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -5306,6 +5394,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 970-972*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5399,6 +5489,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.29 Ensure successful and unsuccessful attempts to use the chacl command are collected (Automated)
 
 *PDF pages 973-975*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -5502,6 +5594,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 976-978*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5601,6 +5695,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.31 Ensure kernel module loading unloading and modification is collected (Automated)
 
 *PDF pages 979-981*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -5708,6 +5804,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 
 *PDF pages 982-985*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5804,6 +5902,8 @@ Refer to the "Configure auditd Rules" section overview for general guidance appl
 ### 6.2.3.33 Ensure kernel "delete_module" loading unloading and modification is collected (Automated)
 
 *PDF pages 986-989*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -5977,6 +6077,8 @@ If the auditing configuration is locked (`-e 2`), then `augenrules` will not war
 ### 6.2.3.35 Ensure the audit configuration is immutable (Automated)
 
 *PDF pages 992-994*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -6621,6 +6723,8 @@ Run the following command to change group to `root`:
 
 *PDF pages 1012-1013*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl mode=go-w; /sbin/aureport mode=go-w; /sbin/ausearch mode=go-w
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6693,6 +6797,8 @@ Run the following command to remove more permissive mode from the audit tools:
 
 *PDF pages 1014-1015*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl owner=root; /sbin/aureport owner=root; /sbin/ausearch owner=root
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6753,6 +6859,8 @@ Run the following command to change the owner of the audit tools to the `root` u
 ### 6.2.4.10 Ensure audit tools group owner is configured (Automated)
 
 *PDF pages 1016-1017*
+
+> **Derived for automation** (not CIS text): /sbin/auditctl group=root; /sbin/aureport group=root; /sbin/ausearch group=root
 
 #### Profile Applicability
 
@@ -6820,6 +6928,8 @@ This subsection configures file integrity monitoring with AIDE (Advanced Intrusi
 ### 6.3.1 Ensure AIDE is installed (Automated)
 
 *PDF pages 1019-1020*
+
+> **Derived for automation** (not CIS text): packages query: aide; packages install: aide
 
 #### Profile Applicability
 
@@ -6903,6 +7013,8 @@ The prelinking feature can interfere with `aide` because it alters binaries to s
 ### 6.3.2 Ensure filesystem integrity is regularly checked (Automated)
 
 *PDF pages 1021-1024*
+
+> **Derived for automation** (not CIS text): systemctl enable --now: aidecheck.timer; /etc/systemd/system/aidecheck.service owner=root group=root; /etc/systemd/system/aidecheck.timer owner=root group=root; /etc/systemd/system/aidecheck.service mode=0644
 
 #### Profile Applicability
 

@@ -272,6 +272,8 @@ This recommendation is designed around the grub bootloader, if LILO or another b
 
 *PDF pages 197-198*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -357,6 +359,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 199-200*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -418,6 +422,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.6 Ensure events that modify the system's network environment are collected (Automated)
 
 *PDF pages 201-203*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -505,6 +511,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 204-205*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -582,6 +590,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 206-207*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -640,6 +650,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.9 Ensure session initiation information is collected (Automated)
 
 *PDF pages 208-209*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -713,6 +725,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.10 Ensure discretionary access control permission modification events are collected (Automated)
 
 *PDF pages 210-212*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -800,6 +814,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.11 Ensure unsuccessful unauthorized file access attempts are collected (Automated)
 
 *PDF pages 213-215*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -941,6 +957,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 218-220*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1015,6 +1033,8 @@ This tracks successful and unsuccessful mount commands. File system mounts do no
 ### 4.1.14 Ensure file deletion events by users are collected (Automated)
 
 *PDF pages 221-222*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -1092,6 +1112,8 @@ At a minimum, configure the audit system to collect file deletion events for all
 
 *PDF pages 223-224*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1150,6 +1172,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 225-226*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1205,6 +1229,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.17 Ensure kernel module loading and unloading is collected (Automated)
 
 *PDF pages 227-229*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -1289,6 +1315,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.18 Ensure the audit configuration is immutable (Automated)
 
 *PDF pages 230-231*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1945,6 +1973,8 @@ On non designated log hosts edit the `/etc/syslog-ng/syslog-ng.conf` file and re
 ### 4.2.3 Ensure rsyslog or syslog-ng is installed (Automated)
 
 *PDF pages 256-256*
+
+> **Derived for automation** (not CIS text): packages query: rsyslog syslog-ng; packages install: rsyslog syslog-ng
 
 #### Profile Applicability
 

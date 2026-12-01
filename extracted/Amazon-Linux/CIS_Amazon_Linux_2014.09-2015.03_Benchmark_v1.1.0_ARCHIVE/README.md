@@ -9,6 +9,9 @@ Source PDF: `CIS_Amazon_Linux_2014.09-2015.03_Benchmark_v1.1.0_ARCHIVE.pdf` · r
 | Level 1 / Level 2 | 162 / 40 |
 | Word coverage | 31,573 / 31,573 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

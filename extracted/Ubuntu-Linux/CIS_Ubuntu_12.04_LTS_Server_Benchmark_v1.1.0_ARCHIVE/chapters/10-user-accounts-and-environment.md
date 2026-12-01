@@ -171,6 +171,20 @@ if [ $user != "root" ]    then
 fi    fi done
 ```
 
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for user in `awk -F: '($3 < 500) {print $1 }' /etc/passwd`; do
+if [ $user != "root" ];    then
+      /usr/sbin/usermod -L $user
+      if [ $user != "sync" ] && [ $user != "shutdown" ] && [ $user != "halt" ]; then
+         /usr/sbin/usermod -s /usr/sbin/nologin $user
+fi;    fi; done
+```
+
+</details>
+
 <a id="rec-10-3"></a>
 
 ### 10.3 Set Default Group for root Account (Scored)

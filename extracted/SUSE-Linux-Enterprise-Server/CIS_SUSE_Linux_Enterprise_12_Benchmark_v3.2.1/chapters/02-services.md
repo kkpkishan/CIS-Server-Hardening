@@ -16,6 +16,8 @@ inetd is a super-server daemon that provides internet services and passes connec
 
 *PDF pages 132-133*
 
+> **Derived for automation** (not CIS text): packages query: xinetd; packages remove: xinetd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -81,6 +83,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 ### 2.2.1.1 Ensure time synchronization is in use (Automated)
 
 *PDF pages 136-137*
+
+> **Derived for automation** (not CIS text): packages query: chrony; packages install: chrony; systemctl is-enabled: systemd-timesyncd; systemctl enable: systemd-timesyncd
 
 #### Profile Applicability
 
@@ -152,6 +156,8 @@ On systems where host based time synchronization is not available, install `chro
 ### 2.2.1.2 Ensure systemd-timesyncd is configured (Manual)
 
 *PDF pages 138-140*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-timesyncd.service; systemctl enable --now: systemd-timesyncd.service
 
 #### Profile Applicability
 
@@ -463,6 +469,8 @@ Run the following command to remove the X Windows Server packages:
 
 *PDF pages 147-148*
 
+> **Derived for automation** (not CIS text): packages query: avahi-autoipd avahi; packages remove: avahi-autoipd avahi; systemctl stop: avahi-daemon.socket avahi-daemon.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -510,6 +518,8 @@ Run the following commands to stop, mask and remove `avahi-autoipd` and `avahi`:
 ### 2.2.4 Ensure CUPS is not installed (Automated)
 
 *PDF pages 149-150*
+
+> **Derived for automation** (not CIS text): packages query: cups; packages remove: cups
 
 #### Profile Applicability
 
@@ -564,6 +574,8 @@ Run the following command to remove `cups`:
 
 *PDF pages 151-151*
 
+> **Derived for automation** (not CIS text): packages query: dhcp; packages remove: dhcp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -613,6 +625,8 @@ Run the following command to remove `dhcp`:
 
 *PDF pages 152-153*
 
+> **Derived for automation** (not CIS text): packages query: openldap2; packages remove: openldap2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -661,6 +675,8 @@ Run the following command to remove `openldap-servers`:
 ### 2.2.7 Ensure nfs-utils is not installed or the nfs-server service is masked (Automated)
 
 *PDF pages 154-155*
+
+> **Derived for automation** (not CIS text): packages query: nfs-utils nfs-kernel-server; packages remove: nfs-utils nfs-kernel-server; systemctl is-enabled: nfs-server; systemctl mask --now: nfs-server
 
 #### Profile Applicability
 
@@ -725,6 +741,8 @@ Run the following commands to remove `nfs-utils` and `nfs-kernel-server`:
 ### 2.2.8 Ensure rpcbind is not installed or the rpcbind services are masked (Automated)
 
 *PDF pages 156-157*
+
+> **Derived for automation** (not CIS text): packages query: rpcbind; packages remove: rpcbind; systemctl is-enabled: rpcbind rpcbind.socket; systemctl mask --now: rpcbind rpcbind.socket
 
 #### Profile Applicability
 
@@ -799,6 +817,8 @@ Run the following command to remove `nfs-utils`:
 
 *PDF pages 158-158*
 
+> **Derived for automation** (not CIS text): packages query: bind; packages remove: bind
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -843,6 +863,8 @@ Run the following command to remove `bind`:
 ### 2.2.10 Ensure FTP Server is not installed (Automated)
 
 *PDF pages 159-160*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd
 
 #### Profile Applicability
 
@@ -890,6 +912,8 @@ Run the following command to remove `vsftpd`:
 ### 2.2.11 Ensure HTTP server is not installed (Automated)
 
 *PDF pages 161-162*
+
+> **Derived for automation** (not CIS text): packages query: apache2; packages remove: apache2
 
 #### Profile Applicability
 
@@ -942,6 +966,8 @@ Run the following command to remove `apache2`:
 
 *PDF pages 163-164*
 
+> **Derived for automation** (not CIS text): packages query: dovecot; packages remove: dovecot
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -993,6 +1019,8 @@ Run the following command to remove `dovecot`:
 
 *PDF pages 165-165*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1037,6 +1065,8 @@ Run the following command to remove `samba`:
 ### 2.2.14 Ensure HTTP Proxy Server is not installed (Automated)
 
 *PDF pages 166-166*
+
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid
 
 #### Profile Applicability
 
@@ -1084,6 +1114,8 @@ Run the following command to remove the `squid` package:
 ### 2.2.15 Ensure net-snmp is not installed (Automated)
 
 *PDF pages 167-168*
+
+> **Derived for automation** (not CIS text): packages query: net-snmp; packages remove: net-snmp
 
 #### Profile Applicability
 
@@ -1145,6 +1177,8 @@ Run the following command to remove `net-snmpd`:
 
 *PDF pages 169-170*
 
+> **Derived for automation** (not CIS text): systemctl restart: postfix
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1201,6 +1235,8 @@ Run the following command to restart `postfix`:
 ### 2.2.17 Ensure rsync is not installed or the rsyncd service is masked (Automated)
 
 *PDF pages 171-172*
+
+> **Derived for automation** (not CIS text): packages query: rsync; packages remove: rsync; systemctl is-enabled: rsyncd; systemctl mask --now: rsyncd
 
 #### Profile Applicability
 
@@ -1271,6 +1307,8 @@ Run the following command to remove the `rsync` package:
 
 *PDF pages 173-174*
 
+> **Derived for automation** (not CIS text): packages query: ypserv; packages remove: ypserv
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1316,6 +1354,8 @@ Run the following command to remove `ypserv`:
 ### 2.2.19 Ensure telnet-server is not installed (Automated)
 
 *PDF pages 175-176*
+
+> **Derived for automation** (not CIS text): packages remove: telnet-server
 
 #### Profile Applicability
 
@@ -1369,6 +1409,8 @@ A number of insecure services exist. While disabling the servers prevents a loca
 
 *PDF pages 178-179*
 
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1417,6 +1459,8 @@ Run the following command to remove the `ypbind` package:
 ### 2.3.2 Ensure rsh client is not installed (Automated)
 
 *PDF pages 180-181*
+
+> **Derived for automation** (not CIS text): packages query: rsh; packages remove: rsh
 
 #### Profile Applicability
 
@@ -1467,6 +1511,8 @@ Run the following command to remove the `rsh` package:
 
 *PDF pages 182-183*
 
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1516,6 +1562,8 @@ Run the following command to remove the `talk` package:
 
 *PDF pages 184-185*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1564,6 +1612,8 @@ Run the following command to remove the `telnet` package:
 ### 2.3.5 Ensure LDAP client is not installed (Automated)
 
 *PDF pages 186-187*
+
+> **Derived for automation** (not CIS text): packages query: openldap2-clients; packages remove: openldap2-clients
 
 #### Profile Applicability
 

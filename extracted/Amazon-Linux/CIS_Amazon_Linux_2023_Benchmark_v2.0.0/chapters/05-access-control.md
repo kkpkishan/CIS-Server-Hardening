@@ -84,6 +84,8 @@ Command to re-load the SSH daemon configuration:
 
 *PDF pages 563-564*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -161,6 +163,8 @@ Run the following script to set ownership and permissions on `/etc/ssh/sshd_conf
 ### 5.1.2 Ensure access to /etc/ssh/sshd_config.d/ directory is configured (Automated)
 
 *PDF pages 565-567*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config.d/ owner=root group=root; /etc/ssh/sshd_config.d/ mode=0700
 
 #### Profile Applicability
 
@@ -426,6 +430,8 @@ Public host keys are mode `0644`, owned by `root:root`.
 
 *PDF pages 574-576*
 
+> **Derived for automation** (not CIS text): systemctl reload: sshd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -511,6 +517,8 @@ Once the crypto policy has been updated, reload the SSH daemon:
 ### 5.1.6 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 577-579*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -607,6 +615,8 @@ Newer OpenSSH releases additionally support the post-quantum hybrid key exchange
 ### 5.1.7 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 580-582*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -705,6 +715,8 @@ Once the crypto policy has been updated, reload the SSH daemon:
 
 *PDF pages 583-585*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -795,6 +807,8 @@ No `AllowUsers`, `AllowGroups`, `DenyUsers`, or `DenyGroups` option is set.
 
 *PDF pages 586-587*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -877,6 +891,8 @@ Example:
 ### 5.1.10 Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured (Automated)
 
 *PDF pages 588-590*
+
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
 
 #### Profile Applicability
 
@@ -965,6 +981,8 @@ https://github.com/openssh/openssh-portable/blob/V_8_9/serverloop.c#L137
 
 *PDF pages 591-592*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1042,6 +1060,8 @@ DisableForwarding yes
 
 *PDF pages 593-594*
 
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1108,6 +1128,8 @@ GSSAPIAuthentication no
 ### 5.1.13 Ensure sshd HostbasedAuthentication is disabled (Automated)
 
 *PDF pages 595-596*
+
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
 
 #### Profile Applicability
 
@@ -1176,6 +1198,8 @@ HostbasedAuthentication no
 
 *PDF pages 597-598*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1243,6 +1267,8 @@ IgnoreRhosts yes
 
 *PDF pages 599-600*
 
+> **Derived for automation** (not CIS text): sshd logingracetime=60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1307,6 +1333,8 @@ LoginGraceTime 60
 ### 5.1.16 Ensure sshd LogLevel is configured (Automated)
 
 *PDF pages 601-602*
+
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
 
 #### Profile Applicability
 
@@ -1382,6 +1410,8 @@ LogLevel INFO
 
 *PDF pages 603-604*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1447,6 +1477,8 @@ MaxAuthTries 4
 
 *PDF pages 605-606*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1505,6 +1537,8 @@ MaxStartups 10:30:60
 ### 5.1.19 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 607-608*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1579,6 +1613,8 @@ MaxSessions 10
 
 *PDF pages 609-610*
 
+> **Derived for automation** (not CIS text): systemctl reload: sshd.service; sshd permitemptypasswords=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1650,6 +1686,8 @@ The SSH daemon must be restarted for the changes to take effect. To restart the 
 
 *PDF pages 611-612*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1715,6 +1753,8 @@ PermitRootLogin no
 
 *PDF pages 613-614*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1779,6 +1819,8 @@ PermitUserEnvironment no
 ### 5.1.23 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 615-616*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -1859,6 +1901,8 @@ On Amazon Linux 2023:
 
 *PDF pages 618-619*
 
+> **Derived for automation** (not CIS text): packages query: sudo; packages install: sudo
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1919,6 +1963,8 @@ Run the following command to install `sudo`:
 ### 5.2.2 Ensure access on sudoers configuration files is configured (Automated)
 
 *PDF pages 620-621*
+
+> **Derived for automation** (not CIS text): /etc/sudoers owner=root group=root; /etc/sudoers mode=u-wx,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -1981,6 +2027,8 @@ Modify sudoers content only with `visudo`.
 ### 5.2.3 Ensure access on the /etc/sudoers.d directory is configured (Automated)
 
 *PDF pages 622-623*
+
+> **Derived for automation** (not CIS text): /etc/sudoers.d owner=root group=root; /etc/sudoers.d mode=g-w,o-rwx
 
 #### Profile Applicability
 
@@ -2706,6 +2754,8 @@ On Amazon Linux 2023, `authselect` is available from the Amazon Linux repository
 
 *PDF pages 646-647*
 
+> **Derived for automation** (not CIS text): packages query: pam; packages install: pam
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2764,6 +2814,8 @@ Run the following command to install or update `pam` to the latest version:
 ### 5.3.1.2 Ensure latest version of authselect is installed (Automated)
 
 *PDF pages 648-650*
+
+> **Derived for automation** (not CIS text): packages query: authselect; packages install: authselect
 
 #### Profile Applicability
 
@@ -2847,6 +2899,8 @@ Run the following command to install or update `authselect` to the latest versio
 ### 5.3.1.3 Ensure latest version of libpwquality is installed (Automated)
 
 *PDF pages 651-652*
+
+> **Derived for automation** (not CIS text): packages query: libpwquality; packages install: libpwquality
 
 #### Profile Applicability
 
@@ -2957,6 +3011,8 @@ On hosts joined to a Linux Identity Management (IdM) domain or to Active Directo
 ### 5.3.2.1 Ensure PAM is managed by an active authselect profile (Automated)
 
 *PDF pages 655-658*
+
+> **Derived for automation** (not CIS text): packages install: authselect
 
 #### Profile Applicability
 

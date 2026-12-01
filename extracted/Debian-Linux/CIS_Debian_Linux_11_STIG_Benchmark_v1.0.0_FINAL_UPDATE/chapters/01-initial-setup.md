@@ -30,6 +30,8 @@ You may also want to check `/lib/modprobe.d/`. Please note that this directory s
 
 *PDF pages 23-27*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -222,6 +224,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 28-32*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -390,6 +394,63 @@ If the kernel module is not available on the system or pre-compiled into the ker
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_mname="freevxfs" # set module name
+   l_mtype="fs" # set module type
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_fix()
+   {
+      # If the module is currently loadable, add "install {MODULE_NAME} /bin/false" to a file in "/etc/modprobe.d"
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if ! grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         echo -e "\n - setting module: \"$l_mname\" to be not loadable"
+         echo -e "install $l_mname /bin/false" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   module_loaded_fix()
+   {
+      # If the module is currently loaded, unload the module
+      if lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         echo -e "\n - unloading module \"$l_mname\""
+         modprobe -r "$l_mname"
+      fi
+   }
+   module_deny_fix()
+   {
+      # If the module isn't deny listed, denylist the module
+      if ! modprobe -showconfig | grep -Pq -- "^\h*blacklist\h+$l_mpname\b"; then
+         echo -e "\n - deny listing \"$l_mname\""
+         echo -e "blacklist $l_mname" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         echo -e "\n - module: \"$l_mname\" exists in \"$l_mdir\"\n - checking if disabled…"
+         module_deny_fix
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_fix
+            module_loaded_fix
+         fi
+      else
+         echo -e "\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\"\n"
+      fi
+   done
+   echo -e "\n - remediation of module: \"$l_mname\" complete\n"
+}
+```
+
+</details>
+
 #### References
 
 1. NIST SP 800-53 Rev. 5: CM-7
@@ -412,6 +473,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.3 Ensure hfs kernel module is not available (Automated)
 
 *PDF pages 33-37*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -605,6 +668,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 38-42*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 – Server
@@ -703,6 +768,76 @@ If the kernel module is not available on the system, or pre-compiled into the ke
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_output="" l_output2="" l_output3="" l_dl="" # Unset output variables
+   l_mname="hfsplus" # set module name
+   l_mtype="fs" # set module type
+   l_searchloc="/lib/modprobe.d/*.conf /usr/local/lib/modprobe.d/*.conf /run/modprobe.d/*.conf /etc/modprobe.d/*.conf"
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_chk()
+   {
+      # Check if the module is currently loadable
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loadable: \"$l_loadable\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loadable: \"$l_loadable\""
+      fi
+   }
+   module_loaded_chk()
+   {
+      # Check if the module is currently loaded
+      if ! lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loaded"
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loaded"
+      fi
+   }
+   module_deny_chk()
+   {
+      # Check if the module is deny listed
+      l_dl="y"
+      if modprobe -showconfig | grep -Pq -- '^\h*blacklist\h+'"$l_mpname"'\b'; then
+         l_output="$l_output\n - module: \"$l_mname\" is deny listed in: \"$(grep -Pls - "^\h*blacklist\h+$l_mname\b" $l_searchloc)\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is not deny listed"
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         l_output3="$l_output3\n  - \"$l_mdir\""
+         [ "$l_dl" != "y" ] && module_deny_chk
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_chk
+            module_loaded_chk
+         fi
+      else
+         l_output="$l_output\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\""
+      fi
+   done
+   # Report results. If no failures output in l_output2, we pass
+   [ -n "$l_output3" ] && echo -e "\n\n - INFO --\n - module: \"$l_mname\" exists in:$l_output3"
+   if [ -z "$l_output2" ]; then
+      echo -e "\n- Audit Result:\n  ** PASS **\n$l_output\n"
+   else
+      echo -e "\n- Audit Result:\n  ** FAIL **\n - Reason(s) for audit failure:\n$l_output2\n"
+      [ -n "$l_output" ] && echo -e "\n- Correctly set:\n$l_output\n"
+   fi
+}
+```
+
+</details>
+
 #### Remediation
 
 Run the following script to disable the `hfsplus` module: If the module is available in the running kernel:
@@ -774,6 +909,63 @@ If the kernel module is not available on the system or pre-compiled into the ker
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_mname="hfsplus" # set module name
+   l_mtype="fs" # set module type
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_fix()
+   {
+      # If the module is currently loadable, add "install {MODULE_NAME} /bin/false" to a file in "/etc/modprobe.d"
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if ! grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         echo -e "\n - setting module: \"$l_mname\" to be not loadable"
+         echo -e "install $l_mname /bin/false" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   module_loaded_fix()
+   {
+      # If the module is currently loaded, unload the module
+      if lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         echo -e "\n - unloading module \"$l_mname\""
+         modprobe -r "$l_mname"
+      fi
+   }
+   module_deny_fix()
+   {
+      # If the module isn't deny listed, denylist the module
+      if ! modprobe -showconfig | grep -Pq -- "^\h*blacklist\h+$l_mpname\b"; then
+         echo -e "\n - deny listing \"$l_mname\""
+         echo -e "blacklist $l_mname" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         echo -e "\n - module: \"$l_mname\" exists in \"$l_mdir\"\n - checking if disabled…"
+         module_deny_fix
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_fix
+            module_loaded_fix
+         fi
+      else
+         echo -e "\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\"\n"
+      fi
+   done
+   echo -e "\n - remediation of module: \"$l_mname\" complete\n"
+}
+```
+
+</details>
+
 #### References
 
 1. NIST SP 800-53 Rev. 5: CM-7
@@ -796,6 +988,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.5 Ensure jffs2 kernel module is not available (Automated)
 
 *PDF pages 43-47*
+
+> **Derived for automation** (not CIS text): kernel modules: jffs2
 
 #### Profile Applicability
 
@@ -895,6 +1089,76 @@ If the kernel module is not available on the system, or pre-compiled into the ke
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_output="" l_output2="" l_output3="" l_dl="" # Unset output variables
+   l_mname="jffs2" # set module name
+   l_mtype="fs" # set module type
+   l_searchloc="/lib/modprobe.d/*.conf /usr/local/lib/modprobe.d/*.conf /run/modprobe.d/*.conf /etc/modprobe.d/*.conf"
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_chk()
+   {
+      # Check if the module is currently loadable
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loadable: \"$l_loadable\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loadable: \"$l_loadable\""
+      fi
+   }
+   module_loaded_chk()
+   {
+      # Check if the module is currently loaded
+      if ! lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loaded"
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loaded"
+      fi
+   }
+   module_deny_chk()
+   {
+      # Check if the module is deny listed
+      l_dl="y"
+      if modprobe -showconfig | grep -Pq -- '^\h*blacklist\h+'"$l_mpname"'\b'; then
+         l_output="$l_output\n - module: \"$l_mname\" is deny listed in: \"$(grep -Pls - "^\h*blacklist\h+$l_mname\b" $l_searchloc)\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is not deny listed"
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         l_output3="$l_output3\n  - \"$l_mdir\""
+         [ "$l_dl" != "y" ] && module_deny_chk
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_chk
+            module_loaded_chk
+         fi
+      else
+         l_output="$l_output\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\""
+      fi
+   done
+   # Report results. If no failures output in l_output2, we pass
+   [ -n "$l_output3" ] && echo -e "\n\n - INFO --\n - module: \"$l_mname\" exists in:$l_output3"
+   if [ -z "$l_output2" ]; then
+      echo -e "\n- Audit Result:\n  ** PASS **\n$l_output\n"
+   else
+      echo -e "\n- Audit Result:\n  ** FAIL **\n - Reason(s) for audit failure:\n$l_output2\n"
+      [ -n "$l_output" ] && echo -e "\n- Correctly set:\n$l_output\n"
+   fi
+}
+```
+
+</details>
+
 #### Remediation
 
 Run the following script to disable the `jffs2` module: If the module is available in the running kernel:
@@ -966,6 +1230,63 @@ If the kernel module is not available on the system or pre-compiled into the ker
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_mname="jffs2" # set module name
+   l_mtype="fs" # set module type
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_fix()
+   {
+      # If the module is currently loadable, add "install {MODULE_NAME} /bin/false" to a file in "/etc/modprobe.d"
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if ! grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         echo -e "\n - setting module: \"$l_mname\" to be not loadable"
+         echo -e "install $l_mname /bin/false" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   module_loaded_fix()
+   {
+      # If the module is currently loaded, unload the module
+      if lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         echo -e "\n - unloading module \"$l_mname\""
+         modprobe -r "$l_mname"
+      fi
+   }
+   module_deny_fix()
+   {
+      # If the module isn't deny listed, denylist the module
+      if ! modprobe -showconfig | grep -Pq -- "^\h*blacklist\h+$l_mpname\b"; then
+         echo -e "\n - deny listing \"$l_mname\""
+         echo -e "blacklist $l_mname" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         echo -e "\n - module: \"$l_mname\" exists in \"$l_mdir\"\n - checking if disabled…"
+         module_deny_fix
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_fix
+            module_loaded_fix
+         fi
+      else
+         echo -e "\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\"\n"
+      fi
+   done
+   echo -e "\n - remediation of module: \"$l_mname\" complete\n"
+}
+```
+
+</details>
+
 #### References
 
 1. NIST SP 800-53 Rev. 5: CM-7
@@ -988,6 +1309,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.6 Ensure overlayfs kernel module is not available (Automated)
 
 *PDF pages 48-52*
+
+> **Derived for automation** (not CIS text): kernel modules: overlayfs
 
 #### Profile Applicability
 
@@ -1087,6 +1410,76 @@ If the kernel module is not available on the system, or pre-compiled into the ke
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_output="" l_output2="" l_output3="" l_dl="" # Unset output variables
+   l_mname="overlayfs" # set module name
+   l_mtype="fs" # set module type
+   l_searchloc="/lib/modprobe.d/*.conf /usr/local/lib/modprobe.d/*.conf /run/modprobe.d/*.conf /etc/modprobe.d/*.conf"
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_chk()
+   {
+      # Check if the module is currently loadable
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loadable: \"$l_loadable\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loadable: \"$l_loadable\""
+      fi
+   }
+   module_loaded_chk()
+   {
+      # Check if the module is currently loaded
+      if ! lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loaded"
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loaded"
+      fi
+   }
+   module_deny_chk()
+   {
+      # Check if the module is deny listed
+      l_dl="y"
+      if modprobe -showconfig | grep -Pq -- '^\h*blacklist\h+'"$l_mpname"'\b'; then
+         l_output="$l_output\n - module: \"$l_mname\" is deny listed in: \"$(grep -Pls - "^\h*blacklist\h+$l_mname\b" $l_searchloc)\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is not deny listed"
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         l_output3="$l_output3\n  - \"$l_mdir\""
+         [ "$l_dl" != "y" ] && module_deny_chk
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_chk
+            module_loaded_chk
+         fi
+      else
+         l_output="$l_output\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\""
+      fi
+   done
+   # Report results. If no failures output in l_output2, we pass
+   [ -n "$l_output3" ] && echo -e "\n\n - INFO --\n - module: \"$l_mname\" exists in:$l_output3"
+   if [ -z "$l_output2" ]; then
+      echo -e "\n- Audit Result:\n  ** PASS **\n$l_output\n"
+   else
+      echo -e "\n- Audit Result:\n  ** FAIL **\n - Reason(s) for audit failure:\n$l_output2\n"
+      [ -n "$l_output" ] && echo -e "\n- Correctly set:\n$l_output\n"
+   fi
+}
+```
+
+</details>
+
 #### Remediation
 
 Run the following script to disable the `overlayfs` module: If the module is available in the running kernel:
@@ -1158,6 +1551,63 @@ If the kernel module is not available on the system or pre-compiled into the ker
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_mname="overlayfs" # set module name
+   l_mtype="fs" # set module type
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_fix()
+   {
+      # If the module is currently loadable, add "install {MODULE_NAME} /bin/false" to a file in "/etc/modprobe.d"
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if ! grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         echo -e "\n - setting module: \"$l_mname\" to be not loadable"
+         echo -e "install $l_mname /bin/false" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   module_loaded_fix()
+   {
+      # If the module is currently loaded, unload the module
+      if lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         echo -e "\n - unloading module \"$l_mname\""
+         modprobe -r "$l_mname"
+      fi
+   }
+   module_deny_fix()
+   {
+      # If the module isn't deny listed, denylist the module
+      if ! modprobe -showconfig | grep -Pq -- "^\h*blacklist\h+$l_mpname\b"; then
+         echo -e "\n - deny listing \"$l_mname\""
+         echo -e "blacklist $l_mname" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         echo -e "\n - module: \"$l_mname\" exists in \"$l_mdir\"\n - checking if disabled…"
+         module_deny_fix
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_fix
+            module_loaded_fix
+         fi
+      else
+         echo -e "\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\"\n"
+      fi
+   done
+   echo -e "\n - remediation of module: \"$l_mname\" complete\n"
+}
+```
+
+</details>
+
 #### References
 
 1. https://docs.kernel.org/filesystems/overlayfs.html
@@ -1182,6 +1632,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.7 Ensure squashfs kernel module is not available (Automated)
 
 *PDF pages 53-57*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -1287,6 +1739,76 @@ If the kernel module is not available on the system, or pre-compiled into the ke
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_output="" l_output2="" l_output3="" l_dl="" # Unset output variables
+   l_mname="squashfs" # set module name
+   l_mtype="fs" # set module type
+   l_searchloc="/lib/modprobe.d/*.conf /usr/local/lib/modprobe.d/*.conf /run/modprobe.d/*.conf /etc/modprobe.d/*.conf"
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_chk()
+   {
+      # Check if the module is currently loadable
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loadable: \"$l_loadable\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loadable: \"$l_loadable\""
+      fi
+   }
+   module_loaded_chk()
+   {
+      # Check if the module is currently loaded
+      if ! lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loaded"
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loaded"
+      fi
+   }
+   module_deny_chk()
+   {
+      # Check if the module is deny listed
+      l_dl="y"
+      if modprobe -showconfig | grep -Pq -- '^\h*blacklist\h+'"$l_mpname"'\b'; then
+         l_output="$l_output\n - module: \"$l_mname\" is deny listed in: \"$(grep -Pls - "^\h*blacklist\h+$l_mname\b" $l_searchloc)\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is not deny listed"
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         l_output3="$l_output3\n  - \"$l_mdir\""
+         [ "$l_dl" != "y" ] && module_deny_chk
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_chk
+            module_loaded_chk
+         fi
+      else
+         l_output="$l_output\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\""
+      fi
+   done
+   # Report results. If no failures output in l_output2, we pass
+   [ -n "$l_output3" ] && echo -e "\n\n - INFO --\n - module: \"$l_mname\" exists in:$l_output3"
+   if [ -z "$l_output2" ]; then
+      echo -e "\n- Audit Result:\n  ** PASS **\n$l_output\n"
+   else
+      echo -e "\n- Audit Result:\n  ** FAIL **\n - Reason(s) for audit failure:\n$l_output2\n"
+      [ -n "$l_output" ] && echo -e "\n- Correctly set:\n$l_output\n"
+   fi
+}
+```
+
+</details>
+
 **Note:** On operating systems where `squashfs` is pre-build into the kernel:
 
 - This is considered an acceptable “passing” state
@@ -1366,6 +1888,63 @@ If the kernel module is not available on the system or pre-compiled into the ker
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_mname="squashfs" # set module name
+   l_mtype="fs" # set module type
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_fix()
+   {
+      # If the module is currently loadable, add "install {MODULE_NAME} /bin/false" to a file in "/etc/modprobe.d"
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if ! grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         echo -e "\n - setting module: \"$l_mname\" to be not loadable"
+         echo -e "install $l_mname /bin/false" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   module_loaded_fix()
+   {
+      # If the module is currently loaded, unload the module
+      if lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         echo -e "\n - unloading module \"$l_mname\""
+         modprobe -r "$l_mname"
+      fi
+   }
+   module_deny_fix()
+   {
+      # If the module isn't deny listed, denylist the module
+      if ! modprobe -showconfig | grep -Pq -- "^\h*blacklist\h+$l_mpname\b"; then
+         echo -e "\n - deny listing \"$l_mname\""
+         echo -e "blacklist $l_mname" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         echo -e "\n - module: \"$l_mname\" exists in \"$l_mdir\"\n - checking if disabled…"
+         module_deny_fix
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_fix
+            module_loaded_fix
+         fi
+      else
+         echo -e "\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\"\n"
+      fi
+   done
+   echo -e "\n - remediation of module: \"$l_mname\" complete\n"
+}
+```
+
+</details>
+
 #### References
 
 1. NIST SP 800-53 Rev. 5: CM-7
@@ -1388,6 +1967,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.8 Ensure udf kernel module is not available (Automated)
 
 *PDF pages 58-62*
+
+> **Derived for automation** (not CIS text): kernel modules: udf
 
 #### Profile Applicability
 
@@ -1493,6 +2074,76 @@ If the kernel module is not available on the system, or pre-compiled into the ke
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_output="" l_output2="" l_output3="" l_dl="" # Unset output variables
+   l_mname="udf" # set module name
+   l_mtype="fs" # set module type
+   l_searchloc="/lib/modprobe.d/*.conf /usr/local/lib/modprobe.d/*.conf /run/modprobe.d/*.conf /etc/modprobe.d/*.conf"
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_chk()
+   {
+      # Check if the module is currently loadable
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loadable: \"$l_loadable\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loadable: \"$l_loadable\""
+      fi
+   }
+   module_loaded_chk()
+   {
+      # Check if the module is currently loaded
+      if ! lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         l_output="$l_output\n - module: \"$l_mname\" is not loaded"
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is loaded"
+      fi
+   }
+   module_deny_chk()
+   {
+      # Check if the module is deny listed
+      l_dl="y"
+      if modprobe -showconfig | grep -Pq -- '^\h*blacklist\h+'"$l_mpname"'\b'; then
+         l_output="$l_output\n - module: \"$l_mname\" is deny listed in: \"$(grep -Pls - "^\h*blacklist\h+$l_mname\b" $l_searchloc)\""
+      else
+         l_output2="$l_output2\n - module: \"$l_mname\" is not deny listed"
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         l_output3="$l_output3\n  - \"$l_mdir\""
+         [ "$l_dl" != "y" ] && module_deny_chk
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_chk
+            module_loaded_chk
+         fi
+      else
+         l_output="$l_output\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\""
+      fi
+   done
+   # Report results. If no failures output in l_output2, we pass
+   [ -n "$l_output3" ] && echo -e "\n\n - INFO --\n - module: \"$l_mname\" exists in:$l_output3"
+   if [ -z "$l_output2" ]; then
+      echo -e "\n- Audit Result:\n  ** PASS **\n$l_output\n"
+   else
+      echo -e "\n- Audit Result:\n  ** FAIL **\n - Reason(s) for audit failure:\n$l_output2\n"
+      [ -n "$l_output" ] && echo -e "\n- Correctly set:\n$l_output\n"
+   fi
+}
+```
+
+</details>
+
 #### Remediation
 
 Run the following script to disable the `udf` module: If the module is available in the running kernel:
@@ -1564,6 +2215,63 @@ If the kernel module is not available on the system or pre-compiled into the ker
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_mname="udf" # set module name
+   l_mtype="fs" # set module type
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_fix()
+   {
+      # If the module is currently loadable, add "install {MODULE_NAME} /bin/false" to a file in "/etc/modprobe.d"
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if ! grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         echo -e "\n - setting module: \"$l_mname\" to be not loadable"
+         echo -e "install $l_mname /bin/false" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   module_loaded_fix()
+   {
+      # If the module is currently loaded, unload the module
+      if lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         echo -e "\n - unloading module \"$l_mname\""
+         modprobe -r "$l_mname"
+      fi
+   }
+   module_deny_fix()
+   {
+      # If the module isn't deny listed, denylist the module
+      if ! modprobe -showconfig | grep -Pq -- "^\h*blacklist\h+$l_mpname\b"; then
+         echo -e "\n - deny listing \"$l_mname\""
+         echo -e "blacklist $l_mname" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         echo -e "\n - module: \"$l_mname\" exists in \"$l_mdir\"\n - checking if disabled…"
+         module_deny_fix
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_fix
+            module_loaded_fix
+         fi
+      else
+         echo -e "\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\"\n"
+      fi
+   done
+   echo -e "\n - remediation of module: \"$l_mname\" complete\n"
+}
+```
+
+</details>
+
 #### References
 
 1. NIST SP 800-53 Rev. 5: CM-7
@@ -1586,6 +2294,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.9 Ensure usb-storage kernel module is not available (Automated)
 
 *PDF pages 63-67*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage; STIG UBTU-20-010461
 
 #### Profile Applicability
 
@@ -1764,6 +2474,63 @@ If the kernel module is not available on the system or pre-compiled into the ker
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_mname="usb-storage" # set module name
+   l_mtype="drivers" # set module type
+   l_mpath="/lib/modules/**/kernel/$l_mtype"
+   l_mpname="$(tr '-' '_' <<< "$l_mname")"
+   l_mndir="$(tr '-' '/' <<< "$l_mname")"
+
+   module_loadable_fix()
+   {
+      # If the module is currently loadable, add "install {MODULE_NAME} /bin/false" to a file in "/etc/modprobe.d"
+      l_loadable="$(modprobe -n -v "$l_mname")"
+      [ "$(wc -l <<< "$l_loadable")" -gt "1" ] && l_loadable="$(grep -P - "(^\h*install|\b$l_mname)\b" <<< "$l_loadable")"
+      if ! grep -Pq -- '^\h*install \/bin\/(true|false)' <<< "$l_loadable"; then
+         echo -e "\n - setting module: \"$l_mname\" to be not loadable"
+         echo -e "install $l_mname /bin/false" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   module_loaded_fix()
+   {
+      # If the module is currently loaded, unload the module
+      if lsmod | grep "$l_mname" > /dev/null 2>&1; then
+         echo -e "\n - unloading module \"$l_mname\""
+         modprobe -r "$l_mname"
+      fi
+   }
+   module_deny_fix()
+   {
+      # If the module isn't deny listed, denylist the module
+      if ! modprobe -showconfig | grep -Pq -- "^\h*blacklist\h+$l_mpname\b"; then
+         echo -e "\n - deny listing \"$l_mname\""
+         echo -e "blacklist $l_mname" >> /etc/modprobe.d/"$l_mpname".conf
+      fi
+   }
+   # Check if the module exists on the system
+   for l_mdir in $l_mpath; do
+      if [ -d "$l_mdir/$l_mndir" ] && [ -n "$(ls -A $l_mdir/$l_mndir)" ]; then
+         echo -e "\n - module: \"$l_mname\" exists in \"$l_mdir\"\n - checking if disabled…"
+         module_deny_fix
+         if [ "$l_mdir" = "/lib/modules/$(uname -r)/kernel/$l_mtype" ]; then
+            module_loadable_fix
+            module_loaded_fix
+         fi
+      else
+         echo -e "\n - module: \"$l_mname\" doesn't exist in \"$l_mdir\"\n"
+      fi
+   done
+   echo -e "\n - remediation of module: \"$l_mname\" complete\n"
+}
+```
+
+</details>
+
 #### References
 
 1. NIST SP 800-53 Rev. 5: SI-3
@@ -1800,6 +2567,8 @@ T1052, T1052.001, T1091, T1091.000, T1200, T1200.000 TA0001, TA0010 M1034
 ### 1.1.1.10 Ensure data-at-rest encryption is enabled (Manual)
 
 *PDF pages 68-69*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010414
 
 #### Profile Applicability
 
@@ -1881,6 +2650,8 @@ Severity: CAT II
 
 *PDF pages 70-71*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010444
+
 #### Profile Applicability
 
 - STIG
@@ -1960,6 +2731,8 @@ Severity: CAT II
 ### 1.1.1.12 Ensure sticky bit is set on all world-writable directories (Automated)
 
 *PDF pages 72-73*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010411
 
 #### Profile Applicability
 
@@ -2062,6 +2835,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 ### 1.1.2.1.1 Ensure /tmp is a separate partition (Automated)
 
 *PDF pages 76-79*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount; mount /tmp: separate partition
 
 #### Profile Applicability
 
@@ -2190,6 +2965,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 80-81*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2253,6 +3030,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 82-83*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2315,6 +3094,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 84-85*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec
 
 #### Profile Applicability
 
@@ -2382,6 +3163,8 @@ The `/dev/shm` directory is a world-writable directory that can function as shar
 ### 1.1.2.2.1 Ensure /dev/shm is a separate partition (Automated)
 
 *PDF pages 87-88*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: separate partition
 
 #### Profile Applicability
 
@@ -2456,6 +3239,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 89-90*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2523,6 +3308,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 91-92*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2589,6 +3376,8 @@ T1548, T1548.001 TA0005 M1038
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 93-94*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -2661,6 +3450,8 @@ Checks can be made by looking in `/etc/passwd`, looking over the mounted file sy
 
 *PDF pages 96-97*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2728,6 +3519,8 @@ T1499, T1499.001 TA0005 M1038
 
 *PDF pages 98-99*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2790,6 +3583,8 @@ T1200, T1200.000 TA0005 M1038
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition (Automated)
 
 *PDF pages 100-101*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -2858,6 +3653,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 
 *PDF pages 103-105*
 
+> **Derived for automation** (not CIS text): mount /var: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2923,6 +3720,8 @@ T1499, T1499.001 TA0006 M1022
 
 *PDF pages 106-107*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2985,6 +3784,8 @@ T1200, T1200.000 TA0005 M1022
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 108-109*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -3053,6 +3854,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 
 *PDF pages 111-113*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3118,6 +3921,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 114-115*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3181,6 +3986,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 116-117*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3243,6 +4050,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 118-119*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -3311,6 +4120,8 @@ The `/var/log` directory is used by system services to store log data.
 
 *PDF pages 121-122*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3376,6 +4187,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 123-124*
 
+> **Derived for automation** (not CIS text): mount /var/log: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3439,6 +4252,8 @@ T1200, T1200.000 TA0005 M1038
 
 *PDF pages 125-126*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3501,6 +4316,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 127-128*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -3569,6 +4386,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 
 *PDF pages 130-131*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3634,6 +4453,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 132-133*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3697,6 +4518,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 134-135*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3757,6 +4580,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 136-137*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec
 
 #### Profile Applicability
 
@@ -3824,6 +4649,8 @@ Software updates often offer new and improved features and speed enhancements
 ### 1.2.1 Ensure updates, patches, and additional security software are installed (Manual)
 
 *PDF pages 139-141*
+
+> **Derived for automation** (not CIS text): packages update: apt
 
 #### Profile Applicability
 
@@ -3993,6 +4820,8 @@ T1195, T1195.001, T1195.002 TA0001 M1051
 
 *PDF pages 146-147*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010438
+
 #### Profile Applicability
 
 - STIG
@@ -4059,6 +4888,8 @@ Severity: CAT II
 ### 1.2.5 Ensure the Advance Package Tool removes all software components after updated versions have been installed (Automated)
 
 *PDF pages 148-149*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010449
 
 #### Profile Applicability
 
@@ -4127,6 +4958,8 @@ The recommendations in this section focus on securing the bootloader and setting
 ### 1.3.1 Ensure bootloader password is set (Automated)
 
 *PDF pages 151-153*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010009
 
 #### Profile Applicability
 
@@ -4242,6 +5075,8 @@ T1542, T1542.000 TA0003 M1046
 ### 1.3.2 Ensure permissions on bootloader config are configured (Automated)
 
 *PDF pages 154-155*
+
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg owner=root group=root; /boot/grub/grub.cfg mode=u-x,go-rwx
 
 #### Profile Applicability
 
@@ -4362,6 +5197,8 @@ T1548, T1548.000 TA0005 M1022
 
 *PDF pages 159-160*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010447
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4432,6 +5269,8 @@ Severity: CAT II
 ### 1.4.2 Ensure address space layout randomization (ASLR) is enabled (Automated)
 
 *PDF pages 161-164*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
 
 #### Profile Applicability
 
@@ -4572,6 +5411,8 @@ T1068, T1068.000 TA0002 M1050
 ### 1.4.3 Ensure ptrace_scope is restricted (Automated)
 
 *PDF pages 165-168*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1
 
 #### Profile Applicability
 
@@ -4717,6 +5558,8 @@ T1055.008
 
 *PDF pages 169-170*
 
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4777,6 +5620,8 @@ T1055, T1055.009, T1065, T1065.001 TA0002 M1050
 ### 1.4.5 Ensure maxlogins is 10 or less (Automated)
 
 *PDF pages 171-172*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010400
 
 #### Profile Applicability
 
@@ -4843,6 +5688,8 @@ Severity: CAT III
 ### 1.4.6 Ensure Automatic Error Reporting is not enabled (Automated)
 
 *PDF pages 173-174*
+
+> **Derived for automation** (not CIS text): packages query: apport; packages remove: apport; systemctl is-active: apport.service; systemctl stop: apport.service; systemctl disable --now: apport.service
 
 #### Profile Applicability
 
@@ -4912,6 +5759,8 @@ enabled=1
 
 *PDF pages 175-176*
 
+> **Derived for automation** (not CIS text): systemctl is-active: kdump.service; systemctl disable: kdump.service; STIG UBTU-20-010413
+
 #### Profile Applicability
 
 - STIG
@@ -4974,6 +5823,8 @@ Severity: CAT II
 ### 1.4.8 Ensure core dumps are restricted (Automated)
 
 *PDF pages 177-179*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: coredump.service; sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -5131,6 +5982,8 @@ T1005, T1005.000 TA0007
 
 *PDF pages 180-181*
 
+> **Derived for automation** (not CIS text): systemctl status: ctrl-alt-del.target; systemctl mask: ctrl-alt-del.target; STIG UBTU-20-010460
+
 #### Profile Applicability
 
 - STIG
@@ -5196,6 +6049,8 @@ Severity: CAT I
 ### 1.4.10 Ensure dmesg_restrict is enabled (Automated)
 
 *PDF pages 182-185*
+
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1; STIG UBTU-20-010401
 
 #### Profile Applicability
 
@@ -5365,6 +6220,8 @@ AppArmor provides a Mandatory Access Control (MAC) system that greatly augments 
 
 *PDF pages 188-189*
 
+> **Derived for automation** (not CIS text): packages query: apparmor apparmor-utils; packages install: apparmor apparmor-utils
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5482,6 +6339,8 @@ T1068, T1068.000, T1565, T1565.001, T1565.003 TA0003 M1026
 ### 1.5.1.3 Ensure AppArmor is installed, enabled, and active (Automated)
 
 *PDF pages 192-193*
+
+> **Derived for automation** (not CIS text): packages install: apparmor; systemctl is-active: apparmor.service; systemctl is-enabled: apparmor.service; systemctl enable: apparmor.service; systemctl start: apparmor.service; STIG UBTU-20-010439
 
 #### Profile Applicability
 
@@ -6089,6 +6948,8 @@ The GNOME Display Manager (GDM) is a program that manages graphical display serv
 
 *PDF pages 212-213*
 
+> **Derived for automation** (not CIS text): packages query: gdm3; packages remove: gdm3
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6145,6 +7006,8 @@ T1543, T1543.002 TA0002
 ### 1.7.2 Ensure GDM login banner is configured (Automated)
 
 *PDF pages 214-217*
+
+> **Derived for automation** (not CIS text): packages remove: gdm3
 
 #### Profile Applicability
 
@@ -6277,6 +7140,59 @@ Run the following script to verify that the banner message is enabled and set:
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_pkgoutput=""
+   if command -v dpkg-query > /dev/null 2>&1; then
+      l_pq="dpkg-query -W"
+   elif command -v rpm > /dev/null 2>&1; then
+      l_pq="rpm -q"
+   fi
+   l_pcl="gdm gdm3" # Space 215eparated list of packages to check
+   for l_pn in $l_pcl; do
+      $l_pq "$l_pn" > /dev/null 2>&1 && l_pkgoutput="$l_pkgoutput\n - Package: \"$l_pn\" exists on the system\n - checking configuration"
+   done
+   if [ -n "$l_pkgoutput" ]; then
+
+      l_gdmprofile="gdm" # Set this to desired profile name IaW Local site policy
+      l_bmessage="'Authorized uses only. All activity may be monitored and reported'"
+# Set to desired banner message
+      if [ ! -f "/etc/dconf/profile/$l_gdmprofile" ]; then
+         echo "Creating profile \"$l_gdmprofile\""
+         echo -e "user-db:user\nsystem-db:$l_gdmprofile\nfile-db:/usr/share/$l_gdmprofile/greeter-dconf-defaults" > /etc/dconf/profile/$l_gdmprofile
+      fi
+      if [ ! -d "/etc/dconf/db/$l_gdmprofile.d/" ]; then
+         echo "Creating dconf database directory \"/etc/dconf/db/$l_gdmprofile.d/\""
+         mkdir /etc/dconf/db/$l_gdmprofile.d/
+      fi
+      if ! grep -Piq '^\h*banner-message-enable\h*=\h*true\b' /etc/dconf/db/$l_gdmprofile.d/*; then
+         echo "creating gdm keyfile for machine-wide settings"
+         if ! grep -Piq -- '^\h*banner-message-enable\h*=\h*' /etc/dconf/db/$l_gdmprofile.d/*; then
+            l_kfile="/etc/dconf/db/$l_gdmprofile.d/01-banner-message"
+            echo -e "\n[org/gnome/login-screen]\nbanner-message-enable=true" >> "$l_kfile"
+         else
+            l_kfile="$(grep -Pil - '^\h*banner-message-enable\h*=\h*' /etc/dconf/db/$l_gdmprofile.d/*)"
+            ! grep -Pq '^\h*\[org\/gnome\/login-screen\]' "$l_kfile" && sed -ri '/^\s*banner-message-enable/ i\[org/gnome/login-screen]' "$l_kfile"
+            ! grep -Pq '^\h*banner-message-enable\h*=\h*true\b' "$l_kfile" && sed -ri 's/^\s*(banner-message-enable\s*=\s*)(\S+)(\s*.*$)/\1true \3//' "$l_kfile"
+ #           sed -ri '/^\s*\[org\/gnome\/login-screen\]/ a\\nbanner-message-enable=true' "$l_kfile"
+         fi
+      fi
+      if ! grep -Piq "^\h*banner-message-text=[\'\"]+\S+" "$l_kfile"; then
+         sed -ri "/^\s*banner-message-enable/ a\banner-message-text=$l_bmessage" "$l_kfile"
+      fi
+      dconf update
+   else
+      echo -e "\n\n - GNOME Desktop Manager isn't installed\n - Recommendation is Not Applicable\n - No remediation required\n"
+   fi
+}
+```
+
+</details>
+
 **Note:**
 
 - There is no character limit for the banner message. gnome-shell autodetects longer stretches of text and enters two column mode.
@@ -6316,6 +7232,8 @@ TA0007
 ### 1.7.3 Ensure GDM disable-user-list option is enabled (Automated)
 
 *PDF pages 218-221*
+
+> **Derived for automation** (not CIS text): packages remove: gdm3
 
 #### Profile Applicability
 
@@ -6443,6 +7361,8 @@ T1078, T1078.001, T1078.002, T1078.003, T1087, T1087.001, T1087.002 TA0007 M1028
 
 *PDF pages 222-226*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010004
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6471,7 +7391,8 @@ Example key file:
 # Specify the dconf path
 [org/gnome/desktop/screensaver]
 
-# Number of seconds after the screen is blank before locking the screen lock-delay=uint32 5
+# Number of seconds after the screen is blank before locking the screen
+lock-delay=uint32 5
 ```
 
 #### Rationale
@@ -6844,6 +7765,8 @@ T1456 TA0027
 
 *PDF pages 232-238*
 
+> **Derived for automation** (not CIS text): packages remove: gdm3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -7067,6 +7990,8 @@ T1091, T1091.000 TA0008 M1042
 
 *PDF pages 239-240*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010004
+
 #### Profile Applicability
 
 - STIG
@@ -7147,7 +8072,8 @@ To lock down a dconf key or subpath, create a locks subdirectory in the keyfile 
 Example Lock File:
 
 ```
-# Lock desktop screensaver settings /org/gnome/desktop/media-handling/automount /org/gnome/desktop/media-handling/automount-open
+# Lock desktop screensaver settings
+/org/gnome/desktop/media-handling/automount /org/gnome/desktop/media-handling/automount-open
 ```
 
 #### Rationale
@@ -7695,6 +8621,8 @@ T1040, T1040.000, T1056, T1056.001, T1557, T1557.000 TA0002 M1050
 
 *PDF pages 258-262*
 
+> **Derived for automation** (not CIS text): systemctl restart: gdm3; STIG UBTU-20-010002
+
 #### Profile Applicability
 
 - STIG
@@ -7797,6 +8725,8 @@ Severity: CAT II
 
 *PDF pages 263-264*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010459
+
 #### Profile Applicability
 
 - STIG
@@ -7865,6 +8795,8 @@ Install additional software packages
 
 *PDF pages 266-267*
 
+> **Derived for automation** (not CIS text): packages install: vlock; STIG UBTU-20-010005
+
 #### Profile Applicability
 
 - STIG
@@ -7928,6 +8860,8 @@ Severity: CAT II
 ### 1.8.2 Ensure Endpoint Security for Linux Threat Prevention is installed (Automated)
 
 *PDF pages 268-269*
+
+> **Derived for automation** (not CIS text): packages install: mcafeetp; STIG UBTU-20-010415
 
 #### Profile Applicability
 

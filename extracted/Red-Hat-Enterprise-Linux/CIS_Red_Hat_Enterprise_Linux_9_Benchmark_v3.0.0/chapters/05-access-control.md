@@ -50,6 +50,8 @@ Command to re-load the SSH daemon configuration:
 
 *PDF pages 587-588*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -130,6 +132,8 @@ Access: (0600/-rw-------) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 589-590*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config.d/ owner=root group=root; /etc/ssh/sshd_config.d/ mode=0700
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -204,6 +208,8 @@ No service reload is required — the directory mode does not affect the running
 ### 5.1.3 Ensure access to SSH private host key files is configured (Automated)
 
 *PDF pages 591-594*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-255120
 
 #### Profile Applicability
 
@@ -405,6 +411,8 @@ Run the following script to set the owner, group, and restrict permissions on ea
 
 *PDF pages 598-600*
 
+> **Derived for automation** (not CIS text): systemctl reload: sshd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -492,6 +500,8 @@ Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-g
 ### 5.1.6 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 601-603*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -590,6 +600,8 @@ Newer OpenSSH releases additionally support the post-quantum hybrid key exchange
 ### 5.1.7 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 604-606*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -691,6 +703,8 @@ MACs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.
 
 *PDF pages 607-609*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -784,6 +798,8 @@ None
 
 *PDF pages 610-611*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -864,6 +880,8 @@ Example:
 ### 5.1.10 Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured (Automated)
 
 *PDF pages 612-614*
+
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
 
 #### Profile Applicability
 
@@ -956,6 +974,8 @@ https://github.com/openssh/openssh-portable/blob/V_8_9/serverloop.c#L137
 
 *PDF pages 615-616*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -1027,6 +1047,8 @@ DisableForwarding yes
 
 *PDF pages 617-618*
 
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -1094,6 +1116,8 @@ GSSAPIAuthentication no
 
 *PDF pages 619-620*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1156,6 +1180,8 @@ HostbasedAuthentication no
 ### 5.1.14 Ensure sshd IgnoreRhosts is enabled (Automated)
 
 *PDF pages 621-622*
+
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
 
 #### Profile Applicability
 
@@ -1355,6 +1381,8 @@ LogLevel INFO
 
 *PDF pages 627-628*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1418,6 +1446,8 @@ MaxAuthTries 6
 
 *PDF pages 629-630*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1478,6 +1508,8 @@ MaxStartups 10:30:100
 ### 5.1.19 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 631-632*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1549,6 +1581,8 @@ MaxSessions 10
 ### 5.1.20 Ensure sshd PermitEmptyPasswords is disabled (Automated)
 
 *PDF pages 633-634*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd.service; sshd permitemptypasswords=no
 
 #### Profile Applicability
 
@@ -1625,6 +1659,8 @@ PermitEmptyPasswords no
 
 *PDF pages 635-636*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1694,6 +1730,8 @@ PermitRootLogin prohibit-password
 
 *PDF pages 637-638*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1762,6 +1800,8 @@ PermitUserEnvironment no
 ### 5.1.23 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 639-640*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -1834,6 +1874,8 @@ sudo reads its configuration from /etc/sudoers, which normally ends with an `#in
 
 *PDF pages 642-643*
 
+> **Derived for automation** (not CIS text): packages query: sudo; packages install: sudo
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1892,6 +1934,8 @@ Run the following command to install sudo
 ### 5.2.2 Ensure access on sudoers configuration files is configured (Automated)
 
 *PDF pages 644-645*
+
+> **Derived for automation** (not CIS text): /etc/sudoers owner=root group=root; /etc/sudoers mode=u-wx,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -1952,6 +1996,8 @@ Modify sudoers content only with `visudo`.
 ### 5.2.3 Ensure access on the /etc/sudoers.d directory is configured (Automated)
 
 *PDF pages 646-647*
+
+> **Derived for automation** (not CIS text): /etc/sudoers.d owner=root group=root; /etc/sudoers.d mode=g-w,o-rwx
 
 #### Profile Applicability
 
@@ -2660,6 +2706,8 @@ This section provides recommendations for ensuring the packages that provide Plu
 
 *PDF pages 671-672*
 
+> **Derived for automation** (not CIS text): packages query: pam; packages install: pam
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2718,6 +2766,8 @@ pam is installed by default; the package version present depends on the installe
 ### 5.3.1.2 Ensure latest version of authselect is installed (Automated)
 
 *PDF pages 673-674*
+
+> **Derived for automation** (not CIS text): packages query: authselect; packages install: authselect
 
 #### Profile Applicability
 
@@ -2797,6 +2847,8 @@ authselect is installed by default; the package version present depends on the i
 ### 5.3.1.3 Ensure latest version of libpwquality is installed (Automated)
 
 *PDF pages 675-676*
+
+> **Derived for automation** (not CIS text): packages query: libpwquality; packages install: libpwquality
 
 #### Profile Applicability
 
@@ -5138,6 +5190,8 @@ A value of -1 will disable password expiration.
 
 *PDF pages 749-751*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020190
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6371,6 +6425,8 @@ UMASK 027
 ### 5.4.3.4 Ensure default user umask is configured (Automated)
 
 *PDF pages 786-789*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020351
 
 #### Profile Applicability
 

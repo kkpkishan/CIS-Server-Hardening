@@ -22,6 +22,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 308-309*
 
+> **Derived for automation** (not CIS text): Enable screen saver = Enabled; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveActive
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -67,6 +69,8 @@ Not Configured
 ### 19.1.3.2 Set 'Force specific screen saver: Screen saver executable name' to 'Enabled:scrnsave.scr' (Scored)
 
 *PDF pages 309-310*
+
+> **Derived for automation** (not CIS text): Force specific screen saver: Screen saver executable name = Enabled:scrnsave.scr; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\SCRNSAVE.EXE
 
 #### Profile Applicability
 
@@ -116,6 +120,8 @@ Not Configured
 
 *PDF pages 310-311*
 
+> **Derived for automation** (not CIS text): Password protect the screen saver = Enabled; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaverIsSecure
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -161,6 +167,8 @@ Not Configured
 ### 19.1.3.4 Set 'Screen saver timeout' to 'Enabled:900 seconds or fewer ', but not 0 (Scored)
 
 *PDF pages 311-312*
+
+> **Derived for automation** (not CIS text): Screen saver timeout = Enabled:900 seconds or fewer; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveTimeOut
 
 #### Profile Applicability
 
@@ -248,6 +256,8 @@ This section contains recommendations related to the Attachment Manager.
 
 *PDF pages 313-315*
 
+> **Derived for automation** (not CIS text): Do not preserve zone information in file attachments = Disabled; HKU\<SID>\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments\SaveZoneInformation
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -295,6 +305,8 @@ Disabled
 ### 19.7.4.2 Set 'Notify antivirus programs when opening attachments' to 'Enabled' (Scored)
 
 *PDF pages 315-316*
+
+> **Derived for automation** (not CIS text): Notify antivirus programs when opening attachments = Enabled; HKU\<SID>\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments\ScanWithAntiVirus
 
 #### Profile Applicability
 
@@ -467,6 +479,8 @@ This section contains recommendations for the Windows Installer.
 ### 19.7.35.1 Set 'Always install with elevated privileges' to 'Disabled' (Scored)
 
 *PDF pages 319-321*
+
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKU\<SID>\Software\Policies\Microsoft\Windows\Installer\AlwaysInstallElevated
 
 #### Profile Applicability
 

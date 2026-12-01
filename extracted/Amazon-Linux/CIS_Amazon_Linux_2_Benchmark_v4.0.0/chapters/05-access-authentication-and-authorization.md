@@ -24,6 +24,8 @@ A job scheduler is used to execute jobs, commands, or shell scripts, at fixed ti
 
 *PDF pages 420-420*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: crond; systemctl is-active: crond; systemctl unmask: crond; systemctl enable --now: crond
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -74,6 +76,8 @@ Run the following commands to unmask, enable, and start `crond`:
 ### 5.1.1.2 Ensure access to /etc/crontab is configured
 
 *PDF pages 421-422*
+
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
 
 #### Profile Applicability
 
@@ -127,6 +131,8 @@ Access: (644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 423-424*
 
+> **Derived for automation** (not CIS text): /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -178,6 +184,8 @@ Access: (755/drwxr-xr-x) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 5.1.1.4 Ensure access to /etc/cron.daily is configured
 
 *PDF pages 425-426*
+
+> **Derived for automation** (not CIS text): /etc/cron.daily/ owner=root group=root; /etc/cron.daily/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -231,6 +239,8 @@ Access: (755/drwxr-xr-x) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 427-428*
 
+> **Derived for automation** (not CIS text): /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -282,6 +292,8 @@ Access: (755/drwxr-xr-x) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 5.1.1.6 Ensure access to /etc/cron.monthly is configured
 
 *PDF pages 429-430*
+
+> **Derived for automation** (not CIS text): /etc/cron.monthly/ owner=root group=root; /etc/cron.monthly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -335,6 +347,8 @@ Access: (755/drwxr-xr-x) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 431-432*
 
+> **Derived for automation** (not CIS text): /etc/cron.d/ owner=root group=root; /etc/cron.d/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -386,6 +400,8 @@ Access: (755/drwxr-xr-x) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 5.1.1.8 Ensure access to crontab is configured
 
 *PDF pages 433-437*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=u-x,g-wx,o-rwx; /etc/cron.allow owner=root group=crontab; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -565,6 +581,8 @@ See crontab(1) for more information
 
 *PDF pages 439-441*
 
+> **Derived for automation** (not CIS text): /etc/at.allow mode=u-x,g-wx,o-rwx; /etc/at.deny mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -693,6 +711,8 @@ Command to re-load the SSH daemon configuration:
 
 *PDF pages 444-445*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=u-x,go-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -748,6 +768,8 @@ Run the following commeand to update access to `/etc/ssh/sshd_config` as mode `0
 ### 5.2.2 Ensure access to SSH private host key files is configured
 
 *PDF pages 446-449*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010490
 
 #### Profile Applicability
 
@@ -828,6 +850,30 @@ Run the following script to update the access on the private keys used by the op
    done < <("$l_sshd_cmd" -T | awk '$1=="hostkey" {print $2".pub"}' 2>/dev/null)
 }
 ```
+
+<details><summary>Corrected copy (not CIS text): `fi` missing before `done` in the PDF</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_sshd_cmd="$(readlink -e /usr/sbin/sshd || readlink -e /sbin/sshd)"
+   l_keygen="$(readlink -e /usr/bin/ssh-keygen || readlink -e /bin/ssh-keygen)"
+   if grep -Psoq -- '^ssh_keys\b' /etc/group; then
+      l_group="ssh_keys";l_mode="u-x,g-wx,o-rwx"
+   else
+      l_group="root";l_mode="u-x,go-rwx"
+   fi
+   while IFS= read -r l_file; do
+      if "$l_keygen" -lf &>/dev/null "$l_file"; then
+         chown root:"$l_group" "$l_file"
+         chmod "$l_mode" "$l_file"
+      fi
+   done < <("$l_sshd_cmd" -T | awk '$1=="hostkey" {print $2".pub"}' 2>/dev/null)
+}
+```
+
+</details>
 
 #### Default Value
 
@@ -963,6 +1009,8 @@ Mode: "0644" Owner: "root" Group: "root"
 
 *PDF pages 453-455*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1057,6 +1105,8 @@ None
 
 *PDF pages 456-458*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1139,6 +1189,8 @@ Example:
 ### 5.2.6 Ensure sshd Ciphers are configured
 
 *PDF pages 459-461*
+
+> **Derived for automation** (not CIS text): sshd ciphers=chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
 
 #### Profile Applicability
 
@@ -1227,6 +1279,8 @@ Ciphers chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gc
 ### 5.2.7 Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured
 
 *PDF pages 462-464*
+
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
 
 #### Profile Applicability
 
@@ -1318,6 +1372,8 @@ https://github.com/openssh/openssh-portable/blob/V_8_9/serverloop.c#L137
 
 *PDF pages 465-466*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1387,6 +1443,8 @@ DisableForwarding no
 
 *PDF pages 467-468*
 
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1455,6 +1513,8 @@ GSSAPIAuthentication no
 
 *PDF pages 469-470*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1519,6 +1579,8 @@ HostbasedAuthentication no
 
 *PDF pages 471-472*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1573,6 +1635,8 @@ IgnoreRhosts yes
 ### 5.2.12 Ensure sshd KexAlgorithms is configured
 
 *PDF pages 473-474*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
 
 #### Profile Applicability
 
@@ -1685,6 +1749,8 @@ LoginGraceTime 120
 
 *PDF pages 476-477*
 
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1755,6 +1821,8 @@ LogLevel INFO
 ### 5.2.15 Ensure sshd MACs are configured
 
 *PDF pages 478-480*
+
+> **Derived for automation** (not CIS text): sshd macs=hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
 
 #### Profile Applicability
 
@@ -1850,6 +1918,8 @@ MACs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.
 
 *PDF pages 481-482*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1913,6 +1983,8 @@ MaxAuthTries 6
 ### 5.2.17 Ensure sshd MaxSessions is configured
 
 *PDF pages 483-484*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1979,6 +2051,8 @@ MaxSessions 10
 
 *PDF pages 485-486*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2033,6 +2107,8 @@ MaxStartups 10:30:100
 ### 5.2.19 Ensure sshd PermitEmptyPasswords is disabled
 
 *PDF pages 487-488*
+
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
 
 #### Profile Applicability
 
@@ -2098,6 +2174,8 @@ PermitEmptyPasswords no
 
 *PDF pages 489-490*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2162,6 +2240,8 @@ PermitRootLogin without-password
 
 *PDF pages 491-492*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2216,6 +2296,8 @@ PermitUserEnvironment no
 ### 5.2.22 Ensure sshd UsePAM is enabled
 
 *PDF pages 493-494*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -2287,6 +2369,8 @@ https://www.freedesktop.org/software/polkit/docs/0.105/pkexec.1.html
 ### 5.3.1 Ensure sudo is installed
 
 *PDF pages 496-497*
+
+> **Derived for automation** (not CIS text): packages query: sudo; packages install: sudo
 
 #### Profile Applicability
 
@@ -2733,6 +2817,8 @@ Updated versions of PAM include additional functionality
 
 *PDF pages 513-513*
 
+> **Derived for automation** (not CIS text): packages query: pam; packages update: yum
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2774,6 +2860,8 @@ Run the following command to update to the latest version of `PAM`:
 ### 5.4.1.2 Ensure libpwquality is installed
 
 *PDF pages 514-514*
+
+> **Derived for automation** (not CIS text): packages query: libpwquality; packages install: libpwquality
 
 #### Profile Applicability
 
@@ -4419,6 +4507,8 @@ A value of -1 will disable password expiration.
 
 *PDF pages 565-567*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020180
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5577,6 +5667,8 @@ Ensure that the timeout conforms to your local policy.
 ### 5.5.3.3 Ensure default user umask is configured
 
 *PDF pages 602-606*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020351
 
 #### Profile Applicability
 

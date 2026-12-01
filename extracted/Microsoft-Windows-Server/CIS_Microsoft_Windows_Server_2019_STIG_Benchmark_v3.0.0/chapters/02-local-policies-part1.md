@@ -20,6 +20,8 @@ This section contains recommendations for user rights assignments.
 
 *PDF pages 82-83*
 
+> **Derived for automation** (not CIS text): Access Credential Manager as a trusted caller = No One; STIG WN19-UR-000010
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -84,6 +86,8 @@ Severity: CAT II
 
 *PDF pages 84-85*
 
+> **Derived for automation** (not CIS text): Access this computer from the network = Administrators, Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS; STIG WN19-DC-000340
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -144,6 +148,8 @@ Severity: CAT II
 
 *PDF pages 86-87*
 
+> **Derived for automation** (not CIS text): Access this computer from the network = Administrators, Authenticated Users; STIG WN19-MS-000070
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -203,6 +209,8 @@ Severity: CAT II
 ### 2.2.4 Ensure 'Act as part of the operating system' is set to 'No One' (Automated)
 
 *PDF pages 88-89*
+
+> **Derived for automation** (not CIS text): Act as part of the operating system = No One; STIG WN19-UR-000020
 
 #### Profile Applicability
 
@@ -269,6 +277,8 @@ Severity: CAT I
 
 *PDF pages 90-91*
 
+> **Derived for automation** (not CIS text): Add workstations to domain = Administrators; STIG WN19-DC-000350
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -331,6 +341,8 @@ Severity: CAT II
 
 *PDF pages 92-93*
 
+> **Derived for automation** (not CIS text): Adjust memory quotas for a process = Administrators, LOCAL SERVICE, NETWORK SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -383,6 +395,8 @@ Administrators, LOCAL SERVICE, NETWORK SERVICE.
 
 *PDF pages 94-95*
 
+> **Derived for automation** (not CIS text): Allow log on locally = Administrators, ENTERPRISE DOMAIN CONTROLLERS
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -433,6 +447,8 @@ Account Operators, Administrators, Backup Operators, ENTERPRISE DOMAIN CONTROLLE
 
 *PDF pages 96-97*
 
+> **Derived for automation** (not CIS text): Allow log on locally = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -480,6 +496,8 @@ Administrators, Backup Operators, Users.
 ### 2.2.9 Ensure 'Allow log on through Remote Desktop Services' is set to 'Administrators' (DC only) (Automated)
 
 *PDF pages 98-99*
+
+> **Derived for automation** (not CIS text): Allow log on through Remote Desktop Services = Administrators; STIG WN19-DC-000360
 
 #### Profile Applicability
 
@@ -549,6 +567,8 @@ Severity: CAT II
 
 *PDF pages 100-101*
 
+> **Derived for automation** (not CIS text): Allow log on through Remote Desktop Services = Administrators, Remote Desktop Users
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -603,6 +623,8 @@ Administrators, Remote Desktop Users.
 ### 2.2.11 Ensure 'Back up files and directories' is set to 'Administrators' (Automated)
 
 *PDF pages 102-103*
+
+> **Derived for automation** (not CIS text): Back up files and directories = Administrators; STIG WN19-UR-000040
 
 #### Profile Applicability
 
@@ -671,6 +693,8 @@ Severity: CAT II
 
 *PDF pages 104-106*
 
+> **Derived for automation** (not CIS text): Change the system time = Administrators, LOCAL SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -735,6 +759,8 @@ On Domain Controllers: Administrators, Server Operators, LOCAL SERVICE.
 
 *PDF pages 107-108*
 
+> **Derived for automation** (not CIS text): Change the time zone = Administrators, LOCAL SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -782,6 +808,8 @@ Administrators, LOCAL SERVICE.
 ### 2.2.14 Ensure 'Create a pagefile' is set to 'Administrators' (Automated)
 
 *PDF pages 109-110*
+
+> **Derived for automation** (not CIS text): Create a pagefile = Administrators; STIG WN19-UR-000050
 
 #### Profile Applicability
 
@@ -845,6 +873,8 @@ Severity: CAT II
 ### 2.2.15 Ensure 'Create a token object' is set to 'No One' (Automated)
 
 *PDF pages 111-112*
+
+> **Derived for automation** (not CIS text): Create a token object = No One; STIG WN19-UR-000060
 
 #### Profile Applicability
 
@@ -913,6 +943,8 @@ Severity: CAT I
 
 *PDF pages 113-114*
 
+> **Derived for automation** (not CIS text): Create global objects = Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE; STIG WN19-UR-000070
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -980,6 +1012,8 @@ Severity: CAT II
 
 *PDF pages 115-116*
 
+> **Derived for automation** (not CIS text): Create permanent shared objects = No One; STIG WN19-UR-000080
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1043,6 +1077,8 @@ Severity: CAT II
 
 *PDF pages 117-118*
 
+> **Derived for automation** (not CIS text): Create symbolic links = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1090,6 +1126,8 @@ Administrators.
 ### 2.2.19 Ensure 'Create symbolic links' is set to 'Administrators, NT VIRTUAL MACHINE\Virtual Machines' (MS only) (Automated)
 
 *PDF pages 119-120*
+
+> **Derived for automation** (not CIS text): Create symbolic links = Administrators, NT VIRTUAL MACHINE\Virtual Machines; STIG WN19-UR-000090
 
 #### Profile Applicability
 
@@ -1152,6 +1190,8 @@ Severity: CAT II
 
 *PDF pages 121-122*
 
+> **Derived for automation** (not CIS text): Create symbolic links = Administrators, NT VIRTUAL MACHINE\Virtual Machines; STIG WN19-UR-000090
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1206,6 +1246,8 @@ Severity: CAT II
 ### 2.2.21 Ensure 'Debug programs' is set to 'Administrators' (Automated)
 
 *PDF pages 123-124*
+
+> **Derived for automation** (not CIS text): Debug programs = Administrators; STIG WN19-UR-000090
 
 #### Profile Applicability
 
@@ -1277,6 +1319,8 @@ Severity: CAT I
 
 *PDF pages 125-126*
 
+> **Derived for automation** (not CIS text): Deny access to this computer from the network' to include 'Guests = to include: Guests; STIG WN19-DC-000370
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1342,6 +1386,8 @@ Severity: CAT II
 
 *PDF pages 127-128*
 
+> **Derived for automation** (not CIS text): Deny access to this computer from the network' to include 'Guests, Local account and member of Administrators group = to include: Guests, Local account and member of Administrators group
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1393,6 +1439,8 @@ No one.
 ### 2.2.24 Ensure 'Deny access to this computer from the network' to include 'Guests, Enterprise Admins Group, Domains Admins Group, Local account, and member of Administrators group' (STIG MS only) (Automated)
 
 *PDF pages 129-130*
+
+> **Derived for automation** (not CIS text): Deny access to this computer from the network' to include 'Guests, Enterprise Admins Group, Domains Admins Group, Local account, and member of Administrators group = Guests, Local account, and member of Administrators group, which differs from the STIG recommended state; STIG WN19-MS-000080
 
 #### Profile Applicability
 
@@ -1453,6 +1501,8 @@ Severity: CAT II
 
 *PDF pages 131-132*
 
+> **Derived for automation** (not CIS text): Deny log on as a batch job' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1504,6 +1554,8 @@ No one.
 ### 2.2.26 Ensure 'Deny log on as a batch job' to include 'Guests' (STIG DC only) (Automated)
 
 *PDF pages 133-134*
+
+> **Derived for automation** (not CIS text): Deny log on as a batch job' to include 'Guests = Guests for both Domain Controllers and Member Servers, which differs from the STIG recommended state; STIG WN19-DC-000380
 
 #### Profile Applicability
 
@@ -1562,6 +1614,8 @@ Severity: CAT II
 
 *PDF pages 135-136*
 
+> **Derived for automation** (not CIS text): Deny log on as a batch job' to include 'Guests, Enterprise Admins Group, and Domain Admins Group = Guests for both Domain Controllers and Member Servers, which differs from the STIG recommended state; STIG WN19-MS-000090
+
 #### Profile Applicability
 
 - STIG Member Server
@@ -1619,6 +1673,8 @@ Severity: CAT II
 
 *PDF pages 137-138*
 
+> **Derived for automation** (not CIS text): Deny log on as a service' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1668,6 +1724,8 @@ No one.
 ### 2.2.29 Ensure 'Deny log on as a service' to include 'No one' (STIG DC only) (Automated)
 
 *PDF pages 139-140*
+
+> **Derived for automation** (not CIS text): Deny log on as a service' to include 'No one = Guests for both Domain Controllers and Member Servers, which differs from the STIG recommended state; STIG WN19-DC-000390
 
 #### Profile Applicability
 
@@ -1724,6 +1782,8 @@ Severity: CAT II
 
 *PDF pages 141-142*
 
+> **Derived for automation** (not CIS text): Deny log on as a service' to include 'Enterprise Admins Group and Domain Admins Group = Guests for both Domain Controllers and Member Servers, which differs from the STIG recommended state; STIG WN19-MS-000100
+
 #### Profile Applicability
 
 - STIG Member Server
@@ -1779,6 +1839,8 @@ Severity: CAT II
 
 *PDF pages 143-144*
 
+> **Derived for automation** (not CIS text): Deny log on locally' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1828,6 +1890,8 @@ No one.
 ### 2.2.32 Ensure 'Deny log on locally' to include 'Guests' (STIG DC only) (Automated)
 
 *PDF pages 145-146*
+
+> **Derived for automation** (not CIS text): Deny log on locally' to include 'Guests = Guests for both Domain Controllers and Member Servers, which differs from the STIG recommended state; STIG WN19-DC-000400
 
 #### Profile Applicability
 
@@ -1884,6 +1948,8 @@ Severity: CAT II
 
 *PDF pages 147-148*
 
+> **Derived for automation** (not CIS text): Deny log on locally' to include 'Guests, Enterprise Admins group, and Domain Admins group = to include: Guests, Enterprise Admins group, and Domain Admins group; STIG WN19-MS-000110
+
 #### Profile Applicability
 
 - STIG Member Server
@@ -1939,6 +2005,8 @@ Severity: CAT II
 
 *PDF pages 149-150*
 
+> **Derived for automation** (not CIS text): Deny log on through Remote Desktop Services' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1991,6 +2059,8 @@ No one.
 
 *PDF pages 151-152*
 
+> **Derived for automation** (not CIS text): Deny log on through Remote Desktop Services = Guests, Local account
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2042,6 +2112,8 @@ No one.
 ### 2.2.36 Ensure 'Deny log on through Remote Desktop Services' is set to 'Guests, Local account, Enterprise Admins Group, and Domain Admins Group' (STIG MS only) (Automated)
 
 *PDF pages 153-154*
+
+> **Derived for automation** (not CIS text): Deny log on through Remote Desktop Services = Guests, Local account, Enterprise Admins Group, and Domain Admins Group; STIG WN19-MS-000120
 
 #### Profile Applicability
 
@@ -2101,6 +2173,8 @@ Severity: CAT II
 ### 2.2.37 Ensure 'Enable computer and user accounts to be trusted for delegation' is set to 'Administrators' (DC only) (Automated)
 
 *PDF pages 155-156*
+
+> **Derived for automation** (not CIS text): Enable computer and user accounts to be trusted for delegation = Administrators; STIG WN19-DC-000420
 
 #### Profile Applicability
 
@@ -2164,6 +2238,8 @@ Severity: CAT II
 
 *PDF pages 157-158*
 
+> **Derived for automation** (not CIS text): Enable computer and user accounts to be trusted for delegation = No One; STIG WN19-MS-000130
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2226,6 +2302,8 @@ Severity: CAT II
 
 *PDF pages 159-160*
 
+> **Derived for automation** (not CIS text): Force shutdown from a remote system = Administrators; STIG WN19-UR-000110
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2287,6 +2365,8 @@ Severity: CAT II
 ### 2.2.40 Ensure 'Generate security audits' is set to 'LOCAL SERVICE, NETWORK SERVICE' (Automated)
 
 *PDF pages 161-162*
+
+> **Derived for automation** (not CIS text): Generate security audits = LOCAL SERVICE, NETWORK SERVICE; STIG WN19-UR-000120
 
 #### Profile Applicability
 
@@ -2357,6 +2437,8 @@ Severity: CAT II
 ### 2.2.41 Ensure 'Impersonate a client after authentication' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' (DC only) (Automated)
 
 *PDF pages 163-164*
+
+> **Derived for automation** (not CIS text): Impersonate a client after authentication = Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE; STIG WN19-UR-000130
 
 #### Profile Applicability
 
@@ -2433,6 +2515,8 @@ Severity: CAT II
 
 *PDF pages 165-166*
 
+> **Derived for automation** (not CIS text): Impersonate a client after authentication = Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' and (when the Web Server (IIS) Role with Web Services Role Service is installed) 'IIS_IUSRS
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2494,6 +2578,8 @@ Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE.
 ### 2.2.43 Ensure 'Impersonate a client after authentication' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' (STIG MS only) (Automated)
 
 *PDF pages 167-168*
+
+> **Derived for automation** (not CIS text): Impersonate a client after authentication = Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE; STIG WN19-UR-000130
 
 #### Profile Applicability
 
@@ -2564,6 +2650,8 @@ Severity: CAT II
 
 *PDF pages 169-170*
 
+> **Derived for automation** (not CIS text): Increase scheduling priority = Administrators, Window Manager\Window Manager Group
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2613,6 +2701,8 @@ On Windows Server 2019 or newer: Administrators, Window Manager\Window Manager G
 ### 2.2.45 Ensure 'Increase scheduling priority' is set to 'Administrators' (STIG only) (Automated)
 
 *PDF pages 171-172*
+
+> **Derived for automation** (not CIS text): Increase scheduling priority = Administrators; STIG WN19-UR-000140
 
 #### Profile Applicability
 
@@ -2670,6 +2760,8 @@ Severity: CAT II
 ### 2.2.46 Ensure 'Load and unload device drivers' is set to 'Administrators' (Automated)
 
 *PDF pages 173-174*
+
+> **Derived for automation** (not CIS text): Load and unload device drivers = Administrators; STIG WN19-UR-000150
 
 #### Profile Applicability
 
@@ -2738,6 +2830,8 @@ Severity: CAT II
 
 *PDF pages 175-176*
 
+> **Derived for automation** (not CIS text): Lock pages in memory = No One; STIG WN19-UR-000160
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2803,6 +2897,8 @@ Severity: CAT II
 
 *PDF pages 177-178*
 
+> **Derived for automation** (not CIS text): Log on as a batch job = Administrators
+
 #### Profile Applicability
 
 - Level 2 - Domain Controller
@@ -2848,6 +2944,8 @@ Administrators, Backup Operators.
 ### 2.2.49 Ensure 'Manage auditing and security log' is set to 'Administrators' and (when Exchange is running in the environment) 'Exchange Servers' (DC only) (Automated)
 
 *PDF pages 179-180*
+
+> **Derived for automation** (not CIS text): Manage auditing and security log = Administrators' and (when Exchange is running in the environment) 'Exchange Servers; STIG WN19-UR-000170
 
 #### Profile Applicability
 
@@ -2912,6 +3010,8 @@ Severity: CAT II
 
 *PDF pages 181-182*
 
+> **Derived for automation** (not CIS text): Manage auditing and security log = Administrators; STIG WN19-UR-000170
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2975,6 +3075,8 @@ Severity: CAT II
 
 *PDF pages 183-184*
 
+> **Derived for automation** (not CIS text): Modify an object label = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3022,6 +3124,8 @@ No one.
 ### 2.2.52 Ensure 'Modify firmware environment values' is set to 'Administrators' (Automated)
 
 *PDF pages 185-186*
+
+> **Derived for automation** (not CIS text): Modify firmware environment values = Administrators; STIG WN19-UR-000180
 
 #### Profile Applicability
 
@@ -3088,6 +3192,8 @@ Severity: CAT II
 
 *PDF pages 187-188*
 
+> **Derived for automation** (not CIS text): Perform volume maintenance tasks = Administrators; STIG WN19-UR-000190
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3153,6 +3259,8 @@ Severity: CAT II
 
 *PDF pages 189-190*
 
+> **Derived for automation** (not CIS text): Profile single process = Administrators; STIG WN19-UR-000200
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3212,6 +3320,8 @@ Severity: CAT II
 
 *PDF pages 191-192*
 
+> **Derived for automation** (not CIS text): Profile system performance = Administrators, NT SERVICE\WdiServiceHost
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3261,6 +3371,8 @@ Windows Server 2008 R2 or newer: Administrators, NT SERVICE\WdiServiceHost.
 ### 2.2.56 Ensure 'Replace a process level token' is set to 'LOCAL SERVICE, NETWORK SERVICE' (Automated)
 
 *PDF pages 193-194*
+
+> **Derived for automation** (not CIS text): Replace a process level token = LOCAL SERVICE, NETWORK SERVICE
 
 #### Profile Applicability
 
@@ -3315,6 +3427,8 @@ LOCAL SERVICE, NETWORK SERVICE.
 ### 2.2.57 Ensure 'Restore files and directories' is set to 'Administrators' (Automated)
 
 *PDF pages 195-196*
+
+> **Derived for automation** (not CIS text): Restore files and directories = Administrators; STIG WN19-UR-000210
 
 #### Profile Applicability
 
@@ -3381,6 +3495,8 @@ Severity: CAT II
 
 *PDF pages 197-198*
 
+> **Derived for automation** (not CIS text): Shut down the system = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3433,6 +3549,8 @@ On Domain Controllers: Administrators, Backup Operators, Server Operators, Print
 
 *PDF pages 199-200*
 
+> **Derived for automation** (not CIS text): Synchronize directory service data = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3478,6 +3596,8 @@ No one.
 ### 2.2.60 Ensure 'Take ownership of files or other objects' is set to 'Administrators' (Automated)
 
 *PDF pages 201-202*
+
+> **Derived for automation** (not CIS text): Take ownership of files or other objects = Administrators; STIG WN19-UR-000220
 
 #### Profile Applicability
 

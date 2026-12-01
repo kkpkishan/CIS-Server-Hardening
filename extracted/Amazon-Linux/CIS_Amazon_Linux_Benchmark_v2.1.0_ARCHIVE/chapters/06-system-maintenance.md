@@ -96,6 +96,8 @@ Some of the recommendations of this benchmark alter the state of files audited b
 
 *PDF pages 299-299*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=644
+
 #### Profile Applicability
 
 - Level 1
@@ -137,6 +139,8 @@ Run the following command to set permissions on `/etc/passwd` :
 ### 6.1.3 Ensure permissions on /etc/shadow are configured (Scored)
 
 *PDF pages 300-300*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow mode=000
 
 #### Profile Applicability
 
@@ -180,6 +184,8 @@ Run the following commands to set permissions on `/etc/shadow` :
 
 *PDF pages 301-301*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=644
+
 #### Profile Applicability
 
 - Level 1
@@ -221,6 +227,8 @@ Run the following command to set permissions on `/etc/group` :
 ### 6.1.5 Ensure permissions on /etc/gshadow are configured (Scored)
 
 *PDF pages 302-302*
+
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=root; /etc/gshadow mode=000
 
 #### Profile Applicability
 
@@ -264,6 +272,8 @@ Run the following chown to set permissions on `/etc/gshadow`:
 
 *PDF pages 303-303*
 
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root group=root; /etc/passwd- mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1
@@ -305,6 +315,8 @@ Run the following command to set permissions on `/etc/passwd-` :
 ### 6.1.7 Ensure permissions on /etc/shadow- are configured (Scored)
 
 *PDF pages 304-304*
+
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=root; /etc/shadow- mode=000
 
 #### Profile Applicability
 
@@ -348,6 +360,8 @@ Run the following commands to set permissions on `/etc/shadow-`:
 
 *PDF pages 305-305*
 
+> **Derived for automation** (not CIS text): /etc/group- owner=root group=root; /etc/group- mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1
@@ -389,6 +403,8 @@ Run the following command to set permissions on `/etc/group-` :
 ### 6.1.9 Ensure permissions on /etc/gshadow- are configured (Scored)
 
 *PDF pages 306-306*
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=root; /etc/gshadow- mode=000
 
 #### Profile Applicability
 

@@ -16,6 +16,8 @@ This section contains recommendations related to default accounts.
 
 *PDF pages 204-205*
 
+> **Derived for automation** (not CIS text): Accounts: Block Microsoft accounts = Users can't add or log on with Microsoft accounts; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:NoConnectedUser; REG_DWORD 3
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -69,6 +71,8 @@ Users are able to use Microsoft accounts with Windows.
 
 *PDF pages 206-207*
 
+> **Derived for automation** (not CIS text): Accounts: Guest account status = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -117,6 +121,8 @@ Disabled.
 ### 2.3.1.3 Ensure 'Accounts: Guest account status' is set to 'Disabled' (STIG DC & MS only) (Automated)
 
 *PDF pages 208-209*
+
+> **Derived for automation** (not CIS text): Accounts: Guest account status = Disabled; STIG WN19-SO-000010
 
 #### Profile Applicability
 
@@ -181,6 +187,8 @@ Severity: CAT II
 ### 2.3.1.4 Ensure 'Accounts: Limit local account use of blank passwords to console logon only' is set to 'Enabled' (Automated)
 
 *PDF pages 210-211*
+
+> **Derived for automation** (not CIS text): Accounts: Limit local account use of blank passwords to console logon only = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:LimitBlankPasswordUse; REG_DWORD 1; STIG WN19-SO-000020
 
 #### Profile Applicability
 
@@ -250,6 +258,8 @@ Severity: CAT I
 
 *PDF pages 212-213*
 
+> **Derived for automation** (not CIS text): Accounts: Rename administrator account =; STIG WN19-SO-000030
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -312,6 +322,8 @@ Severity: CAT II
 ### 2.3.1.6 Configure 'Accounts: Rename guest account' (Automated)
 
 *PDF pages 214-215*
+
+> **Derived for automation** (not CIS text): Accounts: Rename guest account =; STIG WN19-SO-000040
 
 #### Profile Applicability
 
@@ -377,6 +389,8 @@ This section contains recommendations related to auditing controls.
 ### 2.3.2.1 Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings' is set to 'Enabled' (Automated)
 
 *PDF pages 217-219*
+
+> **Derived for automation** (not CIS text): Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:SCENoApplyLegacyAuditPolicy; REG_DWORD 1; STIG WN19-SO-000050
 
 #### Profile Applicability
 
@@ -455,6 +469,8 @@ Severity: CAT II
 
 *PDF pages 220-221*
 
+> **Derived for automation** (not CIS text): Audit: Shut down system immediately if unable to log security audits = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:CrashOnAuditFail; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -518,6 +534,8 @@ This section contains recommendations related to managing devices.
 
 *PDF pages 223-224*
 
+> **Derived for automation** (not CIS text): Devices: Prevent users from installing printer drivers = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Print\Providers\LanMan Print Services\Servers:AddPrinterDrivers; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -576,6 +594,8 @@ This section contains recommendations related to Domain Controllers.
 
 *PDF pages 226-227*
 
+> **Derived for automation** (not CIS text): Domain controller: Allow server operators to schedule tasks = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:SubmitControl; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -628,6 +648,8 @@ Disabled. (Server Operators are not allowed to submit jobs by means of the AT sc
 ### 2.3.5.2 Ensure 'Domain controller: Allow vulnerable Netlogon secure channel connections' is set to 'Not Configured' (DC Only) (Automated)
 
 *PDF pages 228-229*
+
+> **Derived for automation** (not CIS text): Domain controller: Allow vulnerable Netlogon secure channel connections = Not Configured; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:VulnerableChannelAllowList; REG_SZ does not exist
 
 #### Profile Applicability
 
@@ -696,6 +718,8 @@ Not Configured. (No machines or trust accounts are explicitly exempt from secure
 
 *PDF pages 230-232*
 
+> **Derived for automation** (not CIS text): Domain controller: LDAP server channel binding token requirements = Always; HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters:LdapEnforceChannelBinding; REG_DWORD 2
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -758,6 +782,8 @@ Never. (No LDAP channel binding validation is performed.)
 ### 2.3.5.4 Ensure 'Domain controller: LDAP server signing requirements' is set to 'Require signing' (DC only) (Automated)
 
 *PDF pages 233-235*
+
+> **Derived for automation** (not CIS text): Domain controller: LDAP server signing requirements = Require signing; HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters:LDAPServerIntegrity; REG_DWORD 2; STIG WN19-DC-000320
 
 #### Profile Applicability
 
@@ -836,6 +862,8 @@ Severity: CAT II
 
 *PDF pages 236-237*
 
+> **Derived for automation** (not CIS text): Domain controller: Refuse machine account password changes = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RefusePasswordChange; REG_DWORD 0; STIG WN19-DC-000330
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -905,6 +933,8 @@ This section contains recommendations related to domain membership.
 ### 2.3.6.1 Ensure 'Domain member: Digitally encrypt or sign secure channel data (always)' is set to 'Enabled' (Automated)
 
 *PDF pages 239-241*
+
+> **Derived for automation** (not CIS text): Domain member: Digitally encrypt or sign secure channel data (always) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RequireSignOrSeal; REG_DWORD 1; STIG WN19-SO-000060
 
 #### Profile Applicability
 
@@ -984,6 +1014,8 @@ Severity: CAT II
 
 *PDF pages 242-243*
 
+> **Derived for automation** (not CIS text): Domain member: Digitally encrypt secure channel data (when possible) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:SealSecureChannel; REG_DWORD 1; STIG WN19-SO-000070
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1054,6 +1086,8 @@ Severity: CAT II
 
 *PDF pages 244-245*
 
+> **Derived for automation** (not CIS text): Domain member: Digitally sign secure channel data (when possible) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:SignSecureChannel; REG_DWORD 1; STIG WN19-SO-000080
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1123,6 +1157,8 @@ Severity: CAT II
 
 *PDF pages 246-247*
 
+> **Derived for automation** (not CIS text): Domain member: Disable machine account password changes = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:DisablePasswordChange; REG_DWORD 0; STIG WN19-SO-000090
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1191,6 +1227,8 @@ Severity: CAT II
 ### 2.3.6.5 Ensure 'Domain member: Maximum machine account password age' is set to '30 or fewer days, but not 0' (Automated)
 
 *PDF pages 248-249*
+
+> **Derived for automation** (not CIS text): Domain member: Maximum machine account password age = 30 or fewer days, but not 0; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:MaximumPasswordAge; REG_DWORD 30 or less, but not 0; STIG WN19-SO-000100
 
 #### Profile Applicability
 
@@ -1262,6 +1300,8 @@ Severity: CAT II
 ### 2.3.6.6 Ensure 'Domain member: Require strong (Windows 2000 or later) session key' is set to 'Enabled' (Automated)
 
 *PDF pages 250-251*
+
+> **Derived for automation** (not CIS text): Domain member: Require strong (Windows 2000 or later) session key = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RequireStrongKey; REG_DWORD 1; STIG WN19-SO-000110
 
 #### Profile Applicability
 
@@ -1338,6 +1378,8 @@ This section contains recommendations related to interactive logons.
 
 *PDF pages 253-254*
 
+> **Derived for automation** (not CIS text): Interactive logon: Do not require CTRL+ALT+DEL = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DisableCAD; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1394,6 +1436,8 @@ On Windows Server 2012 (non-R2) or newer: Enabled.
 
 *PDF pages 255-256*
 
+> **Derived for automation** (not CIS text): Interactive logon: Don't display last signed-in = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DontDisplayLastUserName; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1448,6 +1492,8 @@ Disabled. (The name of the last user to log on is displayed in the Windows logon
 ### 2.3.7.3 Ensure 'Interactive logon: Machine inactivity limit' is set to '900 or fewer second(s), but not 0' (Automated)
 
 *PDF pages 257-258*
+
+> **Derived for automation** (not CIS text): Interactive logon: Machine inactivity limit = 900 or fewer second(s), but not 0; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:InactivityTimeoutSecs; REG_DWORD 900 or less, but not 0; STIG WN19-SO-000120
 
 #### Profile Applicability
 
@@ -1520,6 +1566,8 @@ Severity: CAT II
 
 *PDF pages 259-260*
 
+> **Derived for automation** (not CIS text): Interactive logon: Message text for users attempting to log on =; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeText; REG_SZ text; STIG WN19-SO-000130
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1590,6 +1638,8 @@ Severity: CAT II
 
 *PDF pages 261-262*
 
+> **Derived for automation** (not CIS text): Interactive logon: Message title for users attempting to log on =; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeCaption; REG_SZ text; STIG WN19-SO-000140
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1655,6 +1705,8 @@ Severity: CAT III
 ### 2.3.7.6 Ensure 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)' is set to '4 or fewer logon(s)' (MS only) (Automated)
 
 *PDF pages 263-264*
+
+> **Derived for automation** (not CIS text): Interactive logon: Number of previous logons to cache (in case domain controller is not available) = 4 or fewer logon(s); HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:CachedLogonsCount; STIG WN19-MS-000050
 
 #### Profile Applicability
 
@@ -1724,6 +1776,8 @@ Severity: CAT II
 
 *PDF pages 265-266*
 
+> **Derived for automation** (not CIS text): Interactive logon: Prompt user to change password before expiration = between 5 and 14 days; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:PasswordExpiryWarning; REG_DWORD between 5 and 14
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1777,6 +1831,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Local Policie
 
 *PDF pages 267-268*
 
+> **Derived for automation** (not CIS text): Interactive logon: Require Domain Controller Authentication to unlock workstation = Enabled; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ForceUnlockLogon; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1828,6 +1884,8 @@ Disabled. (Logon information confirmation with a Domain Controller is not requir
 ### 2.3.7.9 Ensure 'Interactive logon: Smart card removal behavior' is set to 'Lock Workstation' or higher (Automated)
 
 *PDF pages 269-270*
+
+> **Derived for automation** (not CIS text): Interactive logon: Smart card removal behavior = Lock Workstation; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ScRemoveOption; REG_SZ 1, 2, or 3
 
 #### Profile Applicability
 
@@ -1888,6 +1946,8 @@ No action.
 ### 2.3.7.10 Ensure 'Interactive logon: Smart card removal behavior' is set to 'Lock Workstation' or 'Force Logoff' (STIG DC & MS only) (Automated)
 
 *PDF pages 271-273*
+
+> **Derived for automation** (not CIS text): Interactive logon: Smart card removal behavior = Lock Workstation' or 'Force Logoff; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ScRemoveOption; STIG WN19-SO-000150
 
 #### Profile Applicability
 
@@ -1966,6 +2026,8 @@ This section contains recommendations related to configuring the Microsoft netwo
 
 *PDF pages 275-277*
 
+> **Derived for automation** (not CIS text): Microsoft network client: Digitally sign communications (always) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:RequireSecuritySignature; REG_DWORD 1; STIG WN19-SO-000160
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2042,6 +2104,8 @@ Severity: CAT II
 ### 2.3.8.2 Ensure 'Microsoft network client: Digitally sign communications (if server agrees)' is set to 'Enabled' (Automated)
 
 *PDF pages 278-280*
+
+> **Derived for automation** (not CIS text): Microsoft network client: Digitally sign communications (if server agrees) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:EnableSecuritySignature; REG_DWORD 1; STIG WN19-SO-000170
 
 #### Profile Applicability
 
@@ -2120,6 +2184,8 @@ Severity: CAT II
 
 *PDF pages 281-282*
 
+> **Derived for automation** (not CIS text): Microsoft network client: Send unencrypted password to third-party SMB servers = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:EnablePlainTextPassword; REG_DWORD 0; STIG WN19-SO-000180
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2196,6 +2262,8 @@ This section contains recommendations related to configuring the Microsoft netwo
 
 *PDF pages 284-285*
 
+> **Derived for automation** (not CIS text): Microsoft network server: Amount of idle time required before suspending session = 15 or fewer minute(s); HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:AutoDisconnect; REG_DWORD 15 or less
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2250,6 +2318,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Local Policie
 ### 2.3.9.2 Ensure 'Microsoft network server: Digitally sign communications (always)' is set to 'Enabled' (Automated)
 
 *PDF pages 286-288*
+
+> **Derived for automation** (not CIS text): Microsoft network server: Digitally sign communications (always) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:RequireSecuritySignature; REG_DWORD 1; STIG WN19-SO-000190
 
 #### Profile Applicability
 
@@ -2327,6 +2397,8 @@ Severity: CAT II
 ### 2.3.9.3 Ensure 'Microsoft network server: Digitally sign communications (if client agrees)' is set to 'Enabled' (Automated)
 
 *PDF pages 289-291*
+
+> **Derived for automation** (not CIS text): Microsoft network server: Digitally sign communications (if client agrees) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:EnableSecuritySignature; REG_DWORD 1; STIG WN19-SO-000200
 
 #### Profile Applicability
 
@@ -2407,6 +2479,8 @@ Severity: CAT II
 
 *PDF pages 292-293*
 
+> **Derived for automation** (not CIS text): Microsoft network server: Disconnect clients when logon hours expire = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:enableforcedlogoff; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2461,6 +2535,8 @@ Enabled. (Client sessions with the SMB service are forcibly disconnected when th
 ### 2.3.9.5 Ensure 'Microsoft network server: Server SPN target name validation level' is set to 'Accept if provided by client' or higher (MS only) (Automated)
 
 *PDF pages 294-296*
+
+> **Derived for automation** (not CIS text): Microsoft network server: Server SPN target name validation level = Accept if provided by client; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:SMBServerNameHardeningLevel; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -2524,6 +2600,8 @@ This section contains recommendations related to network access.
 ### 2.3.10.1 Ensure 'Network access: Allow anonymous SID/Name translation' is set to 'Disabled' (Automated)
 
 *PDF pages 298-299*
+
+> **Derived for automation** (not CIS text): Network access: Allow anonymous SID/Name translation = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:TurnOffAnonymousBlock; REG_DWORD 1; STIG WN19-SO-000210
 
 #### Profile Applicability
 
@@ -2593,6 +2671,8 @@ Severity: CAT I
 
 *PDF pages 300-301*
 
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymousSAM; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2645,6 +2725,8 @@ Enabled. (Do not allow anonymous enumeration of SAM accounts. This option replac
 ### 2.3.10.3 Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts' is set to 'Enabled' (STIG DC & MS only) (Automated)
 
 *PDF pages 302-303*
+
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymousSAM; STIG WN19-SO-000220
 
 #### Profile Applicability
 
@@ -2707,6 +2789,8 @@ Severity: CAT I
 
 *PDF pages 304-305*
 
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts and shares = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymous; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2759,6 +2843,8 @@ Disabled. (Allow anonymous enumeration of SAM accounts and shares. No additional
 ### 2.3.10.5 Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' is set to 'Enabled' (STIG DC & MS only) (Automated)
 
 *PDF pages 306-307*
+
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts and shares = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymous; STIG WN19-SO-000230
 
 #### Profile Applicability
 
@@ -2821,6 +2907,8 @@ Severity: CAT I
 
 *PDF pages 308-309*
 
+> **Derived for automation** (not CIS text): Network access: Do not allow storage of passwords and credentials for network authentication = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:DisableDomainCreds; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Domain Controller
@@ -2875,6 +2963,8 @@ Disabled. (Credential Manager will store passwords and credentials on the comput
 ### 2.3.10.7 Ensure 'Network access: Let Everyone permissions apply to anonymous users' is set to 'Disabled' (Automated)
 
 *PDF pages 310-311*
+
+> **Derived for automation** (not CIS text): Network access: Let Everyone permissions apply to anonymous users = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:EveryoneIncludesAnonymous; REG_DWORD 0; STIG WN19-SO-000240
 
 #### Profile Applicability
 
@@ -2944,6 +3034,8 @@ Severity: CAT II
 
 *PDF pages 312-313*
 
+> **Derived for automation** (not CIS text): Network access: Named Pipes that can be accessed anonymously = LSARPC, NETLOGON, SAMR and (when the legacy Computer Browser service is enabled) BROWSER; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionPipes; REG_MULTI_SZ LSARPC,NETLOGON,SAMR
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2997,6 +3089,8 @@ None.
 
 *PDF pages 314-315*
 
+> **Derived for automation** (not CIS text): Network access: Named Pipes that can be accessed anonymously = <blank> (i.e; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionPipes; REG_MULTI_SZ 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3049,6 +3143,8 @@ None.
 ### 2.3.10.10 Configure 'Network access: Remotely accessible registry paths' is configured (Automated)
 
 *PDF pages 316-317*
+
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths = is configured; HKLM\SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedExactPaths:Machine; REG_MULTI_SZ System\CurrentControlSet\Control\ProductOptions,System\CurrentControlSet\Control\Server Applications,Software\Microsoft\Windows NT\CurrentVersion
 
 #### Profile Applicability
 
@@ -3112,6 +3208,8 @@ System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control
 ### 2.3.10.11 Configure 'Network access: Remotely accessible registry paths and sub-paths' is configured (Automated)
 
 *PDF pages 318-321*
+
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths and sub-paths = is configured; HKLM\SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedPaths:Machine; REG_MULTI_SZ System\CurrentControlSet\Control\Print\Printers,System\CurrentControlSet\Services\Eventlog,Software\Microsoft\OLAP Server,Software\Microsoft\Windows NT\CurrentVersion\Print,Software\Microsoft\Windows NT\CurrentVersion\Windows,System\CurrentControlSet\Control\ContentIndex,System\CurrentControlSet\Control\Terminal Server,System\CurrentControlSet\Control\Terminal Server\UserConfig,System\CurrentControlSet\Control\Terminal Server\DefaultUserConfiguration,Software\Microsoft\Windows NT\CurrentVersion\Perflib,System\CurrentControlSet\Services\SysmonLog,System\CurrentControlSet\Services\CertSvc,System\CurrentControlSet\Services\WINS
 
 #### Profile Applicability
 
@@ -3194,6 +3292,8 @@ System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Service
 ### 2.3.10.12 Ensure 'Network access: Restrict anonymous access to Named Pipes and Shares' is set to 'Enabled' (Automated)
 
 *PDF pages 322-324*
+
+> **Derived for automation** (not CIS text): Network access: Restrict anonymous access to Named Pipes and Shares = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:RestrictNullSessAccess; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters; REG_DWORD 1; STIG WN19-SO-000250
 
 #### Profile Applicability
 
@@ -3287,6 +3387,8 @@ Severity: CAT I
 
 *PDF pages 325-326*
 
+> **Derived for automation** (not CIS text): Network access: Restrict clients allowed to make remote calls to SAM = Administrators: Remote Access: Allow; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:restrictremotesam; REG_SZ O:BAG:BAD:(A;;RC;;;BA); STIG WN19-MS-000060
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3357,6 +3459,8 @@ Severity: CAT II
 
 *PDF pages 327-328*
 
+> **Derived for automation** (not CIS text): Network access: Shares that can be accessed anonymously = None; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionShares; REG_MULTI_SZ that is blank i.e
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3409,6 +3513,8 @@ None. (Only authenticated users will have access to all shared resources on the 
 ### 2.3.10.15 Ensure 'Network access: Sharing and security model for local accounts' is set to 'Classic - local users authenticate as themselves' (Automated)
 
 *PDF pages 329-330*
+
+> **Derived for automation** (not CIS text): Network access: Sharing and security model for local accounts = Classic - local users authenticate as themselves; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:ForceGuest; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -3470,6 +3576,8 @@ This section contains recommendations related to network security.
 ### 2.3.11.1 Ensure 'Network security: Allow Local System to use computer identity for NTLM' is set to 'Enabled' (Automated)
 
 *PDF pages 332-333*
+
+> **Derived for automation** (not CIS text): Network security: Allow Local System to use computer identity for NTLM = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:UseMachineId; REG_DWORD 1; STIG WN19-SO-000260
 
 #### Profile Applicability
 
@@ -3538,6 +3646,8 @@ Severity: CAT II
 ### 2.3.11.2 Ensure 'Network security: Allow LocalSystem NULL session fallback' is set to 'Disabled' (Automated)
 
 *PDF pages 334-335*
+
+> **Derived for automation** (not CIS text): Network security: Allow LocalSystem NULL session fallback = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:AllowNullSessionFallback; REG_DWORD 0; STIG WN19-SO-000270
 
 #### Profile Applicability
 
@@ -3608,6 +3718,8 @@ Severity: CAT II
 ### 2.3.11.3 Ensure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' is set to 'Disabled' (Automated)
 
 *PDF pages 336-337*
+
+> **Derived for automation** (not CIS text): Network Security: Allow PKU2U authentication requests to this computer to use online identities = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\pku2u:AllowOnlineID; REG_DWORD 0; STIG WN19-SO-000280
 
 #### Profile Applicability
 
@@ -3684,6 +3796,8 @@ Severity: CAT II
 ### 2.3.11.4 Ensure 'Network security: Configure encryption types allowed for Kerberos' is set to 'AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types' (Automated)
 
 *PDF pages 338-340*
+
+> **Derived for automation** (not CIS text): Network security: Configure encryption types allowed for Kerberos = AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters:SupportedEncryptionTypes; REG_DWORD 2147483640; STIG WN19-SO-000290
 
 #### Profile Applicability
 
@@ -3766,6 +3880,8 @@ Severity: CAT II
 
 *PDF pages 341-342*
 
+> **Derived for automation** (not CIS text): Network security: Do not store LAN Manager hash value on next password change = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:NoLMHash; REG_DWORD 1; STIG WN19-SO-000300
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3836,6 +3952,8 @@ Severity: CAT I
 
 *PDF pages 343-344*
 
+> **Derived for automation** (not CIS text): Network security: Force logoff when logon hours expire = Enabled
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3884,6 +4002,8 @@ Enabled. (When a user's logon time expires, client sessions with the SMB server 
 ### 2.3.11.7 Ensure 'Network security: LAN Manager authentication level' is set to 'Send NTLMv2 response only. Refuse LM & NTLM' (Automated)
 
 *PDF pages 345-347*
+
+> **Derived for automation** (not CIS text): Network security: LAN Manager authentication level = Send NTLMv2 response only. Refuse LM & NTLM; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:LmCompatibilityLevel; REG_DWORD 5; STIG WN19-SO-000310
 
 #### Profile Applicability
 
@@ -3967,6 +4087,8 @@ Severity: CAT I
 
 *PDF pages 348-349*
 
+> **Derived for automation** (not CIS text): Network security: LDAP client signing requirements = Negotiate signing; HKLM\SYSTEM\CurrentControlSet\Services\LDAP:LDAPClientIntegrity; REG_DWORD 1; STIG WN19-SO-000320
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4036,6 +4158,8 @@ Severity: CAT II
 ### 2.3.11.9 Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
 
 *PDF pages 350-351*
+
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) clients = Require NTLMv2 session security, Require 128-bit encryption; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinClientSec; REG_DWORD 537395200; STIG WN19-SO-000330
 
 #### Profile Applicability
 
@@ -4109,6 +4233,8 @@ Severity: CAT II
 
 *PDF pages 352-353*
 
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) servers = Require NTLMv2 session security, Require 128-bit encryption; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinServerSec; REG_DWORD 537395200; STIG WN19-SO-000340
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4181,6 +4307,8 @@ Severity: CAT II
 
 *PDF pages 354-355*
 
+> **Derived for automation** (not CIS text): Network security: Restrict NTLM: Audit Incoming NTLM Traffic = Enable auditing for all accounts; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:AuditReceivingNTLMTraffic; REG_DWORD 2
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4241,6 +4369,8 @@ Disabled. (Incoming NTLM traffic is not logged.)
 
 *PDF pages 356-357*
 
+> **Derived for automation** (not CIS text): Network security: Restrict NTLM: Audit NTLM authentication in this domain = Enable all; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:AuditNTLMInDomain; REG_DWORD 7
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4300,6 +4430,8 @@ Disabled. (The domain controller will not log events for NTLM authentication in 
 ### 2.3.11.13 Ensure 'Network security: Restrict NTLM: Outgoing NTLM traffic to remote servers' is set to 'Audit all' or higher (Automated)
 
 *PDF pages 358-359*
+
+> **Derived for automation** (not CIS text): Network security: Restrict NTLM: Outgoing NTLM traffic to remote servers = Audit all; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:RestrictSendingNTLMTraffic; REG_DWORD 2
 
 #### Profile Applicability
 
@@ -4371,6 +4503,8 @@ This section contains recommendations related to the Windows shutdown functional
 
 *PDF pages 361-362*
 
+> **Derived for automation** (not CIS text): Shutdown: Allow system to be shut down without having to log on = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ShutdownWithoutLogon; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4429,6 +4563,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 ### 2.3.14.1 Ensure 'System cryptography: Force strong key protection for user keys stored on the computer' is set to 'User must enter a password each time they use a key' (Automated)
 
 *PDF pages 364-365*
+
+> **Derived for automation** (not CIS text): System cryptography: Force strong key protection for user keys stored on the computer = User must enter a password each time they use a key; HKLM\Software\Policies\Microsoft\Cryptography:ForceKeyProtection; STIG WN19-SO-000350
 
 #### Profile Applicability
 
@@ -4493,6 +4629,8 @@ Severity: CAT II
 ### 2.3.14.2 Ensure 'System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing' is set to 'Enabled' (Automated)
 
 *PDF pages 366-368*
+
+> **Derived for automation** (not CIS text): System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy:Enabled; STIG WN19-SO-000360
 
 #### Profile Applicability
 
@@ -4575,6 +4713,8 @@ This section contains recommendations related to system objects.
 
 *PDF pages 370-371*
 
+> **Derived for automation** (not CIS text): System objects: Require case insensitivity for non-Windows subsystems = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel:ObCaseInsensitive; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4627,6 +4767,8 @@ Enabled. (All subsystems will be forced to observe case insensitivity. This conf
 ### 2.3.15.2 Ensure 'System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)' is set to 'Enabled' (Automated)
 
 *PDF pages 372-373*
+
+> **Derived for automation** (not CIS text): System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links) = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager:ProtectionMode; REG_DWORD 1; STIG WN19-SO-000370
 
 #### Profile Applicability
 
@@ -4703,6 +4845,8 @@ This section contains recommendations related to User Account Control.
 
 *PDF pages 375-376*
 
+> **Derived for automation** (not CIS text): User Account Control: Admin Approval Mode for the Built-in Administrator account = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:FilterAdministratorToken; REG_DWORD 1; STIG WN19-SO-000380
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4777,6 +4921,8 @@ Severity: CAT II
 
 *PDF pages 377-378*
 
+> **Derived for automation** (not CIS text): User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableUIADesktopToggle; STIG WN19-SO-000390
+
 #### Profile Applicability
 
 - STIG Member Server
@@ -4834,6 +4980,8 @@ Severity: CAT II
 
 *PDF pages 379-380*
 
+> **Derived for automation** (not CIS text): User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode = Prompt for consent on the secure desktop; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ConsentPromptBehaviorAdmin; REG_DWORD 1 or2
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4886,6 +5034,8 @@ Prompt for consent for non-Windows binaries. (When an operation for a non-Micros
 ### 2.3.17.4 Ensure 'User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode' is set to 'Prompt for consent on the secure desktop or Prompt for credentials on the secure desktop' (STIG only) (Automated)
 
 *PDF pages 381-382*
+
+> **Derived for automation** (not CIS text): User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode = Prompt for consent on the secure desktop or Prompt for credentials on the secure desktop; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ConsentPromptBehaviorAdmin; STIG WN19-SO-000400
 
 #### Profile Applicability
 
@@ -4945,6 +5095,8 @@ Severity: CAT II
 ### 2.3.17.5 Ensure 'User Account Control: Behavior of the elevation prompt for standard users' is set to 'Automatically deny elevation requests' (Automated)
 
 *PDF pages 383-384*
+
+> **Derived for automation** (not CIS text): User Account Control: Behavior of the elevation prompt for standard users = Automatically deny elevation requests; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ConsentPromptBehaviorUser; REG_DWORD 0; STIG WN19-SO-000410
 
 #### Profile Applicability
 
@@ -5016,6 +5168,8 @@ Severity: CAT II
 
 *PDF pages 385-386*
 
+> **Derived for automation** (not CIS text): User Account Control: Detect application installations and prompt for elevation = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableInstallerDetection; REG_DWORD 1; STIG WN19-SO-000420
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5083,6 +5237,8 @@ Severity: CAT II
 ### 2.3.17.7 Ensure 'User Account Control: Only elevate UIAccess applications that are installed in secure locations' is set to 'Enabled' (Automated)
 
 *PDF pages 387-388*
+
+> **Derived for automation** (not CIS text): User Account Control: Only elevate UIAccess applications that are installed in secure locations = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableSecureUIAPaths; REG_DWORD 1; STIG WN19-SO-000430
 
 #### Profile Applicability
 
@@ -5170,6 +5326,8 @@ Severity: CAT II
 
 *PDF pages 389-390*
 
+> **Derived for automation** (not CIS text): User Account Control: Run all administrators in Admin Approval Mode = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableLUA; REG_DWORD 1; STIG WN19-SO-000440
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5240,6 +5398,8 @@ Severity: CAT II
 
 *PDF pages 391-392*
 
+> **Derived for automation** (not CIS text): User Account Control: Switch to the secure desktop when prompting for elevation = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:PromptOnSecureDesktop; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5292,6 +5452,8 @@ Enabled. (All elevation requests go to the secure desktop regardless of prompt b
 ### 2.3.17.10 Ensure 'User Account Control: Virtualize file and registry write failures to per-user locations' is set to 'Enabled' (Automated)
 
 *PDF pages 393-394*
+
+> **Derived for automation** (not CIS text): User Account Control: Virtualize file and registry write failures to per-user locations = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableVirtualization; HKLM\SOFTWARE; REG_DWORD 1; STIG WN19-SO-000450
 
 #### Profile Applicability
 

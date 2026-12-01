@@ -40,6 +40,8 @@ This Group Policy section is provided by the Group Policy template `ControlPanel
 
 *PDF pages 1087-1088*
 
+> **Derived for automation** (not CIS text): Enable screen saver = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaveActive
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -96,6 +98,8 @@ Enabling/disabling the screen saver is managed locally by the user.
 
 *PDF pages 1089-1090*
 
+> **Derived for automation** (not CIS text): Password protect the screen saver = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaverIsSecure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -151,6 +155,8 @@ Whether or not to password protect each screen saver is managed locally by the u
 ### 19.1.3.3 Ensure 'Screen saver timeout' is set to 'Enabled: 900 seconds or fewer, but not 0' (Automated)
 
 *PDF pages 1091-1092*
+
+> **Derived for automation** (not CIS text): Screen saver timeout = Enabled: 900 seconds or fewer, but not 0; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaveTimeOut; STIG WN22-SO-000120
 
 #### Profile Applicability
 
@@ -263,6 +269,8 @@ This Group Policy section is provided by the Group Policy template `WPN.admx/adm
 
 *PDF pages 1094-1095*
 
+> **Derived for automation** (not CIS text): Turn off toast notifications on the lock screen = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications:NoToastApplicationNotificationOnLockScreen
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -365,6 +373,8 @@ This Group Policy section is provided by the Group Policy template `Windows.admx
 
 *PDF pages 1098-1099*
 
+> **Derived for automation** (not CIS text): Turn off Help Experience Improvement Program = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Assistance\Client\1.0:NoImplicitFeedback
+
 #### Profile Applicability
 
 - Level 2 - Domain Controller
@@ -456,6 +466,8 @@ This Group Policy section is provided by the Group Policy template `AttachmentMa
 
 *PDF pages 1101-1102*
 
+> **Derived for automation** (not CIS text): Do not preserve zone information in file attachments = Disabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments:SaveZoneInformation; STIG WN22-UC-000010
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -520,6 +532,8 @@ Severity: CAT II
 ### 19.7.4.2 Ensure 'Notify antivirus programs when opening attachments' is set to 'Enabled' (Automated)
 
 *PDF pages 1103-1104*
+
+> **Derived for automation** (not CIS text): Notify antivirus programs when opening attachments = Enabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments:ScanWithAntiVirus
 
 #### Profile Applicability
 
@@ -596,6 +610,8 @@ This Group Policy section is provided by the Group Policy template `CloudContent
 
 *PDF pages 1106-1107*
 
+> **Derived for automation** (not CIS text): Configure Windows spotlight on lock screen' is set to Disabled = Disabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:ConfigureWindowsSpotlight
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -653,6 +669,8 @@ Enabled. (Windows Spotlight is set as the lock screen provider.)
 
 *PDF pages 1108-1109*
 
+> **Derived for automation** (not CIS text): Do not suggest third-party content in Windows spotlight = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:DisableThirdPartySuggestions
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -706,6 +724,8 @@ Disabled. (Apps and content from third-party software publishers will be suggest
 ### 19.7.7.3 Ensure 'Do not use diagnostic data for tailored experiences' is set to 'Enabled' (Automated)
 
 *PDF pages 1110-1111*
+
+> **Derived for automation** (not CIS text): Do not use diagnostic data for tailored experiences = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:DisableTailoredExperiencesWithDiagnosticData
 
 #### Profile Applicability
 
@@ -761,6 +781,8 @@ Disabled. (Microsoft will use diagnostic data to provide personalized recommenda
 ### 19.7.7.4 Ensure 'Turn off all Windows spotlight features' is set to 'Enabled' (Automated)
 
 *PDF pages 1112-1113*
+
+> **Derived for automation** (not CIS text): Turn off all Windows spotlight features = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:DisableWindowsSpotlightFeatures
 
 #### Profile Applicability
 
@@ -818,6 +840,8 @@ Disabled. (Windows Spotlight features are allowed.)
 ### 19.7.7.5 Ensure 'Turn off Spotlight collection on Desktop' is set to 'Enabled' (Automated)
 
 *PDF pages 1114-1115*
+
+> **Derived for automation** (not CIS text): Turn off Spotlight collection on Desktop = Enabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\CloudContent:DisableSpotlightCollectionOnDesktop
 
 #### Profile Applicability
 
@@ -981,6 +1005,8 @@ This Group Policy section is provided by the Group Policy template `Sharing.admx
 
 *PDF pages 1120-1121*
 
+> **Derived for automation** (not CIS text): Prevent users from sharing files within their profile. = Enabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoInplaceSharing
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1134,6 +1160,8 @@ This Group Policy section is provided by the Group Policy template `MSI.admx/adm
 
 *PDF pages 1125-1126*
 
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Installer:AlwaysInstallElevated; STIG WN22-CC-000430
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1231,6 +1259,8 @@ This Group Policy section is provided by the Group Policy template `WindowsMedia
 ### 19.7.42.2.1 Ensure 'Prevent Codec Download' is set to 'Enabled' (Automated)
 
 *PDF pages 1128-1129*
+
+> **Derived for automation** (not CIS text): Prevent Codec Download = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\WindowsMediaPlayer:PreventCodecDownload
 
 #### Profile Applicability
 

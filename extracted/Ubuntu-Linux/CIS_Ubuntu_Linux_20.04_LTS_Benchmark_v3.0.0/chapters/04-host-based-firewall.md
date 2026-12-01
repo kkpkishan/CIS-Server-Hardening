@@ -148,6 +148,8 @@ Uncomplicated Firewall (UFW) is a program for managing a netfilter firewall desi
 
 *PDF pages 420-421*
 
+> **Derived for automation** (not CIS text): packages query: ufw; packages install: ufw
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -207,6 +209,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.2.2 Ensure nftables is not in use with ufw (Automated)
 
 *PDF pages 422-423*
+
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables; systemctl is-enabled: nftables.service; systemctl is-active: nftables.service; systemctl stop: nftables.service; systemctl mask: nftables.service
 
 #### Profile Applicability
 
@@ -285,6 +289,8 @@ T1562, T1562.004 TA0011
 
 *PDF pages 424-425*
 
+> **Derived for automation** (not CIS text): packages query: iptables-persistent; packages remove: iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -340,6 +346,8 @@ T1562, T1562.004 TA0005 M1033
 ### 4.2.4 Ensure ufw service is enabled (Automated)
 
 *PDF pages 426-428*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: ufw.service; systemctl is-active: ufw; systemctl unmask: ufw.service; systemctl enable --now: ufw.service; STIG UBTU-20-010434
 
 #### Profile Applicability
 
@@ -877,6 +885,8 @@ include "/etc/nftables.rules"
 
 *PDF pages 440-441*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages install: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -940,6 +950,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.3.2 Ensure ufw is uninstalled or disabled with nftables (Automated)
 
 *PDF pages 442-443*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl stop: ufw.service; systemctl mask: ufw.service
 
 #### Profile Applicability
 
@@ -1501,6 +1513,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 456-457*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables; systemctl enable: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1695,6 +1709,8 @@ This section provides guidance for installing, enabling, removing, and disabling
 
 *PDF pages 463-464*
 
+> **Derived for automation** (not CIS text): packages query: iptables iptables-persistent; packages install: iptables iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1758,6 +1774,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.4.1.2 Ensure nftables is not in use with iptables (Automated)
 
 *PDF pages 465-466*
+
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables; systemctl is-enabled: nftables.service; systemctl is-active: nftables.service; systemctl stop: nftables.service; systemctl mask: nftables.service
 
 #### Profile Applicability
 
@@ -1835,6 +1853,8 @@ T1562, T1562.004 TA0011
 ### 4.4.1.3 Ensure ufw is not in use with iptables (Automated)
 
 *PDF pages 467-468*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl is-enabled: ufw; systemctl is-active: ufw.service; systemctl stop: ufw.service; systemctl mask: ufw.service
 
 #### Profile Applicability
 
@@ -2278,6 +2298,8 @@ ip6tables -A INPUT -p tcp --dport 22 -m state --state NEW -j ACCEPT
 
 *PDF pages 479-481*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2358,6 +2380,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.4.3.2 Ensure ip6tables loopback traffic is configured (Automated)
 
 *PDF pages 482-484*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -2447,6 +2471,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 485-486*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2525,6 +2551,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.4.3.4 Ensure ip6tables firewall rules exist for all open ports (Automated)
 
 *PDF pages 487-489*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 

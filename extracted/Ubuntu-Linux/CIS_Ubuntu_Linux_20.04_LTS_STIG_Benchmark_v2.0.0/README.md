@@ -8,7 +8,10 @@ Source PDF: `CIS_Ubuntu_Linux_20.04_LTS_STIG_Benchmark_v2.0.0.pdf` · released 0
 | Automated / Manual | 351 / 38 |
 | Level 1 / Level 2 | 228 / 61 |
 | Word coverage | 165,155 / 165,155 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 3 warnings; see `validation.json`) |
+| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 1 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

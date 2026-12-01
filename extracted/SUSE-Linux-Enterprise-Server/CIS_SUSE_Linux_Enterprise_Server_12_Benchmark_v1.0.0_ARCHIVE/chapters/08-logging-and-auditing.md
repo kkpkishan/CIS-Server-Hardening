@@ -145,6 +145,8 @@ max_log_file_action = keep_logs
 
 *PDF pages 88-88*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl enable: auditd
+
 #### Profile Applicability
 
   Level 2
@@ -220,6 +222,8 @@ And run the following command to update the grub configuration:
 ### 8.1.4 Record Events That Modify Date and Time Information (Scored)
 
 *PDF pages 89-90*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -297,6 +301,8 @@ For 32 bit systems, add the following lines to the `/etc/audit/audit.rules` file
 
 *PDF pages 91-91*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -342,6 +348,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.6 Record Events That Modify the System's Network Environment (Scored)
 
 *PDF pages 91-93*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -415,6 +423,8 @@ For 32 bit systems, add the following lines to the `/etc/audit/audit.rules` file
 
 *PDF pages 93-94*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -454,6 +464,8 @@ Add the following lines to /etc/audit/audit.rules
 ### 8.1.8 Collect Login and Logout Events (Scored)
 
 *PDF pages 94-95*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -496,6 +508,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.9 Collect Session Initiation Information (Scored)
 
 *PDF pages 95-95*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -540,6 +554,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.10 Collect Discretionary Access Control Permission Modification Events (Scored)
 
 *PDF pages 96-97*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -620,6 +636,8 @@ For 32 bit systems, add the following lines to the /etc/audit/audit.rules file.
 ### 8.1.11 Collect Unsuccessful Unauthorized Access Attempts to Files (Scored)
 
 *PDF pages 97-98*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -733,6 +751,8 @@ Next, add those lines to the `/etc/audit/audit.rules` file.
 
 *PDF pages 99-101*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -790,6 +810,8 @@ For 32 bit systems, add the following lines to the /etc/audit/audit.rules file.
 ### 8.1.14 Collect File Deletion Events by User (Scored)
 
 *PDF pages 101-102*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -849,6 +871,8 @@ For 32 bit systems, add the following to the /etc/audit/audit.rules file.
 
 *PDF pages 102-103*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -886,6 +910,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.16 Collect System Administrator Actions (sudolog) (Scored)
 
 *PDF pages 103-103*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -926,6 +952,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.17 Collect Kernel Module Loading and Unloading (Scored)
 
 *PDF pages 103-104*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -974,6 +1002,8 @@ For 64 bit systems, add
 
 *PDF pages 104-105*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -1015,6 +1045,8 @@ The rsyslog software is recommended as a replacement for the default syslogd dae
 
 *PDF pages 106-106*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
   Level 1
@@ -1045,6 +1077,8 @@ rsyslog-<version>
 ### 8.2.2 Ensure the rsyslog Service is activated (Scored)
 
 *PDF pages 106-107*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl enable: rsyslog
 
 #### Profile Applicability
 
@@ -1283,6 +1317,8 @@ AIDE is a file integrity checking tool, similar in nature to Tripwire. While it 
 ### 8.3.1 Install AIDE (Scored)
 
 *PDF pages 112-112*
+
+> **Derived for automation** (not CIS text): packages install: aide
 
 #### Profile Applicability
 

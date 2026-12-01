@@ -18,6 +18,8 @@ The items in this section are intended to ensure that legacy services are not in
 
 *PDF pages 43-44*
 
+> **Derived for automation** (not CIS text): packages query: telnet-server; packages remove: telnet-server
+
 #### Profile Applicability
 
   Level 1
@@ -50,6 +52,8 @@ package telnet-server is not installed
 ### 2.1.2 Remove telnet Clients (Scored)
 
 *PDF pages 44-44*
+
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
 
 #### Profile Applicability
 
@@ -84,6 +88,8 @@ package telnet is not installed
 
 *PDF pages 44-45*
 
+> **Derived for automation** (not CIS text): packages query: rsh-server; packages remove: rsh-server
+
 #### Profile Applicability
 
   Level 1
@@ -116,6 +122,8 @@ package rsh-server is not installed
 ### 2.1.4 Remove rsh (Scored)
 
 *PDF pages 45-45*
+
+> **Derived for automation** (not CIS text): packages query: rsh; packages remove: rsh
 
 #### Profile Applicability
 
@@ -150,6 +158,8 @@ package rsh is not installed
 
 *PDF pages 45-46*
 
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
+
 #### Profile Applicability
 
   Level 1
@@ -182,6 +192,8 @@ package ypbind is not installed
 ### 2.1.6 Remove NIS Server (Scored)
 
 *PDF pages 46-47*
+
+> **Derived for automation** (not CIS text): packages query: ypserv; packages remove: ypserv
 
 #### Profile Applicability
 
@@ -216,6 +228,8 @@ package ypserv is not installed
 
 *PDF pages 47-47*
 
+> **Derived for automation** (not CIS text): packages query: tftp; packages remove: tftp
+
 #### Profile Applicability
 
   Level 1
@@ -248,6 +262,8 @@ package tftp is not installed
 ### 2.1.8 Remove tftp-server (Scored)
 
 *PDF pages 47-48*
+
+> **Derived for automation** (not CIS text): packages query: tftp-server; packages remove: tftp-server
 
 #### Profile Applicability
 
@@ -282,6 +298,8 @@ package tftp-server is not installed
 
 *PDF pages 48-49*
 
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
+
 #### Profile Applicability
 
   Level 1
@@ -315,6 +333,8 @@ package talk is not installed
 
 *PDF pages 49-49*
 
+> **Derived for automation** (not CIS text): packages query: talk-server; packages remove: talk-server
+
 #### Profile Applicability
 
   Level 1
@@ -347,6 +367,8 @@ package talk-server is not installed
 ### 2.1.11 Remove xinetd (Scored)
 
 *PDF pages 49-50*
+
+> **Derived for automation** (not CIS text): packages query: xinetd; packages remove: xinetd
 
 #### Profile Applicability
 

@@ -36,6 +36,8 @@ On Amazon Linux 2023, `/bin` is a symbolic link to `/usr/bin`, so an `install` e
 
 *PDF pages 23-25*
 
+> **Derived for automation** (not CIS text): kernel modules: overlay overlayfs
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -166,6 +168,8 @@ Example:
 
 *PDF pages 26-28*
 
+> **Derived for automation** (not CIS text): kernel modules: squashfs
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -290,6 +294,8 @@ Example:
 
 *PDF pages 29-31*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -413,6 +419,8 @@ Example:
 ### 1.1.1.4 Ensure usb-storage kernel module is not available (Automated)
 
 *PDF pages 32-35*
+
+> **Derived for automation** (not CIS text): kernel modules: usb_storage usb-storage
 
 #### Profile Applicability
 
@@ -543,6 +551,8 @@ Example:
 ### 1.1.1.5 Ensure unused filesystems kernel modules are not available (Manual)
 
 *PDF pages 36-42*
+
+> **Derived for automation** (not CIS text): kernel modules: exfat
 
 #### Profile Applicability
 
@@ -821,6 +831,8 @@ Then run `systemctl daemon-reload` and `mount -o remount /tmp` to apply the opti
 
 *PDF pages 45-48*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -948,6 +960,8 @@ These parameters accept a suffix k, m or g and can be changed on remount. The si
 
 *PDF pages 49-50*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1017,6 +1031,8 @@ See the fstab(5) manual page for more information.
 
 *PDF pages 51-52*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1085,6 +1101,8 @@ See the fstab(5) manual page for more information.
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 53-54*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec
 
 #### Profile Applicability
 
@@ -1240,6 +1258,8 @@ tmpfs /dev/shm tmpfs defaults,rw,nosuid,nodev,noexec,relatime,size=2G 0 0
 
 *PDF pages 58-59*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1309,6 +1329,8 @@ Run the following command to remount `/dev/shm` with the configured options:
 
 *PDF pages 60-61*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1377,6 +1399,8 @@ Run the following command to remount `/dev/shm` with the configured options:
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 62-63*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -1466,6 +1490,8 @@ The following script can be run to find users' home directories:
 
 *PDF pages 65-67*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1554,6 +1580,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 68-69*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1624,6 +1652,8 @@ Run the following command to remount `/home` with the configured options:
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition (Automated)
 
 *PDF pages 70-71*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -1701,6 +1731,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 ### 1.1.2.4.1 Ensure separate partition exists for /var (Automated)
 
 *PDF pages 73-75*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -1792,6 +1824,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 76-77*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1862,6 +1896,8 @@ Run the following command to remount `/var` with the configured options:
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 78-79*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -1939,6 +1975,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 ### 1.1.2.5.1 Ensure separate partition exists for /var/tmp (Automated)
 
 *PDF pages 81-83*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
 
 #### Profile Applicability
 
@@ -2026,6 +2064,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 84-85*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2097,6 +2137,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 
 *PDF pages 86-87*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2167,6 +2209,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 88-89*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -2244,6 +2288,8 @@ The `/var/log` directory is used by system services to store log data.
 ### 1.1.2.6.1 Ensure separate partition exists for /var/log (Automated)
 
 *PDF pages 91-93*
+
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
 
 #### Profile Applicability
 
@@ -2333,6 +2379,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 94-95*
 
+> **Derived for automation** (not CIS text): mount /var/log: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2404,6 +2452,8 @@ Run the following command to remount `/var/log` with the configured options:
 
 *PDF pages 96-97*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2474,6 +2524,8 @@ Run the following command to remount `/var/log` with the configured options:
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 98-99*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -2551,6 +2603,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 ### 1.1.2.7.1 Ensure separate partition exists for /var/log/audit (Automated)
 
 *PDF pages 101-103*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
 
 #### Profile Applicability
 
@@ -2640,6 +2694,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 104-105*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2711,6 +2767,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 
 *PDF pages 106-107*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2781,6 +2839,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 108-109*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec
 
 #### Profile Applicability
 
@@ -3321,6 +3381,8 @@ Amazon Linux 2023 uses versioned repositories: a system is locked to the release
 
 *PDF pages 127-130*
 
+> **Derived for automation** (not CIS text): packages update: dnf
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3496,6 +3558,8 @@ This section provides guidance for the configuration of the `targeted` policy. O
 ### 1.3.1.1 Ensure SELinux is installed (Automated)
 
 *PDF pages 133-134*
+
+> **Derived for automation** (not CIS text): packages query: libselinux; packages install: libselinux
 
 #### Profile Applicability
 
@@ -4099,6 +4163,8 @@ Occasionally certain daemons such as backup or centralized management software m
 
 *PDF pages 150-151*
 
+> **Derived for automation** (not CIS text): packages query: mcstrans; packages remove: mcstrans
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4155,6 +4221,8 @@ Run the following command to uninstall `mcstrans`:
 ### 1.3.1.8 Ensure SETroubleshoot is not installed (Automated)
 
 *PDF pages 152-153*
+
+> **Derived for automation** (not CIS text): packages query: setroubleshoot; packages remove: setroubleshoot
 
 #### Profile Applicability
 
@@ -4312,6 +4380,8 @@ On Amazon Linux 2023, the generated `/boot/grub2/grub.cfg` reads `user.cfg` at b
 ### 1.4.2 Ensure access to bootloader config is configured (Automated)
 
 *PDF pages 158-160*
+
+> **Derived for automation** (not CIS text): /boot/grub2/grub.cfg owner=root group=root; /boot/grub2/grub.cfg mode=u-x,go-rwx; /boot/grub2/grubenv owner=root group=root
 
 #### Profile Applicability
 
@@ -4683,6 +4753,8 @@ All configuration files are sorted in lexicographic order regardless of the dire
 
 *PDF pages 169-172*
 
+> **Derived for automation** (not CIS text): sysctl fs.protected_hardlinks=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4825,6 +4897,8 @@ Example:
 
 *PDF pages 173-176*
 
+> **Derived for automation** (not CIS text): sysctl fs.protected_symlinks=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4966,6 +5040,8 @@ Example:
 ### 1.5.3 Ensure fs.suid_dumpable is configured (Automated)
 
 *PDF pages 177-180*
+
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -5117,6 +5193,8 @@ Example:
 
 *PDF pages 181-184*
 
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5259,6 +5337,8 @@ Example:
 ### 1.5.5 Ensure kernel.kptr_restrict is configured (Automated)
 
 *PDF pages 185-188*
+
+> **Derived for automation** (not CIS text): sysctl kernel.kptr_restrict=2\|{N}
 
 #### Profile Applicability
 
@@ -5415,6 +5495,8 @@ Example:
 
 *PDF pages 189-192*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5559,6 +5641,8 @@ kernel.randomize_va_space = 2
 ### 1.5.7 Ensure kernel.yama.ptrace_scope is configured (Automated)
 
 *PDF pages 193-197*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=2\|{N}
 
 #### Profile Applicability
 
@@ -5832,6 +5916,8 @@ No hard `core` limit is configured; the hard limit is `unlimited`.
 
 *PDF pages 201-203*
 
+> **Derived for automation** (not CIS text): systemctl reload: systemd-coredump.socket
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5943,6 +6029,8 @@ ProcessSizeMax=2G
 ### 1.5.10 Ensure systemd-coredump Storage is configured (Automated)
 
 *PDF pages 204-206*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-coredump.socket
 
 #### Profile Applicability
 
@@ -8275,7 +8363,8 @@ Example File:
 # See /usr/share/gdm/gdm.schemas for a list of available options.
 
 [daemon]
-# Uncomment the line below to force the login screen to use Xorg #WaylandEnable=false
+# Uncomment the line below to force the login screen to use Xorg
+#WaylandEnable=false
 
 # Enabling automatic login
 #  AutomaticLoginEnable = true

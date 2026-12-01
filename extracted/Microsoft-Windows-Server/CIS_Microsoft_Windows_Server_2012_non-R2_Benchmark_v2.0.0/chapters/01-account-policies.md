@@ -16,6 +16,8 @@ This section contains recommendations for password policy.
 
 *PDF pages 28-30*
 
+> **Derived for automation** (not CIS text): Enforce password history = 24 or more password(s)
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -63,6 +65,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.2 (L1) Ensure 'Maximum password age' is set to '60 or fewer days, but not 0' (Scored)
 
 *PDF pages 31-32*
+
+> **Derived for automation** (not CIS text): Maximum password age = 60 or fewer days, but not 0
 
 #### Profile Applicability
 
@@ -118,6 +122,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 
 *PDF pages 33-34*
 
+> **Derived for automation** (not CIS text): Minimum password age = 1 or more day(s)
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -163,6 +169,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.4 (L1) Ensure 'Minimum password length' is set to '14 or more character(s)' (Scored)
 
 *PDF pages 35-36*
+
+> **Derived for automation** (not CIS text): Minimum password length = 14 or more character(s)
 
 #### Profile Applicability
 
@@ -211,6 +219,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.5 (L1) Ensure 'Password must meet complexity requirements' is set to 'Enabled' (Scored)
 
 *PDF pages 37-39*
+
+> **Derived for automation** (not CIS text): Password must meet complexity requirements = Enabled
 
 #### Profile Applicability
 
@@ -282,6 +292,8 @@ Disabled
 
 *PDF pages 40-41*
 
+> **Derived for automation** (not CIS text): Store passwords using reversible encryption = Disabled
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -332,6 +344,8 @@ This section contains recommendations for account lockout policy.
 
 *PDF pages 42-43*
 
+> **Derived for automation** (not CIS text): Account lockout duration = 15 or more minute(s)
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -379,6 +393,8 @@ Not defined
 ### 1.2.2 (L1) Ensure 'Account lockout threshold' is set to '10 or fewer invalid logon attempt(s), but not 0' (Scored)
 
 *PDF pages 44-45*
+
+> **Derived for automation** (not CIS text): Account lockout threshold = 10 or fewer invalid logon attempt(s), but not 0
 
 #### Profile Applicability
 
@@ -429,6 +445,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.2.3 (L1) Ensure 'Reset account lockout counter after' is set to '15 or more minute(s)' (Scored)
 
 *PDF pages 46-47*
+
+> **Derived for automation** (not CIS text): Reset account lockout counter after = 15 or more minute(s)
 
 #### Profile Applicability
 

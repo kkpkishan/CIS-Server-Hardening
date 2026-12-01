@@ -16,6 +16,8 @@ AIDE is a file integrity checking tool. While it cannot prevent intrusions, it c
 
 *PDF pages 764-765*
 
+> **Derived for automation** (not CIS text): packages query: aide; packages install: aide
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -85,6 +87,8 @@ The prelinking feature can interfere with `aide` because it alters binaries to s
 ### 6.1.2 Ensure filesystem integrity is regularly checked (Automated)
 
 *PDF pages 766-768*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: aidecheck.service aidecheck.timer; systemctl status: aidecheck.timer; systemctl enable: aidecheck.service; systemctl enable --now: aidecheck.timer; /etc/systemd/system/aidecheck.* owner=root group=root; /etc/systemd/system/aidecheck.* mode=0644
 
 #### Profile Applicability
 
@@ -407,6 +411,8 @@ The daemon will implicitly collect numerous metadata fields for each log message
 
 *PDF pages 776-777*
 
+> **Derived for automation** (not CIS text): systemctl is-active: systemd-journald.service; systemctl unmask: systemd-journald.service; systemctl enable --now: systemd-journald.service; STIG RHEL-09-211040
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -605,6 +611,8 @@ See `man 5 journald.conf` for detailed information regarding the parameters in u
 
 *PDF pages 783-784*
 
+> **Derived for automation** (not CIS text): systemctl is-active: rsyslog systemd-journald
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -648,6 +656,31 @@ Run the following script to ensure only one logging system is in use:
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+    l_output="" l_output2="" # Check the status of rsyslog and journald
+    if systemctl is-active --quiet rsyslog; then
+        l_output="$l_output\n - rsyslog is in use\n- follow the recommendations in Configure rsyslog subsection only"
+    elif systemctl is-active --quiet systemd-journald; then
+        l_output="$l_output\n - journald is in use\n- follow the recommendations in Configure journald subsection only"
+    else
+        echo -e "unable to determine system logging"
+        l_output2="$l_output2\n - unable to determine system logging\n- Configure only ONE system logging: rsyslog OR journald"
+    fi
+    if [ -z "$l_output2" ]; then  # Provide audit results
+        echo -e "\n- Audit Result:\n  ** PASS **\n$l_output\n"
+    else
+        echo -e "\n- Audit Result:\n  ** FAIL **\n - Reason(s) for audit failure:\n$l_output2"
+    fi
+}
+```
+
+</details>
+
 #### Remediation
 
 1. Determine whether to use `journald` **- OR -** `rsyslog` depending on site needs
@@ -675,6 +708,8 @@ The `systemd-journal-remote` package includes `systemd-journal-upload`. `systemd
 ### 6.2.2.1.1 Ensure systemd-journal-remote is installed (Automated)
 
 *PDF pages 787-788*
+
+> **Derived for automation** (not CIS text): packages query: systemd-journal-remote; packages install: systemd-journal-remote
 
 #### Profile Applicability
 
@@ -729,6 +764,8 @@ Run the following command to install `systemd-journal-remote`:
 ### 6.2.2.1.2 Ensure systemd-journal-upload authentication is configured (Manual)
 
 *PDF pages 789-791*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journal-upload
 
 #### Profile Applicability
 
@@ -823,6 +860,8 @@ Restart the service:
 
 *PDF pages 792-793*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-upload.service; systemctl is-active: systemd-journal-upload.service; systemctl unmask: systemd-journal-upload.service; systemctl enable --now: systemd-journal-upload.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -881,6 +920,8 @@ Run the following commands to unmask, enable and start `systemd-journal-upload`:
 ### 6.2.2.1.4 Ensure systemd-journal-remote service is not in use (Automated)
 
 *PDF pages 794-795*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-remote.socket systemd-journal-remote.service; systemctl is-active: systemd-journal-remote.socket systemd-journal-remote.service; systemctl stop: systemd-journal-remote.socket systemd-journal-remote.service; systemctl mask: systemd-journal-remote.socket systemd-journal-remote.service
 
 #### Profile Applicability
 
@@ -943,6 +984,8 @@ Run the following commands to stop and mask `systemd-journal-remote.socket` and 
 ### 6.2.2.2 Ensure journald ForwardToSyslog is disabled (Automated)
 
 *PDF pages 796-799*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald
 
 #### Profile Applicability
 
@@ -1048,6 +1091,8 @@ ForwardToSyslog=no
 
 *PDF pages 800-803*
 
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1148,6 +1193,8 @@ Example:
 ### 6.2.2.4 Ensure journald Storage is configured (Automated)
 
 *PDF pages 804-807*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald
 
 #### Profile Applicability
 
@@ -1260,6 +1307,8 @@ The `rsyslog` software package may be used instead of the default `journald` log
 
 *PDF pages 809-810*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1324,6 +1373,8 @@ Installed
 
 *PDF pages 811-812*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl is-active: rsyslog.service; systemctl unmask: rsyslog.service; systemctl enable: rsyslog.service; systemctl start: rsyslog.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1383,6 +1434,8 @@ active
 ### 6.2.3.3 Ensure journald is configured to send logs to rsyslog (Automated)
 
 *PDF pages 813-816*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald.service
 
 #### Profile Applicability
 
@@ -1495,6 +1548,8 @@ As noted in the `systemd-journald` man pages, `systemd-journald` logs may be exp
 
 *PDF pages 817-818*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1565,6 +1620,8 @@ Restart the service:
 
 *PDF pages 819-820*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1629,6 +1686,8 @@ Run the following command to reload the `rsyslogd` configuration:
 ### 6.2.3.6 Ensure rsyslog is configured to send logs to a remote log host (Manual)
 
 *PDF pages 821-822*
+
+> **Derived for automation** (not CIS text): systemctl reload: rsyslog.service
 
 #### Profile Applicability
 
@@ -1712,6 +1771,8 @@ In addition, see the rsyslog documentation for implementation details of TLS.
 
 *PDF pages 823-824*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1784,6 +1845,8 @@ Restart the service:
 ### 6.2.3.8 Ensure rsyslog logrotate is configured (Manual)
 
 *PDF pages 825-827*
+
+> **Derived for automation** (not CIS text): systemctl is-active: systemd-journal-upload.service
 
 #### Profile Applicability
 
@@ -2100,6 +2163,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 839-840*
 
+> **Derived for automation** (not CIS text): packages query: audit audit-libs; packages install: audit audit-libs
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2320,6 +2385,8 @@ This recommendation is designed around the grub 2 bootloader, if another bootloa
 ### 6.3.1.4 Ensure auditd service is enabled and active (Automated)
 
 *PDF pages 846-847*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl unmask: auditd; systemctl enable: auditd; systemctl start: auditd
 
 #### Profile Applicability
 
@@ -2833,6 +2900,8 @@ f_audit_rules_format_chk
 
 *PDF pages 860-863*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-08-030171
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2950,6 +3019,8 @@ Example:
 
 *PDF pages 864-866*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030000
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3058,6 +3129,8 @@ Example:
 ### 6.3.3.3 Ensure events that modify the sudo log file are collected (Automated)
 
 *PDF pages 867-870*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654235
 
 #### Profile Applicability
 
@@ -3183,6 +3256,8 @@ Example:
 ### 6.3.3.4 Ensure events that modify date and time information are collected (Automated)
 
 *PDF pages 871-874*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -3319,6 +3394,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory, ending in `.rules`
 
 *PDF pages 875-877*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3418,6 +3495,8 @@ Example:
 
 *PDF pages 878-880*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3516,6 +3595,8 @@ Example:
 ### 6.3.3.7 Ensure events that modify /etc/hosts and /etc/hostname are collected (Automated)
 
 *PDF pages 881-883*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -3618,6 +3699,8 @@ Example:
 
 *PDF pages 884-887*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3718,6 +3801,8 @@ Example:
 ### 6.3.3.9 Ensure events that modify /etc/NetworkManager directory are collected (Automated)
 
 *PDF pages 888-890*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -3932,6 +4017,8 @@ Check if reboot is required.
 
 *PDF pages 895-898*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-08-030420
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4072,6 +4159,8 @@ Example:
 
 *PDF pages 899-902*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030170
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4183,6 +4272,8 @@ Example:
 
 *PDF pages 903-906*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030150
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4293,6 +4384,8 @@ Example:
 ### 6.3.3.14 Ensure events that modify /etc/shadow and /etc/gshadow are collected (Automated)
 
 *PDF pages 907-910*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-08-030130
 
 #### Profile Applicability
 
@@ -4419,6 +4512,8 @@ Example:
 
 *PDF pages 911-914*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030140
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4530,6 +4625,8 @@ Example:
 
 *PDF pages 915-918*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4632,6 +4729,8 @@ Example:
 ### 6.3.3.17 Ensure events that modify /etc/pam.conf and /etc/pam.d/ information are collected (Automated)
 
 *PDF pages 919-922*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -4737,6 +4836,8 @@ Example:
 ### 6.3.3.18 Ensure discretionary access control permission modification events chmod,fchmod,fchmodat,fchmodat2 are collected (Automated)
 
 *PDF pages 923-926*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030490
 
 #### Profile Applicability
 
@@ -4865,6 +4966,8 @@ Example:
 
 *PDF pages 927-930*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030490
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4991,6 +5094,8 @@ Example:
 ### 6.3.3.20 Ensure discretionary access control permission modification events setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr collected (Automated)
 
 *PDF pages 931-934*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030490
 
 #### Profile Applicability
 
@@ -5123,6 +5228,8 @@ Example:
 
 *PDF pages 935-938*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030302
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5219,6 +5326,8 @@ Example output:
 ### 6.3.3.22 Ensure session initiation information is collected (Automated)
 
 *PDF pages 939-942*
+
+> **Derived for automation** (not CIS text): 6 audit rules; STIG UBTU-24-900600
 
 #### Profile Applicability
 
@@ -5338,6 +5447,8 @@ Example:
 
 *PDF pages 943-946*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-08-030600
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5450,6 +5561,8 @@ Example:
 ### 6.3.3.24 Ensure unlink file deletion events by users are collected (Automated)
 
 *PDF pages 947-950*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030361
 
 #### Profile Applicability
 
@@ -5565,6 +5678,8 @@ Example:
 ### 6.3.3.25 Ensure rename file deletion events by users are collected (Automated)
 
 *PDF pages 951-954*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030361
 
 #### Profile Applicability
 
@@ -5683,6 +5798,8 @@ Example:
 
 *PDF pages 955-958*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5779,6 +5896,8 @@ Example:
 ### 6.3.3.27 Ensure successful and unsuccessful attempts to use the chcon command are collected (Automated)
 
 *PDF pages 959-962*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030260
 
 #### Profile Applicability
 
@@ -5887,6 +6006,8 @@ Example:
 
 *PDF pages 963-965*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030330
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5991,6 +6112,8 @@ Example:
 ### 6.3.3.29 Ensure successful and unsuccessful attempts to use the chacl command are collected (Automated)
 
 *PDF pages 966-969*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030570
 
 #### Profile Applicability
 
@@ -6099,6 +6222,8 @@ Example:
 
 *PDF pages 970-973*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030560
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6205,6 +6330,8 @@ Example:
 ### 6.3.3.31 Ensure kernel module loading unloading and modification is collected (Automated)
 
 *PDF pages 974-977*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -6319,6 +6446,8 @@ Example:
 ### 6.3.3.32 Ensure kernel "init_module" and "finit_module" loading unloading and modification is collected (Automated)
 
 *PDF pages 978-981*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030360
 
 #### Profile Applicability
 
@@ -6437,6 +6566,8 @@ Example:
 
 *PDF pages 982-985*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030390
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6551,6 +6682,8 @@ Example:
 ### 6.3.3.34 Ensure kernel query_module loading unloading and modification is collected (Automated)
 
 *PDF pages 986-989*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -6720,6 +6853,8 @@ Check if reboot is required.
 ### 6.3.3.36 Ensure the audit configuration is immutable (Automated)
 
 *PDF pages 992-993*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG OL08-00-030121
 
 #### Profile Applicability
 
@@ -7078,6 +7213,8 @@ Run the following command to configure the audit log files to be owned by the `r
 
 *PDF pages 1006-1008*
 
+> **Derived for automation** (not CIS text): systemctl restart: auditd; /var/log/audit/ group=adm
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7331,6 +7468,8 @@ Run the following command to change group to `root`:
 
 *PDF pages 1014-1016*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl mode=go-w; /sbin/aureport mode=go-w; /sbin/ausearch mode=go-w
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7399,6 +7538,8 @@ Run the following command to remove more permissive mode from the audit tools:
 
 *PDF pages 1017-1017*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl owner=root; /sbin/aureport owner=root; /sbin/ausearch owner=root
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7443,6 +7584,8 @@ Run the following command to change the owner of the audit tools to the `root` u
 ### 6.3.4.10 Ensure audit tools group owner is configured (Automated)
 
 *PDF pages 1018-1019*
+
+> **Derived for automation** (not CIS text): /sbin/auditctl group=root; /sbin/aureport group=root; /sbin/ausearch group=root
 
 #### Profile Applicability
 

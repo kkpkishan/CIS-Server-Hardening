@@ -2,6 +2,8 @@
  "status": "PASS",
  "errors": [],
  "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 363,
  "missing_fields": {},
@@ -71,6 +73,7 @@
  "shell_syntax": {
   "checked": 0,
   "passed": 0,
+  "corrected": [],
   "failed_with_placeholders": [],
   "failed": []
  },
@@ -95,7 +98,20 @@
   "code_blocks": {
    "other": 648,
    "command": 28
-  }
+  },
+  "derived": {
+   "admx_template": 202,
+   "auditpol_subcategory": 27,
+   "gpo_path": 362,
+   "gpo_value": 351,
+   "recommended_state": 351,
+   "registry": 285,
+   "registry_data": 282,
+   "registry_type": 282,
+   "setting": 363,
+   "value": 341
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 135214,

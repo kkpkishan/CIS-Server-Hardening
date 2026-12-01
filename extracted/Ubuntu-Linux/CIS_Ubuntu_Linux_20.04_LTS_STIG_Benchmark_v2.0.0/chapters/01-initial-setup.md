@@ -34,6 +34,8 @@ By using `/bin/false` as the command in disabling a particular module serves two
 
 *PDF pages 24-28*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -226,6 +228,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 29-33*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -416,6 +420,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.3 Ensure hfs kernel module is not available (Automated)
 
 *PDF pages 34-38*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -609,6 +615,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 39-43*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -801,6 +809,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 44-48*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -992,6 +1002,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.6 Ensure overlayfs kernel module is not available (Automated)
 
 *PDF pages 49-53*
+
+> **Derived for automation** (not CIS text): kernel modules: overlayfs
 
 #### Profile Applicability
 
@@ -1186,6 +1198,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.7 Ensure squashfs kernel module is not available (Automated)
 
 *PDF pages 54-59*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -1393,6 +1407,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 60-64*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1590,6 +1606,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.9 Ensure usb-storage kernel module is not available (Automated)
 
 *PDF pages 65-69*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage; STIG UBTU-20-010461
 
 #### Profile Applicability
 
@@ -1805,6 +1823,8 @@ T1052, T1052.001, T1091, T1091.000, T1200, T1200.000 TA0001, TA0010 M1034
 
 *PDF pages 70-72*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010414
+
 #### Profile Applicability
 
 - STIG
@@ -1885,6 +1905,8 @@ Severity: CAT II
 
 *PDF pages 73-75*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010444
+
 #### Profile Applicability
 
 - STIG
@@ -1964,6 +1986,8 @@ Severity: CAT II
 ### 1.1.1.12 Ensure sticky bit is set on all world-writable directories (Automated)
 
 *PDF pages 76-77*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010411
 
 #### Profile Applicability
 
@@ -2066,6 +2090,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 ### 1.1.2.1.1 Ensure /tmp is a separate partition (Automated)
 
 *PDF pages 80-83*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount; mount /tmp: separate partition
 
 #### Profile Applicability
 
@@ -2192,6 +2218,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 84-85*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2255,6 +2283,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 86-87*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2317,6 +2347,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 88-89*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec
 
 #### Profile Applicability
 
@@ -2384,6 +2416,8 @@ The `/dev/shm` directory is a world-writable directory that can function as shar
 ### 1.1.2.2.1 Ensure /dev/shm is a separate partition (Automated)
 
 *PDF pages 91-92*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: separate partition
 
 #### Profile Applicability
 
@@ -2458,6 +2492,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 93-94*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2525,6 +2561,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 95-96*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2591,6 +2629,8 @@ T1548, T1548.001 TA0005 M1038
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 97-98*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -2663,6 +2703,8 @@ Checks can be made by looking in `/etc/passwd`, looking over the mounted file sy
 
 *PDF pages 100-101*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2734,6 +2776,8 @@ T1499, T1499.001 TA0005 M1038
 
 *PDF pages 102-103*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2796,6 +2840,8 @@ T1200, T1200.000 TA0005 M1038
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition (Automated)
 
 *PDF pages 104-105*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -2863,6 +2909,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 ### 1.1.2.4.1 Ensure separate partition exists for /var (Automated)
 
 *PDF pages 107-109*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -2935,6 +2983,8 @@ T1499, T1499.001 TA0006 M1022
 
 *PDF pages 110-111*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2997,6 +3047,8 @@ T1200, T1200.000 TA0005 M1022
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 112-113*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -3064,6 +3116,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 ### 1.1.2.5.1 Ensure separate partition exists for /var/tmp (Automated)
 
 *PDF pages 115-117*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
 
 #### Profile Applicability
 
@@ -3136,6 +3190,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 118-119*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3199,6 +3255,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 120-121*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3261,6 +3319,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 122-123*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -3328,6 +3388,8 @@ The `/var/log` directory is used by system services to store log data.
 ### 1.1.2.6.1 Ensure separate partition exists for /var/log (Automated)
 
 *PDF pages 125-126*
+
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
 
 #### Profile Applicability
 
@@ -3400,6 +3462,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 127-128*
 
+> **Derived for automation** (not CIS text): mount /var/log: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3463,6 +3527,8 @@ T1200, T1200.000 TA0005 M1038
 
 *PDF pages 129-130*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3525,6 +3591,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 131-132*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -3592,6 +3660,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 ### 1.1.2.7.1 Ensure separate partition exists for /var/log/audit (Automated)
 
 *PDF pages 134-135*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
 
 #### Profile Applicability
 
@@ -3664,6 +3734,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 136-137*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3727,6 +3799,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 138-139*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3787,6 +3861,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 140-141*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec
 
 #### Profile Applicability
 
@@ -3854,6 +3930,8 @@ Software updates often offer new and improved features and speed enhancements
 ### 1.2.1 Ensure updates, patches, and additional security software are installed (Manual)
 
 *PDF pages 143-145*
+
+> **Derived for automation** (not CIS text): packages update: apt
 
 #### Profile Applicability
 
@@ -4023,6 +4101,8 @@ T1195, T1195.001, T1195.002 TA0001 M1051
 
 *PDF pages 150-151*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010438
+
 #### Profile Applicability
 
 - STIG
@@ -4089,6 +4169,8 @@ Severity: CAT II
 ### 1.2.5 Ensure the Advance Package Tool removes all software components after updated versions have been installed (Automated)
 
 *PDF pages 152-153*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010449
 
 #### Profile Applicability
 
@@ -4157,6 +4239,8 @@ The recommendations in this section focus on securing the bootloader and setting
 ### 1.3.1 Ensure bootloader password is set (Automated)
 
 *PDF pages 155-157*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010009
 
 #### Profile Applicability
 
@@ -4272,6 +4356,8 @@ T1542, T1542.000 TA0003 M1046
 ### 1.3.2 Ensure permissions on bootloader config are configured (Automated)
 
 *PDF pages 158-159*
+
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg owner=root group=root; /boot/grub/grub.cfg mode=u-x,go-rwx
 
 #### Profile Applicability
 
@@ -4392,6 +4478,8 @@ T1548, T1548.000 TA0005 M1022
 
 *PDF pages 163-164*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010447
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4462,6 +4550,8 @@ Severity: CAT II
 ### 1.4.2 Ensure address space layout randomization (ASLR) is enabled (Automated)
 
 *PDF pages 165-168*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
 
 #### Profile Applicability
 
@@ -4602,6 +4692,8 @@ T1068, T1068.000 TA0002 M1050
 ### 1.4.3 Ensure ptrace_scope is restricted (Automated)
 
 *PDF pages 169-172*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1
 
 #### Profile Applicability
 
@@ -4747,6 +4839,8 @@ T1055.008
 
 *PDF pages 173-174*
 
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4807,6 +4901,8 @@ T1055, T1055.009, T1065, T1065.001 TA0002 M1050
 ### 1.4.5 Ensure maxlogins is 10 or less (Automated)
 
 *PDF pages 175-176*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010400
 
 #### Profile Applicability
 
@@ -4873,6 +4969,8 @@ Severity: CAT III
 ### 1.4.6 Ensure Automatic Error Reporting is not enabled (Automated)
 
 *PDF pages 177-178*
+
+> **Derived for automation** (not CIS text): packages query: apport; packages remove: apport; systemctl is-active: apport.service; systemctl stop: apport.service; systemctl disable --now: apport.service
 
 #### Profile Applicability
 
@@ -4942,6 +5040,8 @@ enabled=1
 
 *PDF pages 179-180*
 
+> **Derived for automation** (not CIS text): systemctl is-active: kdump.service; systemctl disable: kdump.service; STIG UBTU-20-010413
+
 #### Profile Applicability
 
 - STIG
@@ -5004,6 +5104,8 @@ Severity: CAT II
 ### 1.4.8 Ensure core dumps are restricted (Automated)
 
 *PDF pages 181-183*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: coredump.service; sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -5159,6 +5261,8 @@ T1005, T1005.000 TA0007
 
 *PDF pages 184-185*
 
+> **Derived for automation** (not CIS text): systemctl status: ctrl-alt-del.target; systemctl mask: ctrl-alt-del.target; STIG UBTU-20-010460
+
 #### Profile Applicability
 
 - STIG
@@ -5224,6 +5328,8 @@ Severity: CAT I
 ### 1.4.10 Ensure dmesg_restrict is enabled (Automated)
 
 *PDF pages 186-189*
+
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1; STIG UBTU-20-010401
 
 #### Profile Applicability
 
@@ -5393,6 +5499,8 @@ AppArmor provides a Mandatory Access Control (MAC) system that greatly augments 
 
 *PDF pages 192-193*
 
+> **Derived for automation** (not CIS text): packages query: apparmor apparmor-utils; packages install: apparmor apparmor-utils
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5510,6 +5618,8 @@ T1068, T1068.000, T1565, T1565.001, T1565.003 TA0003 M1026
 ### 1.5.1.3 Ensure AppArmor is installed, enabled, and active (Automated)
 
 *PDF pages 196-197*
+
+> **Derived for automation** (not CIS text): packages install: apparmor; systemctl is-active: apparmor.service; systemctl is-enabled: apparmor.service; systemctl enable: apparmor.service; systemctl start: apparmor.service; STIG UBTU-20-010439
 
 #### Profile Applicability
 
@@ -6117,6 +6227,8 @@ The GNOME Display Manager (GDM) is a program that manages graphical display serv
 
 *PDF pages 216-217*
 
+> **Derived for automation** (not CIS text): packages query: gdm3; packages remove: gdm3
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6173,6 +6285,8 @@ T1543, T1543.002 TA0002
 ### 1.7.2 Ensure GDM login banner is configured (Automated)
 
 *PDF pages 218-221*
+
+> **Derived for automation** (not CIS text): packages remove: gdm3
 
 #### Profile Applicability
 
@@ -6342,6 +6456,8 @@ TA0007
 
 *PDF pages 222-225*
 
+> **Derived for automation** (not CIS text): packages remove: gdm3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6468,6 +6584,8 @@ T1078, T1078.001, T1078.002, T1078.003, T1087, T1087.001, T1087.002 TA0007 M1028
 
 *PDF pages 226-230*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010004
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6496,7 +6614,8 @@ Example key file:
 # Specify the dconf path
 [org/gnome/desktop/screensaver]
 
-# Number of seconds after the screen is blank before locking the screen lock-delay=uint32 5
+# Number of seconds after the screen is blank before locking the screen
+lock-delay=uint32 5
 ```
 
 #### Rationale
@@ -6868,6 +6987,8 @@ T1456 TA0027
 
 *PDF pages 235-240*
 
+> **Derived for automation** (not CIS text): packages remove: gdm3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -7089,6 +7210,8 @@ T1091, T1091.000 TA0008 M1042
 
 *PDF pages 241-242*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010004
+
 #### Profile Applicability
 
 - STIG
@@ -7169,7 +7292,8 @@ To lock down a dconf key or subpath, create a locks subdirectory in the keyfile 
 Example Lock File:
 
 ```
-# Lock desktop screensaver settings /org/gnome/desktop/media-handling/automount /org/gnome/desktop/media-handling/automount-open
+# Lock desktop screensaver settings
+/org/gnome/desktop/media-handling/automount /org/gnome/desktop/media-handling/automount-open
 ```
 
 #### Rationale
@@ -7717,6 +7841,8 @@ T1040, T1040.000, T1056, T1056.001, T1557, T1557.000 TA0002 M1050
 
 *PDF pages 259-263*
 
+> **Derived for automation** (not CIS text): systemctl restart: gdm3; STIG UBTU-20-010002
+
 #### Profile Applicability
 
 - STIG
@@ -7819,6 +7945,8 @@ Severity: CAT II
 
 *PDF pages 264-265*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010459
+
 #### Profile Applicability
 
 - STIG
@@ -7887,6 +8015,8 @@ Install additional software packages
 
 *PDF pages 267-268*
 
+> **Derived for automation** (not CIS text): packages install: vlock; STIG UBTU-20-010005
+
 #### Profile Applicability
 
 - STIG
@@ -7950,6 +8080,8 @@ Severity: CAT II
 ### 1.8.2 Ensure Endpoint Security for Linux Threat Prevention is installed (Automated)
 
 *PDF pages 269-270*
+
+> **Derived for automation** (not CIS text): packages install: mcafeetp; STIG UBTU-20-010415
 
 #### Profile Applicability
 
@@ -8050,6 +8182,8 @@ Severity: CAT I
 ### 1.9.1 Ensure FIPS mode is enabled (Automated)
 
 *PDF pages 272-273*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010442
 
 #### Profile Applicability
 

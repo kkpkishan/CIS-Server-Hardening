@@ -18,6 +18,8 @@ The items in this section are intended to ensure that legacy services are not ac
 
 *PDF pages 33-34*
 
+> **Derived for automation** (not CIS text): packages query: nis; packages remove: nis
+
 #### Profile Applicability
 
 Level 1
@@ -91,6 +93,8 @@ Remove or comment out any `shell`, `login`, or `exec` lines in /etc/inetd.conf:
 ### 5.1.3 Ensure rsh client is not installed (Scored)
 
 *PDF pages 34-35*
+
+> **Derived for automation** (not CIS text): packages query: rsh-client rsh-redone-client; packages remove: rsh-client rsh-reload-client
 
 #### Profile Applicability
 
@@ -166,6 +170,8 @@ Remove or comment out any `talk` or `ntalk` lines in `/etc/inetd.conf`:
 ### 5.1.5 Ensure talk client is not installed (Scored)
 
 *PDF pages 36-36*
+
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
 
 #### Profile Applicability
 

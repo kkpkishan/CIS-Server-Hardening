@@ -76,6 +76,8 @@ systemd-journald
 
 *PDF pages 619-620*
 
+> **Derived for automation** (not CIS text): packages query: systemd-journal-remote; packages install: systemd-journal-remote
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -131,6 +133,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 5.1.1.1.2 Ensure systemd-journal-remote is configured (Manual)
 
 *PDF pages 621-622*
+
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journal-upload
 
 #### Profile Applicability
 
@@ -200,6 +204,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 
 *PDF pages 623-624*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-upload.service; systemctl enable --now: systemd-journal-upload.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -259,6 +265,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 5.1.1.1.4 Ensure journald is not configured to receive logs from a remote client (Automated)
 
 *PDF pages 625-626*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-remote.socket; systemctl disable --now: systemd-journal-remote.socket
 
 #### Profile Applicability
 
@@ -328,6 +336,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 
 *PDF pages 627-628*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journald.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -383,6 +393,8 @@ T1070, T1070.002, T1562, T1562.001 TA0005
 ### 5.1.1.3 Ensure journald is configured to compress large log files (Automated)
 
 *PDF pages 629-630*
+
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journald
 
 #### Profile Applicability
 
@@ -458,6 +470,8 @@ T1562, T1562.002 TA0040 M1053
 
 *PDF pages 631-632*
 
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journald
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -530,6 +544,8 @@ T1070, T1070.002, T1562, T1562.006 TA0005 M1022
 
 *PDF pages 633-634*
 
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journald
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -551,6 +567,14 @@ Data from `journald` should be kept in the confines of the service and not forwa
 ```
 # grep -Psi  '^\h*ForwardToSyslog\h*=\h*yes\b` /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*
 ```
+
+<details><summary>Corrected copy (not CIS text): a backtick closes a single-quoted pattern in the PDF; replaced by a quote</summary>
+
+```
+# grep -Psi  '^\h*ForwardToSyslog\h*=\h*yes\b' /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*
+```
+
+</details>
 
 Verify that there is no output.
 
@@ -712,6 +736,8 @@ The `rsyslog` software package may be used instead of the default `journald` log
 
 *PDF pages 640-641*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -767,6 +793,8 @@ T1005, T1005.000, T1070, T1070.002 TA0005 M1028
 ### 5.1.2.2 Ensure rsyslog service is enabled (Automated)
 
 *PDF pages 642-643*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl enable --now: rsyslog
 
 #### Profile Applicability
 
@@ -827,6 +855,8 @@ T1070, T1070.002, T1562, T1562.001 TA0005 M1028
 ### 5.1.2.3 Ensure journald is configured to send logs to rsyslog (Manual)
 
 *PDF pages 644-646*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -901,6 +931,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 5.1.2.4 Ensure rsyslog default file permissions are configured (Automated)
 
 *PDF pages 647-649*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -980,6 +1012,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1028
 
 *PDF pages 650-652*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1050,6 +1084,8 @@ T1070, T1070.002 TA0005 M1028
 ### 5.1.2.6 Ensure rsyslog is configured to send logs to a remote log host (Manual)
 
 *PDF pages 653-654*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -1138,6 +1174,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 5.1.2.7 Ensure rsyslog is not configured to receive logs from a remote client (Automated)
 
 *PDF pages 655-657*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -1541,6 +1579,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 667-668*
 
+> **Derived for automation** (not CIS text): packages query: auditd; packages install: auditd
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1595,6 +1635,8 @@ T1562, T1562.001 TA0005 M1028
 ### 5.2.1.2 Ensure auditd service is enabled and active (Automated)
 
 *PDF pages 669-670*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl enable --now: auditd
 
 #### Profile Applicability
 
@@ -2025,6 +2067,8 @@ Audit rules can be set:
 
 *PDF pages 684-686*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2132,6 +2176,8 @@ T1562, T1562.006 TA0004 M1047
 ### 5.2.3.2 Ensure actions as another user are always logged (Automated)
 
 *PDF pages 687-690*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -2259,6 +2305,8 @@ T1562, T1562.006 TA0004 M1047
 
 *PDF pages 691-694*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2374,6 +2422,8 @@ T1562, T1562.006 TA0004 M1047
 ### 5.2.3.4 Ensure events that modify date and time information are collected (Automated)
 
 *PDF pages 695-698*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -2535,6 +2585,8 @@ T1562, T1562.006 TA0005 M1047
 ### 5.2.3.5 Ensure events that modify the system's network environment are collected (Automated)
 
 *PDF pages 699-702*
+
+> **Derived for automation** (not CIS text): 8 audit rules
 
 #### Profile Applicability
 
@@ -2845,6 +2897,8 @@ T1562, T1562.006 TA0002 M1026, M1047
 
 *PDF pages 707-710*
 
+> **Derived for automation** (not CIS text): 12 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3010,6 +3064,8 @@ T1562, T1562.006 TA0007 M1047
 
 *PDF pages 711-714*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3146,6 +3202,8 @@ T1562, T1562.006 TA0004 M1047
 ### 5.2.3.9 Ensure discretionary access control permission modification events are collected (Automated)
 
 *PDF pages 715-719*
+
+> **Derived for automation** (not CIS text): 18 audit rules
 
 #### Profile Applicability
 
@@ -3384,6 +3442,8 @@ T1562, T1562.006 TA0005 M1022, M1047
 
 *PDF pages 720-723*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3526,6 +3586,8 @@ T1562, T1562.006 TA0010 M1034
 
 *PDF pages 724-727*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3656,6 +3718,8 @@ T1562, T1562.006 TA0001 M1047
 
 *PDF pages 728-730*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3777,6 +3841,8 @@ T1562, T1562.006 TA0001 M1047
 ### 5.2.3.13 Ensure file deletion events by users are collected (Automated)
 
 *PDF pages 731-734*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -3925,6 +3991,8 @@ T1562, T1562.006 TA0005 M1047
 
 *PDF pages 735-738*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4036,6 +4104,8 @@ T1562, T1562.006 TA0004 M1022
 ### 5.2.3.15 Ensure successful and unsuccessful attempts to use the chcon command are recorded (Automated)
 
 *PDF pages 739-742*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -4173,6 +4243,8 @@ T1562, T1562.006 TA0005 M1022
 
 *PDF pages 743-746*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4307,6 +4379,8 @@ T1562, T1562.006 TA0005 M1022
 ### 5.2.3.17 Ensure successful and unsuccessful attempts to use the chacl command are recorded (Automated)
 
 *PDF pages 747-750*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -4446,6 +4520,8 @@ T1562, T1562.006 TA0005 M1022
 
 *PDF pages 751-754*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4581,6 +4657,8 @@ T1562, T1562.006 TA0005 M1022
 ### 5.2.3.19 Ensure kernel module loading unloading and modification is collected (Automated)
 
 *PDF pages 755-759*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -4757,6 +4835,8 @@ T1562, T1562.006 TA0004 M1047
 ### 5.2.3.20 Ensure the audit configuration is immutable (Automated)
 
 *PDF pages 760-762*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -5012,6 +5092,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1022, M1047
 ### 5.2.4.3 Ensure only authorized groups are assigned ownership of audit log files (Automated)
 
 *PDF pages 770-771*
+
+> **Derived for automation** (not CIS text): systemctl restart: auditd
 
 #### Profile Applicability
 
@@ -5323,6 +5405,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 
 *PDF pages 780-781*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl mode=go-w; /sbin/aureport mode=go-w; /sbin/ausearch mode=go-w
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5378,6 +5462,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 
 *PDF pages 782-783*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl owner=root; /sbin/aureport owner=root; /sbin/ausearch owner=root
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5432,6 +5518,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 ### 5.2.4.10 Ensure audit tools belong to group root (Automated)
 
 *PDF pages 784-785*
+
+> **Derived for automation** (not CIS text): /sbin/auditctl mode=go-w; /sbin/aureport mode=go-w; /sbin/ausearch mode=go-w
 
 #### Profile Applicability
 

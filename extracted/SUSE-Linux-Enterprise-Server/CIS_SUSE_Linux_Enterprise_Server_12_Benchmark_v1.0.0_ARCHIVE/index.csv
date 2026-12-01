@@ -1,194 +1,194 @@
-id,title,assessment_status,profiles,section,page_start,page_end,has_impact,audit_scripts,audit_commands,audit_expected_outputs,remediation_scripts,remediation_commands,cis_v8,cis_v7
-1.1,"Install Updates, Patches and Additional Security Software",Not Scored,  Level 1,1 Patching and Software Updates,9,9,False,0,1,0,0,1,,
-2.1,Create Separate Partition for /tmp,Scored,  Level 2,2 Filesystem Configuration,10,11,False,0,1,0,0,0,,
-2.2,Set nodev option for /tmp Partition,Scored,  Level 2,2 Filesystem Configuration,11,11,False,0,1,0,0,1,,
-2.3,Set nosuid option for /tmp Partition,Scored,  Level 2,2 Filesystem Configuration,12,12,False,0,1,0,0,0,,
-2.4,Set noexec option for /tmp Partition,Scored,  Level 2,2 Filesystem Configuration,12,13,False,0,1,0,0,1,,
-2.5,Create Separate Partition for /var,Scored,  Level 2,2 Filesystem Configuration,13,13,False,0,0,0,0,0,,
-2.6,Bind Mount the /var/tmp directory to /tmp,Scored,  Level 1,2 Filesystem Configuration,14,14,False,0,1,0,0,1,,
-2.7,Create Separate Partition for /var/log,Scored,  Level 2,2 Filesystem Configuration,14,15,False,0,1,0,0,0,,
-2.8,Create Separate Partition for /var/log/audit,Scored,  Level 2,2 Filesystem Configuration,15,16,False,0,1,0,0,0,,
-2.9,Create Separate Partition for /home,Scored,  Level 2,2 Filesystem Configuration,16,17,False,0,1,0,0,0,,
-2.10,Add nodev Option to /home,Scored,  Level 2,2 Filesystem Configuration,17,17,False,0,1,0,0,1,,
-2.11,Add nodev Option to Removable Media Partitions,Not Scored,  Level 1,2 Filesystem Configuration,17,18,False,0,1,0,0,0,,
-2.12,Add noexec Option to Removable Media Partitions,Not Scored,  Level 1,2 Filesystem Configuration,18,19,False,0,1,0,0,0,,
-2.13,Add nosuid Option to Removable Media Partitions,Not Scored,  Level 1,2 Filesystem Configuration,19,19,False,0,1,0,0,0,,
-2.14,Add nodev Option to /dev/shm Partition,Scored,  Level 1,2 Filesystem Configuration,19,20,False,0,1,0,0,1,,
-2.15,Add nosuid Option to /dev/shm Partition,Scored,  Level 1,2 Filesystem Configuration,20,21,False,0,1,0,0,1,,
-2.16,Add noexec Option to /dev/shm Partition,Scored,  Level 1,2 Filesystem Configuration,21,21,False,0,1,0,0,1,,
-2.17,Set Sticky Bit on All World-Writable Directories,Scored,  Level 1,2 Filesystem Configuration,21,22,False,0,1,0,0,1,,
-2.18,Disable Mounting of cramfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,22,22,False,0,1,0,0,0,,
-2.19,Disable Mounting of freevxfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,23,23,False,0,1,0,0,0,,
-2.20,Disable Mounting of jffs2 Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,23,24,False,0,1,0,0,0,,
-2.21,Disable Mounting of hfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,24,24,False,0,1,0,0,0,,
-2.22,Disable Mounting of hfsplus Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,24,25,False,0,1,0,0,0,,
-2.23,Disable Mounting of squashfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,25,26,False,0,1,0,0,0,,
-2.24,Disable Mounting of udf Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,26,26,False,0,1,0,0,0,,
-2.25,Disable Automounting,Scored,  Level 1,2 Filesystem Configuration,26,27,False,0,1,0,0,1,,
-3.1,Set User/Group Owner on bootloader config,Scored,  Level 1,3 Secure Boot Settings,28,28,False,0,1,0,0,1,,
-3.2,Set Permissions on bootloader config,Scored,  Level 1,3 Secure Boot Settings,28,29,False,0,1,0,0,1,,
-3.3,Set Boot Loader Password,Scored,  Level 1,3 Secure Boot Settings,29,30,False,0,1,0,0,2,,
-4.1,Restrict Core Dumps,Scored,  Level 1,4 Additional Process Hardening,32,32,False,0,1,0,0,0,,
-4.2,Enable XD/NX Support on 32-bit x86 Systems,Not Scored,  Level 1,4 Additional Process Hardening,32,33,False,0,1,0,0,1,,
-4.3,Enable Randomized Virtual Memory Region Placement,Scored,  Level 1,4 Additional Process Hardening,33,34,False,0,1,0,0,0,,
-4.4,Disable Prelink,Scored,  Level 1,4 Additional Process Hardening,34,35,False,0,1,0,0,2,,
-4.5,Activate AppArmor,Scored,  Level 2,4 Additional Process Hardening,35,36,False,0,1,0,0,2,,
-5.1.1,Ensure NIS Server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,37,38,False,0,1,0,0,1,,
-5.1.2,Ensure NIS Client is not installed,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,38,38,False,0,1,0,0,1,,
-5.1.3,Ensure rsh server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,38,39,False,0,1,0,0,1,,
-5.1.4,Ensure rsh client is not installed,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,39,40,False,0,1,0,0,1,,
-5.1.5,Ensure talk server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,40,40,False,0,1,0,0,1,,
-5.1.6,Ensure talk client is not installed,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,40,41,False,0,1,0,0,1,,
-5.1.7,Ensure telnet server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,41,42,False,0,1,0,0,1,,
-5.1.8,Ensure tftp-server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,42,42,False,0,1,0,0,1,,
-5.1.9,Ensure xinetd is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,42,43,False,0,1,0,0,1,,
-5.2,Ensure chargen-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,43,43,False,0,1,0,0,1,,
-5.3,Ensure chargen is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,43,44,False,0,1,0,0,1,,
-5.4,Ensure daytime-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,44,44,False,0,1,0,0,1,,
-5.5,Ensure daytime is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,45,45,False,0,1,0,0,1,,
-5.6,Ensure echo-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,45,46,False,0,1,0,0,1,,
-5.7,Ensure echo is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,46,46,False,0,1,0,0,1,,
-5.8,Ensure discard-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,46,47,False,0,1,0,0,0,,
-5.9,Ensure discard is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,47,47,False,0,1,0,0,0,,
-5.10,Ensure time-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,47,48,False,0,1,0,0,0,,
-5.11,Ensure time is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,48,48,False,0,1,0,0,0,,
-6.1,Ensure X Windows is not installed,Scored,  Level 1,6 Special Purpose Services,49,49,False,0,1,0,0,1,,
-6.2,Ensure Avahi Server is not enabled,Scored,  Level 1,6 Special Purpose Services,49,50,False,0,1,0,0,1,,
-6.3,Ensure print server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,50,51,False,0,1,0,0,1,,
-6.4,Ensure DHCP Server is not enabled,Scored,  Level 1,6 Special Purpose Services,51,52,False,0,1,0,0,1,,
-6.5,Configure Network Time Protocol (NTP),Scored,  Level 1,6 Special Purpose Services,52,53,False,0,2,0,0,0,,
-6.6,Ensure LDAP is not enabled,Not Scored,  Level 1,6 Special Purpose Services,53,54,False,0,1,0,0,1,,
-6.7,Ensure NFS and RPC are not enabled,Not Scored,  Level 1,6 Special Purpose Services,54,54,False,0,1,0,0,1,,
-6.8,Ensure DNS Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,54,55,False,0,1,0,0,1,,
-6.9,Ensure FTP Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,55,56,False,0,1,0,0,1,,
-6.10,Ensure HTTP Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,56,56,False,0,1,0,0,1,,
-6.11,Ensure IMAP and POP server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,56,57,False,0,1,0,0,1,,
-6.12,Ensure Samba is not enabled,Not Scored,  Level 1,6 Special Purpose Services,57,57,False,0,1,0,0,1,,
-6.13,Ensure HTTP Proxy Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,57,58,False,0,1,0,0,1,,
-6.14,Ensure SNMP Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,58,59,False,0,1,0,0,1,,
-6.15,Configure Mail Transfer Agent for Local-Only Mode,Scored,  Level 1,6 Special Purpose Services,59,59,False,0,1,0,0,1,,
-6.16,Ensure rsync service is not enabled,Scored,  Level 1,6 Special Purpose Services,59,60,False,0,1,0,0,1,,
-6.17,Ensure Biosdevname is not enabled,Scored,  Level 1,6 Special Purpose Services,60,61,False,0,1,0,0,1,,
-7.1.1,Disable IP Forwarding,Scored,  Level 1,7 Network Configuration and Firewalls > 7.1 Modify Network Parameters (Host Only),62,62,False,0,1,0,0,1,,
-7.1.2,Disable Send Packet Redirects,Scored,  Level 1,7 Network Configuration and Firewalls > 7.1 Modify Network Parameters (Host Only),62,63,False,0,1,0,0,1,,
-7.2.1,Disable Source Routed Packet Acceptance,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),64,65,False,0,1,0,0,1,,
-7.2.2,Disable ICMP Redirect Acceptance,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),65,66,False,0,1,0,0,1,,
-7.2.3,Disable Secure ICMP Redirect Acceptance,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),66,66,False,0,1,0,0,1,,
-7.2.4,Log Suspicious Packets,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),66,67,False,0,1,0,0,1,,
-7.2.5,Enable Ignore Broadcast Requests,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),67,68,False,0,1,0,0,1,,
-7.2.6,Enable Bad Error Message Protection,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),68,69,False,0,1,0,0,1,,
-7.2.7,Enable RFC-recommended Source Route Validation,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),69,70,False,0,1,0,0,1,,
-7.2.8,Enable TCP SYN Cookies,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),70,71,False,0,1,0,0,1,,
-7.3.1,Disable IPv6 Router Advertisements,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.3 Configure IPv6,72,72,False,0,1,0,0,1,,
-7.3.2,Disable IPv6 Redirect Acceptance,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.3 Configure IPv6,72,73,False,0,1,0,0,1,,
-7.3.3,Disable IPv6,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.3 Configure IPv6,73,74,False,0,1,0,0,1,,
-7.4.1,Install TCP Wrappers,Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,76,76,False,0,1,0,0,2,,
-7.4.2,Create /etc/hosts.allow,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,76,77,False,0,1,0,0,1,,
-7.4.3,Verify Permissions on /etc/hosts.allow,Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,77,78,False,0,1,0,0,1,,
-7.4.4,Create /etc/hosts.deny,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,78,78,False,0,0,0,0,1,,
-7.4.5,Verify Permissions on /etc/hosts.deny,Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,78,79,False,0,1,0,0,1,,
-7.5.1,Disable DCCP,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,80,80,False,0,1,0,0,1,,
-7.5.2,Disable SCTP,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,80,81,False,0,1,0,0,1,,
-7.5.3,Disable RDS,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,81,81,False,0,1,0,0,1,,
-7.5.4,Disable TIPC,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,82,82,False,0,1,0,0,1,,
-7.6,Deactivate Wireless Interfaces,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,82,83,False,0,1,0,0,1,,
-7.7,SuSEfirewall2 is active,Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,83,84,False,0,1,0,0,1,,
-7.8,Limit access to trusted networks,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,84,84,False,0,0,0,0,0,,
-8.1.1.1,Configure Audit Log Storage Size,Not Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,86,87,False,0,1,0,0,0,,
-8.1.1.2,Disable System on Audit Log Full,Not Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,87,87,False,0,1,0,0,0,,
-8.1.1.3,Keep All Auditing Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,87,88,False,0,1,0,0,0,,
-8.1.2,Enable auditd Service,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,88,88,False,0,1,0,0,1,,
-8.1.3,Enable Auditing for Processes That Start Prior to auditd,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,89,89,False,0,1,0,0,1,,
-8.1.4,Record Events That Modify Date and Time Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,89,90,False,0,0,2,0,1,,
-8.1.5,Record Events That Modify User/Group Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,91,91,False,0,1,0,0,0,,
-8.1.6,Record Events That Modify the System's Network Environment,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,91,93,False,0,0,2,0,0,,
-8.1.7,Record Events That Modify the System's Mandatory Access Controls,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,93,94,False,0,1,0,0,0,,
-8.1.8,Collect Login and Logout Events,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,94,95,False,0,1,0,0,0,,
-8.1.9,Collect Session Initiation Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,95,95,False,0,1,0,0,0,,
-8.1.10,Collect Discretionary Access Control Permission Modification Events,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,96,97,False,0,0,2,0,0,,
-8.1.11,Collect Unsuccessful Unauthorized Access Attempts to Files,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,97,98,False,0,0,2,0,0,,
-8.1.12,Collect Use of Privileged Commands,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,98,99,False,0,0,0,0,1,,
-8.1.13,Collect Successful File System Mounts,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,99,101,False,0,0,2,0,0,,
-8.1.14,Collect File Deletion Events by User,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,101,102,False,0,0,2,0,0,,
-8.1.15,Collect Changes to System Administration Scope (sudoers),Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,102,103,False,0,1,0,0,0,,
-8.1.16,Collect System Administrator Actions (sudolog),Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,103,103,False,0,1,0,0,0,,
-8.1.17,Collect Kernel Module Loading and Unloading,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,103,104,False,0,1,0,0,0,,
-8.1.18,Make the Audit Configuration Immutable,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,104,105,False,0,1,0,0,0,,
-8.2.1,Install the rsyslog package,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,106,106,False,0,1,0,0,1,,
-8.2.2,Ensure the rsyslog Service is activated,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,106,107,False,0,1,0,0,1,,
-8.2.3,Configure /etc/rsyslog.conf,Not Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,107,108,False,0,1,0,0,1,,
-8.2.4,Create and Set Permissions on rsyslog Log Files,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,108,109,False,0,1,0,0,2,,
-8.2.5,Configure rsyslog to Send Logs to a Remote Log Host,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,109,110,False,0,0,0,0,0,,
-8.2.6,Accept Remote rsyslog Messages Only on Designated Log Hosts,Not Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,110,111,False,0,1,0,0,1,,
-8.3.1,Install AIDE,Scored,  Level 2,8 Logging and Auditing > 8.3 Advanced Intrusion Detection Environment (AIDE),112,112,False,0,0,0,0,2,,
-8.3.2,Implement Periodic Execution of File Integrity,Scored,  Level 2,8 Logging and Auditing > 8.3 Advanced Intrusion Detection Environment (AIDE),112,113,False,0,1,0,0,1,,
-8.4,Configure logrotate,Not Scored,  Level 1,8 Logging and Auditing > 8.3 Advanced Intrusion Detection Environment (AIDE),113,114,False,0,1,0,0,0,,
-9.1.1,Enable cron Daemon,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",115,115,False,0,1,0,0,1,,
-9.1.2,Set User/Group Owner and Permission on /etc/crontab,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",115,116,False,0,1,0,0,1,,
-9.1.3,Set User/Group Owner and Permission on /etc/cron.hourly,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",116,117,False,0,1,0,0,1,,
-9.1.4,Set User/Group Owner and Permission on /etc/cron.daily,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",117,117,False,0,1,0,0,1,,
-9.1.5,Set User/Group Owner and Permission on /etc/cron.weekly,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",118,118,False,0,1,0,0,1,,
-9.1.6,Set User/Group Owner and Permission on /etc/cron.monthly,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",118,119,False,0,1,0,0,1,,
-9.1.7,Set User/Group Owner and Permission on /etc/cron.d,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",119,120,False,0,1,0,0,1,,
-9.1.8,Restrict at/cron to Authorized Users,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",120,121,False,0,1,0,0,1,,
-9.2.1,Set SSH Protocol to 2,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",122,122,False,0,0,1,0,0,,
-9.2.2,Set LogLevel to INFO,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",122,123,False,0,0,1,0,0,,
-9.2.3,Set Permissions on /etc/ssh/sshd_config,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",123,124,False,0,1,0,0,2,,
-9.2.4,Disable SSH X11 Forwarding,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",124,124,False,0,0,1,0,0,,
-9.2.5,Set SSH MaxAuthTries to 4 or Less,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",124,125,False,0,0,1,0,0,,
-9.2.6,Set SSH IgnoreRhosts to Yes,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",125,126,False,0,0,1,0,0,,
-9.2.7,Set SSH HostbasedAuthentication to No,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",126,126,False,0,0,1,0,0,,
-9.2.8,Disable SSH Root Login,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",126,127,False,0,0,1,0,0,,
-9.2.9,Set SSH PermitEmptyPasswords to No,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",127,128,False,0,0,1,0,0,,
-9.2.10,Do Not Allow Users to Set Environment Options,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",128,128,False,0,0,1,0,0,,
-9.2.11,Use Only Approved Cipher in Counter Mode,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",128,129,False,0,0,1,0,0,,
-9.2.12,Set Idle Timeout Interval for User Login,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",129,130,False,0,0,1,0,0,,
-9.2.13,Limit Access via SSH,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",130,132,False,0,0,1,0,0,,
-9.2.14,Set SSH Banner,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",132,132,False,0,1,0,0,0,,
-9.3.1,Set Password Creation Requirement Parameters Using pam_cracklib,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",133,134,False,0,1,0,0,1,,
-9.3.2,Set Lockout for Failed Password Attempts,Not Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",134,134,False,0,1,0,0,0,,
-9.3.3,Limit Password Reuse,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",135,135,False,0,1,0,0,1,,
-9.4,Restrict root Login to System Console,Not Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",135,136,False,0,1,0,0,0,,
-9.5,Restrict Access to the su Command,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",136,137,False,0,1,0,0,0,,
-10.1.1,Set Password Expiration Days,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),138,139,False,0,1,0,0,0,,
-10.1.2,Set Password Change Minimum Number of Days,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),139,139,False,0,1,0,0,0,,
-10.1.3,Set Password Expiring Warning Days,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),139,140,False,0,1,0,0,0,,
-10.2,Disable System Accounts,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),140,141,False,0,1,0,1,0,,
-10.3,Set Default Group for root Account,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),141,141,False,0,1,0,0,1,,
-10.4,Set Default umask for Users,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),141,142,False,0,1,0,0,1,,
-10.5,Lock Inactive User Accounts,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),142,143,False,0,1,0,0,1,,
-11.1,Set Warning Banner for Standard Login Services,Scored,  Level 1,11 Warning Banners,144,145,False,0,1,0,0,1,,
-11.2,Remove OS Information from Login Warning Banners,Scored,  Level 1,11 Warning Banners,145,146,False,0,1,0,0,0,,
-11.3,Set Graphical Warning Banner,Not Scored,  Level 1,11 Warning Banners,146,147,False,0,1,0,0,1,,
-12.1,Verify System File Permissions,Not Scored,  Level 2,12 Verify System File Permissions,148,149,False,0,1,0,0,0,,
-12.2,Verify Permissions on /etc/passwd,Scored,  Level 1,12 Verify System File Permissions,149,150,False,0,1,0,0,1,,
-12.3,Verify Permissions on /etc/shadow,Scored,  Level 1,12 Verify System File Permissions,150,150,False,0,1,0,0,1,,
-12.4,Verify Permissions on /etc/group,Scored,  Level 1,12 Verify System File Permissions,150,151,False,0,1,0,0,1,,
-12.5,Verify User/Group Ownership on /etc/passwd,Scored,  Level 1,12 Verify System File Permissions,151,152,False,0,1,0,0,1,,
-12.6,Verify User/Group Ownership on /etc/shadow,Scored,  Level 1,12 Verify System File Permissions,152,153,False,0,1,0,0,1,,
-12.7,Verify User/Group Ownership on /etc/group,Scored,  Level 1,12 Verify System File Permissions,153,153,False,0,1,0,0,1,,
-12.8,Find World Writable Files,Not Scored,  Level 1,12 Verify System File Permissions,153,154,False,1,0,0,0,0,,
-12.9,Find Un-owned Files and Directories,Scored,  Level 1,12 Verify System File Permissions,154,154,False,1,0,0,0,0,,
-12.10,Find Un-grouped Files and Directories,Scored,  Level 1,12 Verify System File Permissions,154,155,False,1,0,0,0,0,,
-12.11,Find SUID System Executables,Not Scored,  Level 1,12 Verify System File Permissions,155,156,False,1,0,0,0,0,,
-12.12,Find SGID System Executables,Not Scored,  Level 1,12 Verify System File Permissions,156,156,False,1,0,0,0,0,,
-13.1,Ensure Password Fields are Not Empty,Scored,  Level 1,13 Review User and Group Settings,157,157,False,0,0,1,0,1,,
-13.2,"Verify No Legacy ""+"" Entries Exist in /etc/passwd File",Scored,  Level 1,13 Review User and Group Settings,157,158,False,0,0,1,0,0,,
-13.3,"Verify No Legacy ""+"" Entries Exist in /etc/shadow File",Scored,  Level 1,13 Review User and Group Settings,158,158,False,0,0,1,0,0,,
-13.4,"Verify No Legacy ""+"" Entries Exist in /etc/group File",Scored,  Level 1,13 Review User and Group Settings,158,159,False,0,0,1,0,0,,
-13.5,Verify No UID 0 Accounts Exist Other Than root,Scored,  Level 1,13 Review User and Group Settings,159,160,False,0,0,1,0,0,,
-13.6,Ensure root PATH Integrity,Scored,  Level 1,13 Review User and Group Settings,160,161,False,1,0,0,0,0,,
-13.7,Check Permissions on User Home Directories,Scored,  Level 1,13 Review User and Group Settings,161,162,False,1,0,0,0,0,,
-13.8,Check User Dot File Permissions,Scored,  Level 1,13 Review User and Group Settings,162,162,False,1,0,0,0,0,,
-13.9,Check Permissions on User .netrc Files,Scored,  Level 1,13 Review User and Group Settings,162,164,False,1,0,0,0,0,,
-13.10,Check for Presence of User .rhosts Files,Scored,  Level 1,13 Review User and Group Settings,164,164,False,1,0,0,0,0,,
-13.11,Check Groups in /etc/passwd,Scored,  Level 1,13 Review User and Group Settings,164,165,False,1,0,0,0,0,,
-13.12,Check That Users Are Assigned Valid Home Directories,Scored,  Level 1,13 Review User and Group Settings,165,166,False,1,0,0,0,0,,
-13.13,Check User Home Directory Ownership,Scored,  Level 1,13 Review User and Group Settings,166,166,False,1,0,0,0,0,,
-13.14,Check for Duplicate UIDs,Scored,  Level 1,13 Review User and Group Settings,166,167,False,1,0,0,0,0,,
-13.15,Check for Duplicate GIDs,Scored,  Level 1,13 Review User and Group Settings,167,168,False,1,0,0,0,0,,
-13.16,Check for Duplicate User Names,Scored,  Level 1,13 Review User and Group Settings,168,169,False,1,0,0,0,0,,
-13.17,Check for Duplicate Group Names,Scored,  Level 1,13 Review User and Group Settings,169,170,False,1,0,0,0,0,,
-13.18,Check for Presence of User .netrc Files,Scored,  Level 1,13 Review User and Group Settings,170,170,False,1,0,0,0,0,,
-13.19,Check for Presence of User .forward Files,Scored,  Level 1,13 Review User and Group Settings,170,171,False,1,0,0,0,0,,
-13.20,Ensure shadow group is empty,Scored,  Level 1,13 Review User and Group Settings,171,172,False,0,0,0,0,0,,
+id,title,assessment_status,profiles,section,page_start,page_end,has_impact,audit_scripts,audit_commands,audit_expected_outputs,remediation_scripts,remediation_commands,cis_v8,cis_v7,corrected_code_blocks,repairs,derived
+1.1,"Install Updates, Patches and Additional Security Software",Not Scored,  Level 1,1 Patching and Software Updates,9,9,False,0,1,0,0,1,,,0,0,packages update: zypper
+2.1,Create Separate Partition for /tmp,Scored,  Level 2,2 Filesystem Configuration,10,11,False,0,1,0,0,0,,,0,0,mount /tmp: separate partition
+2.2,Set nodev option for /tmp Partition,Scored,  Level 2,2 Filesystem Configuration,11,11,False,0,1,0,0,1,,,0,0,mount /tmp: nodev
+2.3,Set nosuid option for /tmp Partition,Scored,  Level 2,2 Filesystem Configuration,12,12,False,0,1,0,0,0,,,0,0,mount /tmp: nosuid
+2.4,Set noexec option for /tmp Partition,Scored,  Level 2,2 Filesystem Configuration,12,13,False,0,1,0,0,1,,,0,0,mount /tmp: noexec
+2.5,Create Separate Partition for /var,Scored,  Level 2,2 Filesystem Configuration,13,13,False,0,0,0,0,0,,,0,0,mount /var: separate partition
+2.6,Bind Mount the /var/tmp directory to /tmp,Scored,  Level 1,2 Filesystem Configuration,14,14,False,0,1,0,0,1,,,0,0,
+2.7,Create Separate Partition for /var/log,Scored,  Level 2,2 Filesystem Configuration,14,15,False,0,1,0,0,0,,,0,0,mount /var/log: separate partition
+2.8,Create Separate Partition for /var/log/audit,Scored,  Level 2,2 Filesystem Configuration,15,16,False,0,1,0,0,0,,,0,0,mount /var/log/audit: separate partition
+2.9,Create Separate Partition for /home,Scored,  Level 2,2 Filesystem Configuration,16,17,False,0,1,0,0,0,,,0,0,mount /home: separate partition
+2.10,Add nodev Option to /home,Scored,  Level 2,2 Filesystem Configuration,17,17,False,0,1,0,0,1,,,0,0,
+2.11,Add nodev Option to Removable Media Partitions,Not Scored,  Level 1,2 Filesystem Configuration,17,18,False,0,1,0,0,0,,,0,0,
+2.12,Add noexec Option to Removable Media Partitions,Not Scored,  Level 1,2 Filesystem Configuration,18,19,False,0,1,0,0,0,,,0,0,
+2.13,Add nosuid Option to Removable Media Partitions,Not Scored,  Level 1,2 Filesystem Configuration,19,19,False,0,1,0,0,0,,,0,0,
+2.14,Add nodev Option to /dev/shm Partition,Scored,  Level 1,2 Filesystem Configuration,19,20,False,0,1,0,0,1,,,0,0,mount /dev/shm: nodev
+2.15,Add nosuid Option to /dev/shm Partition,Scored,  Level 1,2 Filesystem Configuration,20,21,False,0,1,0,0,1,,,0,0,mount /dev/shm: nosuid
+2.16,Add noexec Option to /dev/shm Partition,Scored,  Level 1,2 Filesystem Configuration,21,21,False,0,1,0,0,1,,,0,0,mount /dev/shm: noexec
+2.17,Set Sticky Bit on All World-Writable Directories,Scored,  Level 1,2 Filesystem Configuration,21,22,False,0,1,0,0,1,,,0,0,
+2.18,Disable Mounting of cramfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,22,22,False,0,1,0,0,0,,,0,0,kernel modules: cramfs
+2.19,Disable Mounting of freevxfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,23,23,False,0,1,0,0,0,,,0,0,kernel modules: freevxfs
+2.20,Disable Mounting of jffs2 Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,23,24,False,0,1,0,0,0,,,0,0,kernel modules: jffs2
+2.21,Disable Mounting of hfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,24,24,False,0,1,0,0,0,,,0,0,kernel modules: hfs
+2.22,Disable Mounting of hfsplus Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,24,25,False,0,1,0,0,0,,,0,0,kernel modules: hfsplus
+2.23,Disable Mounting of squashfs Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,25,26,False,0,1,0,0,0,,,0,0,kernel modules: squashfs
+2.24,Disable Mounting of udf Filesystems,Not Scored,  Level 2,2 Filesystem Configuration,26,26,False,0,1,0,0,0,,,0,0,kernel modules: udf
+2.25,Disable Automounting,Scored,  Level 1,2 Filesystem Configuration,26,27,False,0,1,0,0,1,,,0,0,systemctl is-enabled: autofs; systemctl disable: autofs
+3.1,Set User/Group Owner on bootloader config,Scored,  Level 1,3 Secure Boot Settings,28,28,False,0,1,0,0,1,,,0,0,/boot/grub2/grub.cfg owner=root group=root
+3.2,Set Permissions on bootloader config,Scored,  Level 1,3 Secure Boot Settings,28,29,False,0,1,0,0,1,,,0,0,/boot/grub2/grub.cfg mode=og-rwx
+3.3,Set Boot Loader Password,Scored,  Level 1,3 Secure Boot Settings,29,30,False,0,1,0,0,2,,,0,0,
+4.1,Restrict Core Dumps,Scored,  Level 1,4 Additional Process Hardening,32,32,False,0,1,0,0,0,,,0,0,sysctl fs.suid_dumpable=0
+4.2,Enable XD/NX Support on 32-bit x86 Systems,Not Scored,  Level 1,4 Additional Process Hardening,32,33,False,0,1,0,0,1,,,0,0,packages install: kernel-pae
+4.3,Enable Randomized Virtual Memory Region Placement,Scored,  Level 1,4 Additional Process Hardening,33,34,False,0,1,0,0,0,,,0,0,sysctl kernel.randomize_va_space=2
+4.4,Disable Prelink,Scored,  Level 1,4 Additional Process Hardening,34,35,False,0,1,0,0,2,,,0,0,packages query: prelink; packages remove: prelink
+4.5,Activate AppArmor,Scored,  Level 2,4 Additional Process Hardening,35,36,False,0,1,0,0,2,,,0,0,packages install: apparmor
+5.1.1,Ensure NIS Server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,37,38,False,0,1,0,0,1,,,0,0,systemctl is-enabled: ypserv; systemctl disable: ypserv
+5.1.2,Ensure NIS Client is not installed,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,38,38,False,0,1,0,0,1,,,0,0,packages query: ypbind; packages remove: ypbind
+5.1.3,Ensure rsh server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,38,39,False,0,1,0,0,1,,,0,0,
+5.1.4,Ensure rsh client is not installed,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,39,40,False,0,1,0,0,1,,,0,0,packages query: rsh; packages remove: rsh
+5.1.5,Ensure talk server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,40,40,False,0,1,0,0,1,,,0,0,
+5.1.6,Ensure talk client is not installed,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,40,41,False,0,1,0,0,1,,,0,0,packages query: talk; packages remove: talk
+5.1.7,Ensure telnet server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,41,42,False,0,1,0,0,1,,,0,0,
+5.1.8,Ensure tftp-server is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,42,42,False,0,1,0,0,1,,,0,0,
+5.1.9,Ensure xinetd is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,42,43,False,0,1,0,0,1,,,0,0,
+5.2,Ensure chargen-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,43,43,False,0,1,0,0,1,,,0,0,
+5.3,Ensure chargen is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,43,44,False,0,1,0,0,1,,,0,0,
+5.4,Ensure daytime-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,44,44,False,0,1,0,0,1,,,0,0,
+5.5,Ensure daytime is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,45,45,False,0,1,0,0,1,,,0,0,
+5.6,Ensure echo-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,45,46,False,0,1,0,0,1,,,0,0,
+5.7,Ensure echo is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,46,46,False,0,1,0,0,1,,,0,0,
+5.8,Ensure discard-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,46,47,False,0,1,0,0,0,,,0,0,
+5.9,Ensure discard is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,47,47,False,0,1,0,0,0,,,0,0,
+5.10,Ensure time-udp is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,47,48,False,0,1,0,0,0,,,0,0,
+5.11,Ensure time is not enabled,Scored,  Level 1,5 OS Services > 5.1 Ensure Legacy Services are Not Enabled,48,48,False,0,1,0,0,0,,,0,0,
+6.1,Ensure X Windows is not installed,Scored,  Level 1,6 Special Purpose Services,49,49,False,0,1,0,0,1,,,0,0,packages query: xorg-x11
+6.2,Ensure Avahi Server is not enabled,Scored,  Level 1,6 Special Purpose Services,49,50,False,0,1,0,0,1,,,0,0,systemctl is-enabled: avahi-daemon; systemctl disable: avahi-daemon
+6.3,Ensure print server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,50,51,False,0,1,0,0,1,,,0,0,systemctl is-enabled: cups
+6.4,Ensure DHCP Server is not enabled,Scored,  Level 1,6 Special Purpose Services,51,52,False,0,1,0,0,1,,,0,0,systemctl is-enabled: dhcpd; systemctl disable: dhcpd
+6.5,Configure Network Time Protocol (NTP),Scored,  Level 1,6 Special Purpose Services,52,53,False,0,2,0,0,0,,,0,0,
+6.6,Ensure LDAP is not enabled,Not Scored,  Level 1,6 Special Purpose Services,53,54,False,0,1,0,0,1,,,0,0,packages query: openldap2 openldap2-client; packages remove: openldap2 openldap2-client
+6.7,Ensure NFS and RPC are not enabled,Not Scored,  Level 1,6 Special Purpose Services,54,54,False,0,1,0,0,1,,,0,0,systemctl is-enabled: nfsserver rpcbind; systemctl disable: nfsserver rpcbind
+6.8,Ensure DNS Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,54,55,False,0,1,0,0,1,,,0,0,
+6.9,Ensure FTP Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,55,56,False,0,1,0,0,1,,,0,0,systemctl is-enabled: vsftpd; systemctl disable: vsftpd
+6.10,Ensure HTTP Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,56,56,False,0,1,0,0,1,,,0,0,systemctl is-enabled: apache2; systemctl disable: apache2
+6.11,Ensure IMAP and POP server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,56,57,False,0,1,0,0,1,,,0,0,systemctl is-enabled: dovecot; systemctl disable: dovecot
+6.12,Ensure Samba is not enabled,Not Scored,  Level 1,6 Special Purpose Services,57,57,False,0,1,0,0,1,,,0,0,systemctl is-enabled: smb; systemctl disable: smb
+6.13,Ensure HTTP Proxy Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,57,58,False,0,1,0,0,1,,,0,0,systemctl is-enabled: squid; systemctl disable: squid
+6.14,Ensure SNMP Server is not enabled,Not Scored,  Level 1,6 Special Purpose Services,58,59,False,0,1,0,0,1,,,0,0,
+6.15,Configure Mail Transfer Agent for Local-Only Mode,Scored,  Level 1,6 Special Purpose Services,59,59,False,0,1,0,0,1,,,0,0,
+6.16,Ensure rsync service is not enabled,Scored,  Level 1,6 Special Purpose Services,59,60,False,0,1,0,0,1,,,0,0,systemctl is-enabled: rsyncd; systemctl disable: rsyncd
+6.17,Ensure Biosdevname is not enabled,Scored,  Level 1,6 Special Purpose Services,60,61,False,0,1,0,0,1,,,0,0,packages query: biosdevname; packages remove: biosdevname
+7.1.1,Disable IP Forwarding,Scored,  Level 1,7 Network Configuration and Firewalls > 7.1 Modify Network Parameters (Host Only),62,62,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.ip_forward=0 net.ipv4.route.flush=1
+7.1.2,Disable Send Packet Redirects,Scored,  Level 1,7 Network Configuration and Firewalls > 7.1 Modify Network Parameters (Host Only),62,63,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.default.all.send_redirects=0 net.ipv4.route.flush=1
+7.2.1,Disable Source Routed Packet Acceptance,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),64,65,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv4.route.flush=1
+7.2.2,Disable ICMP Redirect Acceptance,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),65,66,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv4.route.flush=1
+7.2.3,Disable Secure ICMP Redirect Acceptance,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),66,66,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
+7.2.4,Log Suspicious Packets,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),66,67,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
+7.2.5,Enable Ignore Broadcast Requests,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),67,68,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
+7.2.6,Enable Bad Error Message Protection,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),68,69,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+7.2.7,Enable RFC-recommended Source Route Validation,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),69,70,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
+7.2.8,Enable TCP SYN Cookies,Scored,  Level 1,7 Network Configuration and Firewalls > 7.2 Modify Network Parameters (Host and Router),70,71,False,0,1,0,0,1,,,0,0,sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
+7.3.1,Disable IPv6 Router Advertisements,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.3 Configure IPv6,72,72,False,0,1,0,0,1,,,0,0,sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.route.flush=1
+7.3.2,Disable IPv6 Redirect Acceptance,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.3 Configure IPv6,72,73,False,0,1,0,0,1,,,0,0,sysctl net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.route.flush=1
+7.3.3,Disable IPv6,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.3 Configure IPv6,73,74,False,0,1,0,0,1,,,0,0,
+7.4.1,Install TCP Wrappers,Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,76,76,False,0,1,0,0,2,,,0,0,packages query: tcpd; packages install: tcpd
+7.4.2,Create /etc/hosts.allow,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,76,77,False,0,1,0,0,1,,,0,0,
+7.4.3,Verify Permissions on /etc/hosts.allow,Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,77,78,False,0,1,0,0,1,,,0,0,/etc/hosts.allow mode=644
+7.4.4,Create /etc/hosts.deny,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,78,78,False,0,0,0,0,1,,,0,0,
+7.4.5,Verify Permissions on /etc/hosts.deny,Scored,  Level 1,7 Network Configuration and Firewalls > 7.4 Install TCP Wrappers,78,79,False,0,1,0,0,1,,,0,0,/etc/hosts.deny mode=644
+7.5.1,Disable DCCP,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,80,80,False,0,1,0,0,1,,,0,0,
+7.5.2,Disable SCTP,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,80,81,False,0,1,0,0,1,,,0,0,
+7.5.3,Disable RDS,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,81,81,False,0,1,0,0,1,,,0,0,
+7.5.4,Disable TIPC,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,82,82,False,0,1,0,0,1,,,0,0,
+7.6,Deactivate Wireless Interfaces,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,82,83,False,0,1,0,0,1,,,0,0,
+7.7,SuSEfirewall2 is active,Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,83,84,False,0,1,0,0,1,,,0,0,systemctl is-enabled: SuSEfirewall2 SuSEfirewall2_init; systemctl enable: SuSEfirewall2 SuSEfirewall2_init
+7.8,Limit access to trusted networks,Not Scored,  Level 1,7 Network Configuration and Firewalls > 7.5 Uncommon Network Protocols,84,84,False,0,0,0,0,0,,,0,0,
+8.1.1.1,Configure Audit Log Storage Size,Not Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,86,87,False,0,1,0,0,0,,,0,0,
+8.1.1.2,Disable System on Audit Log Full,Not Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,87,87,False,0,1,0,0,0,,,0,0,
+8.1.1.3,Keep All Auditing Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,87,88,False,0,1,0,0,0,,,0,0,
+8.1.2,Enable auditd Service,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,88,88,False,0,1,0,0,1,,,0,0,systemctl is-enabled: auditd; systemctl enable: auditd
+8.1.3,Enable Auditing for Processes That Start Prior to auditd,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,89,89,False,0,1,0,0,1,,,0,0,
+8.1.4,Record Events That Modify Date and Time Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,89,90,False,0,0,2,0,1,,,0,0,5 audit rules
+8.1.5,Record Events That Modify User/Group Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,91,91,False,0,1,0,0,0,,,0,0,5 audit rules
+8.1.6,Record Events That Modify the System's Network Environment,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,91,93,False,0,0,2,0,0,,,0,0,6 audit rules
+8.1.7,Record Events That Modify the System's Mandatory Access Controls,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,93,94,False,0,1,0,0,0,,,0,0,1 audit rules
+8.1.8,Collect Login and Logout Events,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,94,95,False,0,1,0,0,0,,,0,0,3 audit rules
+8.1.9,Collect Session Initiation Information,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,95,95,False,0,1,0,0,0,,,0,0,3 audit rules
+8.1.10,Collect Discretionary Access Control Permission Modification Events,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,96,97,False,0,0,2,0,0,,,0,0,6 audit rules
+8.1.11,Collect Unsuccessful Unauthorized Access Attempts to Files,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,97,98,False,0,0,2,0,0,,,0,0,2 audit rules
+8.1.12,Collect Use of Privileged Commands,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,98,99,False,0,0,0,0,1,,,0,0,
+8.1.13,Collect Successful File System Mounts,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,99,101,False,0,0,2,0,0,,,0,0,2 audit rules
+8.1.14,Collect File Deletion Events by User,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,101,102,False,0,0,2,0,0,,,0,0,2 audit rules
+8.1.15,Collect Changes to System Administration Scope (sudoers),Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,102,103,False,0,1,0,0,0,,,0,0,1 audit rules
+8.1.16,Collect System Administrator Actions (sudolog),Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,103,103,False,0,1,0,0,0,,,0,0,1 audit rules
+8.1.17,Collect Kernel Module Loading and Unloading,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,103,104,False,0,1,0,0,0,,,0,0,5 audit rules
+8.1.18,Make the Audit Configuration Immutable,Scored,  Level 2,8 Logging and Auditing > 8.1 Configure System Accounting (auditd) > 8.1.1 Configure Data Retention,104,105,False,0,1,0,0,0,,,0,0,1 audit rules
+8.2.1,Install the rsyslog package,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,106,106,False,0,1,0,0,1,,,0,0,packages query: rsyslog; packages install: rsyslog
+8.2.2,Ensure the rsyslog Service is activated,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,106,107,False,0,1,0,0,1,,,0,0,systemctl is-enabled: rsyslog; systemctl enable: rsyslog
+8.2.3,Configure /etc/rsyslog.conf,Not Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,107,108,False,0,1,0,0,1,,,0,0,
+8.2.4,Create and Set Permissions on rsyslog Log Files,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,108,109,False,0,1,0,0,2,,,0,0,
+8.2.5,Configure rsyslog to Send Logs to a Remote Log Host,Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,109,110,False,0,0,0,0,0,,,0,0,
+8.2.6,Accept Remote rsyslog Messages Only on Designated Log Hosts,Not Scored,  Level 1,8 Logging and Auditing > 8.2 Configure rsyslog,110,111,False,0,1,0,0,1,,,0,0,
+8.3.1,Install AIDE,Scored,  Level 2,8 Logging and Auditing > 8.3 Advanced Intrusion Detection Environment (AIDE),112,112,False,0,0,0,0,2,,,0,0,packages install: aide
+8.3.2,Implement Periodic Execution of File Integrity,Scored,  Level 2,8 Logging and Auditing > 8.3 Advanced Intrusion Detection Environment (AIDE),112,113,False,0,1,0,0,1,,,0,0,
+8.4,Configure logrotate,Not Scored,  Level 1,8 Logging and Auditing > 8.3 Advanced Intrusion Detection Environment (AIDE),113,114,False,0,1,0,0,0,,,0,0,
+9.1.1,Enable cron Daemon,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",115,115,False,0,1,0,0,1,,,0,0,systemctl is-enabled: cron; systemctl enable: cron
+9.1.2,Set User/Group Owner and Permission on /etc/crontab,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",115,116,False,0,1,0,0,1,,,0,0,/etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+9.1.3,Set User/Group Owner and Permission on /etc/cron.hourly,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",116,117,False,0,1,0,0,1,,,0,0,/etc/cron.hourly owner=root group=root; /etc/cron.hourly mode=og-rwx
+9.1.4,Set User/Group Owner and Permission on /etc/cron.daily,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",117,117,False,0,1,0,0,1,,,0,0,/etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
+9.1.5,Set User/Group Owner and Permission on /etc/cron.weekly,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",118,118,False,0,1,0,0,1,,,0,0,/etc/cron.weekly owner=root group=root; /etc/cron.weekly mode=og-rwx
+9.1.6,Set User/Group Owner and Permission on /etc/cron.monthly,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",118,119,False,0,1,0,0,1,,,0,0,/etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
+9.1.7,Set User/Group Owner and Permission on /etc/cron.d,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",119,120,False,0,1,0,0,1,,,0,0,/etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+9.1.8,Restrict at/cron to Authorized Users,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.1 Configure cron",120,121,False,0,1,0,0,1,,,0,0,/etc/cron.allow mode=og-rwx; /etc/at.allow mode=og-rwx; /etc/cron.allow owner=root group=root
+9.2.1,Set SSH Protocol to 2,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",122,122,False,0,0,1,0,0,,,0,0,
+9.2.2,Set LogLevel to INFO,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",122,123,False,0,0,1,0,0,,,0,0,
+9.2.3,Set Permissions on /etc/ssh/sshd_config,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",123,124,False,0,1,0,0,2,,,0,0,/etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=600
+9.2.4,Disable SSH X11 Forwarding,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",124,124,False,0,0,1,0,0,,,0,0,
+9.2.5,Set SSH MaxAuthTries to 4 or Less,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",124,125,False,0,0,1,0,0,,,0,0,
+9.2.6,Set SSH IgnoreRhosts to Yes,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",125,126,False,0,0,1,0,0,,,0,0,
+9.2.7,Set SSH HostbasedAuthentication to No,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",126,126,False,0,0,1,0,0,,,0,0,
+9.2.8,Disable SSH Root Login,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",126,127,False,0,0,1,0,0,,,0,0,
+9.2.9,Set SSH PermitEmptyPasswords to No,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",127,128,False,0,0,1,0,0,,,0,0,
+9.2.10,Do Not Allow Users to Set Environment Options,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",128,128,False,0,0,1,0,0,,,0,0,
+9.2.11,Use Only Approved Cipher in Counter Mode,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",128,129,False,0,0,1,0,0,,,0,0,
+9.2.12,Set Idle Timeout Interval for User Login,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",129,130,False,0,0,1,0,0,,,0,0,
+9.2.13,Limit Access via SSH,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",130,132,False,0,0,1,0,0,,,0,0,
+9.2.14,Set SSH Banner,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.2 Configure SSH",132,132,False,0,1,0,0,0,,,0,0,
+9.3.1,Set Password Creation Requirement Parameters Using pam_cracklib,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",133,134,False,0,1,0,0,1,,,0,0,
+9.3.2,Set Lockout for Failed Password Attempts,Not Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",134,134,False,0,1,0,0,0,,,0,0,
+9.3.3,Limit Password Reuse,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",135,135,False,0,1,0,0,1,,,0,0,
+9.4,Restrict root Login to System Console,Not Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",135,136,False,0,1,0,0,0,,,0,0,
+9.5,Restrict Access to the su Command,Scored,  Level 1,"9 System Access, Authentication and Authorization > 9.3 Configure PAM",136,137,False,0,1,0,0,0,,,0,0,
+10.1.1,Set Password Expiration Days,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),138,139,False,0,1,0,0,0,,,0,0,
+10.1.2,Set Password Change Minimum Number of Days,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),139,139,False,0,1,0,0,0,,,0,0,
+10.1.3,Set Password Expiring Warning Days,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),139,140,False,0,1,0,0,0,,,0,0,
+10.2,Disable System Accounts,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),140,141,False,0,1,0,1,0,,,0,0,
+10.3,Set Default Group for root Account,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),141,141,False,0,1,0,0,1,,,0,0,
+10.4,Set Default umask for Users,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),141,142,False,0,1,0,0,1,,,0,0,
+10.5,Lock Inactive User Accounts,Scored,  Level 1,10 User Accounts and Environment > 10.1 Set Shadow Password Suite Parameters (/etc/login.defs),142,143,False,0,1,0,0,1,,,0,0,
+11.1,Set Warning Banner for Standard Login Services,Scored,  Level 1,11 Warning Banners,144,145,False,0,1,0,0,1,,,0,0,/etc/motd owner=root group=root; /etc/motd mode=644; /etc/issue owner=root group=root
+11.2,Remove OS Information from Login Warning Banners,Scored,  Level 1,11 Warning Banners,145,146,False,0,1,0,0,0,,,0,0,
+11.3,Set Graphical Warning Banner,Not Scored,  Level 1,11 Warning Banners,146,147,False,0,1,0,0,1,,,0,0,
+12.1,Verify System File Permissions,Not Scored,  Level 2,12 Verify System File Permissions,148,149,False,0,1,0,0,0,,,0,0,
+12.2,Verify Permissions on /etc/passwd,Scored,  Level 1,12 Verify System File Permissions,149,150,False,0,1,0,0,1,,,0,0,/etc/passwd mode=644
+12.3,Verify Permissions on /etc/shadow,Scored,  Level 1,12 Verify System File Permissions,150,150,False,0,1,0,0,1,,,0,0,"/etc/shadow mode=o-rwx,g-rw"
+12.4,Verify Permissions on /etc/group,Scored,  Level 1,12 Verify System File Permissions,150,151,False,0,1,0,0,1,,,0,0,/etc/group mode=644
+12.5,Verify User/Group Ownership on /etc/passwd,Scored,  Level 1,12 Verify System File Permissions,151,152,False,0,1,0,0,1,,,0,0,/etc/passwd owner=root group=root
+12.6,Verify User/Group Ownership on /etc/shadow,Scored,  Level 1,12 Verify System File Permissions,152,153,False,0,1,0,0,1,,,0,0,/etc/shadow owner=root group=shadow
+12.7,Verify User/Group Ownership on /etc/group,Scored,  Level 1,12 Verify System File Permissions,153,153,False,0,1,0,0,1,,,0,0,/etc/group owner=root group=root
+12.8,Find World Writable Files,Not Scored,  Level 1,12 Verify System File Permissions,153,154,False,1,0,0,0,0,,,0,0,
+12.9,Find Un-owned Files and Directories,Scored,  Level 1,12 Verify System File Permissions,154,154,False,1,0,0,0,0,,,0,0,
+12.10,Find Un-grouped Files and Directories,Scored,  Level 1,12 Verify System File Permissions,154,155,False,1,0,0,0,0,,,0,0,
+12.11,Find SUID System Executables,Not Scored,  Level 1,12 Verify System File Permissions,155,156,False,1,0,0,0,0,,,0,0,
+12.12,Find SGID System Executables,Not Scored,  Level 1,12 Verify System File Permissions,156,156,False,1,0,0,0,0,,,0,0,
+13.1,Ensure Password Fields are Not Empty,Scored,  Level 1,13 Review User and Group Settings,157,157,False,0,1,0,0,1,,,0,0,
+13.2,"Verify No Legacy ""+"" Entries Exist in /etc/passwd File",Scored,  Level 1,13 Review User and Group Settings,157,158,False,0,1,0,0,0,,,0,0,
+13.3,"Verify No Legacy ""+"" Entries Exist in /etc/shadow File",Scored,  Level 1,13 Review User and Group Settings,158,158,False,0,1,0,0,0,,,0,0,
+13.4,"Verify No Legacy ""+"" Entries Exist in /etc/group File",Scored,  Level 1,13 Review User and Group Settings,158,159,False,0,1,0,0,0,,,0,0,
+13.5,Verify No UID 0 Accounts Exist Other Than root,Scored,  Level 1,13 Review User and Group Settings,159,160,False,0,0,1,0,0,,,0,0,
+13.6,Ensure root PATH Integrity,Scored,  Level 1,13 Review User and Group Settings,160,161,False,1,0,0,0,0,,,0,0,
+13.7,Check Permissions on User Home Directories,Scored,  Level 1,13 Review User and Group Settings,161,162,False,1,0,0,0,0,,,0,0,
+13.8,Check User Dot File Permissions,Scored,  Level 1,13 Review User and Group Settings,162,162,False,1,0,0,0,0,,,0,0,
+13.9,Check Permissions on User .netrc Files,Scored,  Level 1,13 Review User and Group Settings,162,164,False,1,0,0,0,0,,,0,0,
+13.10,Check for Presence of User .rhosts Files,Scored,  Level 1,13 Review User and Group Settings,164,164,False,1,0,0,0,0,,,0,0,
+13.11,Check Groups in /etc/passwd,Scored,  Level 1,13 Review User and Group Settings,164,165,False,1,0,0,0,0,,,0,0,
+13.12,Check That Users Are Assigned Valid Home Directories,Scored,  Level 1,13 Review User and Group Settings,165,166,False,1,0,0,0,0,,,0,0,
+13.13,Check User Home Directory Ownership,Scored,  Level 1,13 Review User and Group Settings,166,166,False,1,0,0,0,0,,,0,0,
+13.14,Check for Duplicate UIDs,Scored,  Level 1,13 Review User and Group Settings,166,167,False,1,0,0,0,0,,,0,0,
+13.15,Check for Duplicate GIDs,Scored,  Level 1,13 Review User and Group Settings,167,168,False,1,0,0,0,0,,,0,0,
+13.16,Check for Duplicate User Names,Scored,  Level 1,13 Review User and Group Settings,168,169,False,1,0,0,0,0,,,0,0,
+13.17,Check for Duplicate Group Names,Scored,  Level 1,13 Review User and Group Settings,169,170,False,1,0,0,0,0,,,0,0,
+13.18,Check for Presence of User .netrc Files,Scored,  Level 1,13 Review User and Group Settings,170,170,False,1,0,0,0,0,,,0,0,
+13.19,Check for Presence of User .forward Files,Scored,  Level 1,13 Review User and Group Settings,170,171,False,1,0,0,0,0,,,0,0,
+13.20,Ensure shadow group is empty,Scored,  Level 1,13 Review User and Group Settings,171,172,False,0,0,0,0,0,,,0,0,

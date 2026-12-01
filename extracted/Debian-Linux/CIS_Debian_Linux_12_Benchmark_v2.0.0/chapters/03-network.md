@@ -18,6 +18,8 @@ To reduce the attack surface of a system, unused devices should be disabled.
 
 *PDF pages 383-384*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -209,6 +211,8 @@ Nothing should be returned by the `lsmod` command.
 
 *PDF pages 388-390*
 
+> **Derived for automation** (not CIS text): packages query: bluez; packages remove: bluez; systemctl is-enabled: bluetooth.service; systemctl is-active: bluetooth.service; systemctl stop: bluetooth.service; systemctl mask: bluetooth.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -315,6 +319,8 @@ The Linux kernel modules support several network protocols that are not commonly
 ### 3.2.1 Ensure atm kernel module is not available (Automated)
 
 *PDF pages 392-394*
+
+> **Derived for automation** (not CIS text): kernel modules: atm; STIG RHEL-08-040021
 
 #### Profile Applicability
 
@@ -452,6 +458,8 @@ Example:
 
 *PDF pages 395-397*
 
+> **Derived for automation** (not CIS text): kernel modules: can; STIG RHEL-08-040022
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -588,6 +596,8 @@ Example:
 
 *PDF pages 398-400*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -714,6 +724,8 @@ Example:
 
 *PDF pages 401-403*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -839,6 +851,8 @@ Example:
 ### 3.2.5 Ensure sctp kernel module is not available (Automated)
 
 *PDF pages 404-406*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp; STIG RHEL-08-040023
 
 #### Profile Applicability
 
@@ -975,6 +989,8 @@ Example:
 ### 3.2.6 Ensure tipc kernel module is not available (Automated)
 
 *PDF pages 407-409*
+
+> **Derived for automation** (not CIS text): kernel modules: tipc; STIG RHEL-08-040024
 
 #### Profile Applicability
 
@@ -1150,6 +1166,8 @@ This section contains Recommendations covering kernel parameters affecting the n
 
 *PDF pages 413-416*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0; STIG SLES-15-040380
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -1321,6 +1339,8 @@ net.ipv4.ip_forward = 1
 ### 3.3.1.2 Ensure net.ipv4.conf.all.forwarding is configured (Automated)
 
 *PDF pages 417-421*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.forwarding=0; STIG RHEL-08-040259
 
 #### Profile Applicability
 
@@ -1509,6 +1529,8 @@ net.ipv4.conf.all.forwarding = 1
 
 *PDF pages 422-425*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.forwarding=0; STIG ALMA-09-019160
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1681,6 +1703,8 @@ net.ipv4.conf.default.forwarding = 1
 ### 3.3.1.4 Ensure net.ipv4.conf.all.send_redirects is configured (Automated)
 
 *PDF pages 426-429*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0; STIG RHEL-08-040220
 
 #### Profile Applicability
 
@@ -1859,6 +1883,8 @@ net.ipv4.conf.all.send_redirects = 1
 
 *PDF pages 430-433*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.send_redirects=0; STIG RHEL-08-040270
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2036,6 +2062,8 @@ net.ipv4.conf.default.send_redirects = 1
 
 *PDF pages 434-437*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1; STIG RHEL-09-253060
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2198,6 +2226,8 @@ net.ipv4.icmp_ignore_bogus_error_responses = 1
 ### 3.3.1.7 Ensure net.ipv4.icmp_echo_ignore_broadcasts is configured (Automated)
 
 *PDF pages 438-441*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1; STIG RHEL-08-040230
 
 #### Profile Applicability
 
@@ -2365,6 +2395,8 @@ net.ipv4.icmp_echo_ignore_broadcasts = 1
 ### 3.3.1.8 Ensure net.ipv4.conf.all.accept_redirects is configured (Automated)
 
 *PDF pages 442-445*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0; STIG RHEL-08-040279
 
 #### Profile Applicability
 
@@ -2538,6 +2570,8 @@ net.ipv4.conf.all.accept_redirects = 1
 ### 3.3.1.9 Ensure net.ipv4.conf.default.accept_redirects is configured (Automated)
 
 *PDF pages 446-449*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.accept_redirects=0; STIG RHEL-08-040209
 
 #### Profile Applicability
 
@@ -2714,6 +2748,8 @@ net.ipv4.conf.default.accept_redirects = 1
 
 *PDF pages 450-453*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2873,6 +2909,8 @@ net.ipv4.conf.all.secure_redirects = 1
 
 *PDF pages 454-457*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.secure_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3031,6 +3069,8 @@ net.ipv4.conf.default.secure_redirects = 1
 ### 3.3.1.12 Ensure net.ipv4.conf.all.rp_filter is configured (Automated)
 
 *PDF pages 458-461*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1; STIG RHEL-08-040285
 
 #### Profile Applicability
 
@@ -3207,6 +3247,8 @@ net.ipv4.conf.all.rp_filter = 2
 
 *PDF pages 462-465*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.rp_filter=1; STIG RHEL-09-253050
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3377,6 +3419,8 @@ net.ipv4.conf.default.rp_filter = 1
 ### 3.3.1.14 Ensure net.ipv4.conf.all.accept_source_route is configured (Automated)
 
 *PDF pages 466-469*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0; STIG RHEL-08-040239
 
 #### Profile Applicability
 
@@ -3551,6 +3595,8 @@ net.ipv4.conf.all.accept_source_route = 0
 
 *PDF pages 470-473*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.accept_source_route=0; STIG RHEL-08-040249
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3724,6 +3770,8 @@ net.ipv4.conf.default.accept_source_route = 1
 
 *PDF pages 474-477*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1; STIG RHEL-09-253025
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3890,6 +3938,8 @@ net.ipv4.conf.all.log_martians = 0
 
 *PDF pages 478-481*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.log_martians=1; STIG RHEL-09-253030
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4055,6 +4105,8 @@ net.ipv4.conf.default.log_martians = 0
 ### 3.3.1.18 Ensure net.ipv4.tcp_syncookies is configured (Automated)
 
 *PDF pages 482-485*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1; STIG RHEL-09-253010
 
 #### Profile Applicability
 
@@ -4252,6 +4304,8 @@ f_ipv6_chk
 
 *PDF pages 487-490*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.forwarding=0; STIG RHEL-08-040260
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4432,6 +4486,8 @@ net.ipv6.conf.all.forwarding = 0
 
 *PDF pages 491-494*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.forwarding=0; STIG ALMA-09-019160
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4601,6 +4657,8 @@ net.ipv6.conf.default.forwarding = 0
 ### 3.3.2.3 Ensure net.ipv6.conf.all.accept_redirects is configured (Automated)
 
 *PDF pages 495-498*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_redirects=0; STIG RHEL-08-040280
 
 #### Profile Applicability
 
@@ -4779,6 +4837,8 @@ net.ipv6.conf.all.accept_redirects = 1
 
 *PDF pages 499-502*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_redirects=0; STIG RHEL-08-040210
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4955,6 +5015,8 @@ net.ipv6.conf.default.accept_redirects = 1
 ### 3.3.2.5 Ensure net.ipv6.conf.all.accept_source_route is configured (Automated)
 
 *PDF pages 503-506*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_source_route=0; STIG RHEL-08-040240
 
 #### Profile Applicability
 
@@ -5133,6 +5195,8 @@ net.ipv6.conf.all.accept_source_route = 0
 
 *PDF pages 507-510*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_source_route=0; STIG RHEL-08-040250
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5310,6 +5374,8 @@ net.ipv6.conf.default.accept_source_route = 0
 
 *PDF pages 511-514*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0; STIG RHEL-08-040261
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5481,6 +5547,8 @@ net.ipv6.conf.all.accept_ra = 1
 ### 3.3.2.8 Ensure net.ipv6.conf.default.accept_ra is configured (Automated)
 
 *PDF pages 515-518*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_ra=0; STIG RHEL-08-040262
 
 #### Profile Applicability
 

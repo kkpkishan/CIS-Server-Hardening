@@ -16,6 +16,8 @@ This section contains recommendations for configuring the Account Logon audit po
 
 *PDF pages 374-375*
 
+> **Derived for automation** (not CIS text): Audit Credential Validation = Success and Failure; auditpol {0cce923f-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -91,6 +93,8 @@ Success.
 
 *PDF pages 376-377*
 
+> **Derived for automation** (not CIS text): Audit Kerberos Authentication Service = Success and Failure; auditpol {0cce9242-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -159,6 +163,8 @@ Success.
 ### 17.1.3 Ensure 'Audit Kerberos Service Ticket Operations' is set to 'Success and Failure' (DC Only) (Automated)
 
 *PDF pages 378-379*
+
+> **Derived for automation** (not CIS text): Audit Kerberos Service Ticket Operations = Success and Failure; auditpol {0cce9240-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -232,6 +238,8 @@ This section contains recommendations for configuring the Account Management aud
 ### 17.2.1 Ensure 'Audit Application Group Management' is set to 'Success and Failure' (Automated)
 
 *PDF pages 381-382*
+
+> **Derived for automation** (not CIS text): Audit Application Group Management = Success and Failure; auditpol {0cce9239-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -308,6 +316,8 @@ No Auditing.
 
 *PDF pages 383-384*
 
+> **Derived for automation** (not CIS text): Audit Computer Account Management' is set to include 'Success = to include: Success; auditpol {0cce9236-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -376,6 +386,8 @@ Success.
 ### 17.2.3 Ensure 'Audit Distribution Group Management' is set to include 'Success' (DC only) (Automated)
 
 *PDF pages 385-386*
+
+> **Derived for automation** (not CIS text): Audit Distribution Group Management' is set to include 'Success = to include: Success; auditpol {0cce9238-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -470,6 +482,8 @@ No Auditing.
 
 *PDF pages 387-388*
 
+> **Derived for automation** (not CIS text): Audit Other Account Management Events' is set to include 'Success = to include: Success; auditpol {0cce923a-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -536,6 +550,8 @@ No Auditing.
 ### 17.2.5 Ensure 'Audit Security Group Management' is set to include 'Success' (Automated)
 
 *PDF pages 389-390*
+
+> **Derived for automation** (not CIS text): Audit Security Group Management' is set to include 'Success = to include: Success; auditpol {0cce9237-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -633,6 +649,8 @@ Success.
 ### 17.2.6 Ensure 'Audit User Account Management' is set to 'Success and Failure' (Automated)
 
 *PDF pages 391-392*
+
+> **Derived for automation** (not CIS text): Audit User Account Management = Success and Failure; auditpol {0cce9235-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -735,6 +753,8 @@ This section contains recommendations for configuring the Detailed Tracking audi
 
 *PDF pages 394-395*
 
+> **Derived for automation** (not CIS text): Audit PNP Activity' is set to include 'Success = to include: Success; auditpol {0cce9248-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -803,6 +823,8 @@ No Auditing.
 ### 17.3.2 Ensure 'Audit Process Creation' is set to include 'Success' (Automated)
 
 *PDF pages 396-397*
+
+> **Derived for automation** (not CIS text): Audit Process Creation' is set to include 'Success = to include: Success; auditpol {0cce922b-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -879,6 +901,8 @@ This section contains recommendations for configuring the Directory Services Acc
 
 *PDF pages 399-400*
 
+> **Derived for automation** (not CIS text): Audit Directory Service Access' is set to include 'Failure = to include: Failure; auditpol {0cce923b-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -943,6 +967,8 @@ Success.
 ### 17.4.2 Ensure 'Audit Directory Service Changes' is set to include 'Success' (DC only) (Automated)
 
 *PDF pages 401-402*
+
+> **Derived for automation** (not CIS text): Audit Directory Service Changes' is set to include 'Success = to include: Success; auditpol {0cce923c-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -1019,6 +1045,8 @@ This section contains recommendations for configuring the Logon/Logoff audit pol
 
 *PDF pages 404-405*
 
+> **Derived for automation** (not CIS text): Audit Account Lockout' is set to include 'Failure = to include: Failure; auditpol {0cce9217-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1086,6 +1114,8 @@ Success.
 
 *PDF pages 406-407*
 
+> **Derived for automation** (not CIS text): Audit Group Membership' is set to include 'Success = to include: Success; auditpol {0cce9249-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1152,6 +1182,8 @@ No Auditing.
 ### 17.5.3 Ensure 'Audit Logoff' is set to include 'Success' (Automated)
 
 *PDF pages 408-409*
+
+> **Derived for automation** (not CIS text): Audit Logoff' is set to include 'Success = to include: Success; auditpol {0cce9216-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -1221,6 +1253,8 @@ Success.
 ### 17.5.4 Ensure 'Audit Logon' is set to 'Success and Failure' (Automated)
 
 *PDF pages 410-411*
+
+> **Derived for automation** (not CIS text): Audit Logon = Success and Failure; auditpol {0cce9215-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -1294,6 +1328,8 @@ Success and Failure.
 ### 17.5.5 Ensure 'Audit Other Logon/Logoff Events' is set to 'Success and Failure' (Automated)
 
 *PDF pages 412-413*
+
+> **Derived for automation** (not CIS text): Audit Other Logon/Logoff Events = Success and Failure; auditpol {0cce921c-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -1380,6 +1416,8 @@ No Auditing.
 
 *PDF pages 414-415*
 
+> **Derived for automation** (not CIS text): Audit Special Logon' is set to include 'Success = to include: Success; auditpol {0cce921b-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1451,6 +1489,8 @@ This section contains recommendations for configuring the Object Access audit po
 
 *PDF pages 417-418*
 
+> **Derived for automation** (not CIS text): Audit Detailed File Share' is set to include 'Failure = to include: Failure; auditpol {0cce9244-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1520,6 +1560,8 @@ No Auditing.
 
 *PDF pages 419-420*
 
+> **Derived for automation** (not CIS text): Audit File Share = Success and Failure; auditpol {0cce9224-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1588,6 +1630,8 @@ No Auditing.
 ### 17.6.3 Ensure 'Audit Other Object Access Events' is set to 'Success and Failure' (Automated)
 
 *PDF pages 421-422*
+
+> **Derived for automation** (not CIS text): Audit Other Object Access Events = Success and Failure; auditpol {0cce9227-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -1676,6 +1720,8 @@ No Auditing.
 
 *PDF pages 423-424*
 
+> **Derived for automation** (not CIS text): Audit Removable Storage = Success and Failure; auditpol {0cce9245-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1748,6 +1794,8 @@ This section contains recommendations for configuring the Policy Change audit po
 ### 17.7.1 Ensure 'Audit Audit Policy Change' is set to include 'Success' (Automated)
 
 *PDF pages 426-427*
+
+> **Derived for automation** (not CIS text): Audit Audit Policy Change' is set to include 'Success = include: Success; auditpol {0cce922f-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -1831,6 +1879,8 @@ Success.
 ### 17.7.2 Ensure 'Audit Authentication Policy Change' is set to include 'Success' (Automated)
 
 *PDF pages 428-429*
+
+> **Derived for automation** (not CIS text): Audit Authentication Policy Change' is set to include 'Success = to include: Success; auditpol {0cce9230-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -1919,6 +1969,8 @@ Success.
 
 *PDF pages 430-431*
 
+> **Derived for automation** (not CIS text): Audit Authorization Policy Change' is set to include 'Success = to include: Success; auditpol {0cce9231-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1995,6 +2047,8 @@ Success.
 ### 17.7.4 Ensure 'Audit MPSSVC Rule-Level Policy Change' is set to 'Success and Failure' (Automated)
 
 *PDF pages 432-434*
+
+> **Derived for automation** (not CIS text): Audit MPSSVC Rule-Level Policy Change = Success and Failure; auditpol {0cce9232-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -2091,6 +2145,8 @@ No Auditing.
 
 *PDF pages 435-436*
 
+> **Derived for automation** (not CIS text): Audit Other Policy Change Events' is set to include 'Failure = to include: Failure; auditpol {0cce9234-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2179,6 +2235,8 @@ This section contains recommendations for configuring the Privilege Use audit po
 ### 17.8.1 Ensure 'Audit Sensitive Privilege Use' is set to 'Success' (Automated)
 
 *PDF pages 438-439*
+
+> **Derived for automation** (not CIS text): Audit Sensitive Privilege Use = Success; auditpol {0cce9228-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -2283,6 +2341,8 @@ This section contains recommendations for configuring the System audit policy.
 
 *PDF pages 441-444*
 
+> **Derived for automation** (not CIS text): Audit IPsec Driver = Success and Failure; auditpol {0cce9213-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2369,6 +2429,8 @@ No Auditing.
 ### 17.9.2 Ensure 'Audit Other System Events' is set to 'Success and Failure' (Automated)
 
 *PDF pages 445-446*
+
+> **Derived for automation** (not CIS text): Audit Other System Events = Success and Failure; auditpol {0cce9214-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -2463,6 +2525,8 @@ Success and Failure.
 
 *PDF pages 447-448*
 
+> **Derived for automation** (not CIS text): Audit Security State Change' is set to include 'Success = to include: Success; auditpol {0cce9210-69ae-11d9-bed3-505054503030}
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2535,6 +2599,8 @@ Success.
 ### 17.9.4 Ensure 'Audit Security System Extension' is set to include 'Success' (Automated)
 
 *PDF pages 449-450*
+
+> **Derived for automation** (not CIS text): Audit Security System Extension' is set to include 'Success = to include: Success; auditpol {0cce9211-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 
@@ -2610,6 +2676,8 @@ No Auditing.
 ### 17.9.5 Ensure 'Audit System Integrity' is set to 'Success and Failure' (Automated)
 
 *PDF pages 451-452*
+
+> **Derived for automation** (not CIS text): Audit System Integrity = Success and Failure; auditpol {0cce9212-69ae-11d9-bed3-505054503030}
 
 #### Profile Applicability
 

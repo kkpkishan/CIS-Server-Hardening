@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "3 shell blocks fail `bash -n` (no <placeholder> in them): ['5.1.2', '6.1.2.11', '6.1.2.3'] - check these against the PDF"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 325,
  "missing_fields": {},
@@ -71,8 +71,26 @@
   "lines_rec_body": 22564
  },
  "shell_syntax": {
-  "checked": 926,
+  "checked": 925,
   "passed": 901,
+  "corrected": [
+   {
+    "id": "5.1.2",
+    "field": "remediation",
+    "page": 558,
+    "reasons": [
+     "`fi` missing before `done` in the PDF"
+    ]
+   },
+   {
+    "id": "6.1.2.3",
+    "field": "remediation",
+    "page": 763,
+    "reasons": [
+     "closing quote of the grep pattern is missing in the PDF"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "1.6.2",
@@ -207,27 +225,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
    }
   ],
-  "failed": [
-   {
-    "id": "5.1.2",
-    "field": "remediation",
-    "page": 558,
-    "error": "/bin/bash: line 10: syntax error near unexpected token `done'"
-   },
-   {
-    "id": "6.1.2.3",
-    "field": "remediation",
-    "page": 763,
-    "error": "/bin/bash: line 8: unexpected EOF while looking for matching `''"
-   },
-   {
-    "id": "6.1.2.11",
-    "field": "remediation",
-    "page": 780,
-    "error": "/bin/bash: line 1: syntax error near unexpected token `('"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "2 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 325,
   "sections": 66,
@@ -248,11 +250,28 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "script": 195,
-   "expected_output": 346,
-   "command": 789,
-   "file_content": 162,
+   "command": 883,
+   "expected_output": 251,
+   "file_content": 163,
    "other": 17
-  }
+  },
+  "derived": {
+   "audit_rules": 33,
+   "file_content_blocks": 139,
+   "file_permissions": 24,
+   "kernel_modules": 16,
+   "mount": 24,
+   "packages": 38,
+   "paths": 292,
+   "placeholders": 54,
+   "script_variables": 76,
+   "services": 44,
+   "sshd": 19,
+   "stat_expected": 15,
+   "stig": 6,
+   "sysctl": 33
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 141174,

@@ -16,6 +16,8 @@ This section provides guidance on securing aspects of system files and directori
 
 *PDF pages 1018-1019*
 
+> **Derived for automation** (not CIS text): /etc/passwd mode=u-x,go-wx; /etc/passwd owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -75,6 +77,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 6.1.2 Ensure permissions on /etc/passwd- are configured (Automated)
 
 *PDF pages 1020-1021*
+
+> **Derived for automation** (not CIS text): /etc/passwd- mode=u-x,go-wx; /etc/passwd- owner=root group=root
 
 #### Profile Applicability
 
@@ -136,6 +140,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1022-1023*
 
+> **Derived for automation** (not CIS text): /etc/group mode=u-x,go-wx; /etc/group owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -196,6 +202,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1024-1025*
 
+> **Derived for automation** (not CIS text): /etc/group- mode=u-x,go-wx; /etc/group- owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -255,6 +263,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 6.1.5 Ensure permissions on /etc/shadow are configured (Automated)
 
 *PDF pages 1026-1027*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=shadow; /etc/shadow owner=root group=root; /etc/shadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -327,6 +337,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1028-1029*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=shadow; /etc/shadow- owner=root group=root; /etc/shadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -397,6 +409,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 6.1.7 Ensure permissions on /etc/gshadow are configured (Automated)
 
 *PDF pages 1030-1031*
+
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=shadow; /etc/gshadow owner=root group=root; /etc/gshadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -469,6 +483,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1032-1033*
 
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=shadow; /etc/gshadow- owner=root group=root; /etc/gshadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -540,6 +556,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1034-1035*
 
+> **Derived for automation** (not CIS text): /etc/shells mode=u-x,go-wx; /etc/shells owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -599,6 +617,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 6.1.10 Ensure permissions on /etc/opasswd are configured (Automated)
 
 *PDF pages 1036-1037*
+
+> **Derived for automation** (not CIS text): /etc/security/opasswd mode=u-x,go-rwx; /etc/security/opasswd owner=root group=root; /etc/security/opasswd.old mode=u-x,go-rwx
 
 #### Profile Applicability
 
@@ -980,6 +1000,8 @@ T1548, T1548.001 TA0004 M1028
 
 *PDF pages 1049-1050*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010458
+
 #### Profile Applicability
 
 - STIG
@@ -1048,6 +1070,8 @@ Severity: CAT II
 
 *PDF pages 1051-1052*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010457
+
 #### Profile Applicability
 
 - STIG
@@ -1115,6 +1139,8 @@ Severity: CAT II
 ### 6.1.16 Ensure directories that contain system commands set to 0755 or more restrictive (Automated)
 
 *PDF pages 1053-1054*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010423
 
 #### Profile Applicability
 
@@ -1191,6 +1217,8 @@ Severity: CAT II
 
 *PDF pages 1055-1056*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010431
+
 #### Profile Applicability
 
 - STIG
@@ -1251,6 +1279,8 @@ Severity: CAT II
 ### 6.1.18 Ensure system library files are group-owned by root (Automated)
 
 *PDF pages 1057-1058*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010430
 
 #### Profile Applicability
 
@@ -1313,6 +1343,8 @@ Severity: CAT II
 ### 6.1.19 Ensure directories that contain system commands set to 0755 or more restrictive (Automated)
 
 *PDF pages 1059-1060*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010423
 
 #### Profile Applicability
 
@@ -1385,6 +1417,8 @@ Severity: CAT II
 
 *PDF pages 1061-1062*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010429
+
 #### Profile Applicability
 
 - STIG
@@ -1445,6 +1479,8 @@ Severity: CAT II
 ### 6.1.21 Ensure directories that contain system commands are owned by root (Automated)
 
 *PDF pages 1063-1064*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010424
 
 #### Profile Applicability
 
@@ -1521,6 +1557,8 @@ Severity: CAT II
 
 *PDF pages 1065-1066*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010428
+
 #### Profile Applicability
 
 - STIG
@@ -1581,6 +1619,8 @@ Severity: CAT II
 ### 6.1.23 Ensure directories that contain system commands are group-owned by root (Automated)
 
 *PDF pages 1067-1068*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010425
 
 #### Profile Applicability
 
@@ -1656,6 +1696,8 @@ Severity: CAT II
 
 *PDF pages 1069-1070*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010427
+
 #### Profile Applicability
 
 - STIG
@@ -1717,6 +1759,8 @@ Severity: CAT II
 ### 6.1.25 Ensure system library files are 0755 or more restrictive (Automated)
 
 *PDF pages 1071-1072*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010426
 
 #### Profile Applicability
 
@@ -1848,6 +1892,8 @@ T1003, T1003.008 TA0003 M1027
 ### 6.2.2 Ensure /etc/shadow password fields are not empty (Automated)
 
 *PDF pages 1076-1077*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010462
 
 #### Profile Applicability
 
@@ -2028,6 +2074,8 @@ T1003, T1003.008 TA0005 M1022
 ### 6.2.5 Ensure no duplicate UIDs exist (Automated)
 
 *PDF pages 1081-1082*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010010
 
 #### Profile Applicability
 

@@ -116,6 +116,8 @@ Some of the recommendations of this benchmark alter the state of files audited b
 
 *PDF pages 372-372*
 
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=shadow
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -159,6 +161,8 @@ Run the following commands to set permissions on `/etc/gshadow`:
 ### 6.1.3 Ensure permissions on /etc/shadow- are configured (Scored)
 
 *PDF pages 373-373*
+
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=shadow; /etc/shadow- mode=o-rwx,g-wx
 
 #### Profile Applicability
 
@@ -205,6 +209,8 @@ Run the one of the following chown commands as appropriate and the chmod to set 
 
 *PDF pages 374-374*
 
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=shadow; /etc/gshadow- mode=o-rwx,g-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -250,6 +256,8 @@ Run the one of the following chown commands as appropriate and the chmod to set 
 
 *PDF pages 375-375*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=644
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -293,6 +301,8 @@ Run the following command to set permissions on `/etc/passwd`:
 ### 6.1.6 Ensure permissions on /etc/shadow are configured (Scored)
 
 *PDF pages 376-376*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=shadow; /etc/shadow mode=o-rwx,g-wx
 
 #### Profile Applicability
 
@@ -338,6 +348,8 @@ Run the one following commands to set permissions on `/etc/shadow`:
 
 *PDF pages 377-377*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=644
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -382,6 +394,8 @@ Run the following command to set permissions on `/etc/group`:
 
 *PDF pages 378-378*
 
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root group=root; /etc/passwd- mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -425,6 +439,8 @@ Run the following command to set permissions on `/etc/passwd-` :
 ### 6.1.9 Ensure permissions on /etc/group- are configured (Scored)
 
 *PDF pages 379-379*
+
+> **Derived for automation** (not CIS text): /etc/group- owner=root group=root; /etc/group- mode=u-x,go-wx
 
 #### Profile Applicability
 

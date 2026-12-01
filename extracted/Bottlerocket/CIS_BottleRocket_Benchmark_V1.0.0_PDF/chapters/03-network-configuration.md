@@ -16,6 +16,8 @@ The following network parameters are intended for use if the system is to act as
 
 *PDF pages 39-40*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -71,6 +73,8 @@ The following network parameters are intended for use on both host only and rout
 ### 3.2.1 Ensure source routed packets are not accepted (Automated)
 
 *PDF pages 42-43*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route= net.ipv4.conf.default.accept_source_route= net.ipv6.conf.all.accept_source_route= net.ipv6.conf.default.accept_source_route= net.ipv4.route.flush=1 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -132,6 +136,8 @@ Run the following command to flush the routing caches:
 
 *PDF pages 44-45*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects= net.ipv4.conf.default.accept_redirects= net.ipv6.conf.all.accept_redirects= net.ipv6.conf.default.accept_redirects= net.ipv4.route.flush=1 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -186,6 +192,8 @@ Run the following commands to flush the routing caches:
 
 *PDF pages 46-47*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects= net.ipv4.conf.default.secure_redirects= net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -236,6 +244,8 @@ Run the following command to flush the routing cache:
 ### 3.2.4 Ensure suspicious packets are logged (Automated)
 
 *PDF pages 48-49*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -292,6 +302,8 @@ Run the following command to flush the routing cache:
 
 *PDF pages 50-51*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts= net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -342,6 +354,8 @@ Run the following command to flush the routing cache:
 
 *PDF pages 52-52*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses= net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -391,6 +405,8 @@ Run the following command to flush the routing cache:
 ### 3.2.7 Ensure TCP SYN Cookies is enabled (Automated)
 
 *PDF pages 54-55*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 

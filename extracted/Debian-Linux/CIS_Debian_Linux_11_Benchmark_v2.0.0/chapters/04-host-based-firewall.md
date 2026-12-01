@@ -50,6 +50,8 @@ Uncomplicated Firewall (UFW) is a program for managing a Netfilter firewall desi
 
 *PDF pages 427-428*
 
+> **Derived for automation** (not CIS text): packages query: ufw
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -110,6 +112,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 429-430*
 
+> **Derived for automation** (not CIS text): packages remove: iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -165,6 +169,8 @@ T1562, T1562.004 TA0005 M1033
 ### 4.1.3 Ensure ufw service is enabled (Automated)
 
 *PDF pages 431-433*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: ufw.service; systemctl is-active: ufw; systemctl unmask: ufw.service; systemctl enable --now: ufw.service
 
 #### Profile Applicability
 
@@ -655,6 +661,8 @@ include "/etc/nftables.rules"
 
 *PDF pages 446-447*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages install: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -718,6 +726,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.2.2 Ensure ufw is uninstalled or disabled with nftables (Automated)
 
 *PDF pages 448-449*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl stop: ufw.service; systemctl mask: ufw.service
 
 #### Profile Applicability
 
@@ -1282,6 +1292,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 464-465*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables; systemctl enable: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1475,6 +1487,8 @@ This section provides guidance for installing, enabling, removing, and disabling
 
 *PDF pages 471-472*
 
+> **Derived for automation** (not CIS text): packages query: iptables iptables-persistent; packages install: iptables iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1539,6 +1553,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 473-474*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1594,6 +1610,8 @@ T1562, T1562.004 TA0011
 ### 4.3.1.3 Ensure ufw is uninstalled or disabled with iptables (Automated)
 
 *PDF pages 475-476*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl is-enabled: ufw; systemctl stop: ufw; systemctl mask: ufw
 
 #### Profile Applicability
 
@@ -2275,6 +2293,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.3.3.4 Ensure ip6tables firewall rules exist for all open ports (Automated)
 
 *PDF pages 496-498*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 

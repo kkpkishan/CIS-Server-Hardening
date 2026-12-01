@@ -2,6 +2,366 @@
 
 [Back to index](../README.md)
 
+<a id="rec-1-1-1-3-2"></a>
+
+### 1.1.1.3.2 Set 'Maximum application log size' to '16384' (Automated)
+
+*PDF pages 295-296*
+
+> **Derived for automation** (not CIS text): Maximum application log size = 16384
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting specifies the maximum size of the Application event log. In Windows Vista and Windows Server 2008 this setting has been replaced by another called System, located at Computer Configuration\Administrative Templates\Windows Components\Event Log Service. If both this setting and the new one are configured the settingatComputer Configuration\Administrative Templates\Windows Components\Event Log Service will take precedence.
+
+#### Rationale
+
+If events are not recorded it may be difficult or impossible to determine the root cause of system problems or the unauthorized activities of malicious users
+
+#### Impact
+
+When event logs fill to capacity, they will stop recording information unless the retention method for each is set so that the computer will overwrite the oldest entries with the most recent ones. To mitigate the risk of loss of recent data, you can configure the retention method so that older events are overwritten as needed. The consequence of this configuration is that older events will be removed from the logs. Attackers can take advantage of such a configuration, because they can generate a large number of extraneous events to overwrite any evidence of their attack. These risks can be somewhat reduced if you automate the archival and backup of event log data. Ideally, all specifically monitored events should be sent to a server that uses Microsoft Operations Manager (MOM) or some other automated monitoring tool. Such a configuration is particularly important because an attacker who successfully compromises a server could clear the Security log. If all events are sent to a monitoring server, then you will be able to gather forensic information about the attacker's activities.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `16384`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Maximum application log size
+```
+
+#### Default Value
+
+16384 KB
+
+#### References
+
+1. CCE-3550-1
+
+<a id="rec-1-1-1-3-3"></a>
+
+### 1.1.1.3.3 Set 'Retention method for security log' to 'Overwrites events as needed' (Automated)
+
+*PDF pages 297-298*
+
+> **Derived for automation** (not CIS text): Retention method for security log = Overwrites events as needed
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines the wrapping method for the Security log. It is imperative that the Security log is archived regularly if historical events are desirable for either forensics or troubleshooting purposes. Overwriting events as needed ensures that the log always stores the most recent events, although this configuration could result in a loss of historical data.
+
+#### Rationale
+
+If you significantly increase the number of objects to audit in your organization, there is a risk that the Security log will reach its capacity and force the computer to shut down. If such a shutdown occurs, the computer will be unusable until an administrator clears the Security log. To prevent such a shutdown, you can disable the Audit: Shut down system immediately if unable to log security audits setting that is described in Security Options and then increase the Security log size. If you set the Event log retention method to Manual or Overwrite events by days, it is possible for important recent events to not be recorded or for a DoS attack to occur.
+
+#### Impact
+
+When event logs fill to capacity, they will stop recording information unless the retention method is set so that the computer can overwrite the oldest entries with the most recent ones.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `WhenNeeded`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Retention method for security log
+```
+
+#### References
+
+1. CCE-3484-3
+
+<a id="rec-1-1-1-3-4"></a>
+
+### 1.1.1.3.4 Set 'Maximum system log size' to '16384' (Automated)
+
+*PDF pages 299-300*
+
+> **Derived for automation** (not CIS text): Maximum system log size = 16384
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting specifies the maximum size of the System event log. In Windows Vista and Windows Server 2008 this setting has been replaced by another called System, located at Computer Configuration\Administrative Templates\Windows Components\Event Log Service. If both this setting and the new one are configured the settingatComputer Configuration\Administrative Templates\Windows Components\Event Log Service will take precedence.
+
+#### Rationale
+
+If events are not recorded it may be difficult or impossible to determine the root cause of system problems or the unauthorized activities of malicious users
+
+#### Impact
+
+When event logs fill to capacity, they will stop recording information unless the retention method for each is set so that the computer will overwrite the oldest entries with the most recent ones. To mitigate the risk of loss of recent data, you can configure the retention method so that older events are overwritten as needed. The consequence of this configuration is that older events will be removed from the logs. Attackers can take advantage of such a configuration, because they can generate a large number of extraneous events to overwrite any evidence of their attack. These risks can be somewhat reduced if you automate the archival and backup of event log data. Ideally, all specifically monitored events should be sent to a server that uses Microsoft Operations Manager (MOM) or some other automated monitoring tool. Such a configuration is particularly important because an attacker who successfully compromises a server could clear the Security log. If all events are sent to a monitoring server, then you will be able to gather forensic information about the attacker's activities.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `16384`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Maximum system log size
+```
+
+#### Default Value
+
+16384 KB
+
+#### References
+
+1. CCE-3506-3
+
+<a id="rec-1-1-1-3-5"></a>
+
+### 1.1.1.3.5 Set 'Maximum security log size' to '81920' (Automated)
+
+*PDF pages 301-302*
+
+> **Derived for automation** (not CIS text): Maximum security log size = 81920
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting specifies the maximum size of the System event log. In Windows Vista and Windows Server 2008 this setting has been replaced by another called System, located at Computer Configuration\Administrative Templates\Windows Components\Event Log Service. If both this setting and the new one are configured the settingatComputer Configuration\Administrative Templates\Windows Components\Event Log Service will take precedence.
+
+#### Rationale
+
+If you significantly increase the number of objects to audit in your organization, there is a risk that the Security log will reach its capacity and force the computer to shut down if you enabled the Audit: Shut down system immediately if unable to log security audits setting. If such a shutdown occurs, the computer will be unusable until an administrator clears the Security log. To prevent such a shutdown, you can disable the Audit: Shut down system immediately if unable to log security audits setting that is described in Chapter 5, "Security Options," and increase the Security log size. Alternatively, you can configure automatic log rotation as described in the Microsoft Knowledge Base article "The event log stops logging events before reaching the maximum log size" at http://support.microsoft.com/default.aspx?kbid=312571.
+
+#### Impact
+
+When event logs fill to capacity, they will stop recording information unless the retention method for each is set so that the computer will overwrite the oldest entries with the most recent ones. To mitigate the risk of loss of recent data, you can configure the retention method so that older events are overwritten as needed. The consequence of this configuration is that older events will be removed from the logs. Attackers can take advantage of such a configuration, because they can generate a large number of extraneous events to overwrite any evidence of their attack. These risks can be somewhat reduced if you automate the archival and backup of event log data. Ideally, all specifically monitored events should be sent to a server that uses Microsoft Operations Manager (MOM) or some other automated monitoring tool. Such a configuration is particularly important because an attacker who successfully compromises a server could clear the Security log. If all events are sent to a monitoring server, then you will be able to gather forensic information about the attacker's activities.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `81920`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Maximum security log size
+```
+
+#### Default Value
+
+16384 KB
+
+#### References
+
+1. CCE-3343-1
+
+<a id="rec-1-1-1-3-6"></a>
+
+### 1.1.1.3.6 Set 'Retention method for application log' to 'Overwrites events as needed' (Automated)
+
+*PDF pages 303-304*
+
+> **Derived for automation** (not CIS text): Retention method for application log = Overwrites events as needed
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This policy setting determines the wrapping method for the Application log. It is imperative that the Application log is archived regularly if historical events are desirable for either forensics or troubleshooting purposes. Overwriting events as needed ensures that the log always stores the most recent events, although this configuration could result in a loss of historical data.
+
+#### Rationale
+
+If you significantly increase the number of objects to audit in your organization, there is a risk that the Security log will reach its capacity and force the computer to shut down. If such a shutdown occurs, the computer will be unusable until an administrator clears the Security log. To prevent such a shutdown, you can disable the Audit: Shut down system immediately if unable to log security audits setting that is described in Security Options and then increase the Security log size. If you set the Event log retention method to Manual or Overwrite events by days, it is possible for important recent events to not be recorded or for a DoS attack to occur.
+
+#### Impact
+
+When event logs fill to capacity, they will stop recording information unless the retention method is set so that the computer can overwrite the oldest entries with the most recent ones.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `WhenNeeded`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Retention method for application log
+```
+
+#### References
+
+1. CCE-17457-3
+
+<a id="rec-1-1-1-3-7"></a>
+
+### 1.1.1.3.7 Configure 'Retain system log' (Manual)
+
+*PDF pages 305-305*
+
+> **Derived for automation** (not CIS text): Retain system log =
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This setting turns on and off the option to retain the system log and works in conjunction with the Retention method for system log setting.
+
+#### Rationale
+
+If you archive the log at scheduled intervals: 1. Open the Properties dialog box for this policy setting. 2. Specify the appropriate number of days in the Retain application log setting. 3. Select Overwrite events by days for the event log retention method. Also, ensure that the maximum log size is large enough to accommodate the interval.
+
+#### Impact
+
+None. This is the default configuration.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed for your organization.
+
+#### Remediation
+
+Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Retain system log
+```
+
+#### Default Value
+
+Not defined
+
+#### References
+
+1. CCE-3512-1
+
+<a id="rec-1-1-1-3-8"></a>
+
+### 1.1.1.3.8 Configure 'Retain security log' (Manual)
+
+*PDF pages 306-306*
+
+> **Derived for automation** (not CIS text): Retain security log =
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This setting is the toggle setting to retain the security log and works with the Retention method for the security log setting.
+
+#### Rationale
+
+If you archive the log at scheduled intervals: 1. Open the Properties dialog box for this policy setting. 2. Specify the appropriate number of days in the Retain application log setting. 3. Select Overwrite events by days for the event log retention method. Also, ensure that the maximum log size is large enough to accommodate the interval.
+
+#### Impact
+
+None. This is the default configuration.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed for your organization.
+
+#### Remediation
+
+Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Retain security log
+```
+
+#### Default Value
+
+Not defined
+
+#### References
+
+1. CCE-3127-8
+
+<a id="rec-1-1-1-3-9"></a>
+
+### 1.1.1.3.9 Configure 'Retain application log' (Manual)
+
+*PDF pages 307-307*
+
+> **Derived for automation** (not CIS text): Retain application log =
+
+#### Profile Applicability
+
+- Level 1 - Member Server
+
+- Level 1 - Domain Controller
+
+#### Description
+
+This setting is the toggle setting to retain the application log and works in conjunction with the retention method for application logs setting.
+
+#### Rationale
+
+If you archive the log at scheduled intervals: 1. Open the Properties dialog box for this policy setting. 2. Specify the appropriate number of days in the Retain application log setting. 3. Select Overwrite events by days for the event log retention method. Also, ensure that the maximum log size is large enough to accommodate the interval.
+
+#### Impact
+
+None. This is the default configuration.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed for your organization.
+
+#### Remediation
+
+Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
+
+```
+Computer Configuration\Windows Settings\Security Settings\Event Log\Retain application log
+```
+
+#### Default Value
+
+Not defined
+
+#### References
+
+1. CCE-3567-5
+
 ## 1.2 Administrative Templates
 
 ## 1.2.1 Network
@@ -17,6 +377,8 @@
 ### 1.2.1.1.1.1.1 Configure 'Windows Firewall: Allow ICMP exceptions' (Manual)
 
 *PDF pages 309-310*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Allow ICMP exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\IcmpSettings:AllowOutboundParameterProblem
 
 #### Profile Applicability
 
@@ -62,6 +424,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 311-312*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Define inbound port exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\GloballyOpenPorts:Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -105,6 +469,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.1.3 Configure 'Windows Firewall: Prohibit unicast response to multicast or broadcast requests' (Manual)
 
 *PDF pages 313-313*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Prohibit unicast response to multicast or broadcast requests =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile:DisableUnicastResponsesToMulticastBroadcast
 
 #### Profile Applicability
 
@@ -150,6 +516,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 314-315*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow local program exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\AuthorizedApplications:AllowUserPrefMerge
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -193,6 +561,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.1.5 Configure 'Windows Firewall: Allow inbound remote administration exception' (Manual)
 
 *PDF pages 316-317*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound remote administration exception =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\RemoteAdminSettings:Enabled
 
 #### Profile Applicability
 
@@ -238,6 +608,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 318-319*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound Remote Desktop exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\Services\RemoteDesktop:Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -281,6 +653,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.1.7 Configure 'Windows Firewall: Allow inbound UPnP framework exceptions' (Manual)
 
 *PDF pages 320-320*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound UPnP framework exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\Services\UPnPFramework:Enabled
 
 #### Profile Applicability
 
@@ -326,6 +700,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 321-322*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound file and printer sharing exception =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\Services\FileAndPrint:Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -369,6 +745,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.1.9 Configure 'Windows Firewall: Define inbound program exceptions' (Manual)
 
 *PDF pages 323-324*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Define inbound program exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\AuthorizedApplications:Enabled
 
 #### Profile Applicability
 
@@ -414,6 +792,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 325-326*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow local port exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile\GloballyOpenPorts:AllowUserPrefMerge
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -457,6 +837,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.1.11 Configure 'Windows Firewall: Prohibit notifications' (Manual)
 
 *PDF pages 327-328*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Prohibit notifications =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile:DisableNotifications
 
 #### Profile Applicability
 
@@ -502,6 +884,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 329-330*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Do not allow exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile:DoNotAllowExceptions
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -545,6 +929,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.1.13 Configure 'Windows Firewall: Protect all network connections' (Manual)
 
 *PDF pages 331-331*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Protect all network connections =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\StandardProfile:EnableFirewall
 
 #### Profile Applicability
 
@@ -592,6 +978,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 333-334*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound UPnP framework exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Services\UPnPFramework:Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -635,6 +1023,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.2.2 Configure 'Windows Firewall: Do not allow exceptions' (Manual)
 
 *PDF pages 335-336*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Do not allow exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:DoNotAllowExceptions
 
 #### Profile Applicability
 
@@ -680,6 +1070,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 337-338*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow local program exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\AuthorizedApplications:AllowUserPrefMerge
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -723,6 +1115,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.2.4 Configure 'Windows Firewall: Allow local port exceptions' (Manual)
 
 *PDF pages 339-340*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Allow local port exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\GloballyOpenPorts:AllowUserPrefMerge
 
 #### Profile Applicability
 
@@ -768,6 +1162,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 341-342*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound remote administration exception =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\RemoteAdminSettings:Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -811,6 +1207,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.2.6 Configure 'Windows Firewall: Allow inbound file and printer sharing exception' (Manual)
 
 *PDF pages 343-344*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound file and printer sharing exception =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Services\FileAndPrint:Enabled
 
 #### Profile Applicability
 
@@ -856,6 +1254,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 345-346*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow ICMP exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\IcmpSettings:AllowInboundRouterRequest
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -899,6 +1299,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.2.8 Configure 'Windows Firewall: Prohibit notifications' (Manual)
 
 *PDF pages 347-348*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Prohibit notifications =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:DisableNotifications
 
 #### Profile Applicability
 
@@ -944,6 +1346,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 349-350*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Define inbound port exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\GloballyOpenPorts:Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -987,6 +1391,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.2.10 Configure 'Windows Firewall: Protect all network connections' (Manual)
 
 *PDF pages 351-351*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Protect all network connections =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:EnableFirewall
 
 #### Profile Applicability
 
@@ -1032,6 +1438,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 352-352*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Prohibit unicast response to multicast or broadcast requests =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:DisableUnicastResponsesToMulticastBroadcast
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1075,6 +1483,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 ### 1.2.1.1.1.2.12 Configure 'Windows Firewall: Define inbound program exceptions' (Manual)
 
 *PDF pages 353-354*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Define inbound program exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\AuthorizedApplications:Enabled
 
 #### Profile Applicability
 
@@ -1124,6 +1534,8 @@ Disabled
 
 *PDF pages 355-356*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Allow inbound Remote Desktop exceptions =; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Services\RemoteDesktop:Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1172,6 +1584,8 @@ Computer Configuration\Administrative Templates\Network\Network Connections\Wind
 
 *PDF pages 358-359*
 
+> **Derived for automation** (not CIS text): Offer Remote Assistance =; HKLM\Software\policies\Microsoft\Windows NT\Terminal Services:fAllowUnsolicited
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1215,6 +1629,8 @@ Computer Configuration\Administrative Templates\System\Remote Assistance\Offer R
 ### 1.2.2.1.2 Configure 'Solicited Remote Assistance' (Manual)
 
 *PDF pages 360-361*
+
+> **Derived for automation** (not CIS text): Solicited Remote Assistance =; HKLM\Software\policies\Microsoft\Windows NT\Terminal Services:fAllowToGetHelp
 
 #### Profile Applicability
 
@@ -1264,6 +1680,8 @@ Computer Configuration\Administrative Templates\System\Remote Assistance\Solicit
 
 *PDF pages 363-364*
 
+> **Derived for automation** (not CIS text): Turn off Windows Update device driver searching =; HKLM\Software\Policies\Microsoft\Windows\DriverSearching:DontSearchWindowsUpdate
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1312,6 +1730,8 @@ Disabled
 
 *PDF pages 365-365*
 
+> **Derived for automation** (not CIS text): Turn off Search Companion content file updates =; HKLM\Software\Policies\Microsoft\SearchCompanion:DisableContentFileUpdates
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1355,6 +1775,8 @@ Computer Configuration\Administrative Templates\System\Internet Communication Ma
 ### 1.2.2.2.1.3 Configure 'Turn off Internet download for Web publishing and online ordering wizards' (Manual)
 
 *PDF pages 366-366*
+
+> **Derived for automation** (not CIS text): Turn off Internet download for Web publishing and online ordering wizards =; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoWebServices
 
 #### Profile Applicability
 
@@ -1400,6 +1822,8 @@ Computer Configuration\Administrative Templates\System\Internet Communication Ma
 
 *PDF pages 367-367*
 
+> **Derived for automation** (not CIS text): Turn off the Windows Messenger Customer Experience Improvement Program =; HKLM\Software\Policies\Microsoft\Messenger\Client:CEIP
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1443,6 +1867,8 @@ Computer Configuration\Administrative Templates\System\Internet Communication Ma
 ### 1.2.2.2.1.5 Configure 'Turn off printing over HTTP' (Manual)
 
 *PDF pages 368-368*
+
+> **Derived for automation** (not CIS text): Turn off printing over HTTP =; HKLM\Software\Policies\Microsoft\Windows NT\Printers:DisableHTTPPrinting
 
 #### Profile Applicability
 
@@ -1488,6 +1914,8 @@ Computer Configuration\Administrative Templates\System\Internet Communication Ma
 
 *PDF pages 369-369*
 
+> **Derived for automation** (not CIS text): Turn off the "Publish to Web" task for files and folders =; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoPublishingWizard
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1531,6 +1959,8 @@ Computer Configuration\Administrative Templates\System\Internet Communication Ma
 ### 1.2.2.2.1.7 Configure 'Turn off downloading of print drivers over HTTP' (Manual)
 
 *PDF pages 370-370*
+
+> **Derived for automation** (not CIS text): Turn off downloading of print drivers over HTTP =; HKLM\Software\Policies\Microsoft\Windows NT\Printers:DisableWebPnPDownload
 
 #### Profile Applicability
 
@@ -1578,6 +2008,8 @@ Computer Configuration\Administrative Templates\System\Internet Communication Ma
 
 *PDF pages 372-373*
 
+> **Derived for automation** (not CIS text): Registry policy processing =; HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}:NoBackgroundPolicy
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1622,6 +2054,8 @@ Computer Configuration\Administrative Templates\System\Group Policy\Registry pol
 
 *PDF pages 374-374*
 
+> **Derived for automation** (not CIS text): Do not apply during periodic background processing =; HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}:NoBackgroundPolicy
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1665,6 +2099,8 @@ Computer Configuration\Administrative Templates\System\Group Policy:Do not apply
 ### 1.2.2.3.3 Configure 'Process even if the Group Policy objects have not changed' (Manual)
 
 *PDF pages 375-375*
+
+> **Derived for automation** (not CIS text): Process even if the Group Policy objects have not changed =; HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}:NoBackgroundPolicy
 
 #### Profile Applicability
 
@@ -1711,6 +2147,8 @@ Computer Configuration\Administrative Templates\System\Group Policy:Process even
 ### 1.2.2.4.1 Set 'RPC Endpoint Mapper Client Authentication' to 'Enabled' (Manual)
 
 *PDF pages 377-377*
+
+> **Derived for automation** (not CIS text): RPC Endpoint Mapper Client Authentication = Enabled; HKLM\Software\Policies\Microsoft\Windows NT\Rpc:EnableAuthEpResolution
 
 #### Profile Applicability
 
@@ -1759,6 +2197,8 @@ Disabled
 ### 1.2.2.4.2 Set 'Restrictions for Unauthenticated RPC clients' to 'Enabled:Authenticated' (Automated)
 
 *PDF pages 378-379*
+
+> **Derived for automation** (not CIS text): Restrictions for Unauthenticated RPC clients = Enabled:Authenticated; HKLM\Software\Policies\Microsoft\Windows NT\Rpc:RestrictRemoteClients
 
 #### Profile Applicability
 
@@ -1810,6 +2250,8 @@ Disabled
 
 *PDF pages 381-382*
 
+> **Derived for automation** (not CIS text): Do not process the legacy run list =; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:DisableLocalMachineRun; HKLM\Software\Microsoft\Windows\CurrentVersion\Run . HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run You can enable the Do not process the legacy run list setting to help prevent a malicious user from running a program each time Windows Vista starts, which could compromise data on the computer or cause other harm. When this policy setting is enabled, certain system programs are prevented from running, such as antivirus software, and software distribution and monitoring software. It is recommended to evaluate the threat level to your environment before you determine whether to use this policy setting for your organization
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1857,6 +2299,8 @@ Disabled
 ### 1.2.2.5.2 Configure 'Do not process the run once list' (Manual)
 
 *PDF pages 383-384*
+
+> **Derived for automation** (not CIS text): Do not process the run once list =; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:DisableLocalMachineRunOnce
 
 #### Profile Applicability
 
@@ -1910,6 +2354,8 @@ Disabled
 
 *PDF pages 386-387*
 
+> **Derived for automation** (not CIS text): Turn off Autoplay = Enabled:All drives; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoDriveTypeAutoRun
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1960,6 +2406,8 @@ Not Configured
 
 *PDF pages 389-390*
 
+> **Derived for automation** (not CIS text): Configure Automatic Updates =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU:NoAutoUpdate
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2007,6 +2455,8 @@ Download the updates automatically and notify when they are ready to be installe
 ### 1.2.3.2.2 Configure 'Specify intranet Microsoft update service location' (Manual)
 
 *PDF pages 391-392*
+
+> **Derived for automation** (not CIS text): Specify intranet Microsoft update service location =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate:WUServer
 
 #### Profile Applicability
 
@@ -2056,6 +2506,8 @@ Disabled
 
 *PDF pages 393-393*
 
+> **Derived for automation** (not CIS text): Set the intranet statistics server =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate:WUServer
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2103,6 +2555,8 @@ Disabled
 ### 1.2.3.2.4 Configure 'Set the intranet update service for detecting updates' (Manual)
 
 *PDF pages 394-394*
+
+> **Derived for automation** (not CIS text): Set the intranet update service for detecting updates =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate:WUServer
 
 #### Profile Applicability
 
@@ -2152,6 +2606,8 @@ Disabled
 
 *PDF pages 395-396*
 
+> **Derived for automation** (not CIS text): No auto-restart with logged on users for scheduled automatic updates installations =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU:NoAutoRebootWithLoggedOnUsers
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2199,6 +2655,8 @@ Enabled
 ### 1.2.3.2.6 Configure 'Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box' (Manual)
 
 *PDF pages 397-398*
+
+> **Derived for automation** (not CIS text): Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU:NoAUShutdownOption
 
 #### Profile Applicability
 
@@ -2248,6 +2706,8 @@ Disabled
 
 *PDF pages 399-400*
 
+> **Derived for automation** (not CIS text): Do not adjust default option to 'Install Updates and Shut Down' in Shut Down Windows dialog box =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU:NoAUAsDefaultShutdownOption
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2295,6 +2755,8 @@ Disabled
 ### 1.2.3.2.8 Configure 'Reschedule Automatic Updates scheduled installations' (Manual)
 
 *PDF pages 401-402*
+
+> **Derived for automation** (not CIS text): Reschedule Automatic Updates scheduled installations =; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU:RescheduleWaitTimeEnabled
 
 #### Profile Applicability
 
@@ -2346,6 +2808,8 @@ Disabled
 
 *PDF pages 404-404*
 
+> **Derived for automation** (not CIS text): Do not allow Windows Messenger to be run =; HKLM\Software\Policies\Microsoft\Messenger\Client:PreventRun
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2394,6 +2858,8 @@ Computer Configuration\Administrative Templates\Windows Components\Windows Messe
 
 *PDF pages 406-406*
 
+> **Derived for automation** (not CIS text): Do not allow passwords to be saved =; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:DisablePasswordSaving
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2441,6 +2907,8 @@ Computer Configuration\Administrative Templates\Windows Components\Remote Deskto
 ### 1.2.3.4.2.1.1 Configure 'Do not allow drive redirection' (Manual)
 
 *PDF pages 408-408*
+
+> **Derived for automation** (not CIS text): Do not allow drive redirection =; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisableCdm
 
 #### Profile Applicability
 
@@ -2492,6 +2960,8 @@ Disabled
 
 *PDF pages 410-411*
 
+> **Derived for automation** (not CIS text): Allow users to connect remotely using Remote Desktop Services =; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:Not Configured
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2542,6 +3012,8 @@ Disabled
 
 *PDF pages 413-413*
 
+> **Derived for automation** (not CIS text): Set client connection encryption level =; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:MinEncryptionLevel
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2585,6 +3057,8 @@ Computer Configuration\Administrative Templates\Windows Components\Remote Deskto
 ### 1.2.3.4.2.3.2 Configure 'Always prompt for password upon connection' (Manual)
 
 *PDF pages 414-415*
+
+> **Derived for automation** (not CIS text): Always prompt for password upon connection =; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fPromptForPassword
 
 #### Profile Applicability
 
@@ -2634,6 +3108,8 @@ Computer Configuration\Administrative Templates\Windows Components\Remote Deskto
 
 *PDF pages 417-418*
 
+> **Derived for automation** (not CIS text): Report operating system errors =; HKLM\Software\Policies\Microsoft\PCHealth\ErrorReporting:IncludeKernelFaults
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2681,6 +3157,8 @@ Enabled
 ### 1.2.3.5.2 Configure 'Display Error Notification' (Manual)
 
 *PDF pages 419-420*
+
+> **Derived for automation** (not CIS text): Display Error Notification =; HKLM\Software\Policies\Microsoft\PCHealth\ErrorReporting:ShowUI
 
 #### Profile Applicability
 
@@ -2732,6 +3210,8 @@ Disabled
 
 *PDF pages 422-422*
 
+> **Derived for automation** (not CIS text): Disable remote Desktop Sharing =; HKLM\:Not Configured
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2782,6 +3262,8 @@ Disabled
 
 *PDF pages 424-425*
 
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKLM\Software\Policies\Microsoft\Windows\Installer:AlwaysInstallElevated
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2831,6 +3313,8 @@ Not Configured
 ### 1.2.3.8.1 Configure 'Require trusted path for credential entry.' (Manual)
 
 *PDF pages 427-427*
+
+> **Derived for automation** (not CIS text): Require trusted path for credential entry. =; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI:EnableSecureCredentialPrompting
 
 #### Profile Applicability
 

@@ -16,6 +16,8 @@ inetd is a super-server daemon that provides internet services and passes connec
 
 *PDF pages 255-256*
 
+> **Derived for automation** (not CIS text): packages query: xinetd; packages remove: xinetd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -71,6 +73,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 ### 2.2.1.1 Ensure time synchronization is in use (Manual)
 
 *PDF pages 259-260*
+
+> **Derived for automation** (not CIS text): packages query: chrony ntp; packages install: chrony ntp
 
 #### Profile Applicability
 
@@ -200,6 +204,8 @@ OPTIONS="-u chrony"
 
 *PDF pages 263-265*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: ntpd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -306,6 +312,8 @@ systemctl --now enable ntpd
 ### 2.2.1.4 Ensure internal information system clocks are synchronizing (Automated)
 
 *PDF pages 266-269*
+
+> **Derived for automation** (not CIS text): systemctl restart: ntpd chronyd.service; systemctl start: ntpd chronyd.service; STIG RHEL-07-040500
 
 #### Profile Applicability
 
@@ -433,6 +441,8 @@ Severity: CAT II
 
 *PDF pages 270-271*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040730
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -502,6 +512,8 @@ Severity: CAT II
 
 *PDF pages 272-273*
 
+> **Derived for automation** (not CIS text): packages query: avahi-autoipd avahi; packages remove: avahi-autoipd avahi; systemctl stop: avahi-daemon.socket avahi-daemon.service
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -548,6 +560,8 @@ Run the following commands to stop, mask and remove `avahi-autoipd` and `avahi`:
 ### 2.2.4 Ensure CUPS is not installed (Automated)
 
 *PDF pages 274-275*
+
+> **Derived for automation** (not CIS text): packages query: cups; packages remove: cups
 
 #### Profile Applicability
 
@@ -602,6 +616,8 @@ Run the following command to remove `cups`:
 
 *PDF pages 276-277*
 
+> **Derived for automation** (not CIS text): packages query: dhcp; packages remove: dhcp
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -650,6 +666,8 @@ Run the following command to remove `dhcp`:
 ### 2.2.6 Ensure LDAP server is not installed (Automated)
 
 *PDF pages 278-279*
+
+> **Derived for automation** (not CIS text): packages query: openldap-servers; packages remove: openldap-servers
 
 #### Profile Applicability
 
@@ -700,6 +718,8 @@ Run the following command to remove `openldap-servers`:
 
 *PDF pages 280-281*
 
+> **Derived for automation** (not CIS text): packages query: bind; packages remove: bind
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -744,6 +764,8 @@ Run the following command to remove `bind`:
 ### 2.2.8 Ensure FTP Server is not installed (Automated)
 
 *PDF pages 282-283*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd; STIG RHEL-07-040690
 
 #### Profile Applicability
 
@@ -816,6 +838,8 @@ Severity: CAT I
 
 *PDF pages 284-285*
 
+> **Derived for automation** (not CIS text): packages query: httpd; packages remove: httpd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -864,6 +888,8 @@ Run the following command to remove `httpd`:
 ### 2.2.10 Ensure IMAP and POP3 server is not installed (Automated)
 
 *PDF pages 286-287*
+
+> **Derived for automation** (not CIS text): packages query: dovecot; packages remove: dovecot
 
 #### Profile Applicability
 
@@ -914,6 +940,8 @@ Run the following command to remove `dovecot`:
 
 *PDF pages 288-289*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -958,6 +986,8 @@ Run the following command to remove `samba`:
 ### 2.2.12 Ensure HTTP Proxy Server is not installed (Automated)
 
 *PDF pages 290-291*
+
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid
 
 #### Profile Applicability
 
@@ -1005,6 +1035,8 @@ Run the following command to remove the `squid` package:
 ### 2.2.13 Ensure net-snmp is not installed (Automated)
 
 *PDF pages 292-293*
+
+> **Derived for automation** (not CIS text): packages query: net-snmp; packages remove: net-snmp
 
 #### Profile Applicability
 
@@ -1063,6 +1095,8 @@ Run the following command to remove `net-snmpd`:
 ### 2.2.14 Ensure NIS server is not installed (Automated)
 
 *PDF pages 294-295*
+
+> **Derived for automation** (not CIS text): packages query: ypserv; packages remove: ypserv; STIG RHEL-07-020010
 
 #### Profile Applicability
 
@@ -1134,6 +1168,8 @@ Severity: CAT I
 
 *PDF pages 296-297*
 
+> **Derived for automation** (not CIS text): packages remove: telnet-server
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1179,6 +1215,8 @@ Run the following command to remove the telnet-server package:
 ### 2.2.16 Ensure mail transfer agent is configured for local-only mode (Automated)
 
 *PDF pages 298-299*
+
+> **Derived for automation** (not CIS text): systemctl restart: postfix
 
 #### Profile Applicability
 
@@ -1232,6 +1270,8 @@ Run the following command to restart `postfix`:
 ### 2.2.17 Ensure nfs-utils is not installed or the nfs-server service is masked (Automated)
 
 *PDF pages 300-301*
+
+> **Derived for automation** (not CIS text): packages query: nfs-utils; packages remove: nfs-utils; systemctl is-enabled: nfs-server; systemctl mask --now: nfs-server
 
 #### Profile Applicability
 
@@ -1295,6 +1335,8 @@ many of the libvirt packages used by Enterprise Linux virtualization are depende
 ### 2.2.18 Ensure rpcbind is not installed or the rpcbind services are masked (Automated)
 
 *PDF pages 302-304*
+
+> **Derived for automation** (not CIS text): packages query: rpcbind; packages remove: rpcbind; systemctl is-enabled: rpcbind rpcbind.socket; systemctl mask --now: rpcbind rpcbind.socket
 
 #### Profile Applicability
 
@@ -1365,6 +1407,8 @@ Many of the libvirt packages used by Enterprise Linux virtualization, and the nf
 
 *PDF pages 305-306*
 
+> **Derived for automation** (not CIS text): packages query: rsync; packages remove: rsync; systemctl is-enabled: rsyncd; systemctl mask --now: rsyncd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1433,6 +1477,8 @@ OR Run the following command to mask the `rsyncd` service:
 ### 2.2.20 Ensure the rsh package has been removed (Automated)
 
 *PDF pages 307-308*
+
+> **Derived for automation** (not CIS text): packages remove: rsh-server; STIG RHEL-07-020000
 
 #### Profile Applicability
 
@@ -1504,6 +1550,8 @@ Severity: CAT I
 ### 2.2.21 Ensure the TFTP server has not been installed (Automated)
 
 *PDF pages 309-310*
+
+> **Derived for automation** (not CIS text): packages remove: tftp-server; STIG RHEL-07-040700
 
 #### Profile Applicability
 
@@ -1591,6 +1639,8 @@ Severity: CAT I
 
 *PDF pages 311-312*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040720
+
 #### Profile Applicability
 
   STIG
@@ -1665,6 +1715,8 @@ Severity: CAT II
 ### 2.2.23 Ensure default SNMP community strings don't exist (Automated)
 
 *PDF pages 313-314*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040800
 
 #### Profile Applicability
 
@@ -1745,6 +1797,8 @@ Severity: CAT I
 
 *PDF pages 315-316*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040750
+
 #### Profile Applicability
 
   STIG
@@ -1811,6 +1865,8 @@ Severity: CAT II
 ### 2.2.25 Ensure unrestricted mail relaying is prevented (Automated)
 
 *PDF pages 317-318*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040680
 
 #### Profile Applicability
 
@@ -1891,6 +1947,8 @@ Severity: CAT II
 
 *PDF pages 319-320*
 
+> **Derived for automation** (not CIS text): systemctl status: sssd.service; STIG RHEL-07-040200
+
 #### Profile Applicability
 
   STIG
@@ -1969,6 +2027,8 @@ Severity: CAT II
 
 *PDF pages 321-322*
 
+> **Derived for automation** (not CIS text): systemctl status: sssd.service; STIG RHEL-07-040180
+
 #### Profile Applicability
 
   STIG
@@ -2046,6 +2106,8 @@ Severity: CAT II
 ### 2.2.28 Ensure ldap_tls_reqcert is set for LDAP (Automated)
 
 *PDF pages 323-324*
+
+> **Derived for automation** (not CIS text): systemctl status: sssd.service; STIG RHEL-07-040190
 
 #### Profile Applicability
 
@@ -2131,6 +2193,8 @@ Note: This should not be considered a comprehensive list of insecure service cli
 
 *PDF pages 326-327*
 
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -2179,6 +2243,8 @@ Run the following command to remove the `ypbind` package:
 ### 2.3.2 Ensure rsh client is not installed (Automated)
 
 *PDF pages 328-329*
+
+> **Derived for automation** (not CIS text): packages query: rsh; packages remove: rsh
 
 #### Profile Applicability
 
@@ -2229,6 +2295,8 @@ Run the following command to remove the `rsh` package:
 
 *PDF pages 330-331*
 
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -2277,6 +2345,8 @@ Run the following command to remove the `talk` package:
 ### 2.3.4 Ensure telnet client is not installed (Automated)
 
 *PDF pages 332-333*
+
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet; STIG RHEL-07-021710
 
 #### Profile Applicability
 
@@ -2350,6 +2420,8 @@ Severity: CAT I
 ### 2.3.5 Ensure LDAP client is not installed (Automated)
 
 *PDF pages 334-335*
+
+> **Derived for automation** (not CIS text): packages query: openldap-clients; packages remove: openldap-clients
 
 #### Profile Applicability
 

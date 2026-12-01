@@ -40,6 +40,8 @@ Command to re-load the SSH daemon configuration:
 
 *PDF pages 479-481*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -142,6 +144,8 @@ Access: (0600/-rw-------) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 5.1.2 Ensure access to SSH private host key files is configured (Automated)
 
 *PDF pages 482-485*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010490
 
 #### Profile Applicability
 
@@ -420,6 +424,8 @@ Run the following script to set mode, ownership, and group on the public SSH hos
 
 *PDF pages 490-492*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -518,6 +524,8 @@ None
 
 *PDF pages 493-494*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -594,6 +602,8 @@ Banner /etc/issue.net
 ### 5.1.6 Ensure sshd Ciphers are configured (Automated)
 
 *PDF pages 495-497*
+
+> **Derived for automation** (not CIS text): sshd ciphers=-3des-cbc,aes128-cbc,aes192-cbc,aes256-cbc,chacha20-poly1305@openssh.com
 
 #### Profile Applicability
 
@@ -683,6 +693,8 @@ Ciphers chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gc
 
 *PDF pages 498-500*
 
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -766,6 +778,8 @@ https://bugzilla.redhat.com/show_bug.cgi?id=1873547 https://github.com/openssh/o
 
 *PDF pages 501-503*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -843,6 +857,8 @@ disableforwarding no
 
 *PDF pages 504-505*
 
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -909,6 +925,8 @@ GSSAPIAuthentication no
 ### 5.1.10 Ensure sshd HostbasedAuthentication is disabled (Automated)
 
 *PDF pages 506-507*
+
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
 
 #### Profile Applicability
 
@@ -977,6 +995,8 @@ HostbasedAuthentication no
 
 *PDF pages 508-509*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1035,6 +1055,8 @@ IgnoreRhosts yes
 ### 5.1.12 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 510-512*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=-diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
 
 #### Profile Applicability
 
@@ -1194,6 +1216,8 @@ LoginGraceTime 120
 
 *PDF pages 515-516*
 
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1263,6 +1287,8 @@ LogLevel INFO
 ### 5.1.15 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 517-519*
+
+> **Derived for automation** (not CIS text): sshd macs=-hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-sha1-96,umac-64@openssh.com,hmac-md5-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com
 
 #### Profile Applicability
 
@@ -1348,6 +1374,8 @@ MACs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.
 
 *PDF pages 520-521*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1412,6 +1440,8 @@ MaxAuthTries 6
 ### 5.1.17 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 522-523*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1486,6 +1516,8 @@ MaxSessions 10
 
 *PDF pages 524-525*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1542,6 +1574,8 @@ MaxStartups 10:30:100
 ### 5.1.19 Ensure sshd PermitEmptyPasswords is disabled (Automated)
 
 *PDF pages 526-527*
+
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
 
 #### Profile Applicability
 
@@ -1608,6 +1642,8 @@ PermitEmptyPasswords no
 
 *PDF pages 528-529*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1673,6 +1709,8 @@ PermitRootLogin without-password
 
 *PDF pages 530-531*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1731,6 +1769,8 @@ PermitUserEnvironment no
 ### 5.1.22 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 532-533*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -1794,6 +1834,8 @@ There are various tools which allows a permitted user to execute a command as th
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 535-536*
+
+> **Derived for automation** (not CIS text): packages query: sudo sudo-ldap; packages install: sudo
 
 #### Profile Applicability
 
@@ -2273,6 +2315,8 @@ Updated versions of PAM include additional functionality
 
 *PDF pages 551-552*
 
+> **Derived for automation** (not CIS text): packages query: libpam-runtime; packages install: libpam-runtime
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2330,6 +2374,8 @@ Run the following command to install the latest version of `libpam-runtime`:
 
 *PDF pages 553-553*
 
+> **Derived for automation** (not CIS text): packages query: libpam-modules; packages install: libpam-modules
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2382,6 +2428,8 @@ Run the following command to install the latest version of `libpam-modules`:
 ### 5.3.1.3 Ensure latest version of libpam-pwquality is installed (Automated)
 
 *PDF pages 554-555*
+
+> **Derived for automation** (not CIS text): packages query: libpam-pwquality; packages install: libpam-pwquality
 
 #### Profile Applicability
 
@@ -4629,6 +4677,8 @@ A value of -1 will disable password expiration.
 
 *PDF pages 627-629*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020180
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5765,6 +5815,8 @@ The audit and remediation in this recommendation apply to bash and shell. If oth
 ### 5.4.3.3 Ensure default user umask is configured (Automated)
 
 *PDF pages 661-664*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020351
 
 #### Profile Applicability
 

@@ -12,6 +12,8 @@ This section contains recommendations for system services.
 
 *PDF pages 294-295*
 
+> **Derived for automation** (not CIS text): Print Spooler (Spooler) = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Spooler:Start
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -70,6 +72,8 @@ Automatic
 ### 5.2 (L2) Ensure 'Print Spooler (Spooler)' is set to 'Disabled' (MS only) (Automated)
 
 *PDF pages 296-297*
+
+> **Derived for automation** (not CIS text): Print Spooler (Spooler) = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Spooler:Start
 
 #### Profile Applicability
 

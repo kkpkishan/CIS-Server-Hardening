@@ -34,6 +34,8 @@ This Group Policy section is provided by the Group Policy template `AppxPackageM
 
 *PDF pages 603-604*
 
+> **Derived for automation** (not CIS text): Allow a Windows app to share application data between users = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\AppModel\StateManager:AllowSharedLocalAppData; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -98,6 +100,8 @@ This Group Policy section is provided by the Group Policy template `AppXRuntime.
 ### 18.10.5.1 (L1) Ensure 'Allow Microsoft accounts to be optional' is set to 'Enabled' (Automated)
 
 *PDF pages 606-607*
+
+> **Derived for automation** (not CIS text): Allow Microsoft accounts to be optional = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:MSAOptional; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -164,6 +168,8 @@ This Group Policy section is provided by the Group Policy template `AutoPlay.adm
 
 *PDF pages 609-610*
 
+> **Derived for automation** (not CIS text): Disallow Autoplay for non-volume devices = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer:NoAutoplayfornonVolume; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -217,6 +223,8 @@ Disabled. (AutoPlay is enabled for non-volume devices.)
 
 *PDF pages 611-612*
 
+> **Derived for automation** (not CIS text): Set the default behavior for AutoRun = Enabled: Do not execute any autorun commands; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoAutorun; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -269,6 +277,8 @@ Disabled. (Windows will prompt the user whether autorun command is to be run.)
 ### 18.10.7.3 (L1) Ensure 'Turn off Autoplay' is set to 'Enabled: All drives' (Automated)
 
 *PDF pages 613-614*
+
+> **Derived for automation** (not CIS text): Turn off Autoplay = Enabled: All drives; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoDriveTypeAutoRun; REG_DWORD 255
 
 #### Profile Applicability
 
@@ -337,6 +347,8 @@ This Group Policy section is provided by the Group Policy template `Biometrics.a
 
 *PDF pages 616-617*
 
+> **Derived for automation** (not CIS text): Configure enhanced anti-spoofing = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Biometrics\FacialFeatures:EnhancedAntiSpoofing; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -404,6 +416,8 @@ This Group Policy section is provided by the Group Policy template `Camera.admx/
 
 *PDF pages 619-620*
 
+> **Derived for automation** (not CIS text): Allow Use of Camera = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Camera:AllowCamera; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -468,6 +482,8 @@ This Group Policy section is provided by the Group Policy template `CloudContent
 
 *PDF pages 622-623*
 
+> **Derived for automation** (not CIS text): Turn off cloud consumer account state content = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent:DisableConsumerAccountStateContent; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -519,6 +535,8 @@ Disabled. (Windows experiences are able to use cloud consumer accounts.)
 ### 18.10.12.2 (L1) Ensure 'Turn off Microsoft consumer experiences' is set to 'Enabled' (Automated)
 
 *PDF pages 624-625*
+
+> **Derived for automation** (not CIS text): Turn off Microsoft consumer experiences = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent:DisableWindowsConsumerFeatures; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -581,6 +599,8 @@ This Group Policy section is provided by the Group Policy template `WirelessDisp
 
 *PDF pages 627-628*
 
+> **Derived for automation** (not CIS text): Require pin for pairing = Enabled: First Time' OR 'Enabled: Always; HKLM\SOFTWARE\Policies\Microsoft\Windows\Connect:RequirePinForPairing; REG_DWORD 1or 2
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -640,6 +660,8 @@ This Group Policy section is provided by the Group Policy template `CredUI.admx/
 
 *PDF pages 630-631*
 
+> **Derived for automation** (not CIS text): Do not display the password reveal button = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\CredUI:DisablePasswordReveal; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -692,6 +714,8 @@ Disabled. (The password reveal button is displayed after a user types a password
 ### 18.10.14.2 (L1) Ensure 'Enumerate administrator accounts on elevation' is set to 'Disabled' (Automated)
 
 *PDF pages 632-633*
+
+> **Derived for automation** (not CIS text): Enumerate administrator accounts on elevation = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\CredUI:EnumerateAdministrators; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -751,6 +775,8 @@ This Group Policy section is provided by the Group Policy template `Windows.admx
 ### 18.10.15.1 (L1) Ensure 'Allow Diagnostic Data' is set to 'Enabled: Diagnostic data off (not recommended)' or 'Enabled: Send required diagnostic data' (Automated)
 
 *PDF pages 635-637*
+
+> **Derived for automation** (not CIS text): Allow Diagnostic Data = Enabled: Diagnostic data off (not recommended)' or 'Enabled: Send required diagnostic data; HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection:AllowTelemetry; REG_DWORD 0 or 1
 
 #### Profile Applicability
 
@@ -825,6 +851,8 @@ Disabled. (The device will send required diagnostic data and the end user can ch
 
 *PDF pages 638-639*
 
+> **Derived for automation** (not CIS text): Configure Authenticated Proxy usage for the Connected User Experience and Telemetry service = Enabled: Disable Authenticated Proxy usage; HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection:DisableEnterpriseAuthProxy; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -877,6 +905,8 @@ Disabled. (The Connected User Experience and Telemetry service will automaticall
 ### 18.10.15.3 (L1) Ensure 'Disable OneSettings Downloads' is set to 'Enabled' (Automated)
 
 *PDF pages 640-641*
+
+> **Derived for automation** (not CIS text): Disable OneSettings Downloads = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection:DisableOneSettingsDownloads; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -931,6 +961,8 @@ Disabled. (Windows will periodically attempt to connect with the OneSettings ser
 
 *PDF pages 642-643*
 
+> **Derived for automation** (not CIS text): Do not show feedback notifications = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection:DoNotShowFeedbackNotifications; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -984,6 +1016,8 @@ Disabled. (Users may see notifications through the Windows Feedback app asking u
 
 *PDF pages 644-645*
 
+> **Derived for automation** (not CIS text): Enable OneSettings Auditing = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection:EnableOneSettingsAuditing; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1036,6 +1070,8 @@ Disabled. (Windows will not record attempts to connect with the OneSettings serv
 ### 18.10.15.6 (L1) Ensure 'Limit Diagnostic Log Collection' is set to 'Enabled' (Automated)
 
 *PDF pages 646-647*
+
+> **Derived for automation** (not CIS text): Limit Diagnostic Log Collection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection:LimitDiagnosticLogCollection; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -1091,6 +1127,8 @@ Disabled. (Microsoft may occasionally collect diagnostic logs if the device has 
 
 *PDF pages 648-649*
 
+> **Derived for automation** (not CIS text): Limit Dump Collection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection:LimitDumpCollection; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1145,6 +1183,8 @@ Disabled. (Microsoft may occasionally collect full or heap memory dumps, if send
 ### 18.10.15.8 (L1) Ensure 'Toggle user control over Insider builds' is set to 'Disabled' (Automated)
 
 *PDF pages 650-651*
+
+> **Derived for automation** (not CIS text): Toggle user control over Insider builds = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\PreviewBuilds:AllowBuildPreview; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -1213,6 +1253,8 @@ This Group Policy section is provided by the Group Policy template `DesktopAppIn
 
 *PDF pages 653-654*
 
+> **Derived for automation** (not CIS text): Enable App Installer = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\AppInstaller:EnableAppInstaller; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1269,6 +1311,8 @@ Enabled. (Users will be able to use the Windows Package Manager.)
 ### 18.10.17.2 (L1) Ensure 'Enable App Installer Experimental Features' is set to 'Disabled' (Automated)
 
 *PDF pages 655-656*
+
+> **Derived for automation** (not CIS text): Enable App Installer Experimental Features = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\AppInstaller:EnableExperimentalFeatures; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -1327,6 +1371,8 @@ Enabled. (Users have access to experimental features for the Windows Package Man
 
 *PDF pages 657-658*
 
+> **Derived for automation** (not CIS text): Enable App Installer Hash Override = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\AppInstaller:EnableHashOverride; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1383,6 +1429,8 @@ Enabled. (Users can override the SHA256 security validation in the Windows Packa
 ### 18.10.17.4 (L1) Ensure 'Enable App Installer ms-appinstaller protocol' is set to 'Disabled' (Automated)
 
 *PDF pages 659-660*
+
+> **Derived for automation** (not CIS text): Enable App Installer ms-appinstaller protocol = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\AppInstaller:EnableMSAppInstallerProtocol; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -1497,6 +1545,8 @@ This Group Policy section is provided by the Group Policy template `EventLog.adm
 
 *PDF pages 663-664*
 
+> **Derived for automation** (not CIS text): Application: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application:Retention; REG_SZ 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1553,6 +1603,8 @@ Disabled. (When a log file reaches its maximum size, new events overwrite old ev
 ### 18.10.25.1.2 (L1) Ensure 'Application: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
 
 *PDF pages 665-666*
+
+> **Derived for automation** (not CIS text): Application: Specify the maximum log file size (KB) = Enabled: 32,768 or greater; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application:MaxSize; REG_DWORD 32768
 
 #### Profile Applicability
 
@@ -1619,6 +1671,8 @@ This Group Policy section is provided by the Group Policy template `EventLog.adm
 
 *PDF pages 668-669*
 
+> **Derived for automation** (not CIS text): Security: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Security:Retention; REG_SZ 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1675,6 +1729,8 @@ Disabled. (When a log file reaches its maximum size, new events overwrite old ev
 ### 18.10.25.2.2 (L1) Ensure 'Security: Specify the maximum log file size (KB)' is set to 'Enabled: 196,608 or greater' (Automated)
 
 *PDF pages 670-671*
+
+> **Derived for automation** (not CIS text): Security: Specify the maximum log file size (KB) = Enabled: 196,608 or greater; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Security:MaxSize; REG_DWORD 196608
 
 #### Profile Applicability
 
@@ -1741,6 +1797,8 @@ This Group Policy section is provided by the Group Policy template `EventLog.adm
 
 *PDF pages 673-674*
 
+> **Derived for automation** (not CIS text): Setup: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup:Retention; REG_SZ 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1797,6 +1855,8 @@ Disabled. (When a log file reaches its maximum size, new events overwrite old ev
 ### 18.10.25.3.2 (L1) Ensure 'Setup: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
 
 *PDF pages 675-676*
+
+> **Derived for automation** (not CIS text): Setup: Specify the maximum log file size (KB) = Enabled: 32,768 or greater; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\Setup:MaxSize; REG_DWORD 32768
 
 #### Profile Applicability
 
@@ -1863,6 +1923,8 @@ This Group Policy section is provided by the Group Policy template `EventLog.adm
 
 *PDF pages 678-679*
 
+> **Derived for automation** (not CIS text): System: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\System:Retention; REG_SZ 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1919,6 +1981,8 @@ Disabled. (When a log file reaches its maximum size, new events overwrite old ev
 ### 18.10.25.4.2 (L1) Ensure 'System: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Automated)
 
 *PDF pages 680-681*
+
+> **Derived for automation** (not CIS text): System: Specify the maximum log file size (KB) = Enabled: 32,768 or greater; HKLM\SOFTWARE\Policies\Microsoft\Windows\EventLog\System:MaxSize; REG_DWORD 32768
 
 #### Profile Applicability
 
@@ -2005,6 +2069,8 @@ This Group Policy section is provided by the Group Policy template `PreviousVers
 
 *PDF pages 683-684*
 
+> **Derived for automation** (not CIS text): Turn off Data Execution Prevention for Explorer = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer:NoDataExecutionPrevention; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2060,6 +2126,8 @@ Disabled. (Data Execution Prevention will block certain types of malware from ex
 
 *PDF pages 685-686*
 
+> **Derived for automation** (not CIS text): Turn off heap termination on corruption = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer:NoHeapTerminationOnCorruption; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2112,6 +2180,8 @@ Disabled. (Heap termination on corruption is enabled.)
 ### 18.10.28.4 (L1) Ensure 'Turn off shell protocol protected mode' is set to 'Disabled' (Automated)
 
 *PDF pages 687-688*
+
+> **Derived for automation** (not CIS text): Turn off shell protocol protected mode = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:PreXPSP2ShellProtocolBehavior; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -2216,6 +2286,8 @@ This Group Policy section is provided by the Group Policy template `Sensors.admx
 
 *PDF pages 691-692*
 
+> **Derived for automation** (not CIS text): Turn off location = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors:DisableLocation; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -2293,6 +2365,8 @@ This Group Policy section is provided by the Group Policy template `Messaging.ad
 
 *PDF pages 694-695*
 
+> **Derived for automation** (not CIS text): Allow Message Service Cloud Sync = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Messaging:AllowMessageSync; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -2351,6 +2425,8 @@ This Group Policy section is provided by the Group Policy template `MSAPolicy.ad
 ### 18.10.41.1 (L1) Ensure 'Block all consumer Microsoft account user authentication' is set to 'Enabled' (Automated)
 
 *PDF pages 697-698*
+
+> **Derived for automation** (not CIS text): Block all consumer Microsoft account user authentication = Enabled; HKLM\SOFTWARE\Policies\Microsoft\MicrosoftAccount:DisableUserAuth; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -2443,6 +2519,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 701-702*
 
+> **Derived for automation** (not CIS text): Configure local setting override for reporting to Microsoft MAPS = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet:LocalSettingOverrideSpynetReporting; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2495,6 +2573,8 @@ Disabled. (Group Policy will take priority over the local preference setting.)
 ### 18.10.42.5.2 (L2) Ensure 'Join Microsoft MAPS' is set to 'Disabled' (Automated)
 
 *PDF pages 703-704*
+
+> **Derived for automation** (not CIS text): Join Microsoft MAPS = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet:SpynetReporting; REG_DWORD 0 or that the key does not exist
 
 #### Profile Applicability
 
@@ -2577,6 +2657,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 706-707*
 
+> **Derived for automation** (not CIS text): Configure Attack Surface Reduction rules = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR:ExploitGuard_ASR_Rules; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2629,6 +2711,8 @@ Disabled. (No ASR rules will be configured.)
 ### 18.10.42.6.1.2 (L1) Ensure 'Configure Attack Surface Reduction rules: Set the state for each ASR rule' is configured (Automated)
 
 *PDF pages 708-710*
+
+> **Derived for automation** (not CIS text): Configure Attack Surface Reduction rules: Set the state for each ASR rule = is configured; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:26190899-1602-49e8-8b27-eb1d0a1ce869 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:3b576869-a4ec-4529-8536-b80a7769e899 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:56a863a9-875e-4185-98a7-b882c64b5ce5 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:5beb7efe-fd9a-4556-801d-275e5ffc04cc HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:75668c1f-73b5-4cf0-bb93-3ecf5cb7cc84 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:7674ba52-37eb-4a4f-a9a1-f0f9a1619a2c HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:be9ba2d9-53ea-4cdc-84e5-9b1eeee46550 HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:d3e037e1-3eb8-44c8-a917-57927947596d HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:d4f940ab-401b-4efc-aadc-ad5f3c50688a HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\ASR\Rules:e6db77e5-3df2-4cf1-b95a-636979351e5b; REG_SZ 1
 
 #### Profile Applicability
 
@@ -2699,6 +2783,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 712-713*
 
+> **Derived for automation** (not CIS text): Prevent users and apps from accessing dangerous websites = Enabled: Block; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Windows Defender Exploit Guard\Network Protection:EnableNetworkProtection; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2759,6 +2845,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 ### 18.10.42.7.1 (L1) Ensure 'Enable file hash computation feature' is set to 'Enabled' (Automated)
 
 *PDF pages 715-716*
+
+> **Derived for automation** (not CIS text): Enable file hash computation feature = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\MpEngine:EnableFileHashComputation; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -2835,6 +2923,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 718-719*
 
+> **Derived for automation** (not CIS text): Scan all downloaded files and attachments = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection:DisableIOAVProtection; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2891,6 +2981,8 @@ Enabled. (All downloaded files and attachments will be scanned.)
 ### 18.10.42.10.2 (L1) Ensure 'Turn off real-time protection' is set to 'Disabled' (Automated)
 
 *PDF pages 720-721*
+
+> **Derived for automation** (not CIS text): Turn off real-time protection = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection:DisableRealtimeMonitoring; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -2951,6 +3043,8 @@ Disabled. (Microsoft Defender Antivirus will prompt users to take actions on mal
 
 *PDF pages 722-723*
 
+> **Derived for automation** (not CIS text): Turn on behavior monitoring = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection:DisableBehaviorMonitoring; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3003,6 +3097,8 @@ Enabled. (Behavior monitoring will be enabled.)
 ### 18.10.42.10.4 (L1) Ensure 'Turn on script scanning' is set to 'Enabled' (Automated)
 
 *PDF pages 724-725*
+
+> **Derived for automation** (not CIS text): Turn on script scanning = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection:DisableScriptScanning; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -3073,6 +3169,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 727-728*
 
+> **Derived for automation** (not CIS text): Configure Watson events = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting:DisableGenericRePorts; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -3132,6 +3230,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 730-731*
 
+> **Derived for automation** (not CIS text): Scan packed executables = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan:DisablePackedExeScanning; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3189,6 +3289,8 @@ Enabled. (Packed executables will be scanned.)
 
 *PDF pages 732-733*
 
+> **Derived for automation** (not CIS text): Scan removable drives = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan:DisableRemovableDriveScanning; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3241,6 +3343,8 @@ Disabled. (Removable drives will not be scanned during a full scan. Removable dr
 ### 18.10.42.13.3 (L1) Ensure 'Turn on e-mail scanning' is set to 'Enabled' (Automated)
 
 *PDF pages 734-735*
+
+> **Derived for automation** (not CIS text): Turn on e-mail scanning = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Scan:DisableEmailScanning; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -3309,6 +3413,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 737-738*
 
+> **Derived for automation** (not CIS text): Configure detection for potentially unwanted applications = Enabled: Block; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender:PUAProtection; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3364,6 +3470,8 @@ Disabled. (Applications that are identified by Microsoft as PUA will not be bloc
 ### 18.10.42.17 (L1) Ensure 'Turn off Microsoft Defender AntiVirus' is set to 'Disabled' (Automated)
 
 *PDF pages 739-740*
+
+> **Derived for automation** (not CIS text): Turn off Microsoft Defender AntiVirus = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender:DisableAntiSpyware; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -3478,6 +3586,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 743-744*
 
+> **Derived for automation** (not CIS text): Prevent the usage of OneDrive for file storage = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\OneDrive:DisableFileSyncNGSC; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3573,6 +3683,8 @@ This Group Policy section is provided by the Group Policy template `PushToInstal
 
 *PDF pages 746-747*
 
+> **Derived for automation** (not CIS text): Turn off Push To Install service = Enabled; HKLM\SOFTWARE\Policies\Microsoft\PushToInstall:DisablePushToInstall; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -3654,6 +3766,8 @@ This Group Policy section is provided by the Group Policy template `TerminalServ
 
 *PDF pages 749-750*
 
+> **Derived for automation** (not CIS text): Do not allow passwords to be saved = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:DisablePasswordSaving; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3729,6 +3843,8 @@ This Group Policy section is provided by the Group Policy template `TerminalServ
 
 *PDF pages 752-753*
 
+> **Derived for automation** (not CIS text): Restrict Remote Desktop Services users to a single Remote Desktop Services session = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fSingleSessionPerUser; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -3790,6 +3906,8 @@ This Group Policy section is provided by the Group Policy template `TerminalServ
 
 *PDF pages 755-756*
 
+> **Derived for automation** (not CIS text): Do not allow COM port redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisableCcm; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -3842,6 +3960,8 @@ Disabled. (Remote Desktop Services allows COM port redirection.)
 ### 18.10.56.3.3.2 (L1) Ensure 'Do not allow drive redirection' is set to 'Enabled' (Automated)
 
 *PDF pages 757-758*
+
+> **Derived for automation** (not CIS text): Do not allow drive redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisableCdm; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -3900,6 +4020,8 @@ Disabled. (An RD Session Host maps client drives automatically upon connection.)
 
 *PDF pages 759-760*
 
+> **Derived for automation** (not CIS text): Do not allow LPT port redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisableLPT; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -3952,6 +4074,8 @@ Disabled. (Remote Desktop Services allows LPT port redirection.)
 ### 18.10.56.3.3.4 (L2) Ensure 'Do not allow supported Plug and Play device redirection' is set to 'Enabled' (Automated)
 
 *PDF pages 761-762*
+
+> **Derived for automation** (not CIS text): Do not allow supported Plug and Play device redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisablePNPRedir; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -4044,6 +4168,8 @@ This Group Policy section is provided by the Group Policy template `TerminalServ
 
 *PDF pages 765-766*
 
+> **Derived for automation** (not CIS text): Always prompt for password upon connection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fPromptForPassword; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4099,6 +4225,8 @@ Disabled. (Remote Desktop Services allows users to automatically log on if they 
 
 *PDF pages 767-768*
 
+> **Derived for automation** (not CIS text): Require secure RPC communication = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fEncryptRPCTraffic; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4152,6 +4280,8 @@ Disabled. (Remote Desktop Services always requests security for all RPC traffic.
 ### 18.10.56.3.9.3 (L1) Ensure 'Require use of specific security layer for remote (RDP) connections' is set to 'Enabled: SSL' (Automated)
 
 *PDF pages 769-770*
+
+> **Derived for automation** (not CIS text): Require use of specific security layer for remote (RDP) connections = Enabled: SSL; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:SecurityLayer; REG_DWORD 2
 
 #### Profile Applicability
 
@@ -4211,6 +4341,8 @@ Negotiate. (The most secure method that is supported by the client is enforced. 
 
 *PDF pages 771-772*
 
+> **Derived for automation** (not CIS text): Require user authentication for remote connections by using Network Level Authentication = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:UserAuthentication; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4268,6 +4400,8 @@ Windows Server 2012 (non-R2) or newer: Enabled.
 ### 18.10.56.3.9.5 (L1) Ensure 'Set client connection encryption level' is set to 'Enabled: High Level' (Automated)
 
 *PDF pages 773-774*
+
+> **Derived for automation** (not CIS text): Set client connection encryption level = Enabled: High Level; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:MinEncryptionLevel; REG_DWORD 3
 
 #### Profile Applicability
 
@@ -4327,6 +4461,8 @@ This Group Policy section is provided by the Group Policy template `TerminalServ
 
 *PDF pages 776-777*
 
+> **Derived for automation** (not CIS text): Set time limit for active but idle Remote Desktop Services sessions = Enabled: 15 minutes or less, but not Never (0); HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:MaxIdleTime; REG_DWORD 900000 or less, but not 0
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -4383,6 +4519,8 @@ Disabled. (Remote Desktop Services allows sessions to remain active but idle for
 ### 18.10.56.3.10.2 (L2) Ensure 'Set time limit for disconnected sessions' is set to 'Enabled: 1 minute' (Automated)
 
 *PDF pages 778-779*
+
+> **Derived for automation** (not CIS text): Set time limit for disconnected sessions = Enabled: 1 minute; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:MaxDisconnectionTime; REG_DWORD 6000
 
 #### Profile Applicability
 
@@ -4445,6 +4583,8 @@ This Group Policy section is provided by the Group Policy template `TerminalServ
 
 *PDF pages 781-782*
 
+> **Derived for automation** (not CIS text): Do not delete temp folders upon exit = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:DeleteTempDirsOnExit; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4498,6 +4638,8 @@ Disabled. (Temporary folders are deleted when a user logs off.)
 ### 18.10.56.3.11.2 (L1) Ensure 'Do not use temporary folders per session' is set to 'Disabled' (Automated)
 
 *PDF pages 783-784*
+
+> **Derived for automation** (not CIS text): Do not use temporary folders per session = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:PerSessionTempDir; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -4558,6 +4700,8 @@ This Group Policy section is provided by the Group Policy template `InetRes.admx
 ### 18.10.57.1 (L1) Ensure 'Prevent downloading of enclosures' is set to 'Enabled' (Automated)
 
 *PDF pages 786-787*
+
+> **Derived for automation** (not CIS text): Prevent downloading of enclosures = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds:DisableEnclosureDownload; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -4626,6 +4770,8 @@ This Group Policy section is provided by the Group Policy template `SearchOCR.ad
 
 *PDF pages 789-790*
 
+> **Derived for automation** (not CIS text): Allow Cloud Search = Enabled: Disable Cloud Search; HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search:AllowCloudSearch; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -4679,6 +4825,8 @@ Enabled: Enable Cloud Search. (Allow search and Cortana to search cloud sources 
 
 *PDF pages 791-792*
 
+> **Derived for automation** (not CIS text): Allow indexing of encrypted files = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search:AllowIndexingEncryptedStoresOrItems; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4731,6 +4879,8 @@ Disabled. (Search service components (including non-Microsoft components) are ex
 ### 18.10.58.4 (L2) Ensure 'Allow search highlights' is set to 'Disabled' (Automated)
 
 *PDF pages 793-794*
+
+> **Derived for automation** (not CIS text): Allow search highlights = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search:EnableDynamicContentInWSB; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -4807,6 +4957,8 @@ This Group Policy section is provided by the Group Policy template `AVSValidatio
 ### 18.10.62.1 (L2) Ensure 'Turn off KMS Client Online AVS Validation' is set to 'Enabled' (Automated)
 
 *PDF pages 796-797*
+
+> **Derived for automation** (not CIS text): Turn off KMS Client Online AVS Validation = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform:NoGenTicket; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -4951,6 +5103,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 801-802*
 
+> **Derived for automation** (not CIS text): Configure Windows Defender SmartScreen = Enabled: Warn and prevent bypass; HKLM\SOFTWARE\Policies\Microsoft\Windows\System:EnableSmartScreen HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System:ShellSmartScreenLevel; REG_DWORD 1 (EnableSmartScreen) and REG_SZ value of Block (ShellSmartScreenLevel)
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5032,6 +5186,8 @@ This Group Policy section is provided by the Group Policy template `WindowsInkWo
 
 *PDF pages 804-805*
 
+> **Derived for automation** (not CIS text): Allow suggested apps in Windows Ink Workspace = Disabled; HKLM\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace:AllowSuggestedAppsInWindowsInkWorkspace; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -5084,6 +5240,8 @@ Enabled. (The suggested apps in Windows Ink Workspace will be allowed.)
 ### 18.10.79.2 (L1) Ensure 'Allow Windows Ink Workspace' is set to 'Enabled: On, but disallow access above lock' OR 'Enabled: Disabled' (Automated)
 
 *PDF pages 806-807*
+
+> **Derived for automation** (not CIS text): Allow Windows Ink Workspace = Enabled: On, but disallow access above lock' OR 'Enabled: Disabled; HKLM\SOFTWARE\Policies\Microsoft\WindowsInkWorkspace:AllowWindowsInkWorkspace; REG_DWORD 0 or 1
 
 #### Profile Applicability
 
@@ -5144,6 +5302,8 @@ This Group Policy section is provided by the Group Policy template `MSI.admx/adm
 
 *PDF pages 809-810*
 
+> **Derived for automation** (not CIS text): Allow user control over installs = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer:EnableUserControl; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5198,6 +5358,8 @@ Disabled. (The security features of Windows Installer will prevent users from ch
 ### 18.10.80.2 (L1) Ensure 'Always install with elevated privileges' is set to 'Disabled' (Automated)
 
 *PDF pages 811-812*
+
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer:AlwaysInstallElevated; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -5255,6 +5417,8 @@ Disabled. (Windows Installer will apply the current user's permissions when it i
 ### 18.10.80.3 (L2) Ensure 'Prevent Internet Explorer security prompt for Windows Installer scripts' is set to 'Disabled' (Automated)
 
 *PDF pages 813-814*
+
+> **Derived for automation** (not CIS text): Prevent Internet Explorer security prompt for Windows Installer scripts = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer:SafeForScripting; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -5315,6 +5479,8 @@ This Group Policy section is provided by the Group Policy template `WinLogon.adm
 ### 18.10.81.1 (L1) Ensure 'Sign-in and lock last interactive user automatically after a restart' is set to 'Disabled' (Automated)
 
 *PDF pages 816-817*
+
+> **Derived for automation** (not CIS text): Sign-in and lock last interactive user automatically after a restart = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DisableAutomaticRestartSignOn; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -5405,6 +5571,8 @@ This Group Policy section is provided by the Group Policy template `PowerShellEx
 
 *PDF pages 819-820*
 
+> **Derived for automation** (not CIS text): Turn on PowerShell Script Block Logging = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging:EnableScriptBlockLogging; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -5467,6 +5635,8 @@ Enabled. (PowerShell will log script blocks the first time they are used.)
 ### 18.10.86.2 (L2) Ensure 'Turn on PowerShell Transcription' is set to 'Enabled' (Automated)
 
 *PDF pages 821-822*
+
+> **Derived for automation** (not CIS text): Turn on PowerShell Transcription = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription:EnableTranscripting; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -5546,6 +5716,8 @@ This Group Policy section is provided by the Group Policy template `WindowsRemot
 
 *PDF pages 824-825*
 
+> **Derived for automation** (not CIS text): Allow Basic authentication = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client:AllowBasic; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5599,6 +5771,8 @@ Disabled. (The WinRM client does not use Basic authentication.)
 
 *PDF pages 826-827*
 
+> **Derived for automation** (not CIS text): Allow unencrypted traffic = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client:AllowUnencryptedTraffic; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5651,6 +5825,8 @@ Disabled. (The WinRM client sends or receives only encrypted messages over the n
 ### 18.10.88.1.3 (L1) Ensure 'Disallow Digest authentication' is set to 'Enabled' (Automated)
 
 *PDF pages 828-829*
+
+> **Derived for automation** (not CIS text): Disallow Digest authentication = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Client:AllowDigest; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -5711,6 +5887,8 @@ This Group Policy section is provided by the Group Policy template `WindowsRemot
 
 *PDF pages 831-832*
 
+> **Derived for automation** (not CIS text): Allow Basic authentication = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service:AllowBasic; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5763,6 +5941,8 @@ Disabled. (The WinRM service will not accept Basic authentication from a remote 
 ### 18.10.88.2.2 (L2) Ensure 'Allow remote server management through WinRM' is set to 'Disabled' (Automated)
 
 *PDF pages 833-834*
+
+> **Derived for automation** (not CIS text): Allow remote server management through WinRM = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service:AllowAutoConfig; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -5819,6 +5999,8 @@ Disabled. (The WinRM service will not respond to requests from a remote computer
 
 *PDF pages 835-836*
 
+> **Derived for automation** (not CIS text): Allow unencrypted traffic = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service:AllowUnencryptedTraffic; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5871,6 +6053,8 @@ Disabled. (The WinRM service sends or receives only encrypted messages over the 
 ### 18.10.88.2.4 (L1) Ensure 'Disallow WinRM from storing RunAs credentials' is set to 'Enabled' (Automated)
 
 *PDF pages 837-838*
+
+> **Derived for automation** (not CIS text): Disallow WinRM from storing RunAs credentials = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service:DisableRunAs; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -5934,6 +6118,8 @@ This Group Policy section is provided by the Group Policy template `WindowsRemot
 ### 18.10.89.1 (L2) Ensure 'Allow Remote Shell Access' is set to 'Disabled' (Automated)
 
 *PDF pages 840-841*
+
+> **Derived for automation** (not CIS text): Allow Remote Shell Access = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service\WinRS:AllowRemoteShellAccess; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -6018,6 +6204,8 @@ This Group Policy section is provided by the Group Policy template `WindowsDefen
 
 *PDF pages 843-844*
 
+> **Derived for automation** (not CIS text): Prevent users from modifying settings = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\App and Browser protection:DisallowExploitProtectionOverride; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6083,6 +6271,8 @@ This Group Policy section is provided by the Group Policy template `WindowsUpdat
 
 *PDF pages 846-847*
 
+> **Derived for automation** (not CIS text): No auto-restart with logged on users for scheduled automatic updates installations = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU:NoAutoRebootWithLoggedOnUsers; REG_DWORD 0
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6145,6 +6335,8 @@ This Group Policy section is provided by the Group Policy template `WindowsUpdat
 ### 18.10.92.2.1 (L1) Ensure 'Configure Automatic Updates' is set to 'Enabled' (Automated)
 
 *PDF pages 849-850*
+
+> **Derived for automation** (not CIS text): Configure Automatic Updates = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU:NoAutoUpdate; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -6212,6 +6404,8 @@ Enabled: 3 - Auto download and notify for install. (Windows finds updates that a
 ### 18.10.92.2.2 (L1) Ensure 'Configure Automatic Updates: Scheduled install day' is set to '0 - Every day' (Automated)
 
 *PDF pages 851-852*
+
+> **Derived for automation** (not CIS text): Configure Automatic Updates: Scheduled install day = 0 - Every day; HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU:ScheduledInstallDay; REG_DWORD 0
 
 #### Profile Applicability
 
@@ -6282,6 +6476,8 @@ This Group Policy section is provided by the Group Policy template `WindowsUpdat
 
 *PDF pages 854-855*
 
+> **Derived for automation** (not CIS text): Manage preview builds = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate:ManagePreviewBuildsPolicyValue; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6346,6 +6542,8 @@ Disabled. (Windows Update will not offer you any pre-release updates and you wil
 ### 18.10.92.4.2 (L1) Ensure 'Select when Preview Builds and Feature Updates are received' is set to 'Enabled: 180 or more days' (Automated)
 
 *PDF pages 856-858*
+
+> **Derived for automation** (not CIS text): Select when Preview Builds and Feature Updates are received = Enabled: 180 or more days; HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate:DeferFeatureUpdates HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate:DeferFeatureUpdatesPeriodInDays; REG_DWORD 1 (DeferFeatureUpdates) and 180 (DeferFeatureUpdatesPeriodInDays)
 
 #### Profile Applicability
 
@@ -6413,6 +6611,8 @@ Disabled. (Feature Update cadence will not be enforced by Group Policy.)
 ### 18.10.92.4.3 (L1) Ensure 'Select when Quality Updates are received' is set to 'Enabled: 0 days' (Automated)
 
 *PDF pages 859-860*
+
+> **Derived for automation** (not CIS text): Select when Quality Updates are received = Enabled: 0 days; HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate:DeferQualityUpdates HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate:DeferQualityUpdatesPeriodInDays; REG_DWORD 1 (DeferQualityUpdates) and 0 (DeferQualityUpdatesPeriodInDays)
 
 #### Profile Applicability
 

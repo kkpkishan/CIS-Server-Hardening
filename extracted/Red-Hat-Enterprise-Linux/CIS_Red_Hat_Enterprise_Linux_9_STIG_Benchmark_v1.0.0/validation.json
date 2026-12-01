@@ -2,8 +2,15 @@
  "status": "PASS_WITH_WARNINGS",
  "errors": [],
  "warnings": [
-  "Code blocks containing typographic quotes/dashes: ['1.278:audit']"
+  "1.120: 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation",
+  "1.132: 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation",
+  "1.133: 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation",
+  "1.135: 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation",
+  "1.136: 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation",
+  "1.138: 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation"
  ],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 452,
  "missing_fields": {},
@@ -15,27 +22,11 @@
   "1.117": [
    "rationale"
   ],
-  "1.120": [
-   "remediation"
-  ],
   "1.121": [
    "rationale"
   ],
-  "1.132": [
-   "remediation"
-  ],
-  "1.133": [
-   "remediation"
-  ],
-  "1.135": [
-   "remediation"
-  ],
-  "1.136": [
-   "remediation"
-  ],
   "1.138": [
-   "rationale",
-   "remediation"
+   "rationale"
   ],
   "1.409": [
    "rationale"
@@ -54,8 +45,9 @@
   "lines_rec_body": 19217
  },
  "shell_syntax": {
-  "checked": 423,
-  "passed": 412,
+  "checked": 430,
+  "passed": 419,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "1.115",
@@ -139,18 +131,31 @@
   "with_impact": 4,
   "with_audit": 452,
   "with_remediation": 452,
-  "with_default_value": 6,
+  "with_default_value": 0,
   "with_references": 5,
   "with_cis_controls": 0,
   "with_additional_information": 452,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "expected_output": 58,
-   "file_content": 270,
-   "command": 807,
+   "expected_output": 51,
+   "file_content": 271,
+   "command": 819,
    "other": 3,
-   "script": 1
-  }
+   "script": 3
+  },
+  "derived": {
+   "audit_rules": 54,
+   "file_content_blocks": 236,
+   "file_permissions": 46,
+   "kernel_modules": 8,
+   "packages": 38,
+   "paths": 382,
+   "placeholders": 14,
+   "services": 46,
+   "stig": 452,
+   "sysctl": 33
+  },
+  "repaired": 6
  },
  "text_coverage": {
   "pdf_words": 125203,

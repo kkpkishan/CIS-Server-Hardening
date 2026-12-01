@@ -9,6 +9,9 @@ Source PDF: `CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0.pdf` · releas
 | Level 1 / Level 2 | 286 / 64 |
 | Word coverage | 132,520 / 132,520 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

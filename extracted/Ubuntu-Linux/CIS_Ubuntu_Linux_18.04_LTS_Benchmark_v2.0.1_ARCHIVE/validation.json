@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "Code blocks containing typographic quotes/dashes: ['5.2.2:audit', '5.2.3:audit']"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 241,
  "missing_fields": {},
@@ -24,6 +24,7 @@
  "shell_syntax": {
   "checked": 353,
   "passed": 341,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "3.5.2.5",
@@ -119,12 +120,27 @@
   "with_additional_information": 0,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "expected_output": 256,
+   "expected_output": 186,
    "file_content": 143,
-   "command": 375,
+   "command": 445,
    "other": 13,
    "script": 14
-  }
+  },
+  "derived": {
+   "audit_rules": 14,
+   "file_content_blocks": 98,
+   "file_permissions": 23,
+   "kernel_modules": 13,
+   "mount": 15,
+   "packages": 14,
+   "paths": 181,
+   "placeholders": 45,
+   "services": 29,
+   "sshd": 7,
+   "stat_expected": 24,
+   "sysctl": 13
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 58181,

@@ -22,6 +22,8 @@ CLASSIFICATION unclassified
 
 *PDF pages 16-17*
 
+> **Derived for automation** (not CIS text): systemctl status: ctrl-alt-del.target; systemctl disable: ctrl-alt-del.target; systemctl mask: ctrl-alt-del.target; STIG UBTU-22-211015
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -93,6 +95,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.2 UBTU-22-212010 (Automated)
 
 *PDF pages 18-20*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-212010
 
 #### Profile Applicability
 
@@ -180,6 +184,8 @@ CCI-000213 Enforce approved authorizations for logical access to information and
 
 *PDF pages 21-22*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-212015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -257,6 +263,8 @@ CCI-001464 Initiates session audits automatically at system start-up.
 
 *PDF pages 23-24*
 
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1; STIG UBTU-22-213010
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -333,6 +341,8 @@ CCI-001090 Prevent unauthorized and unintended information transfer via shared s
 
 *PDF pages 25-26*
 
+> **Derived for automation** (not CIS text): systemctl status: kdump-tools.service; systemctl mask: kdump-tools; STIG UBTU-22-213015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -400,6 +410,8 @@ CCI-001190 Fail to an organization-defined known-system state for the following 
 ### 1.6 UBTU-22-213020 (Automated)
 
 *PDF pages 27-28*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=; STIG UBTU-22-213020
 
 #### Profile Applicability
 
@@ -479,6 +491,8 @@ CCI-002824 Implement organization-defined controls to protect its memory from un
 
 *PDF pages 29-30*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-213025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -542,6 +556,8 @@ CCI-002824 Implement organization-defined controls to protect its memory from un
 ### 1.8 UBTU-22-214010 (Automated)
 
 *PDF pages 31-32*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-214010
 
 #### Profile Applicability
 
@@ -607,6 +623,8 @@ CCI-001749 The information system prevents the installation of organization-defi
 
 *PDF pages 33-33*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-214015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -657,6 +675,8 @@ CCI-002617 Remove previous versions of organization-defined software components 
 ### 1.10 UBTU-22-215010 (Automated)
 
 *PDF pages 34-34*
+
+> **Derived for automation** (not CIS text): packages install: libpam-pwquality; STIG UBTU-22-215010
 
 #### Profile Applicability
 
@@ -716,6 +736,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.11 UBTU-22-215015 (Automated)
 
 *PDF pages 35-36*
+
+> **Derived for automation** (not CIS text): packages install: chrony; STIG UBTU-22-215015
 
 #### Profile Applicability
 
@@ -781,6 +803,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 37-38*
 
+> **Derived for automation** (not CIS text): packages query: systemd-timesyncd; STIG UBTU-22-215020
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -843,6 +867,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 39-40*
 
+> **Derived for automation** (not CIS text): packages query: ntp; STIG UBTU-22-215025
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -904,6 +930,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.14 UBTU-22-215030 (Automated)
 
 *PDF pages 41-42*
+
+> **Derived for automation** (not CIS text): packages remove: rsh-server; STIG UBTU-22-215030
 
 #### Profile Applicability
 
@@ -973,6 +1001,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 43-44*
 
+> **Derived for automation** (not CIS text): packages remove: telnetd; STIG UBTU-22-215035
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -1040,6 +1070,8 @@ CCI-000197 For password-based authentication, transmit passwords only cryptograp
 ### 1.16 UBTU-22-231010 (Manual)
 
 *PDF pages 45-47*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-231010
 
 #### Profile Applicability
 
@@ -1123,6 +1155,8 @@ CCI-002476 Implement cryptographic mechanisms to prevent unauthorized disclosure
 
 *PDF pages 48-49*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1187,6 +1221,8 @@ CCI-001495 Protect audit tools from unauthorized deletion.
 
 *PDF pages 50-51*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1249,6 +1285,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 52-53*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1310,6 +1348,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.20 UBTU-22-232025 (Automated)
 
 *PDF pages 54-55*
+
+> **Derived for automation** (not CIS text): /var/log mode=0755; STIG UBTU-22-232025
 
 #### Profile Applicability
 
@@ -1375,6 +1415,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 56-57*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232026
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1438,6 +1480,8 @@ CCI-001312 Generates error messages that provide information necessary for corre
 ### 1.22 UBTU-22-232027 (Automated)
 
 *PDF pages 58-60*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232027
 
 #### Profile Applicability
 
@@ -1521,6 +1565,8 @@ CCI-001312 Generates error messages that provide information necessary for corre
 
 *PDF pages 61-62*
 
+> **Derived for automation** (not CIS text): /var/log/syslog mode=0640; STIG UBTU-22-232030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1584,6 +1630,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.24 UBTU-22-232035 (Automated)
 
 *PDF pages 63-64*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232035
 
 #### Profile Applicability
 
@@ -1675,6 +1723,8 @@ CCI-001494 Protect audit tools from unauthorized modification.
 
 *PDF pages 65-66*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1738,6 +1788,8 @@ CCI-001495 Protect audit tools from unauthorized deletion.
 ### 1.26 UBTU-22-232045 (Automated)
 
 *PDF pages 67-68*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232045
 
 #### Profile Applicability
 
@@ -1803,6 +1855,8 @@ CCI-001495 Protect audit tools from unauthorized deletion.
 
 *PDF pages 69-70*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1864,6 +1918,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.28 UBTU-22-232055 (Automated)
 
 *PDF pages 71-72*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232055
 
 #### Profile Applicability
 
@@ -1927,6 +1983,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 73-74*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1988,6 +2046,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.30 UBTU-22-232065 (Automated)
 
 *PDF pages 75-76*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232065
 
 #### Profile Applicability
 
@@ -2051,6 +2111,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 77-78*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2113,6 +2175,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 79-80*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232075
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2174,6 +2238,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.33 UBTU-22-232080 (Automated)
 
 *PDF pages 81-82*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232080
 
 #### Profile Applicability
 
@@ -2245,6 +2311,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 83-84*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232085
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2313,6 +2381,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.35 UBTU-22-232090 (Automated)
 
 *PDF pages 85-86*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232090
 
 #### Profile Applicability
 
@@ -2383,6 +2453,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.36 UBTU-22-232095 (Automated)
 
 *PDF pages 87-88*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232095
 
 #### Profile Applicability
 
@@ -2455,6 +2527,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 89-90*
 
+> **Derived for automation** (not CIS text): /usr/bin/journalctl owner=root; STIG UBTU-22-232100
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2519,6 +2593,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 91-92*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-232105
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2582,6 +2658,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.39 UBTU-22-232110 (Automated)
 
 *PDF pages 93-94*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232110
 
 #### Profile Applicability
 
@@ -2673,6 +2751,8 @@ CCI-001494 Protect audit tools from unauthorized modification.
 
 *PDF pages 95-96*
 
+> **Derived for automation** (not CIS text): /var/log owner=root; STIG UBTU-22-232120
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2736,6 +2816,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.41 UBTU-22-232125 (Automated)
 
 *PDF pages 97-98*
+
+> **Derived for automation** (not CIS text): /var/log group=syslog; STIG UBTU-22-232125
 
 #### Profile Applicability
 
@@ -2801,6 +2883,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 99-100*
 
+> **Derived for automation** (not CIS text): /var/log/syslog owner=syslog; STIG UBTU-22-232130
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2864,6 +2948,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.43 UBTU-22-232135 (Automated)
 
 *PDF pages 101-102*
+
+> **Derived for automation** (not CIS text): /var/log/syslog group=adm; STIG UBTU-22-232135
 
 #### Profile Applicability
 
@@ -2929,6 +3015,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 103-104*
 
+> **Derived for automation** (not CIS text): /usr/bin/journalctl mode=740; STIG UBTU-22-232140
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2992,6 +3080,8 @@ CCI-001312 Generates error messages that provide information necessary for corre
 ### 1.45 UBTU-22-232145 (Automated)
 
 *PDF pages 105-106*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-232145
 
 #### Profile Applicability
 
@@ -3061,6 +3151,8 @@ CCI-001090 Prevent unauthorized and unintended information transfer via shared s
 
 *PDF pages 107-108*
 
+> **Derived for automation** (not CIS text): packages install: ufw; STIG UBTU-22-251010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3126,6 +3218,8 @@ CCI-002314 Employ automated mechanisms to control remote access methods.
 ### 1.47 UBTU-22-251015 (Automated)
 
 *PDF pages 109-110*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-251015
 
 #### Profile Applicability
 
@@ -3193,6 +3287,8 @@ CCI-002314 Employ automated mechanisms to control remote access methods.
 
 *PDF pages 111-112*
 
+> **Derived for automation** (not CIS text): systemctl status: ufw.service; systemctl enable: ufw.service; STIG UBTU-22-251020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3258,6 +3354,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.49 UBTU-22-251025 (Manual)
 
 *PDF pages 113-115*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-251025
 
 #### Profile Applicability
 
@@ -3351,6 +3449,8 @@ CCI-002385 Protect against or limit the effects of organization-defined types of
 
 *PDF pages 116-118*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-251030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3429,6 +3529,8 @@ CCI-000382 Configure the system to prohibit or restrict the use of organization-
 ### 1.51 UBTU-22-252010 (Automated)
 
 *PDF pages 119-120*
+
+> **Derived for automation** (not CIS text): systemctl restart: chrony.service; STIG UBTU-22-252010
 
 #### Profile Applicability
 
@@ -3514,6 +3616,8 @@ CCI-001891 The information system compares internal information system clocks on
 
 *PDF pages 121-122*
 
+> **Derived for automation** (not CIS text): systemctl restart: chrony.service; STIG UBTU-22-252015
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -3593,6 +3697,8 @@ CCI-002046 The information system synchronizes the internal system clocks to the
 
 *PDF pages 123-124*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-252020
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -3652,6 +3758,8 @@ CCI-001890 Record time stamps for audit records that use Coordinated Universal T
 ### 1.54 UBTU-22-253010 (Automated)
 
 *PDF pages 125-126*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1; STIG UBTU-22-253010
 
 #### Profile Applicability
 
@@ -3733,6 +3841,8 @@ CCI-001095 Manage capacity, bandwidth, or other redundancy to limit the effects 
 
 *PDF pages 127-128*
 
+> **Derived for automation** (not CIS text): packages install: ssh; STIG UBTU-22-255010
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -3813,6 +3923,8 @@ CCI-002422 Maintain the confidentiality and/or integrity of information during r
 
 *PDF pages 129-130*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: ssh; systemctl is-active: ssh; systemctl enable: ssh.service; STIG UBTU-22-255015
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -3891,6 +4003,8 @@ CCI-002422 Maintain the confidentiality and/or integrity of information during r
 ### 1.57 UBTU-22-255020 (Manual)
 
 *PDF pages 131-136*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-255020
 
 #### Profile Applicability
 
@@ -4062,6 +4176,8 @@ CCI-001388 For publicly accessible systems, includes a description of the author
 
 *PDF pages 137-138*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255025
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -4135,6 +4251,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 139-140*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4202,6 +4320,8 @@ CCI-001133 Terminate the network connection associated with a communications ses
 
 *PDF pages 141-142*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4268,6 +4388,8 @@ CCI-001133 Terminate the network connection associated with a communications ses
 ### 1.61 UBTU-22-255040 (Automated)
 
 *PDF pages 143-144*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255040
 
 #### Profile Applicability
 
@@ -4345,6 +4467,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 145-146*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4412,6 +4536,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.63 UBTU-22-255050 (Automated)
 
 *PDF pages 147-149*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255050
 
 #### Profile Applicability
 
@@ -4508,6 +4634,8 @@ CCI-002421 Implement cryptographic mechanisms to prevent unauthorized disclosure
 
 *PDF pages 150-152*
 
+> **Derived for automation** (not CIS text): systemctl reload: sshd.service; STIG UBTU-22-255055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4599,6 +4727,8 @@ CCI-002421 Implement cryptographic mechanisms to prevent unauthorized disclosure
 
 *PDF pages 153-154*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4673,6 +4803,8 @@ CCI-000068 Implement cryptographic mechanisms to protect the confidentiality of 
 
 *PDF pages 155-156*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-22-255065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4744,6 +4876,8 @@ CCI-000877 Employ strong authentication in the establishment of nonlocal mainten
 ### 1.67 UBTU-22-271010 (Automated)
 
 *PDF pages 157-159*
+
+> **Derived for automation** (not CIS text): systemctl restart: gdm3; STIG UBTU-22-271010
 
 #### Profile Applicability
 
@@ -4837,6 +4971,8 @@ CCI-000048 Display an organization-defined system use notification message or ba
 
 *PDF pages 160-163*
 
+> **Derived for automation** (not CIS text): systemctl restart: gdm3; STIG UBTU-22-271015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4928,6 +5064,8 @@ CCI-000048 Display an organization-defined system use notification message or ba
 
 *PDF pages 164-165*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-271020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4994,6 +5132,8 @@ CCI-000056 Retain the device lock until the user reestablishes access using esta
 ### 1.70 UBTU-22-271025 (Automated)
 
 *PDF pages 166-167*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-271025
 
 #### Profile Applicability
 
@@ -5078,6 +5218,8 @@ CCI-000057 The information system initiates a session lock after the organizatio
 
 *PDF pages 168-169*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-271030
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -5146,6 +5288,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.72 UBTU-22-291010 (Automated)
 
 *PDF pages 170-171*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-291010
 
 #### Profile Applicability
 
@@ -5228,6 +5372,8 @@ CCI-003959 Prohibit the use or connection of unauthorized hardware components.
 ### 1.73 UBTU-22-291015 (Automated)
 
 *PDF pages 172-173*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-291015
 
 #### Profile Applicability
 
@@ -5312,6 +5458,8 @@ CCI-002418 Protect the confidentiality and/or integrity of transmitted informati
 
 *PDF pages 174-175*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-411010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5388,6 +5536,8 @@ CCI-000770 The organization requires individuals to be authenticated with an ind
 
 *PDF pages 176-177*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-411015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5459,6 +5609,8 @@ CCI-000804 Uniquely identify and authenticate non-organizational users or proces
 
 *PDF pages 178-179*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-411025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5527,6 +5679,8 @@ CCI-000198 The information system enforces minimum password lifetime restriction
 
 *PDF pages 180-181*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-411030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5592,6 +5746,8 @@ CCI-004066 For password-based authentication, enforce organization-defined compo
 ### 1.78 UBTU-22-411035 (Automated)
 
 *PDF pages 182-183*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-411035
 
 #### Profile Applicability
 
@@ -5668,6 +5824,8 @@ CCI-000795 The organization manages information system identifiers by disabling 
 ### 1.79 UBTU-22-411040 (Manual)
 
 *PDF pages 184-185*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-411040
 
 #### Profile Applicability
 
@@ -5747,6 +5905,8 @@ CCI-001682 Automatically removes or disables emergency accounts after an organiz
 ### 1.80 UBTU-22-411045 (Automated)
 
 *PDF pages 186-188*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-411045
 
 #### Profile Applicability
 
@@ -5846,6 +6006,8 @@ CCI-002238 Automatically lock the account or node for either an organization-def
 
 *PDF pages 189-190*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-412010
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -5907,6 +6069,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.82 UBTU-22-412020 (Automated)
 
 *PDF pages 191-192*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-412020
 
 #### Profile Applicability
 
@@ -5971,6 +6135,8 @@ CCI-000054 Limit the number of concurrent sessions for each organization-defined
 ### 1.83 UBTU-22-412025 (Automated)
 
 *PDF pages 193-194*
+
+> **Derived for automation** (not CIS text): packages install: vlock; STIG UBTU-22-412025
 
 #### Profile Applicability
 
@@ -6057,6 +6223,8 @@ CCI-000058 The information system provides the capability for users to directly 
 
 *PDF pages 195-196*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-412030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6126,6 +6294,8 @@ CCI-002361 Automatically terminate a user session after organization-defined con
 
 *PDF pages 197-198*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-412035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6191,6 +6361,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.86 UBTU-22-431010 (Automated)
 
 *PDF pages 199-200*
+
+> **Derived for automation** (not CIS text): packages install: apparmor; STIG UBTU-22-431010
 
 #### Profile Applicability
 
@@ -6271,6 +6443,8 @@ CCI-002165 Enforce organization-defined discretionary access control policies ov
 ### 1.87 UBTU-22-431015 (Automated)
 
 *PDF pages 201-203*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: apparmor.service; systemctl is-active: apparmor.service; systemctl enable: apparmor.service; STIG UBTU-22-431015
 
 #### Profile Applicability
 
@@ -6374,6 +6548,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 
 *PDF pages 204-205*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-432010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6433,6 +6609,8 @@ CCI-004895 Permit users to invoke the trusted communications path for communicat
 ### 1.89 UBTU-22-432015 (Manual)
 
 *PDF pages 206-207*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-432015
 
 #### Profile Applicability
 
@@ -6501,6 +6679,8 @@ CCI-001084 Isolate security functions from nonsecurity functions.
 ### 1.90 UBTU-22-611010 (Automated)
 
 *PDF pages 208-209*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-611010
 
 #### Profile Applicability
 
@@ -6572,6 +6752,8 @@ CCI-000192 The information system enforces password complexity by the minimum nu
 
 *PDF pages 210-211*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-611015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6642,6 +6824,8 @@ CCI-000193 The information system enforces password complexity by the minimum nu
 
 *PDF pages 212-213*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-611020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6711,6 +6895,8 @@ CCI-000194 The information system enforces password complexity by the minimum nu
 ### 1.93 UBTU-22-611025 (Automated)
 
 *PDF pages 214-215*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-611025
 
 #### Profile Applicability
 
@@ -6784,6 +6970,8 @@ CCI-001619 The information system enforces password complexity by the minimum nu
 
 *PDF pages 216-217*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-611030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6849,6 +7037,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.95 UBTU-22-611035 (Automated)
 
 *PDF pages 218-219*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-611035
 
 #### Profile Applicability
 
@@ -6917,6 +7107,8 @@ CCI-004066 For password-based authentication, enforce organization-defined compo
 ### 1.96 UBTU-22-611040 (Automated)
 
 *PDF pages 220-221*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-611040
 
 #### Profile Applicability
 
@@ -6989,6 +7181,8 @@ CCI-000195 The information system, for password-based authentication, when new p
 ### 1.97 UBTU-22-611045 (Automated)
 
 *PDF pages 222-223*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-611045
 
 #### Profile Applicability
 
@@ -7068,6 +7262,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 224-225*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-611055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7130,6 +7326,8 @@ CCI-004062 For password-based authentication, store passwords using an approved 
 
 *PDF pages 226-227*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-611060
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -7189,6 +7387,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.100 UBTU-22-611065 (Automated)
 
 *PDF pages 228-229*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-611065
 
 #### Profile Applicability
 
@@ -7260,6 +7460,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 230-231*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-611070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7325,6 +7527,8 @@ CCI-000803 Implement mechanisms for authentication to a cryptographic module tha
 ### 1.102 UBTU-22-612010 (Automated)
 
 *PDF pages 232-234*
+
+> **Derived for automation** (not CIS text): packages install: libpam-pkcs11; STIG UBTU-22-612010
 
 #### Profile Applicability
 
@@ -7435,6 +7639,8 @@ CCI-001948 The information system implements multifactor authentication for remo
 
 *PDF pages 235-236*
 
+> **Derived for automation** (not CIS text): packages install: opensc-pkcs11; STIG UBTU-22-612015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7495,6 +7701,8 @@ CCI-001953 Accepts Personal Identity Verification-compliant credentials.
 ### 1.104 UBTU-22-612020 (Automated)
 
 *PDF pages 237-239*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-612020
 
 #### Profile Applicability
 
@@ -7591,6 +7799,8 @@ CCI-000765 Implement multifactor authentication for network access to privileged
 
 *PDF pages 240-241*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-612025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7651,6 +7861,8 @@ CCI-001954 Electronically verifies Personal Identity Verification-compliant cred
 ### 1.106 UBTU-22-612030 (Automated)
 
 *PDF pages 242-243*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-612030
 
 #### Profile Applicability
 
@@ -7727,6 +7939,8 @@ CCI-004909 Include only approved trust anchors in trust stores or certificate st
 
 *PDF pages 244-245*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-612035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7786,6 +8000,8 @@ CCI-004068 For public key-based authentication, implement a local cache of revoc
 
 *PDF pages 246-247*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-612040
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -7844,6 +8060,8 @@ CCI-000187 For public key-based authentication, map the authenticated identity t
 ### 1.109 UBTU-22-631010 (Automated)
 
 *PDF pages 248-249*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-631010
 
 #### Profile Applicability
 
@@ -7911,6 +8129,8 @@ CCI-002470 Only allow the use of organization-defined certificate authorities fo
 
 *PDF pages 250-251*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-631015
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -7970,6 +8190,8 @@ CCI-002007 Prohibit the use of cached authenticators after an organization-defin
 ### 1.111 UBTU-22-651010 (Automated)
 
 *PDF pages 252-253*
+
+> **Derived for automation** (not CIS text): packages install: aide; STIG UBTU-22-651010
 
 #### Profile Applicability
 
@@ -8034,6 +8256,8 @@ CCI-002696 Verify correct operation of organization-defined security functions.
 ### 1.112 UBTU-22-651015 (Manual)
 
 *PDF pages 254-256*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-651015
 
 #### Profile Applicability
 
@@ -8140,6 +8364,8 @@ CCI-002696 Verify correct operation of organization-defined security functions.
 
 *PDF pages 257-258*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-651020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8207,6 +8433,8 @@ CCI-002702 Shut the system down, restart the system, and/or initiate organizatio
 ### 1.114 UBTU-22-651025 (Manual)
 
 *PDF pages 259-260*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-651025
 
 #### Profile Applicability
 
@@ -8290,6 +8518,8 @@ CCI-002699 Perform verification of the correct operation of organization-defined
 
 *PDF pages 261-262*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-651030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8366,6 +8596,8 @@ CCI-001496 Implement cryptographic mechanisms to protect the integrity of audit 
 
 *PDF pages 263-264*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-651035
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -8422,6 +8654,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 ### 1.117 UBTU-22-652010 (Automated)
 
 *PDF pages 265-266*
+
+> **Derived for automation** (not CIS text): packages install: rsyslog; systemctl is-enabled: rsyslog.service; systemctl is-active: rsyslog.service; systemctl enable: rsyslog.service; STIG UBTU-22-652010
 
 #### Profile Applicability
 
@@ -8509,6 +8743,8 @@ CCI-001665 Preserve organization-defined system state information in the event o
 
 *PDF pages 267-268*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog.service; STIG UBTU-22-652015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8581,6 +8817,8 @@ CCI-000067 Employ automated mechanisms to monitor remote access methods.
 ### 1.119 UBTU-22-653010 (Automated)
 
 *PDF pages 269-274*
+
+> **Derived for automation** (not CIS text): packages install: auditd; STIG UBTU-22-653010
 
 #### Profile Applicability
 
@@ -8813,6 +9051,8 @@ CCI-001814 The Information system supports auditing of the enforcement actions.
 ### 1.120 UBTU-22-653015 (Automated)
 
 *PDF pages 275-280*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd.service; systemctl is-active: auditd.service; systemctl enable: auditd.service; STIG UBTU-22-653015
 
 #### Profile Applicability
 
@@ -9055,6 +9295,8 @@ CCI-001814 The Information system supports auditing of the enforcement actions.
 
 *PDF pages 281-283*
 
+> **Derived for automation** (not CIS text): packages install: audispd-plugins; systemctl restart: auditd.service; STIG UBTU-22-653020
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -9156,6 +9398,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 
 *PDF pages 284-285*
 
+> **Derived for automation** (not CIS text): systemctl restart: auditd.service; STIG UBTU-22-653025
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -9236,6 +9480,8 @@ CCI-000139 Alert organization-defined personnel or roles within an organization-
 ### 1.123 UBTU-22-653030 (Automated)
 
 *PDF pages 286-287*
+
+> **Derived for automation** (not CIS text): systemctl restart: auditd.service; STIG UBTU-22-653030
 
 #### Profile Applicability
 
@@ -9318,6 +9564,8 @@ CCI-000140 Take organization-defined actions upon audit failure include, shuttin
 
 *PDF pages 288-289*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-653035
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -9396,6 +9644,8 @@ CCI-001849 Allocate audit log storage capacity to accommodate organization-defin
 
 *PDF pages 290-291*
 
+> **Derived for automation** (not CIS text): systemctl restart: auditd.servic; STIG UBTU-22-653040
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -9464,6 +9714,8 @@ CCI-001855 Provide a warning to organization-defined personnel, roles, and/or lo
 ### 1.126 UBTU-22-653045 (Automated)
 
 *PDF pages 292-293*
+
+> **Derived for automation** (not CIS text): /var/log/audit/* mode=600; STIG UBTU-22-653045
 
 #### Profile Applicability
 
@@ -9552,6 +9804,8 @@ CCI-000163 Protect audit information from unauthorized modification.
 ### 1.127 UBTU-22-653050 (Automated)
 
 *PDF pages 294-295*
+
+> **Derived for automation** (not CIS text): /var/log/audit/* owner=root; STIG UBTU-22-653050
 
 #### Profile Applicability
 
@@ -9651,6 +9905,8 @@ CCI-000164 Protect audit information from unauthorized deletion.
 
 *PDF pages 296-297*
 
+> **Derived for automation** (not CIS text): STIG UBTU-22-653055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9747,6 +10003,8 @@ CCI-000164 Protect audit information from unauthorized deletion.
 
 *PDF pages 298-299*
 
+> **Derived for automation** (not CIS text): /var/log/audit mode=g-w,o-rwx; STIG UBTU-22-653060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9825,6 +10083,8 @@ CCI-000164 Protect audit information from unauthorized deletion.
 
 *PDF pages 300-301*
 
+> **Derived for automation** (not CIS text): /etc/audit/audit.rules mode=640; /etc/audit/auditd.conf mode=640; /etc/audit/rules.d/* mode=640; STIG UBTU-22-653065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9895,6 +10155,8 @@ CCI-000171 Allow organization-defined personnel or roles to select the event typ
 
 *PDF pages 302-303*
 
+> **Derived for automation** (not CIS text): /etc/audit/audit.rules owner=root; /etc/audit/auditd.conf owner=root; /etc/audit/rules.d/* owner=root; STIG UBTU-22-653070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9958,292 +10220,4 @@ CCI-000171 Allow organization-defined personnel or roles to select the event typ
 - NIST SP 800-53 Revision 5 :: AU-12 b
 
 - NIST SP 800-53A :: AU-12.1 (iii)
-
-<a id="rec-1-132"></a>
-
-### 1.132 UBTU-22-653075 (Automated)
-
-*PDF pages 304-305*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-The operating system must permit only authorized groups to own the audit configuration files.
-
-```
-GROUP ID: V-260603
-RULE ID: SV-260603r958444
-```
-
-#### Rationale
-
-Without the capability to restrict which roles and individuals can select which events are audited, unauthorized personnel may be able to prevent the auditing of critical events.
-
-Misconfigured audits may degrade the system's performance by overwhelming the audit log. Misconfigured audits may also make it more difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-#### Audit
-
-Verify that "/etc/audit/audit.rules", "/etc/audit/auditd.conf", and "/etc/audit/rules.d/*" files are owned by root group by using the following command:
-
-```
-$ sudo ls -al /etc/audit/audit.rules /etc/audit/auditd.conf /etc/audit/rules.d/* | awk '{print $4, $9}'
-
-root /etc/audit/audit.rules
-root /etc/audit/auditd.conf
-root /etc/audit/rules.d/audit.rules
-```
-
-If "/etc/audit/audit.rules", "/etc/audit/auditd.conf", or "/etc/audit/rules.d/*" files are owned by a group other than "root", this is a finding.
-
-#### Remediation
-
-Configure "/etc/audit/audit.rules", "/etc/audit/rules.d/*", and "/etc/audit/auditd.conf" files to be owned by root group by using the following command:
-
-```
-$ sudo chown -R :root /etc/audit/audit.rules /etc/audit/auditd.conf /etc/audit/rules.d/*
-```
-
-#### References
-
-1. CIS Recommendation "Ensure audit configuration files group owner is configured"
-
-#### CIS Controls
-
-| Version | Control | IG1 | IG2 | IG3 |
-|---|---|---|---|---|
-| v8 | 3.3 Configure Data Access Control Lists<br>Configure data access control lists based on a user’s need to know. Apply data access control lists, also known as access permissions, to local and remote file systems, databases, and applications. | ● | ● | ● |
-| v7 | 14.6 Protect Information through Access Control Lists<br>Protect all information stored on systems with file system, network share, claims, application, or database specific access control lists. These controls will enforce the principle that only authorized individuals should have access to the information based on their need to access the information as a part of their responsibilities. | ● | ● | ● |
-
-#### Additional Information
-
-CCI-000171 Allow organization-defined personnel or roles to select the event types that are to be logged by specific components of the system.
-
-- NIST SP 800-53 :: AU-12 b
-
-- NIST SP 800-53 Revision 4 :: AU-12 b
-
-- NIST SP 800-53 Revision 5 :: AU-12 b
-
-- NIST SP 800-53A :: AU-12.1 (iii)
-
-<a id="rec-1-133"></a>
-
-### 1.133 UBTU-22-654010 (Automated)
-
-*PDF pages 306-307*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-The operating system must generate audit records for successful/unsuccessful uses of the apparmor_parser command.
-
-```
-GROUP ID: V-260604
-RULE ID: SV-260604r958446
-```
-
-#### Rationale
-
-
-
-#### Audit
-
-Verify the operating system generates an audit record upon successful/unsuccessful attempts to use the "apparmor_parser" command by using the following command:
-
-```
-$ sudo auditctl -l | grep apparmor_parser
-
--a always,exit -S all -F path=/sbin/apparmor_parser -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng
-```
-
-If the command does not return a line that matches the example or the line is commented out, this is a finding. Note: The "key=" value is arbitrary and can be different from the example output above.
-
-#### Remediation
-
-Configure the audit system to generate an audit event for any successful/unsuccessful use of the "apparmor_parser" command. Add or modify the following line in the "/etc/audit/rules.d/stig.rules" file:
-
-```
--a always,exit -F path=/sbin/apparmor_parser -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng
-```
-
-To reload the rules file, issue the following command:
-
-```
-$ sudo augenrules --load
-```
-
-Note: The "-k " at the end of the line gives the rule a unique meaning to help during an audit investigation. The does not need to match the example above.
-
-#### CIS Controls
-
-| Version | Control | IG1 | IG2 | IG3 |
-|---|---|---|---|---|
-| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
-| v7 | 5.5 Implement Automated Configuration Monitoring Systems<br>Utilize a Security Content Automation Protocol (SCAP) compliant configuration monitoring system to verify all security configuration elements, catalog approved exceptions, and alert when unauthorized changes occur. |  | ● | ● |
-
-#### Additional Information
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-<a id="rec-1-134"></a>
-
-### 1.134 UBTU-22-654015 (Automated)
-
-*PDF pages 308-309*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-The operating system must generate audit records for successful/unsuccessful uses of the chacl command.
-
-```
-GROUP ID: V-260605
-RULE ID: SV-260605r958446
-```
-
-#### Rationale
-
-Without generating audit records that are specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-#### Audit
-
-Verify the audit system generates an audit record upon successful/unsuccessful attempts to use the "chacl" command by using the following command:
-
-```
-$ sudo auditctl -l | grep chacl
-
--a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng
-```
-
-If the command does not return a line that matches the example or the line is commented out, this is a finding. Note: The "key=" value is arbitrary and can be different from the example output above.
-
-#### Remediation
-
-Configure the audit system to generate an audit event for any successful/unsuccessful use of the "chacl" command. Add or modify the following line in the "/etc/audit/rules.d/stig.rules" file:
-
-```
--a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng
-```
-
-To reload the rules file, issue the following command:
-
-```
-$ sudo augenrules --load
-```
-
-Note: The "-k " at the end of the line gives the rule a unique meaning to help during an audit investigation. The does not need to match the example above.
-
-#### References
-
-1. CIS Recommendation "Ensure successful and unsuccessful attempts to use the chacl command are collected"
-
-#### CIS Controls
-
-| Version | Control | IG1 | IG2 | IG3 |
-|---|---|---|---|---|
-| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
-| v7 | 5.5 Implement Automated Configuration Monitoring Systems<br>Utilize a Security Content Automation Protocol (SCAP) compliant configuration monitoring system to verify all security configuration elements, catalog approved exceptions, and alert when unauthorized changes occur. |  | ● | ● |
-
-#### Additional Information
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-<a id="rec-1-135"></a>
-
-### 1.135 UBTU-22-654020 (Automated)
-
-*PDF pages 310-311*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-The operating system must generate audit records for successful/unsuccessful uses of the chage command.
-
-```
-GROUP ID: V-260606
-RULE ID: SV-260606r958446
-```
-
-#### Rationale
-
-Without generating audit records that are specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-#### Audit
-
-Verify that an audit event is generated for any successful/unsuccessful use of the "chage" command by using the following command:
-
-```
-$ sudo auditctl -l | grep -w chage
-
--a always,exit -S all -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-chage
-```
-
-If the command does not return a line that matches the example or the line is commented out, this is a finding. Note: The "key=" value is arbitrary and can be different from the example output above.
-
-#### Remediation
-
-Configure the audit system to generate an audit event for any successful/unsuccessful uses of the "chage" command. Add or modify the following line in the "/etc/audit/rules.d/stig.rules" file:
-
-```
--a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-chage
-```
-
-To reload the rules file, issue the following command:
-
-```
-$ sudo augenrules --load
-```
-
-Note: The "-k " at the end of the line gives the rule a unique meaning to help during an audit investigation. The does not need to match the example above.
-
-#### CIS Controls
-
-| Version | Control | IG1 | IG2 | IG3 |
-|---|---|---|---|---|
-| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
-| v7 | 5.5 Implement Automated Configuration Monitoring Systems<br>Utilize a Security Content Automation Protocol (SCAP) compliant configuration monitoring system to verify all security configuration elements, catalog approved exceptions, and alert when unauthorized changes occur. |  | ● | ● |
-
-#### Additional Information
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
 

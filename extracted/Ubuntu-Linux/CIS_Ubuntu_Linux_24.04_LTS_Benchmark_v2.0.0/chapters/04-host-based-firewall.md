@@ -36,6 +36,8 @@ In order to configure durable firewall rules a firewall utility needs to be inst
 
 *PDF pages 518-519*
 
+> **Derived for automation** (not CIS text): packages query: ufw; packages install: ufw; STIG UBTU-22-251010
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -99,6 +101,8 @@ Run the following command to install Uncomplicated Firewall (UFW):
 ### 4.1.2 Ensure ufw service is configured (Automated)
 
 *PDF pages 520-522*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: ufw.service; systemctl is-active: ufw.service; systemctl unmask: ufw.service; systemctl enable --now: ufw.service; STIG UBTU-20-010434
 
 #### Profile Applicability
 

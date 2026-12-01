@@ -8,7 +8,10 @@ Source PDF: `CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.5.0_ARCHIVE.pdf` 
 | Automated / Manual | 353 / 1 |
 | Level 1 / Level 2 | 303 / 51 |
 | Word coverage | 140,568 / 140,568 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 2 warnings; see `validation.json`) |
+| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

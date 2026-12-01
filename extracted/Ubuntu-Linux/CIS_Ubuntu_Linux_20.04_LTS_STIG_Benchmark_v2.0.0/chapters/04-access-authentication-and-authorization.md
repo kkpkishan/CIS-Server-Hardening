@@ -24,6 +24,8 @@ A job scheduler is used to execute jobs, commands, or shell scripts, at fixed ti
 
 *PDF pages 530-530*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: cron; systemctl is-active: cron; systemctl unmask: cron; systemctl enable --now: cron
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -80,6 +82,8 @@ T1562, T1562.001 TA0005 M1018
 ### 4.1.1.2 Ensure permissions on /etc/crontab are configured (Automated)
 
 *PDF pages 531-532*
+
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
 
 #### Profile Applicability
 
@@ -141,6 +145,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 533-534*
 
+> **Derived for automation** (not CIS text): /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -200,6 +206,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 4.1.1.4 Ensure permissions on /etc/cron.daily are configured (Automated)
 
 *PDF pages 535-536*
+
+> **Derived for automation** (not CIS text): /etc/cron.daily/ owner=root group=root; /etc/cron.daily/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -261,6 +269,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 537-538*
 
+> **Derived for automation** (not CIS text): /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -320,6 +330,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 4.1.1.6 Ensure permissions on /etc/cron.monthly are configured (Automated)
 
 *PDF pages 539-540*
+
+> **Derived for automation** (not CIS text): /etc/cron.monthly/ owner=root group=root; /etc/cron.monthly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -381,6 +393,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 541-542*
 
+> **Derived for automation** (not CIS text): /etc/cron.d/ owner=root group=root; /etc/cron.d/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -440,6 +454,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 4.1.1.8 Ensure crontab is restricted to authorized users (Automated)
 
 *PDF pages 543-546*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow owner=root group=crontab; /etc/cron.allow mode=u-x,g-wx,o-rwx; /etc/cron.deny owner=root group=crontab
 
 #### Profile Applicability
 
@@ -566,6 +582,8 @@ T1053, T1053.003 TA0002 M1018
 ### 4.1.2.1 Ensure at is restricted to authorized users (Automated)
 
 *PDF pages 548-551*
+
+> **Derived for automation** (not CIS text): /etc/at.allow mode=u-x,g-wx,o-rwx; /etc/cron.deny mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -695,6 +713,8 @@ Command to remove the SSH daemon:
 
 *PDF pages 554-556*
 
+> **Derived for automation** (not CIS text): packages install: ssh; systemctl status: sshd.service; systemctl enable: sshd.service; systemctl start: sshd.service; STIG UBTU-20-010042
+
 #### Profile Applicability
 
 - STIG
@@ -786,6 +806,8 @@ Satisfies: SRG-OS-000423-GPOS-00187, SRG-OS-000425-GPOS-00189, SRG-OS-000426-GPO
 ### 4.2.2 Ensure permissions on /etc/ssh/sshd_config are configured (Automated)
 
 *PDF pages 557-559*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
 
 #### Profile Applicability
 
@@ -1134,6 +1156,8 @@ T1557, T1557.000 TA0003, TA0006 M1022
 
 *PDF pages 568-570*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1316,6 +1340,8 @@ T1562, T1562.006 TA0005
 
 *PDF pages 573-574*
 
+> **Derived for automation** (not CIS text): sshd usepam=yes; STIG UBTU-20-010035
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1401,6 +1427,8 @@ T1021, T1021.004 TA0001 M1035
 
 *PDF pages 575-576*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1474,6 +1502,8 @@ T1021 TA0008 M1042
 
 *PDF pages 577-578*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1539,6 +1569,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 ### 4.2.10 Ensure SSH PermitEmptyPasswords is disabled (Automated)
 
 *PDF pages 579-580*
+
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no; STIG UBTU-20-010047
 
 #### Profile Applicability
 
@@ -1629,6 +1661,8 @@ T1021 TA0008 M1042
 
 *PDF pages 581-582*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no; STIG UBTU-20-010047
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1711,6 +1745,8 @@ T1021 TA0008 M1042
 
 *PDF pages 583-584*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1783,6 +1819,8 @@ T1078, T1078.001, T1078.003 TA0001 M1027
 ### 4.2.13 Ensure SSH X11 forwarding is disabled (Automated)
 
 *PDF pages 585-586*
+
+> **Derived for automation** (not CIS text): sshd x11forwarding=no; STIG UBTU-20-010048
 
 #### Profile Applicability
 
@@ -1866,6 +1904,8 @@ T1210, T1210.000 TA0008 M1042
 ### 4.2.14 Ensure only strong Ciphers are used (Automated)
 
 *PDF pages 587-589*
+
+> **Derived for automation** (not CIS text): sshd ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
 
 #### Profile Applicability
 
@@ -1956,6 +1996,8 @@ T1040, T1040.000, T1557 TA0006 M1041
 
 *PDF pages 590-592*
 
+> **Derived for automation** (not CIS text): sshd macs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128-etm@openssh.com,umac-128@openssh.com
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2045,6 +2087,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 
 *PDF pages 593-595*
 
+> **Derived for automation** (not CIS text): sshd kexalgorithms=curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2124,6 +2168,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 
 *PDF pages 596-597*
 
+> **Derived for automation** (not CIS text): sshd allowtcpforwarding=no
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2197,6 +2243,8 @@ T1048, T1048.002, T1572, T1572.000 TA0008 M1042
 ### 4.2.18 Ensure SSH warning banner is configured (Automated)
 
 *PDF pages 598-598*
+
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
 
 #### Profile Applicability
 
@@ -2322,6 +2370,8 @@ T1110, T1110.001, T1110.003 TA0006 M1036
 ### 4.2.20 Ensure SSH MaxStartups is configured (Automated)
 
 *PDF pages 601-602*
+
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
 
 #### Profile Applicability
 
@@ -2530,6 +2580,8 @@ T1499, T1499.002 TA0040
 
 *PDF pages 607-609*
 
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2629,6 +2681,8 @@ T1078, T1078.001, T1078.002, T1078.003 TA0001 M1026
 
 *PDF pages 610-611*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-20-010036
+
 #### Profile Applicability
 
 - STIG
@@ -2702,6 +2756,8 @@ Severity: CAT II
 
 *PDF pages 612-613*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-20-010037
+
 #### Profile Applicability
 
 - STIG
@@ -2770,6 +2826,8 @@ Severity: CAT II
 ### 4.2.26 Ensure Standard Mandatory DoD Notice and Consent Banner displayed before granting any local or remote connection to the system (Manual)
 
 *PDF pages 614-618*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010038
 
 #### Profile Applicability
 
@@ -2903,6 +2961,8 @@ Severity: CAT II
 
 *PDF pages 619-621*
 
+> **Derived for automation** (not CIS text): systemctl reload: sshd.service; STIG UBTU-20-010043
+
 #### Profile Applicability
 
 - STIG
@@ -2990,6 +3050,8 @@ Satisfies: SRG-OS-000424-GPOS-00188, SRG-OS-000250-GPOS-00093, SRG-OS-000393-GPO
 ### 4.2.28 Ensure only FIPS validated Ciphers are used (Automated)
 
 *PDF pages 622-624*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-20-010044
 
 #### Profile Applicability
 
@@ -3080,6 +3142,8 @@ Satisfies: SRG-OS-000424-GPOS-00188, SRG-OS-000033-GPOS-00014, SRG-OS-000394-GPO
 
 *PDF pages 625-626*
 
+> **Derived for automation** (not CIS text): sshd kexalgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+
 #### Profile Applicability
 
 - STIG
@@ -3154,6 +3218,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 ### 4.2.30 Ensure X11UseLocalhost is enabled (Automated)
 
 *PDF pages 627-628*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG UBTU-20-010049
 
 #### Profile Applicability
 
@@ -3239,6 +3305,8 @@ pkexec documentation
 ### 4.3.1 Ensure sudo is installed (Automated)
 
 *PDF pages 630-631*
+
+> **Derived for automation** (not CIS text): packages query: sudo sudo-ldap; packages install: sudo
 
 #### Profile Applicability
 
@@ -3464,6 +3532,8 @@ T1562, T1562.006 TA0004 M1026
 
 *PDF pages 637-638*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010012
+
 #### Profile Applicability
 
 - STIG
@@ -3530,6 +3600,8 @@ Severity: CAT I
 ### 4.3.5 Ensure users must provide password for privilege escalation (Automated)
 
 *PDF pages 639-640*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010014
 
 #### Profile Applicability
 
@@ -3601,6 +3673,8 @@ T1078, T1548 TA0005 M1026
 ### 4.3.6 Ensure re-authentication for privilege escalation is not disabled globally (Automated)
 
 *PDF pages 641-642*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010014
 
 #### Profile Applicability
 
@@ -3821,6 +3895,8 @@ These checks are configurable by either:
 
 *PDF pages 649-650*
 
+> **Derived for automation** (not CIS text): packages query: libpam-pwquality; packages install: libpam-pwquality; STIG UBTU-20-010057
+
 #### Profile Applicability
 
 - STIG
@@ -3911,6 +3987,8 @@ Severity: CAT II
 ### 4.4.1.2 Ensure password creation requirements are configured (Automated)
 
 *PDF pages 651-654*
+
+> **Derived for automation** (not CIS text): packages install: libpam-pwquality
 
 #### Profile Applicability
 
@@ -4207,6 +4285,8 @@ difok = 1
 
 *PDF pages 659-660*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010056
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4276,6 +4356,8 @@ Severity: CAT II
 
 *PDF pages 661-662*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010050
+
 #### Profile Applicability
 
 - STIG
@@ -4338,6 +4420,8 @@ Severity: CAT III
 ### 4.4.1.7 Ensure password includes at least one lower-case character (Automated)
 
 *PDF pages 663-664*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010051
 
 #### Profile Applicability
 
@@ -4402,6 +4486,8 @@ Severity: CAT III
 
 *PDF pages 665-666*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010052
+
 #### Profile Applicability
 
 - STIG
@@ -4465,6 +4551,8 @@ Severity: CAT III
 ### 4.4.1.9 Ensure password includes at least one special character (Automated)
 
 *PDF pages 667-668*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010055
 
 #### Profile Applicability
 
@@ -4531,6 +4619,8 @@ Severity: CAT III
 
 *PDF pages 669-670*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010053
+
 #### Profile Applicability
 
 - STIG
@@ -4591,6 +4681,8 @@ Severity: CAT III
 ### 4.4.1.11 Ensure password is at least 15 characters (Automated)
 
 *PDF pages 671-672*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010054
 
 #### Profile Applicability
 
@@ -4717,6 +4809,8 @@ Options:
 ### 4.4.2.1 Ensure password reuse is limited (Automated)
 
 *PDF pages 675-677*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010070
 
 #### Profile Applicability
 
@@ -4994,6 +5088,8 @@ T1110, T1110.001, T1110.003 TA0006 M1027
 ### 4.4.3.2 Ensure lockout for three or more failed password attempts is configured (Automated)
 
 *PDF pages 684-687*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010072
 
 #### Profile Applicability
 
@@ -5323,6 +5419,8 @@ File format: - The file has an ini-style syntax and consists of sections and par
 
 *PDF pages 695-696*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010441
+
 #### Profile Applicability
 
 - STIG
@@ -5389,6 +5487,8 @@ The `pam_pkcs11` module allows a X.509 certificate based user login. The certifi
 ### 4.4.6.1 Ensure the libpam-pkcs11 package is installed (Automated)
 
 *PDF pages 698-699*
+
+> **Derived for automation** (not CIS text): packages install: libpam-pkcs11; STIG UBTU-20-010063
 
 #### Profile Applicability
 
@@ -5460,6 +5560,8 @@ Severity: CAT II
 
 *PDF pages 700-701*
 
+> **Derived for automation** (not CIS text): packages install: opensc-pkcs11; STIG UBTU-20-010064
+
 #### Profile Applicability
 
 - STIG
@@ -5525,6 +5627,8 @@ Severity: CAT II
 
 *PDF pages 702-703*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010006
+
 #### Profile Applicability
 
 - STIG
@@ -5578,6 +5682,8 @@ Severity: CAT I
 ### 4.4.6.4 Ensure smart card logins for multifactor authentication for local and network access (Automated)
 
 *PDF pages 704-706*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010033
 
 #### Profile Applicability
 
@@ -5675,6 +5781,8 @@ Severity: CAT II
 
 *PDF pages 707-708*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010060
+
 #### Profile Applicability
 
 - STIG
@@ -5739,6 +5847,8 @@ Severity: CAT II
 
 *PDF pages 709-710*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010065
+
 #### Profile Applicability
 
 - STIG
@@ -5798,6 +5908,8 @@ Severity: CAT II
 ### 4.4.6.7 Ensure PKI local cache of revocation data (Automated)
 
 *PDF pages 711-712*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010066
 
 #### Profile Applicability
 
@@ -5895,6 +6007,8 @@ Options:
 
 *PDF pages 714-715*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010453
+
 #### Profile Applicability
 
 - STIG
@@ -5965,6 +6079,8 @@ Options:
 ### 4.4.8.1 Ensure login delay after failed logon attempt (Automated)
 
 *PDF pages 717-718*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010075
 
 #### Profile Applicability
 
@@ -6114,6 +6230,8 @@ While a majority of the password control parameters have been moved to PAM, some
 ### 4.5.1.1 Ensure minimum days between password changes is configured (Automated)
 
 *PDF pages 723-724*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010007
 
 #### Profile Applicability
 
@@ -6353,6 +6471,8 @@ T1078, T1078.001, T1078.002, T1078.003, T1078.004, T1110, T1110.001, T1110.002, 
 
 *PDF pages 729-730*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010409
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6501,6 +6621,8 @@ T1078, T1078.001, T1078.002, T1078.003, T1078.004, T1110, T1110.001, T1110.002, 
 
 *PDF pages 733-734*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010404
+
 #### Profile Applicability
 
 - STIG
@@ -6562,6 +6684,8 @@ Severity: CAT II
 ### 4.5.1.7 Ensure temporary accounts expiration time of 72 hours or less (Manual)
 
 *PDF pages 735-736*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010000
 
 #### Profile Applicability
 
@@ -6630,6 +6754,8 @@ Severity: CAT II
 ### 4.5.1.8 Ensure root account is locked (Automated)
 
 *PDF pages 737-738*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010408
 
 #### Profile Applicability
 
@@ -6700,6 +6826,8 @@ Severity: CAT II
 ### 4.5.1.9 Ensure password expiration is 60 days or less (Automated)
 
 *PDF pages 739-740*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010008
 
 #### Profile Applicability
 
@@ -6784,6 +6912,8 @@ Severity: CAT III
 
 *PDF pages 741-742*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010410
+
 #### Profile Applicability
 
 - STIG
@@ -6846,6 +6976,8 @@ Severity: CAT III
 ### 4.5.1.11 Ensure immediate change to a permanent password (Manual)
 
 *PDF pages 743-744*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010440
 
 #### Profile Applicability
 
@@ -7429,6 +7561,8 @@ T1078, T1078.001, T1078.002, T1078.003 TA0005 M1026
 
 *PDF pages 761-762*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010016
+
 #### Profile Applicability
 
 - STIG
@@ -7552,6 +7686,8 @@ Edit `/etc/shells` and remove any lines that include `nologin`
 
 *PDF pages 764-767*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010013
+
 #### Profile Applicability
 
 - STIG
@@ -7664,6 +7800,8 @@ Severity: CAT II
 ### 4.6 Ensure /etc/ssl/certs only contains certificate files whose sha256 fingerprint match the fingerprint of DoD PKI-established certificate authorities (Automated)
 
 *PDF pages 768-769*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010443
 
 #### Profile Applicability
 

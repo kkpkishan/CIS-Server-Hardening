@@ -28,6 +28,8 @@ Standard network connectivity and Internet access to cloud storage may make the 
 
 *PDF pages 22-23*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -83,6 +85,8 @@ rmmod freevxfs
 ### 1.1.1.2 Ensure mounting of jffs2 filesystems is disabled (Scored)
 
 *PDF pages 24-25*
+
+> **Derived for automation** (not CIS text): kernel modules: jffs2
 
 #### Profile Applicability
 
@@ -140,6 +144,8 @@ Run the following command to unload the `jffs2` module:
 
 *PDF pages 26-27*
 
+> **Derived for automation** (not CIS text): kernel modules: hfs
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -195,6 +201,8 @@ Run the following command to unload the `hfs` module:
 ### 1.1.1.4 Ensure mounting of hfsplus filesystems is disabled (Scored)
 
 *PDF pages 28-29*
+
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
 
 #### Profile Applicability
 
@@ -252,6 +260,8 @@ Run the following command to unload the `hfsplus` module:
 
 *PDF pages 30-31*
 
+> **Derived for automation** (not CIS text): kernel modules: squashfs
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -308,6 +318,8 @@ Run the following command to unload the `squashfs` module:
 
 *PDF pages 32-33*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -363,6 +375,8 @@ Run the following command to unload the `udf` module:
 ### 1.1.1.7 Ensure mounting of FAT filesystems is limited (Not Scored)
 
 *PDF pages 34-35*
+
+> **Derived for automation** (not CIS text): kernel modules: vfat FAT
 
 #### Profile Applicability
 
@@ -431,6 +445,8 @@ Run the following command to unload the `vfat` module:
 ### 1.1.2 Ensure /tmp is configured (Scored)
 
 *PDF pages 36-38*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount
 
 #### Profile Applicability
 
@@ -529,6 +545,8 @@ If an entry for /tmp exists in /etc/fstab it will take precedence over entries i
 
 *PDF pages 39-40*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -583,6 +601,8 @@ Run the following command to remount `/tmp` :
 ### 1.1.4 Ensure nosuid option set on /tmp partition (Scored)
 
 *PDF pages 41-42*
+
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
 
 #### Profile Applicability
 
@@ -639,6 +659,8 @@ Run the following command to remount `/tmp` :
 
 *PDF pages 43-44*
 
+> **Derived for automation** (not CIS text): mount /tmp: noexec
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -694,6 +716,8 @@ Run the following command to remount `/tmp` :
 
 *PDF pages 45-46*
 
+> **Derived for automation** (not CIS text): mount /var: separate partition
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -745,6 +769,8 @@ When modifying `/var` it is advisable to bring the system to emergency mode (so 
 
 *PDF pages 47-48*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -789,6 +815,8 @@ For new installations, during installation create a custom partition setup and s
 
 *PDF pages 49-49*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -830,6 +858,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 ### 1.1.9 Ensure nosuid option set on /var/tmp partition (Scored)
 
 *PDF pages 50-50*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid
 
 #### Profile Applicability
 
@@ -873,6 +903,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 51-51*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -914,6 +946,8 @@ Edit the `/etc/fstab` file and add `noexec` to the fourth field (mounting option
 ### 1.1.11 Ensure separate partition exists for /var/log (Scored)
 
 *PDF pages 52-53*
+
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
 
 #### Profile Applicability
 
@@ -967,6 +1001,8 @@ When modifying `/var/log` it is advisable to bring the system to emergency mode 
 
 *PDF pages 54-55*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1018,6 +1054,8 @@ When modifying `/var/log/audit` it is advisable to bring the system to emergency
 
 *PDF pages 56-57*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1065,6 +1103,8 @@ For new installations, during installation create a custom partition setup and s
 
 *PDF pages 58-58*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1110,6 +1150,8 @@ The actions in this recommendation refer to the `/home`partition, which is the d
 ### 1.1.15 Ensure nodev option set on /dev/shm partition (Scored)
 
 *PDF pages 59-60*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
 
 #### Profile Applicability
 
@@ -1163,6 +1205,8 @@ The setting in `/etc/default/rcS`, if present, will still be used, but the setti
 
 *PDF pages 61-62*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1210,6 +1254,8 @@ The setting in /etc/default/rcS, if present, will still be used, but the setting
 ### 1.1.17 Ensure noexec option set on /dev/shm partition (Scored)
 
 *PDF pages 63-64*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -1421,6 +1467,8 @@ Some distributions may not support the `--local` option to `df`.
 
 *PDF pages 70-71*
 
+> **Derived for automation** (not CIS text): packages query: autofs; packages remove: autofs; systemctl is-enabled: autofs; systemctl disable --now: autofs
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1493,6 +1541,8 @@ OR Run the following command to remove `autofs`
 ### 1.1.23 Disable USB Storage (Scored)
 
 *PDF pages 72-73*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage
 
 #### Profile Applicability
 
@@ -1646,6 +1696,8 @@ sudo supports a plugin architecture for security policies and input/output loggi
 ### 1.3.1 Ensure sudo is installed (Scored)
 
 *PDF pages 78-79*
+
+> **Derived for automation** (not CIS text): packages query: sudo sudo-ldap; packages install: sudo sudo-ldap
 
 #### Profile Applicability
 
@@ -1819,6 +1871,8 @@ AIDE is a file integrity checking tool, similar in nature to Tripwire. While it 
 
 *PDF pages 85-86*
 
+> **Derived for automation** (not CIS text): packages query: aide; packages install: aide aide-common
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1870,6 +1924,8 @@ The prelinking feature can interfere with AIDE because it alters binaries to spe
 ### 1.4.2 Ensure filesystem integrity is regularly checked (Scored)
 
 *PDF pages 87-89*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: aidecheck.service aidecheck.timer; systemctl status: aidecheck.timer; systemctl enable: aidecheck.service; systemctl enable --now: aidecheck.timer; /etc/systemd/system/aidecheck.* owner=root group=root; /etc/systemd/system/aidecheck.* mode=0644
 
 #### Profile Applicability
 
@@ -1985,6 +2041,8 @@ The recommendations in this section focus on securing the bootloader and setting
 ### 1.5.1 Ensure permissions on bootloader config are configured (Scored)
 
 *PDF pages 91-92*
+
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg owner=root group=root; /boot/grub/grub.cfg mode=og-rwx
 
 #### Profile Applicability
 
@@ -2228,6 +2286,8 @@ Ensure your system supports the XD or NX bit and has PAE support before implemen
 
 *PDF pages 100-101*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -2284,6 +2344,8 @@ Run the following command to set the active kernel parameter:
 
 *PDF pages 102-102*
 
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -2331,6 +2393,8 @@ Uninstall `prelink` using the appropriate package manager or manual installation
 ### 1.6.4 Ensure core dumps are restricted (Scored)
 
 *PDF pages 103-104*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: coredump.service; sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -2440,6 +2504,8 @@ AppArmor provides a Mandatory Access Control (MAC) system that greatly augments 
 ### 1.7.1.1 Ensure AppArmor is installed (Scored)
 
 *PDF pages 107-107*
+
+> **Derived for automation** (not CIS text): packages query: apparmor apparmor-utils; packages install: apparmor apparmor-utils
 
 #### Profile Applicability
 
@@ -2855,6 +2921,8 @@ Edit the `/etc/issue.net` file with the appropriate contents according to your s
 
 *PDF pages 122-122*
 
+> **Derived for automation** (not CIS text): /etc/motd owner=root group=root; /etc/motd mode=u-x,go-wx
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -2903,6 +2971,8 @@ Run the following commands to set permissions on `/etc/motd` :
 
 *PDF pages 123-123*
 
+> **Derived for automation** (not CIS text): /etc/issue owner=root group=root; /etc/issue mode=u-x,go-wx
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -2950,6 +3020,8 @@ Run the following commands to set permissions on `/etc/issue` :
 ### 1.8.1.6 Ensure permissions on /etc/issue.net are configured (Scored)
 
 *PDF pages 124-124*
+
+> **Derived for automation** (not CIS text): /etc/issue.net owner=root group=root; /etc/issue.net mode=u-x,go-wx
 
 #### Profile Applicability
 
@@ -3050,6 +3122,8 @@ If a different GUI login service is in use, consult your documentation and apply
 ### 1.9 Ensure updates, patches, and additional security software are installed (Not Scored)
 
 *PDF pages 127-128*
+
+> **Derived for automation** (not CIS text): packages update: apt
 
 #### Profile Applicability
 

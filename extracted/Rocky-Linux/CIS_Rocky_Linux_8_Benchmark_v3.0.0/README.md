@@ -9,6 +9,9 @@ Source PDF: `CIS_Rocky_Linux_8_Benchmark_v3.0.0.pdf` · released 08-29-2025
 | Level 1 / Level 2 | 252 / 70 |
 | Word coverage | 161,036 / 161,036 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

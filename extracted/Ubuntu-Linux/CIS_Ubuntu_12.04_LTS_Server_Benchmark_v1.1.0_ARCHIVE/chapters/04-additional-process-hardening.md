@@ -10,6 +10,8 @@
 
 *PDF pages 28-29*
 
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
+
 #### Profile Applicability
 
 Level 1
@@ -102,6 +104,8 @@ You may need to enable NX or XD support in your bios.
 
 *PDF pages 30-31*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
+
 #### Profile Applicability
 
 Level 1
@@ -136,6 +140,8 @@ kernel.randomize_va_space = 2
 ### 4.4 Disable Prelink (Scored)
 
 *PDF pages 31-31*
+
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
 
 #### Profile Applicability
 
@@ -178,6 +184,8 @@ to restore binaries to a normal, non-prelinked state, then remove prelink:
 ### 4.5 Activate AppArmor (Scored)
 
 *PDF pages 31-33*
+
+> **Derived for automation** (not CIS text): packages install: apparmor apparmor-utils
 
 #### Profile Applicability
 

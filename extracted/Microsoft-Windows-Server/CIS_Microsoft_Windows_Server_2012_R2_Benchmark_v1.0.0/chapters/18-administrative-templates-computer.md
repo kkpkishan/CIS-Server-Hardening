@@ -20,6 +20,8 @@ This section contains recommendations for personalization settings.
 
 *PDF pages 254-255*
 
+> **Derived for automation** (not CIS text): Prevent enabling lock screen camera = Enabled; HKLM\Software\Policies\Microsoft\Windows\Personalization:NoLockScreenCamera
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -65,6 +67,8 @@ By default, users can enable invocation of an available camera on the lock scree
 ### 18.1.1.2 Set 'Prevent enabling lock screen slide show' to 'Enabled' (Scored)
 
 *PDF pages 255-256*
+
+> **Derived for automation** (not CIS text): Prevent enabling lock screen slide show = Enabled; HKLM\Software\Policies\Microsoft\Windows\Personalization:NoLockScreenSlideshow
 
 #### Profile Applicability
 
@@ -124,6 +128,8 @@ This section contains recommendations for mitigating pass the hash attacks.
 
 *PDF pages 256-257*
 
+> **Derived for automation** (not CIS text): Apply UAC restrictions to local accounts on network logons = Enabled
+
 #### Profile Applicability
 
   Level 1 - Member Server
@@ -173,6 +179,8 @@ Computer Configuration\Administrative Templates\SCM: Pass the Hash Mitigations\A
 ### 18.4.2 Set 'WDigest Authentication' to 'Disabled' (Scored)
 
 *PDF pages 257-258*
+
+> **Derived for automation** (not CIS text): WDigest Authentication = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest\UseLogonCredential
 
 #### Profile Applicability
 
@@ -316,6 +324,8 @@ This section contains recommendations related to the logon process and lock scre
 
 *PDF pages 261-262*
 
+> **Derived for automation** (not CIS text): Do not display network selection UI = Enabled; HKLM\Software\Policies\Microsoft\Windows\System\DontDisplayNetworkSelectionUI
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -382,6 +392,8 @@ This section contains recommendations for App runtime settings.
 
 *PDF pages 263-264*
 
+> **Derived for automation** (not CIS text): Allow Microsoft accounts to be optional = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\MSAOptional
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -435,6 +447,8 @@ This section contains recommendation for AutoPlay policies.
 ### 18.8.7.1 Set 'Turn off Autoplay' to 'Enabled:All drives' (Scored)
 
 *PDF pages 264-266*
+
+> **Derived for automation** (not CIS text): Turn off Autoplay = Enabled:All drives; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoDriveTypeAutoRun
 
 #### Profile Applicability
 
@@ -550,6 +564,8 @@ Install EMET 5.
 
 *PDF pages 267-268*
 
+> **Derived for automation** (not CIS text): Default Protections for Internet Explorer = Enabled
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -586,6 +602,8 @@ Computer Configuration\Administrative Templates\Windows Components\EMET\Default 
 
 *PDF pages 268-269*
 
+> **Derived for automation** (not CIS text): Default Protections for Popular Software = Enabled
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -615,6 +633,8 @@ Computer Configuration\Administrative Templates\Windows Components\EMET\Default 
 ### 18.8.17.4 Set 'Default Protections for Recommended Software' to 'Enabled' (Scored)
 
 *PDF pages 269-269*
+
+> **Derived for automation** (not CIS text): Default Protections for Recommended Software = Enabled
 
 #### Profile Applicability
 
@@ -650,6 +670,8 @@ Computer Configuration\Administrative Templates\Windows Components\EMET\Default 
 
 *PDF pages 270-270*
 
+> **Derived for automation** (not CIS text): System ASLR = Enabled:Application Opt-In; HKLM\Software\Policies\Microsoft\EMET\SysSettings:ASLR
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -684,6 +706,8 @@ Computer Configuration\Administrative Templates\Windows Components\EMET\ASLR Set
 
 *PDF pages 270-271*
 
+> **Derived for automation** (not CIS text): System DEP = Enabled:Application Opt-Out; HKLM\Software\Policies\Microsoft\EMET\SysSettings:DEP
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -717,6 +741,8 @@ Computer Configuration\Administrative Templates\Windows Components\EMET\DEP Sett
 ### 18.8.17.7 Set 'System SEHOP' to 'Enabled:Application Opt-Out' (Scored)
 
 *PDF pages 271-272*
+
+> **Derived for automation** (not CIS text): System SEHOP = Enabled:Application Opt-Out; HKLM\Software\Policies\Microsoft\EMET\SysSettings:SEHOP
 
 #### Profile Applicability
 
@@ -761,6 +787,8 @@ This section contains recommendation for configuring the event log service.
 ### 18.8.19.1.1 Set 'Application: Control Event Log behavior when the log file reaches its maximum size' to 'Disabled' (Scored)
 
 *PDF pages 272-273*
+
+> **Derived for automation** (not CIS text): Application: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\Retention
 
 #### Profile Applicability
 
@@ -807,6 +835,8 @@ Disabled
 ### 18.8.19.1.2 Set 'Application: Maximum Log Size (KB)' to 'Enabled:32768 or greater' (Scored)
 
 *PDF pages 273-275*
+
+> **Derived for automation** (not CIS text): Application: Maximum Log Size (KB) = Enabled:32768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\MaxSize
 
 #### Profile Applicability
 
@@ -858,6 +888,8 @@ Then set the `Maximum Log Size (KB)` option to `32768 or greater`.
 
 *PDF pages 275-276*
 
+> **Derived for automation** (not CIS text): Security: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\Retention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -903,6 +935,8 @@ Disabled
 ### 18.8.19.2.2 Set 'Security: Maximum Log Size (KB)' to 'Enabled:196608 or greater' (Scored)
 
 *PDF pages 276-277*
+
+> **Derived for automation** (not CIS text): Security: Maximum Log Size (KB) = Enabled:196608 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\MaxSize
 
 #### Profile Applicability
 
@@ -954,6 +988,8 @@ Then set the `Maximum Log Size (KB)` option to `196608 or greater`.
 
 *PDF pages 277-278*
 
+> **Derived for automation** (not CIS text): Setup: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Setup\Retention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -995,6 +1031,8 @@ Disabled
 ### 18.8.19.3.2 Set 'Setup: Maximum Log Size (KB)' to 'Enabled:32768 or greater' (Scored)
 
 *PDF pages 278-280*
+
+> **Derived for automation** (not CIS text): Setup: Maximum Log Size (KB) = Enabled:32768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Setup\MaxSize
 
 #### Profile Applicability
 
@@ -1046,6 +1084,8 @@ Then set the `Maximum Log Size (KB)` option to `32768 or greater`.
 
 *PDF pages 280-281*
 
+> **Derived for automation** (not CIS text): System: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\System\Retention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -1091,6 +1131,8 @@ Disabled
 ### 18.8.19.4.2 Set 'System: Maximum Log Size (KB)' to 'Enabled:32768 or greater' (Scored)
 
 *PDF pages 281-282*
+
+> **Derived for automation** (not CIS text): System: Maximum Log Size (KB) = Enabled:32768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\System\MaxSize
 
 #### Profile Applicability
 
@@ -1262,6 +1304,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 286-287*
 
+> **Derived for automation** (not CIS text): Set client connection encryption level: Encryption Level = Enabled: High Level; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\MinEncryptionLevel
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -1315,6 +1359,8 @@ This section contains recommendations for Search settings.
 ### 18.8.41.1 Set 'Allow indexing of encrypted files' to 'Disabled' (Scored)
 
 *PDF pages 287-288*
+
+> **Derived for automation** (not CIS text): Allow indexing of encrypted files = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search\AllowIndexingEncryptedStoresOrItems
 
 #### Profile Applicability
 
@@ -1412,6 +1458,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 290-292*
 
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKLM\Software\Policies\Microsoft\Windows\Installer\AlwaysInstallElevated
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -1459,6 +1507,8 @@ Not configured
 ### 18.8.57.1 Set 'Sign-in last interactive user automatically after a system- initiated restart' to 'Disabled' (Scored)
 
 *PDF pages 292-293*
+
+> **Derived for automation** (not CIS text): Sign-in last interactive user automatically after a system- initiated restart = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\DisableAutomaticRestartSignOn
 
 #### Profile Applicability
 
@@ -1562,6 +1612,8 @@ This section contains recommendations for Windows Update.
 
 *PDF pages 295-296*
 
+> **Derived for automation** (not CIS text): Configure Automatic Updates = Enabled; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\NoAutoUpdate
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -1607,6 +1659,8 @@ Download the updates automatically and notify when they are ready to be installe
 ### 18.8.71.2 Set 'Configure Automatic Updates: Scheduled install day' to '0 - Every day' (Scored)
 
 *PDF pages 296-297*
+
+> **Derived for automation** (not CIS text): Configure Automatic Updates: Scheduled install day = 0 - Every day; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\ScheduledInstallDay
 
 #### Profile Applicability
 
@@ -1662,6 +1716,8 @@ Not Defined
 
 *PDF pages 297-298*
 
+> **Derived for automation** (not CIS text): Do not adjust default option to 'Install Updates and Shut Down' in Shut Down Windows dialog box = Disabled; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\NoAUAsDefaultShutdownOption
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -1707,6 +1763,8 @@ Disabled
 ### 18.8.71.4 Set 'Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box' to 'Disabled' (Scored)
 
 *PDF pages 299-300*
+
+> **Derived for automation** (not CIS text): Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box = Disabled; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\NoAUShutdownOption
 
 #### Profile Applicability
 
@@ -1754,6 +1812,8 @@ Disabled
 
 *PDF pages 300-301*
 
+> **Derived for automation** (not CIS text): No auto-restart with logged on users for scheduled automatic updates installations = Disabled; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\NoAutoRebootWithLoggedOnUsers
+
 #### Profile Applicability
 
   Level 1 - Domain Controller   Level 1 - Member Server
@@ -1799,6 +1859,8 @@ Enabled
 ### 18.8.71.6 Set 'Reschedule Automatic Updates scheduled installations' to 'Enabled' (Scored)
 
 *PDF pages 301-302*
+
+> **Derived for automation** (not CIS text): Reschedule Automatic Updates scheduled installations = Enabled; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\RescheduleWaitTimeEnabled
 
 #### Profile Applicability
 

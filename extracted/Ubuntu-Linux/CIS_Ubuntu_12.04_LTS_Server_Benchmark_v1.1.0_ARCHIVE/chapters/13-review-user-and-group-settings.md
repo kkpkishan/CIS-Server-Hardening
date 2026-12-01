@@ -233,6 +233,26 @@ echo "Other Execute permission set on directory $dir"         fi
 fi done
 ```
 
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for dir in `/bin/cat /etc/passwd  | /bin/egrep -v '(root|halt|sync|shutdown)' | /usr/bin/awk -F: '($7 != "/usr/sbin/nologin") { print $6 }'`; do if
+[ -d $dir ]; then
+        dirperm=`/bin/ls -ld $dir | /usr/bin/cut -f1 -d" "`
+if [ `echo $dirperm | /usr/bin/cut -c6 ` != "-" ]; then
+echo "Group Write permission set on directory $dir";         fi
+        if [ `echo $dirperm | /usr/bin/cut -c8 ` != "-" ]; then
+echo "Other Read permission set on directory $dir";         fi
+        if [ `echo $dirperm | /usr/bin/cut -c9 ` != "-" ]; then
+echo "Other Write permission set on directory $dir";         fi
+        if [ `echo $dirperm | /usr/bin/cut -c10 ` != "-" ]; then
+echo "Other Execute permission set on directory $dir";         fi
+fi; done
+```
+
+</details>
+
 #### Remediation
 
 Making global modifications to user home directories without alerting the user community can result in unexpected outages and unhappy users. Therefore, it is recommended that a monitoring policy be established to report user file permissions and determine the action to be taken in accordance with site policy.
@@ -268,6 +288,22 @@ echo "Group Write permission set on file $file"             fi
             if [ `echo $fileperm | /usr/bin/cut -c9 ` != "-" ]; then echo "Other Write permission set on file $file"             fi
 fi     done done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for dir in `/bin/cat /etc/passwd | /bin/egrep -v '(root|sync|halt|shutdown)' | /usr/bin/awk -F: '($7 != "/usr/sbin/nologin") { print $6 }'`; do
+for file in $dir/.[A-Za-z0-9]*; do         if [ ! -h "$file" -a
+-f "$file" ]; then
+            fileperm=`/bin/ls -ld $file | /usr/bin/cut -f1 -d" "`
+if [ `echo $fileperm | /usr/bin/cut -c6 ` != "-" ]; then
+echo "Group Write permission set on file $file";             fi
+            if [ `echo $fileperm | /usr/bin/cut -c9 ` != "-" ]; then echo "Other Write permission set on file $file";             fi
+fi;     done; done
+```
+
+</details>
 
 #### Remediation
 
@@ -325,6 +361,42 @@ then
 fi         fi     done done
 ```
 
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for dir in `/bin/cat /etc/passwd | /bin/egrep -v '(root|sync|halt|shutdown)' |\
+    /usr/bin/awk -F: '($7 != "/usr/sbin/nologin") { print $6 }'`; do
+for file in $dir/.netrc; do
+        if [ ! -h "$file" -a -f "$file" ]; then
+            fileperm=`/bin/ls -ld $file | /usr/bin/cut -f1 -d" "`
+if [ `echo $fileperm | /usr/bin/cut -c5 ` != "-" ];             then
+                echo "Group Read set on $file"
+fi
+            if [ `echo $fileperm | /usr/bin/cut -c6 ` != "-" ]
+then
+                echo "Group Write set on $file"
+fi
+            if [ `echo $fileperm | /usr/bin/cut -c7 ` != "-" ]
+then
+                echo "Group Execute set on $file"
+fi
+            if [ `echo $fileperm | /usr/bin/cut -c8 ` != "-" ]
+then
+                echo "Other Read  set on $file"
+fi
+            if [ `echo $fileperm | /usr/bin/cut -c9 ` != "-" ]
+then
+                echo "Other Write set on $file"
+fi
+            if [ `echo $fileperm | /usr/bin/cut -c10 ` != "-" ]
+then
+                echo "Other Execute set on $file"
+fi;         fi;     done; done
+```
+
+</details>
+
 #### Remediation
 
 Making global modifications to users' files without alerting the user community can result in unexpected outages and unhappy users. Therefore, it is recommended that a monitoring policy be established to report user `.netrc` file permissions and determine the action to be taken in accordance with site policy.
@@ -358,6 +430,20 @@ for file in $dir/.rhosts; do
 echo ".rhosts file in $dir"         fi    done
 done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for dir in `/bin/cat /etc/passwd | /bin/egrep -v '(root|halt|sync|shutdown)' |\
+    /usr/bin/awk -F: '($7 != "/usr/sbin/nologin") { print $6 }'`; do
+for file in $dir/.rhosts; do
+        if [ ! -h "$file" -a -f "$file" ]; then
+echo ".rhosts file in $dir";         fi;    done
+done
+```
+
+</details>
 
 #### Remediation
 
@@ -394,6 +480,18 @@ echo "Group $i is referenced by /etc/passwd but does not exist in
 /etc/group" fi done
 ```
 
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for i in $(cut -s -d: -f4 /etc/passwd | sort -u ); do
+grep -q -P "^.*?:[^:]*:$i:" /etc/group; if [ $? -ne 0 ]; then
+echo "Group $i is referenced by /etc/passwd but does not exist in
+/etc/group"; fi; done
+```
+
+</details>
+
 #### Remediation
 
 Analyze the output of the Audit step above and perform the appropriate action to correct any discrepancies found.
@@ -424,6 +522,15 @@ This script checks to make sure that home directories assigned in the `/etc/pass
 #!/bin/bash
 cat /etc/passwd | awk -F: '{ print $1 " " $3 " " $6 }' | while read user uid dir; do if [ $uid -ge 500 -a ! -d "$dir" -a $user != "nfsnobody" -a $user != "nobody" ]; then echo "The home directory ($dir) of user $user does not exist." fi done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+cat /etc/passwd | awk -F: '{ print $1 " " $3 " " $6 }' | while read user uid dir; do if [ $uid -ge 500 -a ! -d "$dir" -a $user != "nfsnobody" -a $user != "nobody" ]; then echo "The home directory ($dir) of user $user does not exist."; fi; done
+```
+
+</details>
 
 #### Remediation
 
@@ -458,6 +565,18 @@ cat /etc/passwd | awk -F: '{ print $1 " " $3 " " $6 }' | while read user uid dir
 echo "The home directory ($dir) of user $user is owned by
 $owner." fi fi done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+cat /etc/passwd | awk -F: '{ print $1 " " $3 " " $6 }' | while read user uid dir; do if [ $uid -ge 500 -a -d "$dir" -a $user != "nfsnobody" ]; then owner=$(stat -L -c
+"%U" "$dir"); if [ "$owner" != "$user" ]; then
+echo "The home directory ($dir) of user $user is owned by
+$owner."; fi; fi; done
+```
+
+</details>
 
 #### Remediation
 
@@ -494,6 +613,20 @@ This script checks to make sure all UIDs in the `/etc/passwd` file are unique.
 echo "Duplicate UID ($2): ${users}"     fi
 done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+/bin/cat /etc/passwd | /usr/bin/cut -f3 -d":" | /usr/bin/sort -n | /usr/bin/uniq -c | while read x ; do     [ -z "${x}" ] && break;     set - $x
+    if [ $1 -gt 1 ]; then
+        users=`/usr/bin/awk -F: '($3 == n) { print $1 }' n=$2 \
+            /etc/passwd | /usr/bin/xargs`
+echo "Duplicate UID ($2): ${users}";     fi
+done
+```
+
+</details>
 
 #### Remediation
 
@@ -533,6 +666,22 @@ set - $x
 fi done
 ```
 
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+/bin/cat /etc/group | /usr/bin/cut -f3 -d":" | /usr/bin/sort -n | /usr/bin/uniq -c | while read x ; do
+    [ -z "${x}" ] && break
+set - $x
+    if [ $1 -gt 1 ]; then
+        grps=`/usr/bin/awk -F: '($3 == n) { print $1 }' n=$2 \
+            /etc/group | xargs`
+        echo "Duplicate GID ($2): ${grps}"
+fi; done
+```
+
+</details>
+
 #### Remediation
 
 Based on the results of the script, establish unique GIDs and review all files owned by the shared GID to determine which group they are supposed to belong to.
@@ -568,6 +717,20 @@ cat /etc/passwd | /usr/bin/cut -f1 -d":" | /usr/bin/sort -n | /usr/bin/uniq -c |
         echo "Duplicate User Name ($2): ${uids}"
 fi done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+cat /etc/passwd | /usr/bin/cut -f1 -d":" | /usr/bin/sort -n | /usr/bin/uniq -c | while read x ; do     [ -z "${x}" ] && break;     set - $x
+    if [ $1 -gt 1 ]; then
+        uids=`/usr/bin/awk -F: '($1 == n) { print $3 }' n=$2 \
+            /etc/passwd | xargs`
+        echo "Duplicate User Name ($2): ${uids}"
+fi; done
+```
+
+</details>
 
 #### Remediation
 
@@ -605,6 +768,20 @@ cat /etc/group | /usr/bin/cut -f1 -d":" | /usr/bin/sort -n | /usr/bin/uniq -c |\
 fi done
 ```
 
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+cat /etc/group | /usr/bin/cut -f1 -d":" | /usr/bin/sort -n | /usr/bin/uniq -c | while read x ; do     [ -z "${x}" ] && break;     set - $x
+    if [ $1 -gt 1 ]; then
+        gids=`/usr/bin/awk -F: '($1 == n) { print $3 }' n=$2 \
+            /etc/group | xargs`
+        echo "Duplicate Group Name ($2): ${gids}"
+fi; done
+```
+
+</details>
+
 #### Remediation
 
 Based on the results of the script, establish unique names for the user groups. File group ownerships will automatically reflect the change as long as the groups have unique GIDs.
@@ -636,6 +813,18 @@ for dir in `/bin/cat /etc/passwd |\
     if [ ! -h "$dir/.netrc" -a -f "$dir/.netrc" ]; then
 echo ".netrc file $dir/.netrc exists"     fi done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for dir in `/bin/cat /etc/passwd |\
+/usr/bin/awk -F: '{ print $6 }'`; do
+    if [ ! -h "$dir/.netrc" -a -f "$dir/.netrc" ]; then
+echo ".netrc file $dir/.netrc exists";     fi; done
+```
+
+</details>
 
 #### Remediation
 
@@ -670,6 +859,18 @@ for dir in `/bin/cat /etc/passwd |\
     if [ ! -h "$dir/.forward" -a -f "$dir/.forward" ]; then
 echo ".forward file $dir/.forward exists"     fi done
 ```
+
+<details><summary>Corrected copy (not CIS text): line breaks lost in the PDF; `;` restored before shell keywords</summary>
+
+```
+#!/bin/bash
+for dir in `/bin/cat /etc/passwd |\
+/usr/bin/awk -F: '{ print $6 }'`; do
+    if [ ! -h "$dir/.forward" -a -f "$dir/.forward" ]; then
+echo ".forward file $dir/.forward exists";     fi; done
+```
+
+</details>
 
 #### Remediation
 

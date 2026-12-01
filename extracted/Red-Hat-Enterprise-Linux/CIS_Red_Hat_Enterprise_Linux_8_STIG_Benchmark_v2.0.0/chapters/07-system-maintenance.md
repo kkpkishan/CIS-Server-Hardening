@@ -16,6 +16,8 @@ This section provides guidance on securing aspects of system files and directori
 
 *PDF pages 1558-1559*
 
+> **Derived for automation** (not CIS text): /etc/passwd mode=u-x,go-wx; /etc/passwd owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -75,6 +77,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.2 Ensure permissions on /etc/passwd- are configured (Automated)
 
 *PDF pages 1560-1561*
+
+> **Derived for automation** (not CIS text): /etc/passwd- mode=u-x,go-wx; /etc/passwd- owner=root group=root
 
 #### Profile Applicability
 
@@ -136,6 +140,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1562-1563*
 
+> **Derived for automation** (not CIS text): /etc/group mode=u-x,go-wx; /etc/group owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -195,6 +201,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.4 Ensure permissions on /etc/group- are configured (Automated)
 
 *PDF pages 1564-1565*
+
+> **Derived for automation** (not CIS text): /etc/group- mode=u-x,go-wx; /etc/group- owner=root group=root
 
 #### Profile Applicability
 
@@ -256,6 +264,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1566-1567*
 
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow mode=0000
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -315,6 +325,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.6 Ensure permissions on /etc/shadow- are configured (Automated)
 
 *PDF pages 1568-1569*
+
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=root; /etc/shadow- mode=0000
 
 #### Profile Applicability
 
@@ -376,6 +388,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1570-1571*
 
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=root; /etc/gshadow mode=0000
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -435,6 +449,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.8 Ensure permissions on /etc/gshadow- are configured (Automated)
 
 *PDF pages 1572-1573*
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=root; /etc/gshadow- mode=0000
 
 #### Profile Applicability
 
@@ -496,6 +512,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 1574-1575*
 
+> **Derived for automation** (not CIS text): /etc/shells mode=u-x,go-wx; /etc/shells owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -555,6 +573,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.10 Ensure permissions on /etc/security/opasswd are configured (Automated)
 
 *PDF pages 1576-1577*
+
+> **Derived for automation** (not CIS text): /etc/security/opasswd mode=u-x,go-rwx; /etc/security/opasswd owner=root group=root; /etc/security/opasswd.old mode=u-x,go-rwx
 
 #### Profile Applicability
 
@@ -771,6 +791,8 @@ T1222, T1222.002, T1548 TA0004, TA0005 M1022, M1028
 
 *PDF pages 1582-1584*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010780
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -960,6 +982,8 @@ T1548, T1548.001 TA0004 M1028
 
 *PDF pages 1588-1589*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010470
+
 #### Profile Applicability
 
 - STIG
@@ -1021,6 +1045,8 @@ Severity: CAT I
 
 *PDF pages 1590-1591*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010460
+
 #### Profile Applicability
 
 - STIG
@@ -1081,6 +1107,8 @@ Severity: CAT I
 ### 7.1.16 Ensure system-wide shared library directories have mode 755 or less permissive (Automated)
 
 *PDF pages 1592-1593*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010331
 
 #### Profile Applicability
 
@@ -1145,6 +1173,8 @@ Severity: CAT II
 
 *PDF pages 1594-1595*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010341
+
 #### Profile Applicability
 
 - STIG
@@ -1207,6 +1237,8 @@ Severity: CAT II
 ### 7.1.18 Ensure the system-wide shared library directories are group-owned by root or a system account (Automated)
 
 *PDF pages 1596-1597*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010351
 
 #### Profile Applicability
 
@@ -1271,6 +1303,8 @@ Severity: CAT II
 
 *PDF pages 1598-1599*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010700
+
 #### Profile Applicability
 
 - STIG
@@ -1330,6 +1364,8 @@ Severity: CAT II
 
 *PDF pages 1600-1601*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010710
+
 #### Profile Applicability
 
 - STIG
@@ -1388,6 +1424,8 @@ Severity: CAT II
 ### 7.1.21 Ensure local initialization files do not execute world- writable programs (Manual)
 
 *PDF pages 1602-1603*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010660
 
 #### Profile Applicability
 
@@ -1456,6 +1494,8 @@ Severity: CAT II
 
 *PDF pages 1604-1605*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010300
+
 #### Profile Applicability
 
 - STIG
@@ -1519,6 +1559,8 @@ Severity: CAT II
 
 *PDF pages 1606-1607*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010310
+
 #### Profile Applicability
 
 - STIG
@@ -1575,6 +1617,8 @@ Severity: CAT II
 ### 7.1.24 Ensure the /bin /sbin /usr/bin /usr/sbin /usr/local/bin and /usr/local/sbin directories are group-owned by root (Automated)
 
 *PDF pages 1608-1609*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010320
 
 #### Profile Applicability
 
@@ -1639,6 +1683,8 @@ Severity: CAT II
 
 *PDF pages 1610-1611*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010330
+
 #### Profile Applicability
 
 - STIG
@@ -1701,6 +1747,8 @@ Severity: CAT II
 ### 7.1.26 Ensure the system-wide shared library files are owned by root (Automated)
 
 *PDF pages 1612-1613*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010340
 
 #### Profile Applicability
 
@@ -1765,6 +1813,8 @@ Severity: CAT II
 ### 7.1.27 Ensure the system-wide shared library files are group- owned by root (Automated)
 
 *PDF pages 1614-1615*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010350
 
 #### Profile Applicability
 
@@ -1915,6 +1965,8 @@ T1003, T1003.008 TA0003 M1027
 ### 7.2.2 Ensure /etc/shadow password fields are not empty (Automated)
 
 *PDF pages 1620-1621*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010121
 
 #### Profile Applicability
 
@@ -2108,6 +2160,8 @@ T1003, T1003.008 TA0005 M1022
 ### 7.2.5 Ensure no duplicate UIDs exist (Automated)
 
 *PDF pages 1626-1627*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020240
 
 #### Profile Applicability
 
@@ -2330,6 +2384,8 @@ T1078, T1078.001, T1078.003 TA0004 M1027
 ### 7.2.9 Ensure local interactive user home directories are configured (Automated)
 
 *PDF pages 1634-1638*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010720
 
 #### Profile Applicability
 
@@ -2704,6 +2760,8 @@ T1222, T1222.001, T1222.002, T1552, T1552.003, T1552.004 TA0005 M1022
 
 *PDF pages 1645-1646*
 
+> **Derived for automation** (not CIS text): /home/smithj/<file group=smithj; STIG RHEL-08-010741
+
 #### Profile Applicability
 
 - STIG
@@ -2776,6 +2834,8 @@ Severity: CAT II
 
 *PDF pages 1647-1648*
 
+> **Derived for automation** (not CIS text): /home/smithj/<file mode=0750; STIG RHEL-08-010731
+
 #### Profile Applicability
 
 - STIG
@@ -2839,6 +2899,8 @@ Severity: CAT II
 ### 7.2.13 Ensure all local initialization files are mode 0740 or more restrictive (Automated)
 
 *PDF pages 1649-1650*
+
+> **Derived for automation** (not CIS text): /home/smithj/.<INIT_FILE> mode=g-wx,o-rwx; STIG RHEL-08-010770
 
 #### Profile Applicability
 
@@ -2905,6 +2967,8 @@ Severity: CAT II
 
 *PDF pages 1651-1652*
 
+> **Derived for automation** (not CIS text): /home/smithj group=users; STIG RHEL-08-010740
+
 #### Profile Applicability
 
 - STIG
@@ -2934,6 +2998,16 @@ Check the user's primary group with the following command:
 
 admin:x:250:smithj,jonesj,jacksons
 ```
+
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+# grep $(grep smithj /etc/passwd | awk -F: '{print $4}') /etc/group
+
+admin:x:250:smithj,jonesj,jacksons
+```
+
+</details>
 
 If the user home directory referenced in "/etc/passwd" is not group-owned by that user’s primary GID, this is a finding.
 
@@ -2975,6 +3049,8 @@ SEVERITY: CAT II
 ### 7.2.15 Ensure file executable search path statements do not share sensitive home directory information (Manual)
 
 *PDF pages 1653-1654*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010690
 
 #### Profile Applicability
 

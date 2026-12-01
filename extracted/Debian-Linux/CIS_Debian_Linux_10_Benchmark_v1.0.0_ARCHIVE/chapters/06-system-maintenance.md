@@ -116,6 +116,8 @@ Some of the recommendations of this benchmark alter the state of files audited b
 
 *PDF pages 450-450*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=644
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -160,6 +162,8 @@ Run the following command to set permissions on `/etc/passwd`:
 ### 6.1.3 Ensure permissions on /etc/gshadow- are configured (Scored)
 
 *PDF pages 451-451*
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=root; /etc/gshadow- owner=root group=shadow; /etc/gshadow- mode=o-rwx,g-wx
 
 #### Profile Applicability
 
@@ -207,6 +211,8 @@ Run the one of the following chown commands as appropriate and the chmod to set 
 ### 6.1.4 Ensure permissions on /etc/shadow are configured (Scored)
 
 *PDF pages 452-452*
+
+> **Derived for automation** (not CIS text): /etc/shadow mode=o-rwx,g-wx; /etc/shadow owner=root group=shadow
 
 #### Profile Applicability
 
@@ -256,6 +262,8 @@ Run the one following commands to set permissions on `/etc/shadow`:
 
 *PDF pages 453-453*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=644
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -302,6 +310,8 @@ Run the following command to set permissions on `/etc/group` :
 
 *PDF pages 454-454*
 
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root group=root; /etc/passwd- mode=u-x,go-rwx
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -347,6 +357,8 @@ Run the following command to set permissions on `/etc/passwd-` :
 ### 6.1.7 Ensure permissions on /etc/shadow- are configured (Scored)
 
 *PDF pages 455-455*
+
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=shadow; /etc/shadow- mode=u-x,go-rwx
 
 #### Profile Applicability
 
@@ -396,6 +408,8 @@ Run the following commands to set permissions on `/etc/shadow-`:
 
 *PDF pages 456-456*
 
+> **Derived for automation** (not CIS text): /etc/group- owner=root group=root; /etc/group- mode=u-x,go-rwx
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -441,6 +455,8 @@ Run the following command to set permissions on `/etc/group-` :
 ### 6.1.9 Ensure permissions on /etc/gshadow are configured (Scored)
 
 *PDF pages 457-457*
+
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=shadow; /etc/gshadow mode=o-rwx,g-wx
 
 #### Profile Applicability
 

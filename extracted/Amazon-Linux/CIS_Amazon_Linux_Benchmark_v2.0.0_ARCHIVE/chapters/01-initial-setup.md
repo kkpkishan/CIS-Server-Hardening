@@ -28,6 +28,8 @@ Standard network connectivity and Internet access to cloud storage may make the 
 
 *PDF pages 17-18*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
   Level 1
@@ -64,6 +66,8 @@ install cramfs /bin/true
 ### 1.1.1.2 Ensure mounting of freevxfs filesystems is disabled (Scored)
 
 *PDF pages 19-19*
+
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
 
 #### Profile Applicability
 
@@ -102,6 +106,8 @@ install freevxfs /bin/true
 
 *PDF pages 20-20*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
   Level 1
@@ -138,6 +144,8 @@ install jffs2 /bin/true
 ### 1.1.1.4 Ensure mounting of hfs filesystems is disabled (Scored)
 
 *PDF pages 21-21*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -176,6 +184,8 @@ install hfs /bin/true
 
 *PDF pages 22-22*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
   Level 1
@@ -212,6 +222,8 @@ install hfsplus /bin/true
 ### 1.1.1.6 Ensure mounting of squashfs filesystems is disabled (Scored)
 
 *PDF pages 23-23*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -250,6 +262,8 @@ install squashfs /bin/true
 
 *PDF pages 24-24*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
   Level 1
@@ -286,6 +300,8 @@ install udf /bin/true
 ### 1.1.1.8 Ensure mounting of FAT filesystems is disabled (Scored)
 
 *PDF pages 25-25*
+
+> **Derived for automation** (not CIS text): kernel modules: vfat FAT
 
 #### Profile Applicability
 
@@ -327,6 +343,8 @@ install vfat /bin/true
 ### 1.1.2 Ensure separate partition exists for /tmp (Scored)
 
 *PDF pages 26-27*
+
+> **Derived for automation** (not CIS text): mount /tmp: separate partition
 
 #### Profile Applicability
 
@@ -373,6 +391,8 @@ systemd includes the `tmp.mount` service which should be used instead of configu
 
 *PDF pages 28-28*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
   Level 1
@@ -409,6 +429,8 @@ Run the following command to remount `/tmp`:
 ### 1.1.4 Ensure nosuid option set on /tmp partition (Scored)
 
 *PDF pages 29-29*
+
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
 
 #### Profile Applicability
 
@@ -447,6 +469,8 @@ Run the following command to remount `/tmp`:
 
 *PDF pages 30-30*
 
+> **Derived for automation** (not CIS text): mount /tmp: noexec
+
 #### Profile Applicability
 
   Level 1
@@ -483,6 +507,8 @@ Run the following command to remount `/tmp`:
 ### 1.1.6 Ensure separate partition exists for /var (Scored)
 
 *PDF pages 31-31*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -525,6 +551,8 @@ For systems that were previously installed, create a new partition and configure
 
 *PDF pages 32-32*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
+
 #### Profile Applicability
 
   Level 2
@@ -561,6 +589,8 @@ For systems that were previously installed, create a new partition and configure
 ### 1.1.8 Ensure nodev option set on /var/tmp partition (Scored)
 
 *PDF pages 33-33*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
 
 #### Profile Applicability
 
@@ -599,6 +629,8 @@ Run the following command to remount `/var/tmp`:
 
 *PDF pages 34-34*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid
+
 #### Profile Applicability
 
   Level 1
@@ -636,6 +668,8 @@ Run the following command to remount `/var/tmp`:
 
 *PDF pages 35-35*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
+
 #### Profile Applicability
 
   Level 1
@@ -672,6 +706,8 @@ Run the following command to remount `/var/tmp`:
 ### 1.1.11 Ensure separate partition exists for /var/log (Scored)
 
 *PDF pages 36-36*
+
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
 
 #### Profile Applicability
 
@@ -714,6 +750,8 @@ For systems that were previously installed, create a new partition and configure
 
 *PDF pages 37-37*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
   Level 2
@@ -754,6 +792,8 @@ For systems that were previously installed, create a new partition and configure
 ### 1.1.13 Ensure separate partition exists for /home (Scored)
 
 *PDF pages 38-38*
+
+> **Derived for automation** (not CIS text): mount /home: separate partition
 
 #### Profile Applicability
 
@@ -796,6 +836,8 @@ For systems that were previously installed, create a new partition and configure
 
 *PDF pages 39-39*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
   Level 1
@@ -835,6 +877,8 @@ The actions in this recommendation refer to the `/home` partition, which is the 
 
 *PDF pages 40-40*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
   Level 1
@@ -872,6 +916,8 @@ Run the following command to remount `/dev/shm`:
 
 *PDF pages 41-41*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
   Level 1
@@ -908,6 +954,8 @@ Run the following command to remount `/dev/shm`:
 ### 1.1.17 Ensure noexec option set on /dev/shm partition (Scored)
 
 *PDF pages 42-42*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -1061,6 +1109,8 @@ Configure your package manager repositories according to site policy.
 
 *PDF pages 46-46*
 
+> **Derived for automation** (not CIS text): packages query: gpg-pubkey
+
 #### Profile Applicability
 
   Level 1
@@ -1133,6 +1183,8 @@ AIDE is a file integrity checking tool, similar in nature to Tripwire. While it 
 ### 1.3.1 Ensure AIDE is installed (Scored)
 
 *PDF pages 48-49*
+
+> **Derived for automation** (not CIS text): packages query: aide; packages install: aide
 
 #### Profile Applicability
 
@@ -1236,6 +1288,8 @@ The recommendations in this section focus on securing the bootloader and setting
 ### 1.4.1 Ensure permissions on bootloader config are configured (Scored)
 
 *PDF pages 51-51*
+
+> **Derived for automation** (not CIS text): /boot/grub/menu.lst owner=root group=root; /boot/grub/menu.lst mode=og-rwx
 
 #### Profile Applicability
 
@@ -1351,6 +1405,8 @@ PROMPT=no
 
 *PDF pages 54-54*
 
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
+
 #### Profile Applicability
 
   Level 1
@@ -1439,6 +1495,8 @@ Ensure your system supports the XD or NX bit and has PAE support before implemen
 
 *PDF pages 58-58*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
+
 #### Profile Applicability
 
   Level 1
@@ -1479,6 +1537,8 @@ Run the following command to set the active kernel parameter:
 ### 1.5.4 Ensure prelink is disabled (Scored)
 
 *PDF pages 59-59*
+
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
 
 #### Profile Applicability
 
@@ -1672,6 +1732,8 @@ If your organization requires stricter policies, ensure that they are set in the
 
 *PDF pages 64-64*
 
+> **Derived for automation** (not CIS text): packages query: setroubleshoot; packages remove: setroubleshoot
+
 #### Profile Applicability
 
   Level 2
@@ -1706,6 +1768,8 @@ Run the following command to uninstall s`etroubleshoot`:
 ### 1.6.1.5 Ensure the MCS Translation Service (mcstrans) is not installed (Scored)
 
 *PDF pages 65-65*
+
+> **Derived for automation** (not CIS text): packages query: mcstrans; packages remove: mcstrans
 
 #### Profile Applicability
 
@@ -1775,6 +1839,8 @@ Occasionally certain daemons such as backup or centralized management software m
 ### 1.6.2 Ensure SELinux is installed (Scored)
 
 *PDF pages 67-67*
+
+> **Derived for automation** (not CIS text): packages query: libselinux; packages install: libselinux
 
 #### Profile Applicability
 
@@ -1949,6 +2015,8 @@ Edit the `/etc/issue.net` file with the appropriate contents according to your s
 
 *PDF pages 75-75*
 
+> **Derived for automation** (not CIS text): /etc/motd owner=root group=root; /etc/motd mode=644
+
 #### Profile Applicability
 
   Level 1
@@ -1984,6 +2052,8 @@ Run the following commands to set permissions on `/etc/motd`:
 ### 1.7.1.5 Ensure permissions on /etc/issue are configured (Scored)
 
 *PDF pages 76-76*
+
+> **Derived for automation** (not CIS text): /etc/issue owner=root group=root; /etc/issue mode=644
 
 #### Profile Applicability
 
@@ -2021,6 +2091,8 @@ Run the following commands to set permissions on `/etc/issue`:
 
 *PDF pages 77-77*
 
+> **Derived for automation** (not CIS text): /etc/issue.net owner=root group=root; /etc/issue.net mode=644
+
 #### Profile Applicability
 
   Level 1
@@ -2056,6 +2128,8 @@ Run the following commands to set permissions on `/etc/issue.net`:
 ### 1.8 Ensure updates, patches, and additional security software are installed (Not Scored)
 
 *PDF pages 78-78*
+
+> **Derived for automation** (not CIS text): packages update: yum
 
 #### Profile Applicability
 

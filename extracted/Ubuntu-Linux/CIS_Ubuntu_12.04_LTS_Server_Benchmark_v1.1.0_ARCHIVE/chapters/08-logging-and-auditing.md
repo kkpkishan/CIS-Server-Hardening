@@ -144,6 +144,8 @@ max_log_file_action = keep_logs
 
 *PDF pages 76-76*
 
+> **Derived for automation** (not CIS text): packages query: auditd; packages install: auditd
+
 #### Profile Applicability
 
 Level 2
@@ -239,6 +241,8 @@ And run the following command to update the grub configuration:
 
 *PDF pages 77-78*
 
+> **Derived for automation** (not CIS text): 6 audit rules
+
 #### Profile Applicability
 
 Level 2
@@ -304,6 +308,8 @@ pkill -P 1-HUP auditd
 
 *PDF pages 78-79*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 Level 2
@@ -348,6 +354,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.6 Record Events That Modify the System's Network Environment (Scored)
 
 *PDF pages 79-81*
+
+> **Derived for automation** (not CIS text): 7 audit rules
 
 #### Profile Applicability
 
@@ -418,6 +426,8 @@ For 32 bit systems, add the following lines to the `/etc/audit/audit.rules` file
 
 *PDF pages 81-81*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 Level 2
@@ -454,6 +464,8 @@ Add the following lines to /etc/audit/audit.rules
 ### 8.1.8 Collect Login and Logout Events (Scored)
 
 *PDF pages 81-82*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -494,6 +506,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.9 Collect Session Initiation Information (Scored)
 
 *PDF pages 82-83*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -537,6 +551,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.10 Collect Discretionary Access Control Permission Modification Events (Scored)
 
 *PDF pages 83-84*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -608,6 +624,8 @@ pkill -HUP -P 1 auditd
 
 *PDF pages 84-86*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 Level 2
@@ -673,6 +691,8 @@ pkill -HUP -P 1 auditd
 ### 8.1.12 Collect Use of Privileged Commands (Scored)
 
 *PDF pages 86-88*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -755,6 +775,8 @@ pkill -HUP -P 1 auditd
 
 *PDF pages 88-89*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 Level 2
@@ -811,6 +833,8 @@ pkill -P 1-HUP auditd
 
 *PDF pages 89-89*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 Level 2
@@ -847,6 +871,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.16 Collect System Administrator Actions (sudolog) (Scored)
 
 *PDF pages 90-90*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -886,6 +912,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 8.1.17 Collect Kernel Module Loading and Unloading (Scored)
 
 *PDF pages 90-91*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -933,6 +961,8 @@ For 32 bit systems, add
 
 *PDF pages 91-92*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 Level 2
@@ -973,6 +1003,8 @@ The rsyslog software is recommended as a replacement for the default syslogd dae
 ### 8.2.1 Install the rsyslog package (Scored)
 
 *PDF pages 92-93*
+
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
 
 #### Profile Applicability
 
@@ -1239,6 +1271,8 @@ AIDE is a file integrity checking tool, similar in nature to Tripwire. While it 
 ### 8.3.1 Install AIDE (Scored)
 
 *PDF pages 97-98*
+
+> **Derived for automation** (not CIS text): packages query: aide; packages install: aide
 
 #### Profile Applicability
 

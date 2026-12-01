@@ -16,6 +16,8 @@ The following network parameters determine if the system is to act as a host onl
 
 *PDF pages 64-64*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -57,6 +59,8 @@ Modify active kernel parameters to match:
 ### 4.1.2 Disable Send Packet Redirects (Scored)
 
 *PDF pages 64-65*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -107,6 +111,8 @@ The following network parameters determine if the system is to act as a router. 
 
 *PDF pages 66-67*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -149,6 +155,8 @@ Modify active kernel parameters to match:
 ### 4.2.2 Disable ICMP Redirect Acceptance (Scored)
 
 *PDF pages 67-68*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -195,6 +203,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 68-68*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 2
@@ -239,6 +249,8 @@ Modify active kernel parameters to match:
 ### 4.2.4 Log Suspicious Packets (Scored)
 
 *PDF pages 68-69*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -286,6 +298,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 69-70*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -327,6 +341,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 70-71*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -367,6 +383,8 @@ Modify active kernel parameters to match:
 ### 4.2.7 Enable RFC-recommended Source Route Validation (Scored)
 
 *PDF pages 71-72*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -413,6 +431,8 @@ Modify active kernel parameters to match:
 ### 4.2.8 Enable TCP SYN Cookies (Scored)
 
 *PDF pages 72-73*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -462,6 +482,8 @@ If IPv6 is to be used, follow this section of the benchmark to configure IPv6.
 
 *PDF pages 73-74*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -508,6 +530,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 74-74*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -553,6 +577,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 75-75*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=1
+
 #### Profile Applicability
 
   Level 1
@@ -596,6 +622,8 @@ Modify active kernel parameters to match:
 ### 4.4.1 Install TCP Wrappers (Not Scored)
 
 *PDF pages 76-76*
+
+> **Derived for automation** (not CIS text): packages install: tcp_wrappers
 
 #### Profile Applicability
 
@@ -675,6 +703,8 @@ where each <net>/<mask> combination  (for example, "192.168.1.0/255.255.255.0") 
 
 *PDF pages 77-78*
 
+> **Derived for automation** (not CIS text): /etc/hosts.allow mode=644
+
 #### Profile Applicability
 
   Level 1
@@ -744,6 +774,8 @@ Create `/etc/hosts.deny`:
 ### 4.4.5 Verify Permissions on /etc/hosts.deny (Scored)
 
 *PDF pages 78-79*
+
+> **Derived for automation** (not CIS text): /etc/hosts.deny mode=644
 
 #### Profile Applicability
 

@@ -33,6 +33,8 @@ The following commands can be used to stop and mask the service and socket:
 
 *PDF pages 487-489*
 
+> **Derived for automation** (not CIS text): packages query: autofs; packages remove: autofs; systemctl is-enabled: autofs.service; systemctl is-active: autofs.service; systemctl stop: autofs.service; systemctl mask: autofs.service; STIG RHEL-08-040070
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -150,6 +152,8 @@ T1068, T1068.000, T1203, T1203.000, T1211, T1211.000, T1212, T1212.000
 
 *PDF pages 490-492*
 
+> **Derived for automation** (not CIS text): packages query: avahi; packages remove: avahi; systemctl is-enabled: avahi-daemon.socket avahi-daemon.service; systemctl is-active: avahi-daemon.socket avahi-daemon.service; systemctl stop: avahi-daemon.socket avahi-daemon.service; systemctl mask: avahi-daemon.socket avahi-daemon.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -244,6 +248,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.1.3 Ensure dhcp server services are not in use (Automated)
 
 *PDF pages 493-495*
+
+> **Derived for automation** (not CIS text): packages query: dhcp-server; packages remove: dhcp-server; systemctl is-enabled: dhcpd.service dhcpd6.service; systemctl is-active: dhcpd.service dhcpd6.service; systemctl stop: dhcpd.service dhcpd6.service; systemctl mask: dhcpd.service dhcpd6.service
 
 #### Profile Applicability
 
@@ -342,6 +348,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 496-498*
 
+> **Derived for automation** (not CIS text): packages query: bind; packages remove: bind; systemctl is-enabled: named.service; systemctl is-active: named.service; systemctl stop: named.service; systemctl mask: named.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -437,6 +445,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 499-501*
 
+> **Derived for automation** (not CIS text): packages query: dnsmasq; packages remove: dnsmasq; systemctl is-enabled: dnsmasq.service; systemctl is-active: dnsmasq.service; systemctl stop: dnsmasq.service; systemctl mask: dnsmasq.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -531,6 +541,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.1.6 Ensure ftp server services are not in use (Automated)
 
 *PDF pages 502-504*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd; systemctl is-enabled: vsftpd.service; systemctl is-active: vsftpd.service; systemctl stop: vsftpd.service; systemctl mask: vsftpd.service; STIG RHEL-08-040360
 
 #### Profile Applicability
 
@@ -645,6 +657,8 @@ T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 505-507*
 
+> **Derived for automation** (not CIS text): packages query: dovecot cyrus-imapd; packages remove: dovecot cyrus-imapd; systemctl is-enabled: dovecot.socket dovecot.service cyrus-imapd.service; systemctl is-active: dovecot.socket dovecot.service cyrus-imapd.service; systemctl stop: dovecot.socket dovecot.service cyrus-imapd.service; systemctl mask: dovecot.socket dovecot.service cyrus-imapd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -742,6 +756,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.1.8 Ensure network file system services are not in use (Automated)
 
 *PDF pages 508-510*
+
+> **Derived for automation** (not CIS text): packages query: nfs-utils; packages remove: nfs-utils; systemctl is-enabled: nfs-server.service; systemctl is-active: nfs-server.service; systemctl stop: nfs-server.service; systemctl mask: nfs-server.service
 
 #### Profile Applicability
 
@@ -842,6 +858,8 @@ T1005, T1005.000, T1039, T1039.000, T1083, T1083.000, T1135, T1135.000, T1210, T
 
 *PDF pages 511-513*
 
+> **Derived for automation** (not CIS text): packages query: ypserv; packages remove: ypserv; systemctl is-enabled: ypserv.service; systemctl is-active: ypserv.service; systemctl stop: ypserv.service; systemctl mask: ypserv.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -936,6 +954,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.1.10 Ensure print server services are not in use (Automated)
 
 *PDF pages 514-516*
+
+> **Derived for automation** (not CIS text): packages query: cups; packages remove: cups; systemctl is-enabled: cups.socket cups.service; systemctl is-active: cups.socket cups.service; systemctl stop: cups.socket cups.service; systemctl mask: cups.socket cups.service
 
 #### Profile Applicability
 
@@ -1034,6 +1054,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 517-519*
 
+> **Derived for automation** (not CIS text): packages query: rpcbind; packages remove: rpcbind; systemctl is-enabled: rpcbind.socket rpcbind.service; systemctl is-active: rpcbind.socket rpcbind.service; systemctl stop: rpcbind.socket rpcbind.service; systemctl mask: rpcbind.socket rpcbind.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1130,6 +1152,8 @@ T1203, T1203.000, T1210, T1210.000, T1498, T1498.002, T1543, T1543.002 TA0008 M1
 ### 2.1.12 Ensure rsync services are not in use (Automated)
 
 *PDF pages 520-522*
+
+> **Derived for automation** (not CIS text): packages query: rsync-daemon; packages remove: rsync-daemon; systemctl is-enabled: rsyncd.socket rsyncd.service; systemctl is-active: rsyncd.socket rsyncd.service; systemctl stop: rsyncd.socket rsyncd.service; systemctl mask: rsyncd.socket rsyncd.service
 
 #### Profile Applicability
 
@@ -1228,6 +1252,8 @@ T1105, T1105.000, T1203, T1203.000, T1210, T1210.000, T1543, T1543.002, T1570, T
 
 *PDF pages 523-525*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba; systemctl is-enabled: smb.service; systemctl is-active: smb.service; systemctl stop: smb.service; systemctl mask: smb.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1322,6 +1348,8 @@ T1005, T1005.000, T1039, T1039.000, T1083, T1083.000, T1135, T1135.000, T1203, T
 ### 2.1.14 Ensure snmp services are not in use (Automated)
 
 *PDF pages 526-528*
+
+> **Derived for automation** (not CIS text): packages query: net-snmp; packages remove: net-snmp; systemctl is-enabled: snmpd.service; systemctl is-active: snmpd.service; systemctl stop: snmpd.service; systemctl mask: snmpd.service
 
 #### Profile Applicability
 
@@ -1425,6 +1453,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.1.15 Ensure telnet server services are not in use (Automated)
 
 *PDF pages 529-531*
+
+> **Derived for automation** (not CIS text): packages remove: telnet-server; systemctl is-enabled: telnet.socket; systemctl is-active: telnet.socket; systemctl stop: telnet.socket; systemctl mask: telnet.socket; STIG RHEL-08-040000
 
 #### Profile Applicability
 
@@ -1538,6 +1568,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 532-534*
 
+> **Derived for automation** (not CIS text): packages query: tftp-server; packages remove: tftp-server; systemctl is-enabled: tftp.socket tftp.service; systemctl is-active: tftp.socket tftp.service; systemctl stop: tftp.socket tftp.service; systemctl mask: tftp.socket tftp.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1637,6 +1669,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 535-537*
 
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid; systemctl is-enabled: squid.service; systemctl is-active: squid.service; systemctl stop: squid.service; systemctl mask: squid.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1735,6 +1769,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.1.18 Ensure web server services are not in use (Automated)
 
 *PDF pages 538-540*
+
+> **Derived for automation** (not CIS text): packages query: httpd nginx; packages remove: httpd nginx; systemctl is-enabled: httpd.socket httpd.service nginx.service; systemctl is-active: httpd.socket httpd.service nginx.service; systemctl stop: httpd.socket httpd.service nginx.service; systemctl mask: httpd.socket httpd.service nginx.service
 
 #### Profile Applicability
 
@@ -1836,6 +1872,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 541-543*
 
+> **Derived for automation** (not CIS text): packages query: xinetd; packages remove: xinetd; systemctl is-enabled: xinetd.service; systemctl is-active: xinetd.service; systemctl stop: xinetd.service; systemctl mask: xinetd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1932,6 +1970,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.1.20 Ensure X window server services are not in use (Automated)
 
 *PDF pages 544-545*
+
+> **Derived for automation** (not CIS text): packages query: xorg-x11-server-common; packages remove: xorg-x11-server-common; STIG RHEL-08-040320
 
 #### Profile Applicability
 
@@ -2089,6 +2129,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 549-550*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040001
+
 #### Profile Applicability
 
 - STIG
@@ -2155,6 +2197,8 @@ Severity: CAT II
 ### 2.1.23 Ensure mail transfer agents are configured for local-only mode (Automated)
 
 *PDF pages 551-553*
+
+> **Derived for automation** (not CIS text): systemctl restart: postfix
 
 #### Profile Applicability
 
@@ -2256,6 +2300,8 @@ T1018, T1018.000, T1210, T1210.000 TA0008 M1042
 
 *PDF pages 554-555*
 
+> **Derived for automation** (not CIS text): packages remove: sendmail; STIG RHEL-08-040002
+
 #### Profile Applicability
 
 - STIG
@@ -2322,6 +2368,8 @@ Severity: CAT II
 ### 2.1.25 Ensure the rsh-server package is not installed (Automated)
 
 *PDF pages 556-557*
+
+> **Derived for automation** (not CIS text): packages remove: rsh-server; STIG RHEL-08-040010
 
 #### Profile Applicability
 
@@ -2392,6 +2440,8 @@ Severity: CAT I
 
 *PDF pages 558-559*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010161
+
 #### Profile Applicability
 
 - STIG
@@ -2460,6 +2510,8 @@ SEVERITY: CAT II
 ### 2.1.27 Ensure the operating system is configured to mask the debug-shell systemd service (Automated)
 
 *PDF pages 560-561*
+
+> **Derived for automation** (not CIS text): systemctl status: debug-shell.service; systemctl mask: debug-shell.service; STIG RHEL-08-040180
 
 #### Profile Applicability
 
@@ -2534,6 +2586,8 @@ Severity: CAT II
 
 *PDF pages 562-563*
 
+> **Derived for automation** (not CIS text): packages remove: gssproxy; STIG RHEL-08-040370
+
 #### Profile Applicability
 
 - STIG
@@ -2601,6 +2655,8 @@ Severity: CAT II
 
 *PDF pages 564-565*
 
+> **Derived for automation** (not CIS text): packages remove: iprutils; STIG RHEL-08-040380
+
 #### Profile Applicability
 
 - STIG
@@ -2667,6 +2723,8 @@ Severity: CAT II
 ### 2.1.30 Ensure the krb5-server package has not been installed on the system (Automated)
 
 *PDF pages 566-567*
+
+> **Derived for automation** (not CIS text): packages remove: krb5-server; STIG RHEL-08-010163
 
 #### Profile Applicability
 
@@ -2737,6 +2795,8 @@ Severity: CAT II
 
 *PDF pages 568-569*
 
+> **Derived for automation** (not CIS text): packages remove: tftp-server; STIG RHEL-08-040190
+
 #### Profile Applicability
 
 - STIG
@@ -2799,6 +2859,8 @@ Severity: CAT I
 ### 2.1.32 Ensure the tuned package has not been installed on the system (Automated)
 
 *PDF pages 570-571*
+
+> **Derived for automation** (not CIS text): packages remove: tuned; STIG RHEL-08-040390
 
 #### Profile Applicability
 
@@ -2865,6 +2927,8 @@ Severity: CAT II
 ### 2.1.33 Ensure the operating system has enabled the hardware random number generator entropy gatherer service (Automated)
 
 *PDF pages 572-573*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rngd; systemctl is-active: rngd; systemctl start: rngd.service; systemctl enable: rngd.service; STIG RHEL-08-010471
 
 #### Profile Applicability
 
@@ -2937,6 +3001,8 @@ Severity: CAT III
 
 *PDF pages 574-575*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040290
+
 #### Profile Applicability
 
 - STIG
@@ -3007,6 +3073,8 @@ Severity: CAT II
 ### 2.1.35 Ensure the TFTP daemon is configured to operate in secure mode (Automated)
 
 *PDF pages 576-577*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-040350
 
 #### Profile Applicability
 
@@ -3085,6 +3153,8 @@ A number of insecure services exist. While disabling the servers prevents a loca
 
 *PDF pages 579-580*
 
+> **Derived for automation** (not CIS text): packages query: ftp; packages remove: ftp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3139,6 +3209,8 @@ T1203, T1203.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.2 Ensure ldap client is not installed (Automated)
 
 *PDF pages 581-582*
+
+> **Derived for automation** (not CIS text): packages query: openldap-clients; packages remove: openldap-clients
 
 #### Profile Applicability
 
@@ -3199,6 +3271,8 @@ T1203, T1203.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 583-584*
 
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3257,6 +3331,8 @@ T1203, T1203.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.4 Ensure telnet client is not installed (Automated)
 
 *PDF pages 585-586*
+
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
 
 #### Profile Applicability
 
@@ -3317,6 +3393,8 @@ T1040, T1040.000, T1203, T1203.000, T1543, T1543.002 TA0006, TA0008 M1041, M1042
 
 *PDF pages 587-588*
 
+> **Derived for automation** (not CIS text): packages query: tftp; packages remove: tftp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3371,6 +3449,8 @@ T1203, T1203.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.6 Ensure krb5-workstation is not installed (Automated)
 
 *PDF pages 589-590*
+
+> **Derived for automation** (not CIS text): packages query: krb5-workstation; packages remove: krb5-workstation; packages update: dnf; STIG RHEL-08-010162
 
 #### Profile Applicability
 
@@ -3473,6 +3553,8 @@ Any "physical" clock present on a system should be synchronized from an authorit
 
 *PDF pages 592-593*
 
+> **Derived for automation** (not CIS text): packages query: chrony; packages install: chrony
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3535,6 +3617,8 @@ T1070, T1070.002, T1562, T1562.001 TA0005
 ### 2.3.2 Ensure chrony is configured (Automated)
 
 *PDF pages 594-597*
+
+> **Derived for automation** (not CIS text): systemctl reload: chronyd
 
 #### Profile Applicability
 
@@ -3659,6 +3743,8 @@ T1070, T1070.002 TA0002 M1022
 
 *PDF pages 598-598*
 
+> **Derived for automation** (not CIS text): systemctl reload: chronyd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3706,6 +3792,8 @@ OPTIONS="-F 2"
 ### 2.3.4 Ensure the operating system is securely comparing internal information system clocks at least every 24 hours with an NTP server (Automated)
 
 *PDF pages 599-601*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030740
 
 #### Profile Applicability
 
@@ -3789,6 +3877,8 @@ Severity: CAT II
 
 *PDF pages 602-603*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030742
+
 #### Profile Applicability
 
 - STIG
@@ -3857,6 +3947,8 @@ Severity: CAT III
 ### 2.3.6 Ensure the operating system disables the chrony daemon from acting as a server (Automated)
 
 *PDF pages 604-605*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030741
 
 #### Profile Applicability
 
@@ -3996,6 +4088,8 @@ T1562, T1562.001 TA0005 M1018
 
 *PDF pages 610-611*
 
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4055,6 +4149,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 2.4.1.3 Ensure permissions on /etc/cron.hourly are configured (Automated)
 
 *PDF pages 612-613*
+
+> **Derived for automation** (not CIS text): /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -4116,6 +4212,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 614-615*
 
+> **Derived for automation** (not CIS text): /etc/cron.daily/ owner=root group=root; /etc/cron.daily/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4175,6 +4273,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 2.4.1.5 Ensure permissions on /etc/cron.weekly are configured (Automated)
 
 *PDF pages 616-617*
+
+> **Derived for automation** (not CIS text): /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -4236,6 +4336,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 618-619*
 
+> **Derived for automation** (not CIS text): /etc/cron.monthly/ owner=root group=root; /etc/cron.monthly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4296,6 +4398,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 620-621*
 
+> **Derived for automation** (not CIS text): /etc/cron.d/ owner=root group=root; /etc/cron.d/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4355,6 +4459,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 2.4.1.8 Ensure crontab is restricted to authorized users (Automated)
 
 *PDF pages 622-625*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=u-x,g-wx,o-rwx; /etc/cron.allow owner=root group=crontab; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -4524,6 +4630,8 @@ T1053, T1053.003 TA0002 M1018
 
 *PDF pages 627-630*
 
+> **Derived for automation** (not CIS text): /etc/at.allow mode=u-x,g-wx,o-rwx; /etc/at.deny mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4630,6 +4738,8 @@ The USBGuard-daemon is the main component of the USBGuard software framework. It
 
 *PDF pages 632-633*
 
+> **Derived for automation** (not CIS text): packages install: usbguard.x86_64; STIG RHEL-08-040139
+
 #### Profile Applicability
 
 - STIG
@@ -4698,6 +4808,8 @@ Severity: CAT II
 
 *PDF pages 634-635*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040140
+
 #### Profile Applicability
 
 - STIG
@@ -4764,6 +4876,8 @@ Severity: CAT II
 ### 2.5.3 Ensure the operating system enables Linux audit logging of the USBGuard daemon (Automated)
 
 *PDF pages 636-637*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030603
 
 #### Profile Applicability
 
@@ -4846,6 +4960,8 @@ Severity: CAT III
 
 *PDF pages 638-639*
 
+> **Derived for automation** (not CIS text): systemctl status: usbguard.service; systemctl enable: usbguard.service; systemctl start: usbguard.service; STIG RHEL-08-040141
+
 #### Profile Applicability
 
 - STIG
@@ -4923,6 +5039,8 @@ The `fapolicyd` software framework controls the execution of applications based 
 
 *PDF pages 641-642*
 
+> **Derived for automation** (not CIS text): packages install: fapolicyd.x86_64; STIG RHEL-08-040135
+
 #### Profile Applicability
 
 - STIG
@@ -4994,6 +5112,8 @@ Severity: CAT II
 ### 2.6.2 Ensure fapolicyd employs a deny-all, permit-by-exception policy (Automated)
 
 *PDF pages 643-645*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-040137
 
 #### Profile Applicability
 
@@ -5098,6 +5218,8 @@ Severity: CAT II
 ### 2.6.3 Ensure fapolicyd is enabled and running (Automated)
 
 *PDF pages 646-647*
+
+> **Derived for automation** (not CIS text): systemctl status: fapolicyd.service; systemctl enable --now: fapolicyd; STIG RHEL-08-040136
 
 #### Profile Applicability
 

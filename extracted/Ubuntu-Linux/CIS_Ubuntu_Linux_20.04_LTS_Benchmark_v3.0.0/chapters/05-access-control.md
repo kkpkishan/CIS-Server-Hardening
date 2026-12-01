@@ -44,6 +44,8 @@ Command to re-load the SSH daemon configuration:
 
 *PDF pages 493-495*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -426,6 +428,8 @@ T1557, T1557.000 TA0003, TA0006 M1022
 
 *PDF pages 504-506*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -529,6 +533,8 @@ T1021, T1021.004 TA0008 M1018
 
 *PDF pages 507-508*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -613,6 +619,8 @@ TA0001, TA0007 M1035
 ### 5.1.6 Ensure sshd Ciphers are configured (Automated)
 
 *PDF pages 509-511*
+
+> **Derived for automation** (not CIS text): sshd ciphers=-3des-cbc,aes128-cbc,aes192-cbc,aes256-cbc,chacha20-poly1305@openssh.com
 
 #### Profile Applicability
 
@@ -707,6 +715,8 @@ T1040, T1040.000, T1557 TA0006 M1041
 ### 5.1.7 Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured (Automated)
 
 *PDF pages 512-514*
+
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
 
 #### Profile Applicability
 
@@ -803,6 +813,8 @@ T1078, T1078.001, T1078.002, T1078.003 TA0001 M1026
 
 *PDF pages 515-516*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -878,6 +890,8 @@ T1210, T1210.000 TA0008 M1042
 
 *PDF pages 517-518*
 
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -950,6 +964,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 ### 5.1.10 Ensure sshd HostbasedAuthentication is disabled (Automated)
 
 *PDF pages 519-520*
+
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
 
 #### Profile Applicability
 
@@ -1024,6 +1040,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 
 *PDF pages 521-522*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1088,6 +1106,8 @@ T1078, T1078.001, T1078.003 TA0001 M1027
 ### 5.1.12 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 523-525*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=-diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
 
 #### Profile Applicability
 
@@ -1259,6 +1279,8 @@ T1110, T1110.001, T1110.003, T1110.004 TA0006 M1036
 
 *PDF pages 528-529*
 
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1336,6 +1358,8 @@ T1562, T1562.006 TA0005
 ### 5.1.15 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 530-532*
+
+> **Derived for automation** (not CIS text): sshd macs=-hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-sha1-96,umac-64@openssh.com,hmac-md5-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,umac-64-etm@openssh.com
 
 #### Profile Applicability
 
@@ -1427,6 +1451,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 
 *PDF pages 533-534*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1497,6 +1523,8 @@ T1110, T1110.001, T1110.003 TA0006 M1036
 ### 5.1.17 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 535-536*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1577,6 +1605,8 @@ T1499, T1499.002 TA0040
 
 *PDF pages 537-538*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1639,6 +1669,8 @@ T1499, T1499.002 TA0040
 ### 5.1.19 Ensure sshd PermitEmptyPasswords is disabled (Automated)
 
 *PDF pages 539-540*
+
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
 
 #### Profile Applicability
 
@@ -1711,6 +1743,8 @@ T1021 TA0008 M1042
 
 *PDF pages 541-542*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1782,6 +1816,8 @@ T1021 TA0008 M1042
 
 *PDF pages 543-544*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1846,6 +1882,8 @@ T1021 TA0008 M1042
 ### 5.1.22 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 545-546*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -1929,6 +1967,8 @@ pkexec documentation
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 548-549*
+
+> **Derived for automation** (not CIS text): packages query: sudo sudo-ldap; packages install: sudo
 
 #### Profile Applicability
 
@@ -2439,6 +2479,8 @@ Updated versions of PAM include additional functionality
 
 *PDF pages 564-565*
 
+> **Derived for automation** (not CIS text): packages query: libpam-runtime; packages install: libpam-runtime
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2500,6 +2542,8 @@ Run the following command to install the latest version of `libpam-runtime`:
 
 *PDF pages 566-567*
 
+> **Derived for automation** (not CIS text): packages query: libpam-modules; packages install: libpam-modules
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2554,6 +2598,8 @@ Run the following command to install the latest version of `libpam-modules`:
 ### 5.3.1.3 Ensure latest version of libpam-pwquality is installed (Automated)
 
 *PDF pages 568-569*
+
+> **Derived for automation** (not CIS text): packages query: libpam-pwquality; packages install: libpam-pwquality
 
 #### Profile Applicability
 
@@ -5000,6 +5046,8 @@ T1078, T1078.001, T1078.002, T1078.003, T1078.004, T1110, T1110.001, T1110.002, 
 ### 5.4.1.2 Ensure minimum password days is configured (Manual)
 
 *PDF pages 647-649*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020180
 
 #### Profile Applicability
 

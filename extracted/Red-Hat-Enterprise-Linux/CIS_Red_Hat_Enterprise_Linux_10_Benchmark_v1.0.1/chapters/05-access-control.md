@@ -40,6 +40,8 @@ Command to re-load the SSH daemon configuration:
 
 *PDF pages 563-565*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -142,6 +144,8 @@ Access: (0600/-rw-------) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 5.1.2 Ensure access to SSH private host key files is configured (Automated)
 
 *PDF pages 566-570*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010490
 
 #### Profile Applicability
 
@@ -310,6 +314,8 @@ Run the following script to set mode, ownership, and group on the private SSH ho
 
 *PDF pages 571-575*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010480
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -451,6 +457,8 @@ Run the following script to set mode, ownership, and group on the public SSH hos
 
 *PDF pages 576-578*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -547,6 +555,8 @@ None
 
 *PDF pages 579-581*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -623,6 +633,8 @@ Banner /etc/issue.net
 ### 5.1.6 Ensure sshd Ciphers are configured (Automated)
 
 *PDF pages 582-585*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd; sshd ciphers=-3des-cbc,aes128-cbc,aes192-cbc,aes256-cbc; STIG RHEL-08-010291
 
 #### Profile Applicability
 
@@ -770,6 +782,8 @@ Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-g
 
 *PDF pages 586-588*
 
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -851,6 +865,8 @@ https://bugzilla.redhat.com/show_bug.cgi?id=1873547 https://github.com/openssh/o
 
 *PDF pages 589-591*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -923,6 +939,8 @@ DisableForwarding yes
 ### 5.1.9 Ensure sshd GSSAPIAuthentication is disabled (Automated)
 
 *PDF pages 592-593*
+
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
 
 #### Profile Applicability
 
@@ -997,6 +1015,8 @@ GSSAPIAuthentication no
 
 *PDF pages 594-595*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1066,6 +1086,8 @@ HostbasedAuthentication no
 
 *PDF pages 596-597*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1124,6 +1146,8 @@ IgnoreRhosts yes
 ### 5.1.12 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 598-601*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd; sshd kexalgorithms=-diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1; STIG RHEL-08-040342
 
 #### Profile Applicability
 
@@ -1343,6 +1367,8 @@ LoginGraceTime 120
 
 *PDF pages 604-605*
 
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1412,6 +1438,8 @@ LogLevel INFO
 ### 5.1.15 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 606-610*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd; sshd macs=-hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-sha1-96,umac-64@openssh.com,hmac-md5-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com; STIG RHEL-08-010290
 
 #### Profile Applicability
 
@@ -1581,6 +1609,8 @@ umac-128-etm@openssh.com
 
 *PDF pages 611-612*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1646,6 +1676,8 @@ MaxAuthTries 6
 
 *PDF pages 613-614*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1702,6 +1734,8 @@ MaxStartups 10:30:100
 ### 5.1.18 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 615-616*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1775,6 +1809,8 @@ MaxSessions 10
 ### 5.1.19 Ensure sshd PermitEmptyPasswords is disabled (Automated)
 
 *PDF pages 617-618*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd.service; sshd permitemptypasswords=no
 
 #### Profile Applicability
 
@@ -1851,6 +1887,8 @@ PermitEmptyPasswords no
 
 *PDF pages 619-620*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1922,6 +1960,8 @@ PermitRootLogin without-password
 
 *PDF pages 621-622*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1987,6 +2027,8 @@ PermitUserEnvironment no
 
 *PDF pages 623-624*
 
+> **Derived for automation** (not CIS text): sshd usepam=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2049,6 +2091,8 @@ There are various tools which allows a permitted user to execute a command as th
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 626-627*
+
+> **Derived for automation** (not CIS text): packages install: sudo
 
 #### Profile Applicability
 
@@ -4891,6 +4935,8 @@ A value of -1 will disable password expiration.
 
 *PDF pages 718-720*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020180
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6025,6 +6071,8 @@ The audit and remediation in this recommendation apply to bash and shell. If oth
 ### 5.4.3.3 Ensure default user umask is configured (Automated)
 
 *PDF pages 757-761*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020351
 
 #### Profile Applicability
 

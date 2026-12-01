@@ -36,6 +36,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 293-293*
 
+> **Derived for automation** (not CIS text): packages query: auditd audispd-plugins; packages install: auditd audispd-plugins
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -78,6 +80,8 @@ Run the following command to Install auditd
 ### 4.1.1.2 Ensure auditd service is enabled (Scored)
 
 *PDF pages 294-295*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl enable --now: auditd
 
 #### Profile Applicability
 
@@ -402,6 +406,8 @@ admin_space_left_action = halt
 
 *PDF pages 305-307*
 
+> **Derived for automation** (not CIS text): 9 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -520,6 +526,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 
 *PDF pages 308-309*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -593,6 +601,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.5 Ensure events that modify the system's network environment are collected (Scored)
 
 *PDF pages 310-312*
+
+> **Derived for automation** (not CIS text): 7 audit rules
 
 #### Profile Applicability
 
@@ -714,6 +724,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 
 *PDF pages 313-314*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -778,6 +790,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.7 Ensure login and logout events are collected (Scored)
 
 *PDF pages 315-316*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -848,6 +862,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.8 Ensure session initiation information is collected (Scored)
 
 *PDF pages 317-318*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -920,6 +936,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.9 Ensure discretionary access control permission modification events are collected (Scored)
 
 *PDF pages 319-322*
+
+> **Derived for automation** (not CIS text): 12 audit rules
 
 #### Profile Applicability
 
@@ -1048,6 +1066,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.10 Ensure unsuccessful unauthorized file access attempts are collected (Scored)
 
 *PDF pages 323-325*
+
+> **Derived for automation** (not CIS text): 8 audit rules
 
 #### Profile Applicability
 
@@ -1231,6 +1251,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 
 *PDF pages 328-330*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1344,6 +1366,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.13 Ensure file deletion events by users are collected (Scored)
 
 *PDF pages 331-333*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -1460,6 +1484,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1515,6 +1541,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.15 Ensure system administrator actions (sudolog) are collected (Scored)
 
 *PDF pages 336-337*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1583,6 +1611,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 ### 4.1.16 Ensure kernel module loading and unloading is collected (Scored)
 
 *PDF pages 338-340*
+
+> **Derived for automation** (not CIS text): 7 audit rules
 
 #### Profile Applicability
 
@@ -1704,6 +1734,8 @@ Reloading the auditd config to set active settings requires the auditd service t
 
 *PDF pages 341-342*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1763,6 +1795,8 @@ The `rsyslog` software is recommended as a replacement for the`syslogd` daemon a
 
 *PDF pages 345-345*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1805,6 +1839,8 @@ Install rsyslog:
 ### 4.2.1.2 Ensure rsyslog Service is enabled (Scored)
 
 *PDF pages 346-346*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl enable --now: rsyslog
 
 #### Profile Applicability
 
@@ -1854,6 +1890,8 @@ Additional methods of enabling a service exist. Consult your distribution docume
 ### 4.2.1.3 Ensure logging is configured (Not Scored)
 
 *PDF pages 347-348*
+
+> **Derived for automation** (not CIS text): systemctl reload: rsyslog
 
 #### Profile Applicability
 
@@ -1968,6 +2006,8 @@ $FileCreateMode 0640
 
 *PDF pages 350-352*
 
+> **Derived for automation** (not CIS text): systemctl reload: rsyslog
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -2059,6 +2099,8 @@ The double "at" sign (`@@`) directs `rsyslog`to use TCP to send log messages to 
 ### 4.2.1.6 Ensure remote rsyslog messages are only accepted on designated log hosts. (Not Scored)
 
 *PDF pages 353-354*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 

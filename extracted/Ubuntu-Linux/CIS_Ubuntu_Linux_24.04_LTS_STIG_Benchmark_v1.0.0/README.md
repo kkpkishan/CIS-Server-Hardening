@@ -9,6 +9,9 @@ Source PDF: `CIS_Ubuntu_Linux_24.04_LTS_STIG_Benchmark_v1.0.0.pdf` · released 0
 | Level 1 / Level 2 | 0 / 0 |
 | Word coverage | 71,241 / 71,241 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 
@@ -149,10 +152,10 @@ Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `inde
 | [1.126](chapters/01-stig-rules-part1.md#rec-1-126) | UBTU-24-700140 | Automated | SEVERITY: CAT II |
 | [1.127](chapters/01-stig-rules-part1.md#rec-1-127) | UBTU-24-700150 | Automated | SEVERITY: CAT II |
 | [1.128](chapters/01-stig-rules-part1.md#rec-1-128) | UBTU-24-700300 | Manual | SEVERITY: CAT II |
-| [1.129](chapters/01-stig-rules-part1.md#rec-1-129) | UBTU-24-700310 | Automated | SEVERITY: CAT II |
-| [1.130](chapters/01-stig-rules-part1.md#rec-1-130) | UBTU-24-700320 | Automated | SEVERITY: CAT II |
-| [1.131](chapters/01-stig-rules-part1.md#rec-1-131) | UBTU-24-700400 | Manual | SEVERITY: CAT II |
-| [1.132](chapters/01-stig-rules-part1.md#rec-1-132) | UBTU-24-900040 | Automated | SEVERITY: CAT II |
+| [1.129](chapters/01-stig-rules-part2.md#rec-1-129) | UBTU-24-700310 | Automated | SEVERITY: CAT II |
+| [1.130](chapters/01-stig-rules-part2.md#rec-1-130) | UBTU-24-700320 | Automated | SEVERITY: CAT II |
+| [1.131](chapters/01-stig-rules-part2.md#rec-1-131) | UBTU-24-700400 | Manual | SEVERITY: CAT II |
+| [1.132](chapters/01-stig-rules-part2.md#rec-1-132) | UBTU-24-900040 | Automated | SEVERITY: CAT II |
 | [1.133](chapters/01-stig-rules-part2.md#rec-1-133) | UBTU-24-900050 | Automated | SEVERITY: CAT II |
 | [1.134](chapters/01-stig-rules-part2.md#rec-1-134) | UBTU-24-900060 | Automated | SEVERITY: CAT II |
 | [1.135](chapters/01-stig-rules-part2.md#rec-1-135) | UBTU-24-900070 | Automated | SEVERITY: CAT II |

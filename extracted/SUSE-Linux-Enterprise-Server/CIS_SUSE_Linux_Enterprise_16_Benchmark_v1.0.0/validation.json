@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "4 shell blocks fail `bash -n` (no <placeholder> in them): ['5.1.2', '6.1.1.5', '6.1.2.11', '6.1.2.3'] - check these against the PDF"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 336,
  "missing_fields": {},
@@ -22,8 +22,34 @@
   "lines_rec_body": 24696
  },
  "shell_syntax": {
-  "checked": 934,
+  "checked": 933,
   "passed": 903,
+  "corrected": [
+   {
+    "id": "5.1.2",
+    "field": "remediation",
+    "page": 564,
+    "reasons": [
+     "`fi` missing before `done` in the PDF"
+    ]
+   },
+   {
+    "id": "6.1.1.5",
+    "field": "remediation",
+    "page": 737,
+    "reasons": [
+     "closing quote of the grep pattern is missing in the PDF"
+    ]
+   },
+   {
+    "id": "6.1.2.3",
+    "field": "remediation",
+    "page": 751,
+    "reasons": [
+     "closing quote of the grep pattern is missing in the PDF"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "1.6.2",
@@ -188,33 +214,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
    }
   ],
-  "failed": [
-   {
-    "id": "5.1.2",
-    "field": "remediation",
-    "page": 564,
-    "error": "/bin/bash: line 10: syntax error near unexpected token `done'"
-   },
-   {
-    "id": "6.1.1.5",
-    "field": "remediation",
-    "page": 737,
-    "error": "/bin/bash: line 8: unexpected EOF while looking for matching `''"
-   },
-   {
-    "id": "6.1.2.3",
-    "field": "remediation",
-    "page": 751,
-    "error": "/bin/bash: line 8: unexpected EOF while looking for matching `''"
-   },
-   {
-    "id": "6.1.2.11",
-    "field": "remediation",
-    "page": 767,
-    "error": "/bin/bash: line 1: syntax error near unexpected token `('"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "3 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 336,
   "sections": 66,
@@ -235,11 +239,29 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "script": 178,
-   "expected_output": 358,
-   "command": 834,
-   "file_content": 167,
+   "command": 914,
+   "expected_output": 277,
+   "file_content": 168,
    "other": 8
-  }
+  },
+  "derived": {
+   "audit_rules": 32,
+   "file_content_blocks": 147,
+   "file_permissions": 24,
+   "kernel_modules": 16,
+   "mount": 24,
+   "nist_800_53": 292,
+   "packages": 39,
+   "paths": 299,
+   "placeholders": 55,
+   "script_variables": 77,
+   "services": 44,
+   "sshd": 19,
+   "stat_expected": 16,
+   "stig": 109,
+   "sysctl": 35
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 157937,

@@ -16,6 +16,8 @@ A Host Based Firewall, on a Linux system, is a set of rules. When a data packet 
 
 *PDF pages 542-543*
 
+> **Derived for automation** (not CIS text): packages query: firewalld; packages install: firewalld
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -138,6 +140,8 @@ FirewallBackend=nftables
 
 *PDF pages 546-547*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld.service; systemctl is-active: firewalld.service; systemctl unmask: firewalld.service; systemctl enable --now: firewalld.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -195,6 +199,8 @@ Run the following commands to unmask, enable, and start `firewalld.service`:
 ### 4.1.4 Ensure firewalld active zone target is configured (Automated)
 
 *PDF pages 548-550*
+
+> **Derived for automation** (not CIS text): systemctl reload: firewalld.service
 
 #### Profile Applicability
 

@@ -22,6 +22,7 @@
  "shell_syntax": {
   "checked": 0,
   "passed": 0,
+  "corrected": [],
   "failed_with_placeholders": [],
   "failed": []
  },
@@ -45,7 +46,16 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "other": 398
-  }
+  },
+  "derived": {
+   "gpo_path": 237,
+   "gpo_value": 1,
+   "recommended_state": 216,
+   "registry": 157,
+   "setting": 237,
+   "value": 222
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 67144,

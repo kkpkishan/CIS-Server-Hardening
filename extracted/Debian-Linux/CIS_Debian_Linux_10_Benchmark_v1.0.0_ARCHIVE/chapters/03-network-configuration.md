@@ -122,6 +122,8 @@ The following network parameters are intended for use if the system is to act as
 
 *PDF pages 191-192*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -187,6 +189,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.2 Ensure IP forwarding is disabled (Scored)
 
 *PDF pages 193-194*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0\|0; net.ipv6.conf.all.forwarding=0\|0;
 
 #### Profile Applicability
 
@@ -267,6 +271,8 @@ The following network parameters are intended for use on both host only and rout
 ### 3.3.1 Ensure source routed packets are not accepted (Scored)
 
 *PDF pages 196-198*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0 net.ipv4.route.flush=1 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -390,6 +396,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 199-201*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv4.route.flush=1 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -508,6 +516,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 202-203*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -578,6 +588,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.4 Ensure suspicious packets are logged (Scored)
 
 *PDF pages 204-205*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -651,6 +663,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 206-207*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -711,6 +725,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 208-209*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -770,6 +786,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.7 Ensure Reverse Path Filtering is enabled (Scored)
 
 *PDF pages 210-211*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -848,6 +866,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 212-213*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -907,6 +927,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.9 Ensure IPv6 router advertisements are not accepted (Scored)
 
 *PDF pages 214-215*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -991,6 +1013,8 @@ The Linux kernel modules support several network protocols that are not commonly
 
 *PDF pages 217-218*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1040,6 +1064,8 @@ install dccp /bin/true
 ### 3.4.2 Ensure SCTP is disabled (Scored)
 
 *PDF pages 219-220*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -1091,6 +1117,8 @@ install sctp /bin/true
 
 *PDF pages 221-221*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1140,6 +1168,8 @@ install rds /bin/true
 ### 3.4.4 Ensure TIPC is disabled (Scored)
 
 *PDF pages 222-222*
+
+> **Derived for automation** (not CIS text): kernel modules: tipc
 
 #### Profile Applicability
 
@@ -1200,6 +1230,8 @@ In order to configure Firewall protection for you system, a Firewall software pa
 ### 3.5.1.1 Ensure a Firewall package is installed (Scored)
 
 *PDF pages 225-226*
+
+> **Derived for automation** (not CIS text): packages query: ufw nftables iptables; packages install: ufw nftables iptables
 
 #### Profile Applicability
 
@@ -1276,6 +1308,8 @@ UncomplicatedFirewall (ufw) is a frontend for iptables. ufw provides a framework
 ### 3.5.2.1 Ensure ufw service is enabled (Scored)
 
 *PDF pages 228-229*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: ufw
 
 #### Profile Applicability
 
@@ -2188,6 +2222,8 @@ Changing firewall settings while connected over network can result in being lock
 ### 3.5.3.7 Ensure nftables service is enabled (Scored)
 
 *PDF pages 253-253*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables; systemctl enable: nftables
 
 #### Profile Applicability
 

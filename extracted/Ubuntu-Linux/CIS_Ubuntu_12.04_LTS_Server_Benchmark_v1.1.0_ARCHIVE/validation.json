@@ -4,8 +4,7 @@
  "warnings": [
   "Formatting repaired: {'inline_field_heading_split': 2, 'inline_title_split': 2}",
   "No Summary Table in this PDF: completeness checked against its Table of Contents",
-  "Images on pages [7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 74, 75, 76, 77, 78, 79, 81, 82, 83, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149]: their content is not text and is not extracted",
-  "15 shell blocks fail `bash -n` (no <placeholder> in them): ['10.2', '13.10', '13.11', '13.12', '13.13', '13.14', '13.15', '13.16', '13.17', '13.18', '13.19', '13.5', '13.7', '13.8', '13.9'] - check these against the PDF"
+  "1 shell blocks fail `bash -n` as printed in the PDF and could not be corrected: ['13.5'] (see shell_syntax.failed)"
  ],
  "toc_crosscheck": {
   "listed_in_toc": 178,
@@ -29,9 +28,124 @@
   "lines_section_intro": 139,
   "duplicate_field_headings": 20
  },
+ "decorative_images_ignored": 185,
  "shell_syntax": {
   "checked": 180,
   "passed": 158,
+  "corrected": [
+   {
+    "id": "10.2",
+    "field": "remediation",
+    "page": 123,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.7",
+    "field": "audit",
+    "page": 140,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.8",
+    "field": "audit",
+    "page": 141,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.9",
+    "field": "audit",
+    "page": 142,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.10",
+    "field": "audit",
+    "page": 143,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.11",
+    "field": "audit",
+    "page": 143,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.12",
+    "field": "audit",
+    "page": 144,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.13",
+    "field": "audit",
+    "page": 145,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.14",
+    "field": "audit",
+    "page": 145,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.15",
+    "field": "audit",
+    "page": 146,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.16",
+    "field": "audit",
+    "page": 147,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.17",
+    "field": "audit",
+    "page": 148,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.18",
+    "field": "audit",
+    "page": 148,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   },
+   {
+    "id": "13.19",
+    "field": "audit",
+    "page": 149,
+    "reasons": [
+     "line breaks lost in the PDF; `;` restored before shell keywords"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "7.4.1",
@@ -78,97 +192,31 @@
   ],
   "failed": [
    {
-    "id": "10.2",
-    "field": "remediation",
-    "page": 123,
-    "error": "/bin/bash: line 7: syntax error near unexpected token `fi'"
-   },
-   {
     "id": "13.5",
     "field": "audit",
     "page": 139,
-    "error": "/bin/bash: line 7: syntax error near unexpected token `do'"
-   },
-   {
-    "id": "13.7",
-    "field": "audit",
-    "page": 140,
-    "error": "/bin/bash: line 13: syntax error near unexpected token `done'"
-   },
-   {
-    "id": "13.8",
-    "field": "audit",
-    "page": 141,
-    "error": "/bin/bash: line 9: syntax error near unexpected token `done'"
-   },
-   {
-    "id": "13.9",
-    "field": "audit",
-    "page": 142,
-    "error": "/bin/bash: line 9: syntax error near unexpected token `fi'"
-   },
-   {
-    "id": "13.10",
-    "field": "audit",
-    "page": 143,
-    "error": "/bin/bash: line 7: syntax error near unexpected token `done'"
-   },
-   {
-    "id": "13.11",
-    "field": "audit",
-    "page": 143,
-    "error": "/bin/bash: line 4: syntax error near unexpected token `then'"
-   },
-   {
-    "id": "13.12",
-    "field": "audit",
-    "page": 144,
-    "error": "/bin/bash: line 3: syntax error: unexpected end of file"
-   },
-   {
-    "id": "13.13",
-    "field": "audit",
-    "page": 145,
-    "error": "/bin/bash: line 3: syntax error near unexpected token `then'"
-   },
-   {
-    "id": "13.14",
-    "field": "audit",
-    "page": 145,
-    "error": "/bin/bash: line 2: syntax error near unexpected token `do'"
-   },
-   {
-    "id": "13.15",
-    "field": "audit",
-    "page": 146,
-    "error": "/bin/bash: line 2: syntax error near unexpected token `do'"
-   },
-   {
-    "id": "13.16",
-    "field": "audit",
-    "page": 147,
-    "error": "/bin/bash: line 2: syntax error near unexpected token `do'"
-   },
-   {
-    "id": "13.17",
-    "field": "audit",
-    "page": 148,
-    "error": "/bin/bash: line 2: syntax error near unexpected token `do'"
-   },
-   {
-    "id": "13.18",
-    "field": "audit",
-    "page": 148,
-    "error": "/bin/bash: line 6: syntax error: unexpected end of file"
-   },
-   {
-    "id": "13.19",
-    "field": "audit",
-    "page": 149,
-    "error": "/bin/bash: line 6: syntax error: unexpected end of file"
+    "error": "/bin/bash: line 7: syntax error near unexpected token `do'",
+    "note": "line breaks lost in the PDF (statements run together); not repairable automatically",
+    "same_title_in": [
+     [
+      "Amazon-Linux/CIS_Amazon_Linux_2014.09-2015.03_Benchmark_v1.1.0_ARCHIVE",
+      "9.2.5"
+     ],
+     [
+      "Amazon-Linux/CIS_Amazon_Linux_2014.09_Benchmark_v1.0.0",
+      "9.2.5"
+     ],
+     [
+      "SUSE-Linux-Enterprise-Server/CIS_SUSE_Linux_Enterprise_Server_12_Benchmark_v1.0.0_ARCHIVE",
+      "13.5"
+     ]
+    ]
    }
   ]
  },
+ "info": [
+  "14 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 182,
   "sections": 27,
@@ -188,12 +236,24 @@
   "with_additional_information": 0,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "command": 229,
+   "command": 234,
    "file_content": 98,
    "other": 3,
-   "expected_output": 30,
+   "expected_output": 25,
    "script": 20
-  }
+  },
+  "derived": {
+   "audit_rules": 14,
+   "file_content_blocks": 85,
+   "file_permissions": 19,
+   "kernel_modules": 7,
+   "mount": 11,
+   "packages": 13,
+   "paths": 168,
+   "placeholders": 17,
+   "sysctl": 15
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 28739,

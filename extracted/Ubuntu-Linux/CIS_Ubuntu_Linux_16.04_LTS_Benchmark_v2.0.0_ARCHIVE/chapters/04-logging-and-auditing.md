@@ -44,6 +44,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 277-277*
 
+> **Derived for automation** (not CIS text): packages query: auditd audispd-plugins; packages install: auditd audispd-plugins
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -86,6 +88,8 @@ Run the following command to Install auditd
 ### 4.1.1.2 Ensure auditd service is enabled (Automated)
 
 *PDF pages 278-278*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl enable --now: auditd
 
 #### Profile Applicability
 
@@ -402,6 +406,8 @@ admin_space_left_action = halt
 
 *PDF pages 288-290*
 
+> **Derived for automation** (not CIS text): 9 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -522,6 +528,8 @@ Example: `vi /etc/audit/rules.d/50-time-change.rules` Add the following lines:
 
 *PDF pages 291-292*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -595,6 +603,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules`:
 ### 4.1.5 Ensure events that modify the system's network environment are collected (Automated)
 
 *PDF pages 293-295*
+
+> **Derived for automation** (not CIS text): 7 audit rules
 
 #### Profile Applicability
 
@@ -718,6 +728,8 @@ Example: `vi /etc/audit/rules.d/50-system-locale.rules` Add the following lines:
 
 *PDF pages 296-297*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -782,6 +794,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 ### 4.1.7 Ensure login and logout events are collected (Automated)
 
 *PDF pages 298-299*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -852,6 +866,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules`:
 ### 4.1.8 Ensure session initiation information is collected (Automated)
 
 *PDF pages 300-301*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -926,6 +942,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules`:
 ### 4.1.9 Ensure discretionary access control permission modification events are collected (Automated)
 
 *PDF pages 302-305*
+
+> **Derived for automation** (not CIS text): 12 audit rules
 
 #### Profile Applicability
 
@@ -1055,6 +1073,8 @@ If your systems' UID_MIN is not `1000`, replace `audit>=1000` with `audit>=<UID_
 ### 4.1.10 Ensure unsuccessful unauthorized file access attempts are collected (Automated)
 
 *PDF pages 306-308*
+
+> **Derived for automation** (not CIS text): 8 audit rules
 
 #### Profile Applicability
 
@@ -1255,6 +1275,8 @@ If your systems' UID_MIN is not 1000, replace audit>=1000 with audit>=<UID_MIN f
 
 *PDF pages 312-314*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1374,6 +1396,8 @@ If your systems' UID_MIN is not 1000, replace audit>=1000 with audit>=<UID_MIN f
 ### 4.1.13 Ensure file deletion events by users are collected (Automated)
 
 *PDF pages 315-317*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -1496,6 +1520,8 @@ If your systems' UID_MIN is not 1000, replace audit>=1000 with audit>=<UID_MIN f
 
 *PDF pages 318-319*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1549,6 +1575,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 ### 4.1.15 Ensure system administrator command executions (sudo) are collected (Automated)
 
 *PDF pages 320-322*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -1644,6 +1672,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 ### 4.1.16 Ensure kernel module loading and unloading is collected (Automated)
 
 *PDF pages 323-325*
+
+> **Derived for automation** (not CIS text): 7 audit rules
 
 #### Profile Applicability
 
@@ -1767,6 +1797,8 @@ Example: `vi /etc/audit/rules.d/50-modules.rules` Add the following lines:
 
 *PDF pages 326-327*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1826,6 +1858,8 @@ Note: This section only applies if `rsyslog` is installed on the system.
 
 *PDF pages 330-330*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1868,6 +1902,8 @@ Install rsyslog:
 ### 4.2.1.2 Ensure rsyslog Service is enabled (Automated)
 
 *PDF pages 331-331*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl enable --now: rsyslog
 
 #### Profile Applicability
 
@@ -1917,6 +1953,8 @@ Additional methods of enabling a service exist. Consult your distribution docume
 ### 4.2.1.3 Ensure logging is configured (Manual)
 
 *PDF pages 332-333*
+
+> **Derived for automation** (not CIS text): systemctl reload: rsyslog
 
 #### Profile Applicability
 
@@ -2029,6 +2067,8 @@ $FileCreateMode 0640
 
 *PDF pages 336-338*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2122,6 +2162,8 @@ The `*.*` is a "wildcard" to send all logs to the remote loghost
 ### 4.2.1.6 Ensure remote rsyslog messages are only accepted on designated log hosts. (Manual)
 
 *PDF pages 339-340*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 

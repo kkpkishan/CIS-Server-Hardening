@@ -16,6 +16,8 @@ This section contains recommendations for the Domain Profile of the Windows Fire
 
 *PDF pages 265-266*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Firewall state = On (recommended); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\EnableFirewall
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -65,6 +67,8 @@ On
 ### 9.1.2 (L1) Set 'Windows Firewall: Domain: Inbound connections' to 'Block (default)' (Scored)
 
 *PDF pages 267-268*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Inbound connections = Block (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\DefaultInboundAction
 
 #### Profile Applicability
 
@@ -116,6 +120,8 @@ Block
 
 *PDF pages 269-270*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Outbound connections = Allow (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\DefaultOutboundAction
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -165,6 +171,8 @@ Allow
 ### 9.1.4 (L1) Set 'Windows Firewall: Domain: Settings: Display a notification' to 'Yes' (Scored)
 
 *PDF pages 271-272*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Settings: Display a notification = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\DisableNotifications
 
 #### Profile Applicability
 
@@ -218,6 +226,8 @@ Yes
 
 *PDF pages 273-274*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Settings: Allow unicast response = No; HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\DisableUnicastResponsesToMulticastBroadcast
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -267,6 +277,8 @@ Yes
 ### 9.1.6 (L1) Set 'Windows Firewall: Domain: Settings: Apply local firewall rules' to 'Yes (default)' (Scored)
 
 *PDF pages 275-276*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Settings: Apply local firewall rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\AllowLocalPolicyMerge
 
 #### Profile Applicability
 
@@ -318,6 +330,8 @@ Yes
 
 *PDF pages 277-278*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Settings: Apply local connection security rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\AllowLocalIPsecPolicyMerge
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -367,6 +381,8 @@ Yes
 ### 9.1.8 (L1) Set 'Windows Firewall: Domain: Logging: Name' to '%SYSTEMROOT%\System32\logfiles\firewall\domainfw.log' (Scored)
 
 *PDF pages 279-280*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Name = %SYSTEMROOT%\System32\logfiles\firewall\domainfw.log; HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging\LogFilePath
 
 #### Profile Applicability
 
@@ -418,6 +434,8 @@ Not configured
 
 *PDF pages 281-282*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging\LogFileSize
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -468,6 +486,8 @@ Not configured
 
 *PDF pages 283-284*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Log dropped packets = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging\LogDroppedPackets
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -517,6 +537,8 @@ Not configured
 ### 9.1.11 (L1) Set 'Windows Firewall: Domain: Logging: Log successful connections' to 'Yes' (Scored)
 
 *PDF pages 285-286*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Log successful connections = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging\LogSuccessfulConnections
 
 #### Profile Applicability
 
@@ -572,6 +594,8 @@ This section contains recommendations for the Private Profile of the Windows Fir
 
 *PDF pages 287-288*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Firewall state = On (recommended); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\EnableFirewall
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -622,6 +646,8 @@ On
 
 *PDF pages 289-290*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Inbound connections = Block (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\DefaultInboundAction
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -671,6 +697,8 @@ Block
 ### 9.2.3 (L1) Set 'Windows Firewall: Private: Outbound connections' to 'Allow (default)' (Scored)
 
 *PDF pages 291-292*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Outbound connections = Allow (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\DefaultOutboundAction
 
 #### Profile Applicability
 
@@ -724,6 +752,8 @@ Allow
 
 *PDF pages 293-294*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Settings: Display a notification = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\DisableNotifications
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -776,6 +806,8 @@ Yes
 
 *PDF pages 295-296*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Settings: Allow unicast response = No; HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\DisableUnicastResponsesToMulticastBroadcast
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -825,6 +857,8 @@ Yes
 ### 9.2.6 (L1) Set 'Windows Firewall: Private: Settings: Apply local firewall rules' to 'Yes (default)' (Scored)
 
 *PDF pages 297-298*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Settings: Apply local firewall rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\AllowLocalPolicyMerge
 
 #### Profile Applicability
 
@@ -876,6 +910,8 @@ Yes
 
 *PDF pages 299-300*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Settings: Apply local connection security rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\AllowLocalIPsecPolicyMerge
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -925,6 +961,8 @@ Yes
 ### 9.2.8 (L1) Set 'Windows Firewall: Private: Logging: Name' to '%SYSTEMROOT%\System32\logfiles\firewall\privatefw.log' (Scored)
 
 *PDF pages 301-302*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Name = %SYSTEMROOT%\System32\logfiles\firewall\privatefw.log; HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging\LogFilePath
 
 #### Profile Applicability
 
@@ -976,6 +1014,8 @@ Not configured
 
 *PDF pages 303-304*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging\LogFileSize
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1026,6 +1066,8 @@ Not configured
 
 *PDF pages 305-306*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Log dropped packets = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging\LogDroppedPackets
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1075,6 +1117,8 @@ Not configured
 ### 9.2.11 (L1) Set 'Windows Firewall: Private: Logging: Log successful connections' to 'Yes' (Scored)
 
 *PDF pages 307-308*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Log successful connections = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging\LogSuccessfulConnections
 
 #### Profile Applicability
 
@@ -1130,6 +1174,8 @@ This section contains recommendations for the Public Profile of the Windows Fire
 
 *PDF pages 309-310*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Firewall state = On (recommended); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\EnableFirewall
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1184,6 +1230,8 @@ On
 
 *PDF pages 311-312*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Inbound connections = Block (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DefaultInboundAction
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1233,6 +1281,8 @@ Block
 ### 9.3.3 (L1) Set 'Windows Firewall: Public: Outbound connections' to 'Allow (default)' (Scored)
 
 *PDF pages 313-314*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Outbound connections = Allow (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DefaultOutboundAction
 
 #### Profile Applicability
 
@@ -1286,6 +1336,8 @@ Allow
 
 *PDF pages 315-316*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Display a notification = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DisableNotifications
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1338,6 +1390,8 @@ Yes
 
 *PDF pages 317-318*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Allow unicast response = No; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DisableUnicastResponsesToMulticastBroadcast
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1387,6 +1441,8 @@ Yes
 ### 9.3.6 (L1) Set 'Windows Firewall: Public: Apply local firewall rules' to 'Yes (default)' (Scored)
 
 *PDF pages 319-320*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Apply local firewall rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\AllowLocalPolicyMerge
 
 #### Profile Applicability
 
@@ -1438,6 +1494,8 @@ Yes
 
 *PDF pages 321-322*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Apply local connection security rules = No; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\AllowLocalIPsecPolicyMerge
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1487,6 +1545,8 @@ Yes
 ### 9.3.8 (L1) Set 'Windows Firewall: Public: Logging: Name' to '%SYSTEMROOT%\System32\logfiles\firewall\publicfw.log' (Scored)
 
 *PDF pages 323-324*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Name = %SYSTEMROOT%\System32\logfiles\firewall\publicfw.log; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging\LogFilePath
 
 #### Profile Applicability
 
@@ -1538,6 +1598,8 @@ Not configured
 
 *PDF pages 325-326*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging\LogFileSize
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1588,6 +1650,8 @@ Not configured
 
 *PDF pages 327-328*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Log dropped packets = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging\LogDroppedPackets
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1637,6 +1701,8 @@ Not configured
 ### 9.3.11 (L1) Set 'Windows Firewall: Public: Logging: Log successful connections' to 'Yes' (Scored)
 
 *PDF pages 329-330*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Log successful connections = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging\LogSuccessfulConnections
 
 #### Profile Applicability
 

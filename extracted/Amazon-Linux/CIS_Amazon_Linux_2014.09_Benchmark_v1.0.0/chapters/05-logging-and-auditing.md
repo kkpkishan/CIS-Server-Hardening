@@ -26,6 +26,8 @@ The rsyslog software is recommended as a replacement for the default syslogd dae
 
 *PDF pages 84-84*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
   Level 1
@@ -473,6 +475,8 @@ Edit `/etc/grub.conf` to include `audit=1` on each kernel line
 
 *PDF pages 92-94*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -547,6 +551,8 @@ For 32 bit systems, add the following lines to the `/etc/audit/audit.rules` file
 
 *PDF pages 94-95*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -591,6 +597,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 5.2.6 Record Events That Modify the System's Network Environment (Scored)
 
 *PDF pages 95-96*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -664,6 +672,8 @@ For 32 bit systems, add the following lines to the `/etc/audit/audit.rules` file
 
 *PDF pages 96-97*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -704,6 +714,8 @@ Execute the following command to restart auditd:
 ### 5.2.8 Collect Login and Logout Events (Scored)
 
 *PDF pages 97-98*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -746,6 +758,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 5.2.9 Collect Session Initiation Information (Scored)
 
 *PDF pages 98-99*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -790,6 +804,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 5.2.10 Collect Discretionary Access Control Permission Modification Events (Scored)
 
 *PDF pages 99-100*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -870,6 +886,8 @@ For 32 bit systems, add the following lines to the /etc/audit/audit.rules file.
 ### 5.2.11 Collect Unsuccessful Unauthorized Access Attempts to Files (Scored)
 
 *PDF pages 100-102*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -981,6 +999,8 @@ Next, add those lines to the `/etc/audit/audit.rules` file.
 
 *PDF pages 103-104*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -1038,6 +1058,8 @@ For 32 bit systems, add the following lines to the /etc/audit/audit.rules file.
 ### 5.2.14 Collect File Deletion Events by User (Scored)
 
 *PDF pages 104-105*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -1097,6 +1119,8 @@ For 32 bit systems, add the following to the /etc/audit/audit.rules file.
 
 *PDF pages 105-106*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -1137,6 +1161,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 
 *PDF pages 106-107*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -1176,6 +1202,8 @@ Add the following lines to the `/etc/audit/audit.rules` file.
 ### 5.2.17 Collect Kernel Module Loading and Unloading (Scored)
 
 *PDF pages 107-108*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -1223,6 +1251,8 @@ For 64 bit systems, add
 ### 5.2.18 Make the Audit Configuration Immutable (Scored)
 
 *PDF pages 108-109*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 

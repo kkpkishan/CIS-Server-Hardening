@@ -16,6 +16,8 @@ To reduce the attack surface of a system, unused network protocols and devices s
 
 *PDF pages 175-176*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -216,6 +218,8 @@ If the administrator wants to disable a configuration file supplied by the vendo
 
 *PDF pages 180-181*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -280,6 +284,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.2 Ensure IP forwarding is disabled (Automated)
 
 *PDF pages 182-183*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0\|0; net.ipv6.conf.all.forwarding=0\|0; net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -377,6 +383,8 @@ If the administrator wants to disable a configuration file supplied by the vendo
 ### 3.3.1 Ensure source routed packets are not accepted (Automated)
 
 *PDF pages 185-188*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0 net.ipv6.conf.all.disable_ipv6= net.ipv4.route.flush=1 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -499,6 +507,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 189-191*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.conf.all.disable_ipv6= net.ipv4.route.flush=1 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -614,6 +624,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 192-193*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -684,6 +696,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.4 Ensure suspicious packets are logged (Automated)
 
 *PDF pages 194-195*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -757,6 +771,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 196-197*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -817,6 +833,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 198-199*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -876,6 +894,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.7 Ensure Reverse Path Filtering is enabled (Automated)
 
 *PDF pages 200-201*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -954,6 +974,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 202-203*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1013,6 +1035,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.9 Ensure IPv6 router advertisements are not accepted (Automated)
 
 *PDF pages 204-205*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.conf.all.disable_ipv6= net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -1102,6 +1126,8 @@ Note: This should not be considered a comprehensive list of uncommon network pro
 
 *PDF pages 207-208*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1149,6 +1175,8 @@ install dccp /bin/true
 ### 3.4.2 Ensure SCTP is disabled (Automated)
 
 *PDF pages 209-210*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -1200,6 +1228,8 @@ install sctp /bin/true
 
 *PDF pages 211-211*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1249,6 +1279,8 @@ install rds /bin/true
 ### 3.4.4 Ensure TIPC is disabled (Automated)
 
 *PDF pages 212-212*
+
+> **Derived for automation** (not CIS text): kernel modules: tipc
 
 #### Profile Applicability
 
@@ -1342,6 +1374,8 @@ Notes:
 
 *PDF pages 215-216*
 
+> **Derived for automation** (not CIS text): packages query: ufw
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1390,6 +1424,8 @@ apt install ufw
 
 *PDF pages 217-217*
 
+> **Derived for automation** (not CIS text): packages remove: iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1433,6 +1469,8 @@ Run the following command to remove the `iptables-persistent` package:
 ### 3.5.1.3 Ensure ufw service is enabled (Automated)
 
 *PDF pages 218-219*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: ufw
 
 #### Profile Applicability
 
@@ -1845,6 +1883,8 @@ include "/etc/nftables.rules"
 
 *PDF pages 230-231*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages install: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1896,6 +1936,8 @@ Run the following command to install `nftables`:
 ### 3.5.2.2 Ensure ufw is uninstalled or disabled with nftables (Automated)
 
 *PDF pages 232-233*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw
 
 #### Profile Applicability
 
@@ -2376,6 +2418,8 @@ accept
 
 *PDF pages 246-246*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables; systemctl enable: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2545,6 +2589,8 @@ Note: Using more than one method to configure and maintain a Host Based Firewall
 
 *PDF pages 252-252*
 
+> **Derived for automation** (not CIS text): packages install: iptables iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2590,6 +2636,8 @@ Run the following command to install `iptables` and `iptables-persistent`
 
 *PDF pages 253-253*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2633,6 +2681,8 @@ Run the following command to remove `nftables`:
 ### 3.5.3.1.3 Ensure ufw is uninstalled or disabled with iptables (Automated)
 
 *PDF pages 254-255*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl is-enabled: ufw
 
 #### Profile Applicability
 
@@ -3008,6 +3058,8 @@ ip6tables -A INPUT -p tcp --dport 22 -m state --state NEW -j ACCEPT
 
 *PDF pages 266-267*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3075,6 +3127,8 @@ Run the following commands to implement a default DROP policy:
 ### 3.5.3.3.2 Ensure ip6tables loopback traffic is configured (Automated)
 
 *PDF pages 268-269*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -3151,6 +3205,8 @@ Run the following commands to implement the loopback rules:
 
 *PDF pages 270-271*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3221,6 +3277,8 @@ Configure iptables in accordance with site policy. The following commands will i
 ### 3.5.3.3.4 Ensure ip6tables firewall rules exist for all open ports (Automated)
 
 *PDF pages 272-273*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 

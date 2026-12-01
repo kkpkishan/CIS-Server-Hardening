@@ -16,6 +16,8 @@ This section provides guidance on securing aspects of system files and directori
 
 *PDF pages 885-887*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010020
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -119,6 +121,8 @@ Severity: CAT I
 
 *PDF pages 888-889*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=u-x,g-wx,o-wx
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -164,6 +168,8 @@ Run the following commands to set owner, group, and permissions on `/etc/passwd`
 ### 6.1.3 Ensure permissions on /etc/passwd- are configured (Automated)
 
 *PDF pages 890-891*
+
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root group=root; /etc/passwd- mode=u-x,go-wx
 
 #### Profile Applicability
 
@@ -212,6 +218,8 @@ Run the following commands to set owner, group, and permissions on `/etc/passwd-
 
 *PDF pages 892-893*
 
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow mode=0000
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -259,6 +267,8 @@ Run the following commands to set owner, group, and permissions on `/etc/shadow`
 
 *PDF pages 894-895*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=root; /etc/shadow- mode=0000
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -304,6 +314,8 @@ Run the following commands to set owner, group, and permissions on `/etc/shadow-
 ### 6.1.6 Ensure permissions on /etc/gshadow- are configured (Automated)
 
 *PDF pages 896-897*
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=root; /etc/gshadow- mode=0000
 
 #### Profile Applicability
 
@@ -352,6 +364,8 @@ Run the following commands to set owner, group, and permissions on `/etc/gshadow
 
 *PDF pages 898-899*
 
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=root; /etc/gshadow mode=0000
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -398,6 +412,8 @@ Run the following commands to set owner, group, and permissions on `/etc/gshadow
 ### 6.1.8 Ensure permissions on /etc/group are configured (Automated)
 
 *PDF pages 900-901*
+
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=u-x,g-wx,o-wx
 
 #### Profile Applicability
 
@@ -446,6 +462,8 @@ Run the following commands to set owner, group, and permissions on `/etc/group` 
 
 *PDF pages 902-903*
 
+> **Derived for automation** (not CIS text): /etc/group- owner=root group=root; /etc/group- mode=u-x,go-wx
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -492,6 +510,8 @@ Run the following commands to set owner, group, and permissions on `/etc/group-`
 ### 6.1.10 Ensure no world writable files exist (Automated)
 
 *PDF pages 904-905*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020730
 
 #### Profile Applicability
 
@@ -562,6 +582,8 @@ Severity: CAT II
 
 *PDF pages 906-907*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020320
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -626,6 +648,8 @@ Severity: CAT II
 ### 6.1.12 Ensure no ungrouped files or directories exist (Automated)
 
 *PDF pages 908-909*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020330
 
 #### Profile Applicability
 
@@ -783,6 +807,8 @@ Ensure that no rogue SGID programs have been introduced into the system. Review 
 
 *PDF pages 914-915*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010010
+
 #### Profile Applicability
 
   STIG
@@ -880,6 +906,8 @@ Severity: CAT I
 ### 6.1.16 Ensure all world-writable directorys are owned by root, sys, bin, or an application User Identifier (Manual)
 
 *PDF pages 916-917*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-021031
 
 #### Profile Applicability
 
@@ -1043,6 +1071,8 @@ Also, check to see if the account is logged in and investigate what it is being 
 ### 6.2.3 Ensure all groups in /etc/passwd exist in /etc/group (Automated)
 
 *PDF pages 923-924*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020300
 
 #### Profile Applicability
 
@@ -1347,6 +1377,8 @@ You can also use the `grpck` command to check for other inconsistencies in the `
 
 *PDF pages 935-936*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020310
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1465,6 +1497,8 @@ Correct or justify any items discovered in the Audit step.
 
 *PDF pages 939-941*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020620
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1553,6 +1587,8 @@ Severity: CAT III
 ### 6.2.12 Ensure users own their home directories (Automated)
 
 *PDF pages 942-944*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020640
 
 #### Profile Applicability
 
@@ -1646,6 +1682,8 @@ Severity: CAT II
 ### 6.2.13 Ensure users' home directories permissions are 750 or more restrictive (Automated)
 
 *PDF pages 945-947*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020630
 
 #### Profile Applicability
 
@@ -2000,6 +2038,8 @@ done
 
 *PDF pages 957-958*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020270
+
 #### Profile Applicability
 
   STIG
@@ -2037,6 +2077,14 @@ Configure the system so all accounts on the system are assigned to an active sys
 # userdel -r user's username
 ```
 
+<details><summary>Corrected copy (not CIS text): the PDF writes the argument as prose ("user's username"); shown as a <username> placeholder</summary>
+
+```
+# userdel -r <username>
+```
+
+</details>
+
 Document all authorized accounts on the system.
 
 #### References
@@ -2073,6 +2121,8 @@ Severity: CAT II
 ### 6.2.19 Ensure all local interactive user home directories are group- owned (Automated)
 
 *PDF pages 959-960*
+
+> **Derived for automation** (not CIS text): /home/smithj group=users; STIG RHEL-07-020650
 
 #### Profile Applicability
 
@@ -2149,6 +2199,8 @@ Severity: CAT II
 
 *PDF pages 961-962*
 
+> **Derived for automation** (not CIS text): /home/smithj/<file owner=smithj; STIG RHEL-07-020660
+
 #### Profile Applicability
 
   STIG
@@ -2217,6 +2269,8 @@ Severity: CAT II
 ### 6.2.21 Ensure local interactive user is a member of the group owner. (Automated)
 
 *PDF pages 963-964*
+
+> **Derived for automation** (not CIS text): /home/smithj/<file> group=users; STIG RHEL-07-020670
 
 #### Profile Applicability
 
@@ -2296,6 +2350,8 @@ Severity: CAT II
 
 *PDF pages 965-966*
 
+> **Derived for automation** (not CIS text): /home/smithj/<file> mode=0750; STIG RHEL-07-020680
+
 #### Profile Applicability
 
   STIG
@@ -2365,6 +2421,8 @@ Severity: CAT II
 
 *PDF pages 967-968*
 
+> **Derived for automation** (not CIS text): /home/smithj/.* owner=smithj; STIG RHEL-07-020690
+
 #### Profile Applicability
 
   STIG
@@ -2433,6 +2491,8 @@ Severity: CAT II
 ### 6.2.24 Ensure local interactive users' dot files are group-owned by the users group or root. (Automated)
 
 *PDF pages 969-971*
+
+> **Derived for automation** (not CIS text): /home/smithj/<file> group=users; STIG RHEL-07-020700
 
 #### Profile Applicability
 
@@ -2514,6 +2574,8 @@ Severity: CAT II
 
 *PDF pages 972-973*
 
+> **Derived for automation** (not CIS text): /home/smithj/.<INIT_FILE> mode=0740; STIG RHEL-07-020710
+
 #### Profile Applicability
 
   STIG
@@ -2582,6 +2644,8 @@ Severity: CAT II
 ### 6.2.26 Ensure local interactive users' dot files executable paths resolve to the users home directory. (Manual)
 
 *PDF pages 974-976*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020720
 
 #### Profile Applicability
 

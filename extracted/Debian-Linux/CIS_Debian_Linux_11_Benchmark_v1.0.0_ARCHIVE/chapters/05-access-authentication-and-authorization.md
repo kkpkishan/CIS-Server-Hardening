@@ -24,6 +24,8 @@ Notes:
 
 *PDF pages 612-612*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: cron; systemctl status: cron; systemctl enable --now: cron
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -78,6 +80,8 @@ T1562, T1562.001 TA0005 M1018
 
 *PDF pages 613-614*
 
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -131,6 +135,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 5.1.3 Ensure permissions on /etc/cron.hourly are configured (Automated)
 
 *PDF pages 615-616*
+
+> **Derived for automation** (not CIS text): /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -187,6 +193,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 617-618*
 
+> **Derived for automation** (not CIS text): /etc/cron.daily/ owner=root group=root; /etc/cron.daily/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -241,6 +249,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 5.1.5 Ensure permissions on /etc/cron.weekly are configured (Automated)
 
 *PDF pages 619-620*
+
+> **Derived for automation** (not CIS text): /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -297,6 +307,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 621-622*
 
+> **Derived for automation** (not CIS text): /etc/cron.monthly/ owner=root group=root; /etc/cron.monthly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -352,6 +364,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 
 *PDF pages 623-624*
 
+> **Derived for automation** (not CIS text): /etc/cron.d/ owner=root group=root; /etc/cron.d/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -406,6 +420,8 @@ T1053, T1053.003 TA0002, TA0007 M1018
 ### 5.1.8 Ensure cron is restricted to authorized users (Automated)
 
 *PDF pages 625-626*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=g-wx,o-rwx; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -487,6 +503,8 @@ T1053, T1053.003 TA0002 M1018
 ### 5.1.9 Ensure at is restricted to authorized users (Automated)
 
 *PDF pages 627-628*
+
+> **Derived for automation** (not CIS text): /etc/at.allow mode=g-wx,o-rwx; /etc/at.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -584,6 +602,8 @@ Command to remove the SSH daemon:
 ### 5.2.1 Ensure permissions on /etc/ssh/sshd_config are configured (Automated)
 
 *PDF pages 630-631*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=og-rwx
 
 #### Profile Applicability
 
@@ -816,6 +836,8 @@ T1557, T1557.000 TA0003, TA0006 M1022
 
 *PDF pages 639-641*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -986,6 +1008,8 @@ T1562, T1562.006 TA0005
 
 *PDF pages 644-645*
 
+> **Derived for automation** (not CIS text): sshd usepam=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1052,6 +1076,8 @@ T1021, T1021.004 TA0001 M1035
 ### 5.2.7 Ensure SSH root login is disabled (Automated)
 
 *PDF pages 646-647*
+
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
 
 #### Profile Applicability
 
@@ -1128,6 +1154,8 @@ T1021 TA0008 M1042
 
 *PDF pages 648-649*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1198,6 +1226,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 ### 5.2.9 Ensure SSH PermitEmptyPasswords is disabled (Automated)
 
 *PDF pages 650-651*
+
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
 
 #### Profile Applicability
 
@@ -1270,6 +1300,8 @@ T1021 TA0008 M1042
 
 *PDF pages 652-653*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1340,6 +1372,8 @@ T1021 TA0008 M1042
 ### 5.2.11 Ensure SSH IgnoreRhosts is enabled (Automated)
 
 *PDF pages 654-655*
+
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
 
 #### Profile Applicability
 
@@ -1412,6 +1446,8 @@ T1078, T1078.001, T1078.003 TA0001 M1027
 
 *PDF pages 656-657*
 
+> **Derived for automation** (not CIS text): sshd x11forwarding=no
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -1474,6 +1510,8 @@ T1210, T1210.000 TA0008 M1042
 ### 5.2.13 Ensure only strong Ciphers are used (Automated)
 
 *PDF pages 658-660*
+
+> **Derived for automation** (not CIS text): sshd ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
 
 #### Profile Applicability
 
@@ -1575,6 +1613,8 @@ T1040, T1040.000, T1557 TA0006 M1041
 ### 5.2.14 Ensure only strong MAC algorithms are used (Automated)
 
 *PDF pages 661-663*
+
+> **Derived for automation** (not CIS text): sshd macs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
 
 #### Profile Applicability
 
@@ -1684,6 +1724,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 
 *PDF pages 664-666*
 
+> **Derived for automation** (not CIS text): sshd kexalgorithms=curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1773,6 +1815,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 
 *PDF pages 667-668*
 
+> **Derived for automation** (not CIS text): sshd allowtcpforwarding=no
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1849,6 +1893,8 @@ T1048, T1048.002, T1572, T1572.000 TA0008 M1042
 ### 5.2.17 Ensure SSH warning banner is configured (Automated)
 
 *PDF pages 669-670*
+
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
 
 #### Profile Applicability
 
@@ -1971,6 +2017,8 @@ T1110, T1110.001, T1110.003 TA0006 M1036
 ### 5.2.19 Ensure SSH MaxStartups is configured (Automated)
 
 *PDF pages 673-674*
+
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
 
 #### Profile Applicability
 
@@ -2103,6 +2151,8 @@ T1499, T1499.002 TA0040
 
 *PDF pages 677-678*
 
+> **Derived for automation** (not CIS text): sshd logingracetime=60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2173,6 +2223,8 @@ T1110, T1110.001, T1110.003, T1110.004, T1499, T1499.002 TA0006 M1036
 ### 5.2.22 Ensure SSH Idle Timeout Interval is configured (Automated)
 
 *PDF pages 679-681*
+
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
 
 #### Profile Applicability
 
@@ -2276,6 +2328,8 @@ pkexec documentation
 ### 5.3.1 Ensure sudo is installed (Automated)
 
 *PDF pages 683-684*
+
+> **Derived for automation** (not CIS text): packages query: sudo sudo-ldap; packages install: sudo
 
 #### Profile Applicability
 
@@ -2695,6 +2749,8 @@ PAM (Pluggable Authentication Modules) is a service that implements modular auth
 ### 5.4.1 Ensure password creation requirements are configured (Automated)
 
 *PDF pages 698-701*
+
+> **Derived for automation** (not CIS text): packages install: libpam-pwquality
 
 #### Profile Applicability
 

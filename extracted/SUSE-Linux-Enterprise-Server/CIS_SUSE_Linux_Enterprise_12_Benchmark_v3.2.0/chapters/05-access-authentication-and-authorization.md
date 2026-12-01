@@ -28,6 +28,8 @@ Other methods exist for scheduling jobs, such as `systemd timers`. If another me
 
 *PDF pages 303-303*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: cron; systemctl status: cron; systemctl enable --now: cron
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -75,6 +77,8 @@ Run the following command to enable and start `cron`:
 ### 5.1.2 Ensure permissions on /etc/crontab are configured (Automated)
 
 *PDF pages 304-305*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/crontab owner=root group=root; /etc/crontab mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -131,6 +135,8 @@ Run the following command to remove `cron`:
 
 *PDF pages 306-307*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -185,6 +191,8 @@ Run the following command to remove `cron`
 ### 5.1.4 Ensure permissions on /etc/cron.daily are configured (Automated)
 
 *PDF pages 308-309*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
 
 #### Profile Applicability
 
@@ -241,6 +249,8 @@ Run the following command to remove `cron`:
 
 *PDF pages 310-311*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -295,6 +305,8 @@ Run the following command to remove `cron`:
 ### 5.1.6 Ensure permissions on /etc/cron.monthly are configured (Automated)
 
 *PDF pages 312-313*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
 
 #### Profile Applicability
 
@@ -351,6 +363,8 @@ Run the following command to remove `cron`:
 
 *PDF pages 314-315*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -405,6 +419,8 @@ Run the following command to remove `cron`:
 ### 5.1.8 Ensure cron is restricted to authorized users (Automated)
 
 *PDF pages 316-317*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.allow owner=root group=root; /etc/cron.allow mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -480,6 +496,8 @@ Run the following commands to set the owner and permissions on `/etc/cron.allow`
 ### 5.1.9 Ensure at is restricted to authorized users (Automated)
 
 *PDF pages 318-319*
+
+> **Derived for automation** (not CIS text): packages remove: at; /etc/at.allow owner=root group=root; /etc/at.allow mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -581,6 +599,8 @@ Command to re-load the SSH daemon configuration:
 ### 5.2.1 Ensure permissions on /etc/ssh/sshd_config are configured (Automated)
 
 *PDF pages 322-324*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
 
 #### Profile Applicability
 
@@ -1010,6 +1030,8 @@ T1557, T1557.000 TA0003, TA0006 M1022
 
 *PDF pages 333-335*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1111,6 +1133,8 @@ T1021, T1021.004 TA0008 M1018
 
 *PDF pages 336-337*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1187,6 +1211,8 @@ TA0001, TA0007 M1035
 ### 5.2.6 Ensure sshd Ciphers are configured (Automated)
 
 *PDF pages 338-340*
+
+> **Derived for automation** (not CIS text): sshd ciphers=-3des-cbc,aes128-cbc,aes192-cbc,aes256-cbc,chacha20-poly1305@openssh.com
 
 #### Profile Applicability
 
@@ -1282,6 +1308,8 @@ T1040, T1040.000, T1557 TA0006 M1041
 
 *PDF pages 341-343*
 
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1370,6 +1398,8 @@ T1078, T1078.001, T1078.002, T1078.003 TA0001 M1026
 
 *PDF pages 344-345*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -1445,6 +1475,8 @@ T1210, T1210.000 TA0008 M1042
 
 *PDF pages 346-347*
 
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -1518,6 +1550,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 
 *PDF pages 348-349*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1583,6 +1617,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 ### 5.2.11 Ensure sshd IgnoreRhosts is enabled (Automated)
 
 *PDF pages 350-351*
+
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
 
 #### Profile Applicability
 
@@ -1656,6 +1692,8 @@ T1078, T1078.001, T1078.003 TA0001 M1027
 ### 5.2.12 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 352-354*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=-diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
 
 #### Profile Applicability
 
@@ -1820,6 +1858,8 @@ T1110, T1110.001, T1110.003, T1110.004 TA0006 M1036
 
 *PDF pages 357-358*
 
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1897,6 +1937,8 @@ T1562, T1562.006 TA0005
 ### 5.2.15 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 359-361*
+
+> **Derived for automation** (not CIS text): sshd macs=-hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-sha1-96,umac-64@openssh.com,hmac-md5-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com
 
 #### Profile Applicability
 
@@ -1990,6 +2032,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 
 *PDF pages 362-363*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2061,6 +2105,8 @@ T1110, T1110.001, T1110.003 TA0006 M1036
 
 *PDF pages 364-364*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2116,6 +2162,8 @@ T1499, T1499.002 TA0040
 ### 5.2.18 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 365-366*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -2189,6 +2237,8 @@ T1499, T1499.002 TA0040
 
 *PDF pages 367-368*
 
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2259,6 +2309,8 @@ T1021 TA0008 M1042
 ### 5.2.20 Ensure sshd PermitRootLogin is disabled (Automated)
 
 *PDF pages 369-370*
+
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
 
 #### Profile Applicability
 
@@ -2331,6 +2383,8 @@ T1021 TA0008 M1042
 
 *PDF pages 371-372*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2388,6 +2442,8 @@ T1021 TA0008 M1042
 ### 5.2.22 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 373-374*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 

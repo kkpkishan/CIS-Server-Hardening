@@ -16,6 +16,8 @@ This section contains recommendations for password policy.
 
 *PDF pages 30-31*
 
+> **Derived for automation** (not CIS text): Enforce password history = 24 or more password(s)
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -80,6 +82,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.2 Ensure 'Maximum password age' is set to '365 or fewer days, but not 0' (Automated)
 
 *PDF pages 32-33*
+
+> **Derived for automation** (not CIS text): Maximum password age = 365 or fewer days, but not 0
 
 #### Profile Applicability
 
@@ -146,6 +150,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 
 *PDF pages 34-35*
 
+> **Derived for automation** (not CIS text): Minimum password age = 1 or more day(s)
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -208,6 +214,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.4 Ensure 'Minimum password length' is set to '14 or more character(s)' (Automated)
 
 *PDF pages 36-37*
+
+> **Derived for automation** (not CIS text): Minimum password length = 14 or more character(s)
 
 #### Profile Applicability
 
@@ -273,6 +281,8 @@ There are many different theories about how to determine the best password lengt
 ### 1.1.5 Ensure 'Password must meet complexity requirements' is set to 'Enabled' (Automated)
 
 *PDF pages 38-41*
+
+> **Derived for automation** (not CIS text): Password must meet complexity requirements = Enabled
 
 #### Profile Applicability
 
@@ -357,6 +367,8 @@ Enabled on domain members. Disabled on stand-alone servers.
 
 *PDF pages 42-43*
 
+> **Derived for automation** (not CIS text): Relax minimum password length limits = Enabled; HKLM\System\CurrentControlSet\Control\SAM:RelaxMinimumPasswordLengthLimits; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -426,6 +438,8 @@ Disabled. (The Minimum password length may be configured to a maximum of 14 char
 
 *PDF pages 44-45*
 
+> **Derived for automation** (not CIS text): Store passwords using reversible encryption = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -489,6 +503,8 @@ This section contains recommendations for account lockout policy.
 
 *PDF pages 47-48*
 
+> **Derived for automation** (not CIS text): Account lockout duration = 15 or more minute(s)
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -550,6 +566,8 @@ None, because this policy setting only has meaning when an Account lockout thres
 ### 1.2.2 Ensure 'Account lockout threshold' is set to '5 or fewer invalid logon attempt(s), but not 0' (Automated)
 
 *PDF pages 49-50*
+
+> **Derived for automation** (not CIS text): Account lockout threshold = 5 or fewer invalid logon attempt(s), but not 0
 
 #### Profile Applicability
 
@@ -617,6 +635,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 
 *PDF pages 51-52*
 
+> **Derived for automation** (not CIS text): Allow Administrator account lockout = Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -676,6 +696,8 @@ Disabled. (The built-in Administrator account is not subject to the account lock
 ### 1.2.4 Ensure 'Reset account lockout counter after' is set to '15 or more minute(s)' (Automated)
 
 *PDF pages 53-54*
+
+> **Derived for automation** (not CIS text): Reset account lockout counter after = 15 or more minute(s)
 
 #### Profile Applicability
 

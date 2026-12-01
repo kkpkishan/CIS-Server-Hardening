@@ -28,6 +28,8 @@ Standard network connectivity and Internet access to cloud storage may make the 
 
 *PDF pages 16-17*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -175,6 +177,8 @@ Replace the system or reinstall the distribution.
 
 *PDF pages 25-25*
 
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -219,6 +223,8 @@ EOF
 ### 1.4.2 Ensure address space layout randomization (ASLR) is enabled (Automated)
 
 *PDF pages 26-26*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
 
 #### Profile Applicability
 
@@ -265,6 +271,8 @@ EOF
 
 *PDF pages 27-27*
 
+> **Derived for automation** (not CIS text): sysctl kernel.unprivileged_bpf_disabled=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -309,6 +317,8 @@ EOF
 ### 1.4.4 Ensure user namespaces are disabled (Automated)
 
 *PDF pages 28-28*
+
+> **Derived for automation** (not CIS text): sysctl user.max_user_namespaces=0
 
 #### Profile Applicability
 

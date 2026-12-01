@@ -9,6 +9,9 @@ Source PDF: `CIS_Microsoft_Windows_Server_2022_Stand-alone_Benchmark_v2.0.1.pdf`
 | Level 1 / Level 2 | 265 / 70 |
 | Word coverage | 124,115 / 124,115 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

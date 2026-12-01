@@ -262,6 +262,8 @@ T1011, T1011.000, T1595, T1595.001, T1595.002 TA0010 M1028
 
 *PDF pages 327-328*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: bluetooth.service; systemctl is-active: bluetooth.service; systemctl stop: bluetooth.service; systemctl mask: bluetooth.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -325,6 +327,8 @@ Run the following commands to stop and mask the Bluetooth service
 ### 3.1.4 Ensure DCCP is disabled (Automated)
 
 *PDF pages 329-333*
+
+> **Derived for automation** (not CIS text): kernel modules: dccp
 
 #### Profile Applicability
 
@@ -518,6 +522,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 
 *PDF pages 334-338*
 
+> **Derived for automation** (not CIS text): kernel modules: sctp
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -710,6 +716,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 
 *PDF pages 339-343*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -897,6 +905,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 ### 3.1.7 Ensure TIPC is disabled (Automated)
 
 *PDF pages 344-348*
+
+> **Derived for automation** (not CIS text): kernel modules: tipc
 
 #### Profile Applicability
 
@@ -1104,6 +1114,8 @@ If the administrator wants to disable a configuration file supplied by the vendo
 
 *PDF pages 350-353*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1270,6 +1282,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 ### 3.2.2 Ensure IP forwarding is disabled (Automated)
 
 *PDF pages 354-357*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0
 
 #### Profile Applicability
 
@@ -1472,6 +1486,8 @@ If the administrator wants to disable a configuration file supplied by the vendo
 ### 3.3.1 Ensure source routed packets are not accepted (Automated)
 
 *PDF pages 359-363*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0
 
 #### Profile Applicability
 
@@ -1682,6 +1698,8 @@ T1590, T1590.005 TA0007
 ### 3.3.2 Ensure ICMP redirects are not accepted (Automated)
 
 *PDF pages 364-367*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0
 
 #### Profile Applicability
 
@@ -1895,6 +1913,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 
 *PDF pages 368-371*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2061,6 +2081,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 ### 3.3.4 Ensure suspicious packets are logged (Automated)
 
 *PDF pages 372-375*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1
 
 #### Profile Applicability
 
@@ -2230,6 +2252,8 @@ T1562, T1562.006 TA0005
 
 *PDF pages 376-379*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2385,6 +2409,8 @@ T1498, T1498.001 TA0040 M1037
 
 *PDF pages 380-383*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2539,6 +2565,8 @@ T1562, T1562.006 TA0040 M1053
 ### 3.3.7 Ensure Reverse Path Filtering is enabled (Automated)
 
 *PDF pages 384-387*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1
 
 #### Profile Applicability
 
@@ -2711,6 +2739,8 @@ T1498, T1498.001 TA0006, TA0040 M1030, M1042
 
 *PDF pages 388-391*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2865,6 +2895,8 @@ T1499, T1499.001 TA0040 M1037
 ### 3.3.9 Ensure IPv6 router advertisements are not accepted (Automated)
 
 *PDF pages 392-395*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0
 
 #### Profile Applicability
 
@@ -3079,6 +3111,8 @@ Uncomplicated Firewall (UFW) is a program for managing a netfilter firewall desi
 
 *PDF pages 398-399*
 
+> **Derived for automation** (not CIS text): packages query: ufw
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3139,6 +3173,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 400-401*
 
+> **Derived for automation** (not CIS text): packages remove: iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3194,6 +3230,8 @@ T1562, T1562.004 TA0005
 ### 3.4.1.3 Ensure ufw service is enabled (Automated)
 
 *PDF pages 402-404*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: ufw.service; systemctl is-active: ufw; systemctl unmask: ufw.service; systemctl enable --now: ufw.service
 
 #### Profile Applicability
 
@@ -3685,6 +3723,8 @@ include "/etc/nftables.rules"
 
 *PDF pages 417-418*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages install: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3748,6 +3788,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 3.4.2.2 Ensure ufw is uninstalled or disabled with nftables (Automated)
 
 *PDF pages 419-420*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl is-enabled: ufw.service; systemctl stop: ufw.service; systemctl mask: ufw.service
 
 #### Profile Applicability
 
@@ -4318,6 +4360,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 435-436*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables; systemctl enable: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4511,6 +4555,8 @@ Note: Using more than one method to configure and maintain a Host Based Firewall
 
 *PDF pages 443-444*
 
+> **Derived for automation** (not CIS text): packages install: iptables iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4568,6 +4614,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 445-446*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4623,6 +4671,8 @@ T1562, T1562.004 TA0011
 ### 3.4.3.1.3 Ensure ufw is uninstalled or disabled with iptables (Automated)
 
 *PDF pages 447-448*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl is-enabled: ufw; systemctl stop: ufw; systemctl mask: ufw
 
 #### Profile Applicability
 

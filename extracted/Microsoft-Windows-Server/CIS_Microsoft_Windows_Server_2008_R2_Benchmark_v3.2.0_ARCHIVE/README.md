@@ -9,6 +9,9 @@ Source PDF: `CIS_Microsoft_Windows_Server_2008_R2_Benchmark_v3.2.0_ARCHIVE.pdf` 
 | Level 1 / Level 2 | 284 / 43 |
 | Word coverage | 133,135 / 133,135 words of the PDF |
 | Validation | **PASS_WITH_WARNINGS** (0 errors, 3 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | 19.5.1.1, 19.7.7.1, 19.7.7.2, 19.7.7.3, 19.7.7.4 |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

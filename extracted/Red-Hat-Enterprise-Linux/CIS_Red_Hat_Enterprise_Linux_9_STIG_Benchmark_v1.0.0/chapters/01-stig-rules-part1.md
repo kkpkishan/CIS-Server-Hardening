@@ -20,6 +20,8 @@ CLASSIFICATION unclassified
 
 *PDF pages 22-25*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-171011
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -102,6 +104,8 @@ CCI-000048 Display an organization-defined system use notification message or ba
 
 *PDF pages 26-26*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-211010
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -154,6 +158,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.3 RHEL-09-211015 (Manual)
 
 *PDF pages 27-28*
+
+> **Derived for automation** (not CIS text): packages update: dnf; STIG RHEL-09-211015
 
 #### Profile Applicability
 
@@ -213,6 +219,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.4 RHEL-09-211020 (Manual)
 
 *PDF pages 29-32*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-211020
 
 #### Profile Applicability
 
@@ -343,6 +351,8 @@ CCI-001388 For publicly accessible systems, includes a description of the author
 
 *PDF pages 33-33*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-211030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -397,6 +407,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.6 RHEL-09-211035 (Automated)
 
 *PDF pages 34-35*
+
+> **Derived for automation** (not CIS text): packages install: rng-tools; systemctl is-active: rngd; systemctl enable --now: rngd; STIG RHEL-09-211035
 
 #### Profile Applicability
 
@@ -461,6 +473,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 36-36*
 
+> **Derived for automation** (not CIS text): systemctl is-active: systemd-journald; systemctl enable --now: systemd-journald; STIG RHEL-09-211040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -519,6 +533,8 @@ CCI-001665 Preserve organization-defined system state information in the event o
 ### 1.8 RHEL-09-211045 (Automated)
 
 *PDF pages 37-37*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-211045
 
 #### Profile Applicability
 
@@ -579,6 +595,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 
 *PDF pages 38-38*
 
+> **Derived for automation** (not CIS text): systemctl status: ctrl-alt-del.target; systemctl disable --now: ctrl-alt-del.target; systemctl mask --now: ctrl-alt-del.target; STIG RHEL-09-211050
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -635,6 +653,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 
 *PDF pages 39-39*
 
+> **Derived for automation** (not CIS text): systemctl status: debug-shell.service; systemctl disable --now: debug-shell.service; systemctl mask --now: debug-shell.service; STIG RHEL-09-211055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -690,6 +710,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 ### 1.11 RHEL-09-212010 (Automated)
 
 *PDF pages 40-41*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-212010
 
 #### Profile Applicability
 
@@ -763,6 +785,8 @@ CCI-000213 Enforce approved authorizations for logical access to information and
 
 *PDF pages 42-42*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-212015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -815,6 +839,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.13 RHEL-09-212020 (Manual)
 
 *PDF pages 43-44*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-212020
 
 #### Profile Applicability
 
@@ -886,6 +912,8 @@ CCI-000213 Enforce approved authorizations for logical access to information and
 
 *PDF pages 45-45*
 
+> **Derived for automation** (not CIS text): /boot/grub2/grub.cfg group=root; STIG RHEL-09-212025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -945,6 +973,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 46-46*
 
+> **Derived for automation** (not CIS text): /boot/grub2/grub.cfg owner=root; STIG RHEL-09-212030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1003,6 +1033,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.16 RHEL-09-212035 (Automated)
 
 *PDF pages 47-48*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-212035
 
 #### Profile Applicability
 
@@ -1075,6 +1107,8 @@ CCI-001084 Isolate security functions from nonsecurity functions.
 
 *PDF pages 49-50*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-212040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1143,6 +1177,8 @@ CCI-001084 Isolate security functions from nonsecurity functions.
 ### 1.18 RHEL-09-212045 (Automated)
 
 *PDF pages 51-52*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-212045
 
 #### Profile Applicability
 
@@ -1227,6 +1263,8 @@ CCI-002824 Implement organization-defined controls to protect its memory from un
 
 *PDF pages 53-54*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-212050
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -1301,6 +1339,8 @@ CCI-002824 Implement organization-defined controls to protect its memory from un
 ### 1.20 RHEL-09-212055 (Automated)
 
 *PDF pages 55-57*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-212055
 
 #### Profile Applicability
 
@@ -1421,6 +1461,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 58-59*
 
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1; STIG RHEL-09-213010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1505,6 +1547,8 @@ CCI-001090 Prevent unauthorized and unintended information transfer via shared s
 ### 1.22 RHEL-09-213015 (Automated)
 
 *PDF pages 60-61*
+
+> **Derived for automation** (not CIS text): sysctl kernel.perf_event_paranoid=2; STIG RHEL-09-213015
 
 #### Profile Applicability
 
@@ -1593,6 +1637,8 @@ CCI-001090 Prevent unauthorized and unintended information transfer via shared s
 
 *PDF pages 62-63*
 
+> **Derived for automation** (not CIS text): sysctl kernel.kexec_load_disabled=1; STIG RHEL-09-213020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1663,6 +1709,8 @@ CCI-001749 The information system prevents the installation of organization-defi
 ### 1.24 RHEL-09-213025 (Automated)
 
 *PDF pages 64-65*
+
+> **Derived for automation** (not CIS text): sysctl kernel.kptr_restrict=1; STIG RHEL-09-213025
 
 #### Profile Applicability
 
@@ -1741,6 +1789,8 @@ CCI-002824 Implement organization-defined controls to protect its memory from un
 
 *PDF pages 66-67*
 
+> **Derived for automation** (not CIS text): sysctl fs.protected_hardlinks=1; STIG RHEL-09-213030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1813,6 +1863,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 ### 1.26 RHEL-09-213035 (Automated)
 
 *PDF pages 68-69*
+
+> **Derived for automation** (not CIS text): sysctl fs.protected_symlinks=1; STIG RHEL-09-213035
 
 #### Profile Applicability
 
@@ -1887,6 +1939,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 
 *PDF pages 70-71*
 
+> **Derived for automation** (not CIS text): sysctl kernel.core_pattern=\|/bin/false; STIG RHEL-09-213040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1956,6 +2010,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 72-72*
 
+> **Derived for automation** (not CIS text): kernel modules: atm; STIG RHEL-09-213045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2012,6 +2068,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 ### 1.29 RHEL-09-213050 (Automated)
 
 *PDF pages 73-73*
+
+> **Derived for automation** (not CIS text): kernel modules: can; STIG RHEL-09-213050
 
 #### Profile Applicability
 
@@ -2070,6 +2128,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 74-74*
 
+> **Derived for automation** (not CIS text): kernel modules: firewire-core; STIG RHEL-09-213055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2126,6 +2186,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 ### 1.31 RHEL-09-213060 (Automated)
 
 *PDF pages 75-76*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp; STIG RHEL-09-213060
 
 #### Profile Applicability
 
@@ -2188,6 +2250,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 77-78*
 
+> **Derived for automation** (not CIS text): kernel modules: tipc; STIG RHEL-09-213065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2248,6 +2312,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 ### 1.33 RHEL-09-213070 (Automated)
 
 *PDF pages 79-80*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2; STIG RHEL-09-213070
 
 #### Profile Applicability
 
@@ -2315,6 +2381,8 @@ CCI-002824 Implement organization-defined controls to protect its memory from un
 ### 1.34 RHEL-09-213075 (Automated)
 
 *PDF pages 81-82*
+
+> **Derived for automation** (not CIS text): sysctl kernel.unprivileged_bpf_disabled=1; STIG RHEL-09-213075
 
 #### Profile Applicability
 
@@ -2393,6 +2461,8 @@ CCI-001082 Separate user functionality, including user interface services, from 
 
 *PDF pages 83-84*
 
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1; STIG RHEL-09-213080
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2470,6 +2540,8 @@ CCI-001082 Separate user functionality, including user interface services, from 
 
 *PDF pages 85-85*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-213085
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2527,6 +2599,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 86-86*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-213090
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2582,6 +2656,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 87-87*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-213095
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2636,6 +2712,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.39 RHEL-09-213100 (Automated)
 
 *PDF pages 88-89*
+
+> **Derived for automation** (not CIS text): systemctl status: systemd-coredump.socket; systemctl mask --now: systemd-coredump.socket; STIG RHEL-09-213100
 
 #### Profile Applicability
 
@@ -2699,6 +2777,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.40 RHEL-09-213105 (Automated)
 
 *PDF pages 90-91*
+
+> **Derived for automation** (not CIS text): sysctl user.max_user_namespaces=0; STIG RHEL-09-213105
 
 #### Profile Applicability
 
@@ -2768,6 +2848,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 92-93*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-213110
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2824,6 +2906,8 @@ CCI-002824 Implement organization-defined controls to protect its memory from un
 ### 1.42 RHEL-09-213115 (Automated)
 
 *PDF pages 94-95*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: kdump; systemctl is-active: kdump; systemctl disable --now: kdump; systemctl mask --now: kdump; STIG RHEL-09-213115
 
 #### Profile Applicability
 
@@ -2902,6 +2986,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.43 RHEL-09-214010 (Manual)
 
 *PDF pages 96-98*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-214010
 
 #### Profile Applicability
 
@@ -2984,6 +3070,8 @@ CCI-001749 The information system prevents the installation of organization-defi
 
 *PDF pages 99-100*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-214015
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -3040,6 +3128,8 @@ CCI-001749 The information system prevents the installation of organization-defi
 ### 1.45 RHEL-09-214020 (Automated)
 
 *PDF pages 101-102*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-214020
 
 #### Profile Applicability
 
@@ -3098,6 +3188,8 @@ CCI-001749 The information system prevents the installation of organization-defi
 
 *PDF pages 103-104*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-214025
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -3154,6 +3246,8 @@ CCI-001749 The information system prevents the installation of organization-defi
 ### 1.47 RHEL-09-214030 (Manual)
 
 *PDF pages 105-106*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-214030
 
 #### Profile Applicability
 
@@ -3217,6 +3311,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 107-107*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-214035
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -3267,6 +3363,8 @@ CCI-002617 Remove previous versions of organization-defined software components 
 ### 1.49 RHEL-09-215010 (Automated)
 
 *PDF pages 108-109*
+
+> **Derived for automation** (not CIS text): packages install: subscription-manager; STIG RHEL-09-215010
 
 #### Profile Applicability
 
@@ -3324,6 +3422,8 @@ CCI-001749 The information system prevents the installation of organization-defi
 ### 1.50 RHEL-09-215015 (Automated)
 
 *PDF pages 110-111*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd; STIG RHEL-09-215015
 
 #### Profile Applicability
 
@@ -3394,6 +3494,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 112-112*
 
+> **Derived for automation** (not CIS text): packages remove: sendmail; STIG RHEL-09-215020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3451,6 +3553,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 113-113*
 
+> **Derived for automation** (not CIS text): packages remove: nfs-utils; STIG RHEL-09-215025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3505,6 +3609,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 ### 1.53 RHEL-09-215030 (Automated)
 
 *PDF pages 114-114*
+
+> **Derived for automation** (not CIS text): packages remove: ypserv; STIG RHEL-09-215030
 
 #### Profile Applicability
 
@@ -3563,6 +3669,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 115-115*
 
+> **Derived for automation** (not CIS text): packages remove: rsh-server; STIG RHEL-09-215035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3615,6 +3723,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 ### 1.55 RHEL-09-215040 (Automated)
 
 *PDF pages 116-117*
+
+> **Derived for automation** (not CIS text): packages remove: telnet-server; STIG RHEL-09-215040
 
 #### Profile Applicability
 
@@ -3674,6 +3784,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 ### 1.56 RHEL-09-215045 (Automated)
 
 *PDF pages 118-119*
+
+> **Derived for automation** (not CIS text): packages remove: gssproxy; STIG RHEL-09-215045
 
 #### Profile Applicability
 
@@ -3736,6 +3848,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 120-121*
 
+> **Derived for automation** (not CIS text): packages remove: iprutils; STIG RHEL-09-215050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3796,6 +3910,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 ### 1.58 RHEL-09-215055 (Automated)
 
 *PDF pages 122-123*
+
+> **Derived for automation** (not CIS text): packages remove: tuned; STIG RHEL-09-215055
 
 #### Profile Applicability
 
@@ -3858,6 +3974,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 124-124*
 
+> **Derived for automation** (not CIS text): packages remove: tftp-server; STIG RHEL-09-215060
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -3915,6 +4033,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 125-125*
 
+> **Derived for automation** (not CIS text): packages remove: quagga; STIG RHEL-09-215065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3971,6 +4091,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.61 RHEL-09-215070 (Automated)
 
 *PDF pages 126-127*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-215070
 
 #### Profile Applicability
 
@@ -4032,6 +4154,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.62 RHEL-09-215075 (Automated)
 
 *PDF pages 128-129*
+
+> **Derived for automation** (not CIS text): packages install: openssl-pkcs11; STIG RHEL-09-215075
 
 #### Profile Applicability
 
@@ -4115,6 +4239,8 @@ CCI-001948 The information system implements multifactor authentication for remo
 
 *PDF pages 130-130*
 
+> **Derived for automation** (not CIS text): packages install: gnutls-utils; STIG RHEL-09-215080
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4173,6 +4299,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.64 RHEL-09-215085 (Automated)
 
 *PDF pages 131-131*
+
+> **Derived for automation** (not CIS text): packages install: nss-tools; STIG RHEL-09-215085
 
 #### Profile Applicability
 
@@ -4233,6 +4361,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 132-132*
 
+> **Derived for automation** (not CIS text): packages install: rng-tools; STIG RHEL-09-215090
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4292,6 +4422,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 133-133*
 
+> **Derived for automation** (not CIS text): packages install: s-nail; STIG RHEL-09-215095
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4342,6 +4474,8 @@ CCI-001744 Implement organization-defined security responses automatically if ba
 ### 1.67 RHEL-09-215100 (Automated)
 
 *PDF pages 134-135*
+
+> **Derived for automation** (not CIS text): packages install: crypto-policies; STIG RHEL-09-215100
 
 #### Profile Applicability
 
@@ -4412,6 +4546,8 @@ CCI-003123 Implement organization-defined cryptographic mechanisms to protect th
 
 *PDF pages 136-136*
 
+> **Derived for automation** (not CIS text): packages install: postfix; STIG RHEL-09-215101
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4472,6 +4608,8 @@ CCI-000015 Support the management of system accounts using (organization-defined
 ### 1.69 RHEL-09-215105 (Manual)
 
 *PDF pages 137-140*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-215105
 
 #### Profile Applicability
 
@@ -4602,6 +4740,8 @@ CCI-003123 Implement organization-defined cryptographic mechanisms to protect th
 
 *PDF pages 141-141*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4652,6 +4792,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.71 RHEL-09-231015 (Automated)
 
 *PDF pages 142-142*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231015
 
 #### Profile Applicability
 
@@ -4704,6 +4846,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 143-143*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231020
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -4754,6 +4898,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.73 RHEL-09-231025 (Automated)
 
 *PDF pages 144-144*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231025
 
 #### Profile Applicability
 
@@ -4806,6 +4952,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 145-145*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231030
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -4849,6 +4997,8 @@ CCI-001849 Allocate audit log storage capacity to accommodate organization-defin
 ### 1.75 RHEL-09-231035 (Automated)
 
 *PDF pages 146-146*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231035
 
 #### Profile Applicability
 
@@ -4900,6 +5050,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.76 RHEL-09-231040 (Automated)
 
 *PDF pages 147-148*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: autofs; systemctl mask --now: autofs.service; STIG RHEL-09-231040
 
 #### Profile Applicability
 
@@ -4964,6 +5116,8 @@ CCI-001958 Authenticate organization-defined devices and/or types of devices bef
 
 *PDF pages 149-149*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5013,6 +5167,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 150-150*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5061,6 +5217,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.79 RHEL-09-231055 (Automated)
 
 *PDF pages 151-151*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231055
 
 #### Profile Applicability
 
@@ -5113,6 +5271,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 152-152*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5163,6 +5323,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.81 RHEL-09-231070 (Manual)
 
 *PDF pages 153-153*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231070
 
 #### Profile Applicability
 
@@ -5215,6 +5377,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 154-154*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231075
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5265,6 +5429,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.83 RHEL-09-231080 (Manual)
 
 *PDF pages 155-155*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231080
 
 #### Profile Applicability
 
@@ -5317,6 +5483,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 156-156*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231085
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5367,6 +5535,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.85 RHEL-09-231090 (Manual)
 
 *PDF pages 157-157*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231090
 
 #### Profile Applicability
 
@@ -5419,6 +5589,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 158-158*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231095
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5465,6 +5637,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.87 RHEL-09-231100 (Automated)
 
 *PDF pages 159-159*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231100
 
 #### Profile Applicability
 
@@ -5515,6 +5689,8 @@ Prevent program execution in accordance with organization-defined policies, rule
 
 *PDF pages 160-160*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231105
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5563,6 +5739,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.89 RHEL-09-231110 (Automated)
 
 *PDF pages 161-161*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231110
 
 #### Profile Applicability
 
@@ -5613,6 +5791,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 162-162*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231115
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5660,6 +5840,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 163-163*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231120
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5706,6 +5888,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.92 RHEL-09-231125 (Automated)
 
 *PDF pages 164-164*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231125
 
 #### Profile Applicability
 
@@ -5756,6 +5940,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 165-165*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231130
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5803,6 +5989,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 166-166*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231135
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5849,6 +6037,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.95 RHEL-09-231140 (Automated)
 
 *PDF pages 167-167*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231140
 
 #### Profile Applicability
 
@@ -5899,6 +6089,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 168-168*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231145
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5948,6 +6140,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 169-169*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231150
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5994,6 +6188,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.98 RHEL-09-231155 (Automated)
 
 *PDF pages 170-170*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231155
 
 #### Profile Applicability
 
@@ -6042,6 +6238,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 171-171*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231160
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6085,6 +6283,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.100 RHEL-09-231165 (Automated)
 
 *PDF pages 172-172*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231165
 
 #### Profile Applicability
 
@@ -6133,6 +6333,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 173-173*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231170
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6179,6 +6381,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.102 RHEL-09-231175 (Automated)
 
 *PDF pages 174-174*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231175
 
 #### Profile Applicability
 
@@ -6229,6 +6433,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 175-175*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231180
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6276,6 +6482,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 176-176*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231185
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6322,6 +6530,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.105 RHEL-09-231190 (Manual)
 
 *PDF pages 177-179*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-231190
 
 #### Profile Applicability
 
@@ -6413,6 +6623,8 @@ CCI-002476 Implement cryptographic mechanisms to prevent unauthorized disclosure
 
 *PDF pages 180-181*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs; STIG RHEL-09-231195
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -6474,6 +6686,8 @@ CCI-000381 Configure the system to provide only organization-defined mission ess
 
 *PDF pages 182-182*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-231200
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6524,6 +6738,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.108 RHEL-09-232010 (Automated)
 
 *PDF pages 183-183*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232010
 
 #### Profile Applicability
 
@@ -6579,6 +6795,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.109 RHEL-09-232015 (Automated)
 
 *PDF pages 184-184*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232015
 
 #### Profile Applicability
 
@@ -6636,6 +6854,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 185-185*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6691,6 +6911,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.111 RHEL-09-232025 (Automated)
 
 *PDF pages 186-186*
+
+> **Derived for automation** (not CIS text): /var/log mode=0755; STIG RHEL-09-232025
 
 #### Profile Applicability
 
@@ -6749,6 +6971,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 187-188*
 
+> **Derived for automation** (not CIS text): /var/log/messages mode=0640; STIG RHEL-09-232030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6805,6 +7029,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.113 RHEL-09-232035 (Automated)
 
 *PDF pages 189-190*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232035
 
 #### Profile Applicability
 
@@ -6873,6 +7099,8 @@ CCI-001493 Protect audit tools from unauthorized access.
 
 *PDF pages 191-191*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6927,6 +7155,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.115 RHEL-09-232045 (Manual)
 
 *PDF pages 192-192*
+
+> **Derived for automation** (not CIS text): /home/wadea/.<INIT_FILE> mode=0740; STIG RHEL-09-232045
 
 #### Profile Applicability
 
@@ -6983,6 +7213,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 193-193*
 
+> **Derived for automation** (not CIS text): /home/wadea mode=0750; STIG RHEL-09-232050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7037,6 +7269,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.117 RHEL-09-232055 (Automated)
 
 *PDF pages 194-194*
+
+> **Derived for automation** (not CIS text): /etc/group mode=0644; STIG RHEL-09-232055
 
 #### Profile Applicability
 
@@ -7097,6 +7331,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 195-195*
 
+> **Derived for automation** (not CIS text): /etc/group- mode=0644; STIG RHEL-09-232060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7151,6 +7387,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.119 RHEL-09-232065 (Automated)
 
 *PDF pages 196-196*
+
+> **Derived for automation** (not CIS text): /etc/gshadow mode=0000; STIG RHEL-09-232065
 
 #### Profile Applicability
 
@@ -7207,6 +7445,10 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 197-197*
 
+> **Repaired:** 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation
+
+> **Derived for automation** (not CIS text): /etc/gshadow- mode=0000; STIG RHEL-09-232070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7238,10 +7480,6 @@ If a value of "0" is not returned, this is a finding.
 
 #### Remediation
 
-
-
-#### Default Value
-
 Change the mode of the file "/etc/gshadow-" to "0000" by running the following command:
 
 ```
@@ -7265,6 +7503,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.121 RHEL-09-232075 (Automated)
 
 *PDF pages 198-198*
+
+> **Derived for automation** (not CIS text): /etc/passwd mode=0644; STIG RHEL-09-232075
 
 #### Profile Applicability
 
@@ -7325,6 +7565,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 199-199*
 
+> **Derived for automation** (not CIS text): /etc/passwd- mode=0644; STIG RHEL-09-232080
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7379,6 +7621,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.123 RHEL-09-232085 (Automated)
 
 *PDF pages 200-200*
+
+> **Derived for automation** (not CIS text): /etc/shadow- mode=0000; STIG RHEL-09-232085
 
 #### Profile Applicability
 
@@ -7435,6 +7679,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 201-201*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root; STIG RHEL-09-232090
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7489,6 +7735,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.125 RHEL-09-232095 (Automated)
 
 *PDF pages 202-202*
+
+> **Derived for automation** (not CIS text): /etc/group group=root; STIG RHEL-09-232095
 
 #### Profile Applicability
 
@@ -7545,6 +7793,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 203-203*
 
+> **Derived for automation** (not CIS text): /etc/group- owner=root; STIG RHEL-09-232100
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7599,6 +7849,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.127 RHEL-09-232103 (Automated)
 
 *PDF pages 204-204*
+
+> **Derived for automation** (not CIS text): /etc/audit/ owner=root; STIG RHEL-09-232103
 
 #### Profile Applicability
 
@@ -7655,6 +7907,8 @@ CCI-000162 Protect audit information from unauthorized access.
 
 *PDF pages 205-205*
 
+> **Derived for automation** (not CIS text): /etc/audit/ group=root; STIG RHEL-09-232104
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7709,6 +7963,8 @@ CCI-000162 Protect audit information from unauthorized access.
 ### 1.129 RHEL-09-232105 (Automated)
 
 *PDF pages 206-206*
+
+> **Derived for automation** (not CIS text): /etc/group- group=root; STIG RHEL-09-232105
 
 #### Profile Applicability
 
@@ -7765,6 +8021,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 207-207*
 
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root; STIG RHEL-09-232110
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7819,6 +8077,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.131 RHEL-09-232115 (Automated)
 
 *PDF pages 208-208*
+
+> **Derived for automation** (not CIS text): /etc/gshadow group=root; STIG RHEL-09-232115
 
 #### Profile Applicability
 
@@ -7875,6 +8135,10 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 209-209*
 
+> **Repaired:** 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root; STIG RHEL-09-232120
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7906,10 +8170,6 @@ If "/etc/gshadow-" file does not have an owner of "root", this is a finding.
 
 #### Remediation
 
-
-
-#### Default Value
-
 Change the owner of the file /etc/gshadow- to root by running the following command:
 
 ```
@@ -7933,6 +8193,10 @@ CCI-000366 Implement the security configuration settings.
 ### 1.133 RHEL-09-232125 (Automated)
 
 *PDF pages 210-210*
+
+> **Repaired:** 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation
+
+> **Derived for automation** (not CIS text): /etc/gshadow- group=root; STIG RHEL-09-232125
 
 #### Profile Applicability
 
@@ -7965,10 +8229,6 @@ If "/etc/gshadow-" file does not have a group owner of "root", this is a finding
 
 #### Remediation
 
-
-
-#### Default Value
-
 Change the group of the file /etc/gshadow- to root by running the following command:
 
 ```
@@ -7992,6 +8252,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.134 RHEL-09-232130 (Automated)
 
 *PDF pages 211-211*
+
+> **Derived for automation** (not CIS text): /etc/passwd owner=root; STIG RHEL-09-232130
 
 #### Profile Applicability
 
@@ -8048,6 +8310,10 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 212-212*
 
+> **Repaired:** 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation
+
+> **Derived for automation** (not CIS text): /etc/passwd group=root; STIG RHEL-09-232135
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8079,10 +8345,6 @@ If "/etc/passwd" file does not have a group owner of "root", this is a finding.
 
 #### Remediation
 
-
-
-#### Default Value
-
 Change the group of the file /etc/passwd to root by running the following command:
 
 ```
@@ -8106,6 +8368,10 @@ CCI-000366 Implement the security configuration settings.
 ### 1.136 RHEL-09-232140 (Automated)
 
 *PDF pages 213-213*
+
+> **Repaired:** 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation
+
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root; STIG RHEL-09-232140
 
 #### Profile Applicability
 
@@ -8138,10 +8404,6 @@ If "/etc/passwd-" file does not have an owner of "root", this is a finding.
 
 #### Remediation
 
-
-
-#### Default Value
-
 Change the owner of the file /etc/passwd- to root by running the following command:
 
 ```
@@ -8165,6 +8427,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.137 RHEL-09-232145 (Automated)
 
 *PDF pages 214-214*
+
+> **Derived for automation** (not CIS text): /etc/passwd- group=root; STIG RHEL-09-232145
 
 #### Profile Applicability
 
@@ -8221,6 +8485,10 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 215-215*
 
+> **Repaired:** 'Remediation:' heading is followed directly by 'Default Value:' in the PDF: the remediation text printed under Default Value was moved to Remediation
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root; STIG RHEL-09-232150
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8256,10 +8524,6 @@ If "/etc/shadow" file does not have an owner of "root", this is a finding.
 
 #### Remediation
 
-
-
-#### Default Value
-
 Change the owner of the file /etc/shadow to root by running the following command:
 
 ```
@@ -8283,6 +8547,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.139 RHEL-09-232155 (Automated)
 
 *PDF pages 216-216*
+
+> **Derived for automation** (not CIS text): /etc/shadow group=root; STIG RHEL-09-232155
 
 #### Profile Applicability
 
@@ -8339,6 +8605,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 217-217*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root; STIG RHEL-09-232160
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8394,6 +8662,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 218-218*
 
+> **Derived for automation** (not CIS text): /etc/shadow- group=root; STIG RHEL-09-232165
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8448,6 +8718,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.142 RHEL-09-232170 (Automated)
 
 *PDF pages 219-219*
+
+> **Derived for automation** (not CIS text): /var/log owner=root; STIG RHEL-09-232170
 
 #### Profile Applicability
 
@@ -8506,6 +8778,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 220-220*
 
+> **Derived for automation** (not CIS text): /var/log group=root; STIG RHEL-09-232175
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8559,6 +8833,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.144 RHEL-09-232180 (Automated)
 
 *PDF pages 221-221*
+
+> **Derived for automation** (not CIS text): /var/log/messages owner=root; STIG RHEL-09-232180
 
 #### Profile Applicability
 
@@ -8618,6 +8894,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 222-222*
 
+> **Derived for automation** (not CIS text): /var/log/messages group=root; STIG RHEL-09-232185
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8675,6 +8953,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 223-223*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232190
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8729,6 +9009,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.147 RHEL-09-232195 (Automated)
 
 *PDF pages 224-224*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232195
 
 #### Profile Applicability
 
@@ -8785,6 +9067,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 225-225*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232200
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8839,6 +9123,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.149 RHEL-09-232205 (Automated)
 
 *PDF pages 226-226*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232205
 
 #### Profile Applicability
 
@@ -8895,6 +9181,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 227-227*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232210
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8950,6 +9238,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 
 *PDF pages 228-228*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232215
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9004,6 +9294,8 @@ CCI-001499 Limit privileges to change software resident within software librarie
 ### 1.152 RHEL-09-232220 (Automated)
 
 *PDF pages 229-230*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232220
 
 #### Profile Applicability
 
@@ -9072,6 +9364,8 @@ CCI-001493 Protect audit tools from unauthorized access.
 
 *PDF pages 231-232*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232225
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9139,6 +9433,8 @@ CCI-001493 Protect audit tools from unauthorized access.
 
 *PDF pages 233-233*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232230
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9199,6 +9495,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.155 RHEL-09-232235 (Automated)
 
 *PDF pages 234-234*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232235
 
 #### Profile Applicability
 
@@ -9261,6 +9559,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 235-236*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232240
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9317,6 +9617,8 @@ CCI-001090 Prevent unauthorized and unintended information transfer via shared s
 ### 1.157 RHEL-09-232245 (Automated)
 
 *PDF pages 237-238*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232245
 
 #### Profile Applicability
 
@@ -9375,6 +9677,8 @@ CCI-001090 Prevent unauthorized and unintended information transfer via shared s
 
 *PDF pages 239-239*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232250
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9428,6 +9732,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 240-240*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-232255
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9480,6 +9786,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.160 RHEL-09-232260 (Manual)
 
 *PDF pages 241-242*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-232260
 
 #### Profile Applicability
 
@@ -9544,6 +9852,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 243-243*
 
+> **Derived for automation** (not CIS text): /etc/shadow mode=0000; STIG RHEL-09-232270
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9598,6 +9908,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.162 RHEL-09-251010 (Automated)
 
 *PDF pages 244-245*
+
+> **Derived for automation** (not CIS text): packages install: firewalld; STIG RHEL-09-251010
 
 #### Profile Applicability
 
@@ -9678,6 +9990,8 @@ CCI-002322 Provide the capability to disconnect or disable remote access to the 
 
 *PDF pages 246-247*
 
+> **Derived for automation** (not CIS text): systemctl is-active: firewalld; systemctl enable --now: firewalld; STIG RHEL-09-251015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9746,6 +10060,8 @@ CCI-002314 Employ automated mechanisms to control remote access methods.
 ### 1.164 RHEL-09-251020 (Manual)
 
 *PDF pages 248-249*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-251020
 
 #### Profile Applicability
 
@@ -9842,6 +10158,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 250-251*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-251030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9897,6 +10215,8 @@ CCI-002385 Protect against or limit the effects of organization-defined types of
 ### 1.166 RHEL-09-251035 (Manual)
 
 *PDF pages 252-253*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-251035
 
 #### Profile Applicability
 
@@ -9963,6 +10283,8 @@ CCI-000382 Configure the system to prohibit or restrict the use of organization-
 
 *PDF pages 254-254*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-251040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10017,6 +10339,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.168 RHEL-09-251045 (Automated)
 
 *PDF pages 255-256*
+
+> **Derived for automation** (not CIS text): sysctl net.core.bpf_jit_harden=2; STIG RHEL-09-251045
 
 #### Profile Applicability
 
@@ -10087,6 +10411,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 257-257*
 
+> **Derived for automation** (not CIS text): packages install: chrony; STIG RHEL-09-252010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10144,6 +10470,8 @@ CCI-001891 The information system compares internal information system clocks on
 
 *PDF pages 258-258*
 
+> **Derived for automation** (not CIS text): systemctl is-active: chronyd; systemctl enable --now: chronyd; STIG RHEL-09-252015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10198,6 +10526,8 @@ CCI-001891 The information system compares internal information system clocks on
 ### 1.171 RHEL-09-252020 (Automated)
 
 *PDF pages 259-260*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-252020
 
 #### Profile Applicability
 
@@ -10281,6 +10611,8 @@ CCI-002046 The information system synchronizes the internal system clocks to the
 
 *PDF pages 261-262*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-252025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10347,6 +10679,8 @@ CCI-000382 Configure the system to prohibit or restrict the use of organization-
 ### 1.173 RHEL-09-252030 (Automated)
 
 *PDF pages 263-264*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-252030
 
 #### Profile Applicability
 
@@ -10415,6 +10749,8 @@ CCI-000382 Configure the system to prohibit or restrict the use of organization-
 
 *PDF pages 265-266*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-252035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10480,6 +10816,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 267-267*
 
+> **Derived for automation** (not CIS text): systemctl reload: NetworkManager; STIG RHEL-09-252040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10541,6 +10879,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 268-268*
 
+> **Derived for automation** (not CIS text): systemctl is-active: ipsec; STIG RHEL-09-252045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10598,6 +10938,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 269-269*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-252050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10653,6 +10995,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.178 RHEL-09-252060 (Automated)
 
 *PDF pages 270-271*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-252060
 
 #### Profile Applicability
 
@@ -10715,6 +11059,8 @@ CCI-000139 Alert organization-defined personnel or roles within an organization-
 
 *PDF pages 272-272*
 
+> **Derived for automation** (not CIS text): packages install: libreswan; STIG RHEL-09-252065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10776,6 +11122,8 @@ CCI-000803 Implement mechanisms for authentication to a cryptographic module tha
 
 *PDF pages 273-273*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-252070
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -10829,6 +11177,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 274-274*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-252075
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -10881,6 +11231,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.182 RHEL-09-253010 (Automated)
 
 *PDF pages 275-276*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1; STIG RHEL-09-253010
 
 #### Profile Applicability
 
@@ -10961,6 +11313,8 @@ CCI-002385 Protect against or limit the effects of organization-defined types of
 
 *PDF pages 277-278*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0; STIG RHEL-09-253015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11031,6 +11385,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.184 RHEL-09-253020 (Automated)
 
 *PDF pages 279-280*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0; STIG RHEL-09-253020
 
 #### Profile Applicability
 
@@ -11103,6 +11459,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 281-282*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1; STIG RHEL-09-253025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11172,6 +11530,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 283-284*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.log_martians=1; STIG RHEL-09-253030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11237,6 +11597,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.187 RHEL-09-253035 (Automated)
 
 *PDF pages 285-286*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1; STIG RHEL-09-253035
 
 #### Profile Applicability
 
@@ -11306,6 +11668,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.188 RHEL-09-253040 (Automated)
 
 *PDF pages 287-288*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.accept_redirects=0; STIG RHEL-09-253040
 
 #### Profile Applicability
 
@@ -11378,6 +11742,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 289-290*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.accept_source_route=0; STIG RHEL-09-253045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11449,6 +11815,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 291-292*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.rp_filter=1; STIG RHEL-09-253050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11517,6 +11885,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.191 RHEL-09-253055 (Automated)
 
 *PDF pages 293-294*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1; STIG RHEL-09-253055
 
 #### Profile Applicability
 
@@ -11589,6 +11959,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 295-296*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.icmp_ignore_bogus_error_response=1; STIG RHEL-09-253060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11657,6 +12029,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.193 RHEL-09-253065 (Automated)
 
 *PDF pages 297-298*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0; STIG RHEL-09-253065
 
 #### Profile Applicability
 
@@ -11729,6 +12103,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 299-300*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.send_redirects=0; STIG RHEL-09-253070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11800,6 +12176,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 301-302*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.forwarding=0; STIG RHEL-09-253075
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11868,6 +12246,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.196 RHEL-09-254010 (Automated)
 
 *PDF pages 303-304*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0; STIG RHEL-09-254010
 
 #### Profile Applicability
 
@@ -11938,6 +12318,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 305-306*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_redirects=0; STIG RHEL-09-254015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -12006,6 +12388,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.198 RHEL-09-254020 (Automated)
 
 *PDF pages 307-308*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_source_route=0; STIG RHEL-09-254020
 
 #### Profile Applicability
 
@@ -12076,6 +12460,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 309-310*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.forwarding=0; STIG RHEL-09-254025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -12144,6 +12530,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.200 RHEL-09-254030 (Automated)
 
 *PDF pages 311-312*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_ra=0; STIG RHEL-09-254030
 
 #### Profile Applicability
 
@@ -12214,6 +12602,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 313-314*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_redirects=0; STIG RHEL-09-254035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -12282,6 +12672,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.202 RHEL-09-254040 (Automated)
 
 *PDF pages 315-316*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_source_route=0; STIG RHEL-09-254040
 
 #### Profile Applicability
 
@@ -12353,6 +12745,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.203 RHEL-09-255010 (Automated)
 
 *PDF pages 317-318*
+
+> **Derived for automation** (not CIS text): packages install: openssh-server; STIG RHEL-09-255010
 
 #### Profile Applicability
 
@@ -12433,6 +12827,8 @@ CCI-002422 Maintain the confidentiality and/or integrity of information during r
 
 *PDF pages 319-320*
 
+> **Derived for automation** (not CIS text): systemctl is-active: sshd; systemctl enable --now: sshd; STIG RHEL-09-255015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -12508,6 +12904,8 @@ CCI-002422 Maintain the confidentiality and/or integrity of information during r
 
 *PDF pages 321-321*
 
+> **Derived for automation** (not CIS text): packages install: openssh-clients; STIG RHEL-09-255020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -12566,6 +12964,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.206 RHEL-09-255025 (Automated)
 
 *PDF pages 322-324*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-255025
 
 #### Profile Applicability
 
@@ -12672,6 +13072,8 @@ CCI-001388 For publicly accessible systems, includes a description of the author
 
 *PDF pages 325-326*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -12732,6 +13134,8 @@ CCI-000067 Employ automated mechanisms to monitor remote access methods.
 ### 1.208 RHEL-09-255035 (Automated)
 
 *PDF pages 327-328*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255035
 
 #### Profile Applicability
 
@@ -12822,6 +13226,8 @@ CCI-000768 The information system implements multifactor authentication for loca
 
 *PDF pages 329-330*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255040
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -12884,6 +13290,8 @@ CCI-000766 Implement multifactor authentication for network access to non-privil
 ### 1.210 RHEL-09-255045 (Automated)
 
 *PDF pages 331-332*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255045
 
 #### Profile Applicability
 
@@ -12950,6 +13358,8 @@ CCI-000770 The organization requires individuals to be authenticated with an ind
 
 *PDF pages 333-333*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255050
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -13011,6 +13421,8 @@ CCI-000877 Employ strong authentication in the establishment of nonlocal mainten
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-255055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -13069,6 +13481,8 @@ CCI-001453 Implement cryptographic mechanisms to protect the integrity of remote
 ### 1.213 RHEL-09-255060 (Automated)
 
 *PDF pages 336-337*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-255060
 
 #### Profile Applicability
 
@@ -13130,6 +13544,8 @@ CCI-001453 Implement cryptographic mechanisms to protect the integrity of remote
 ### 1.214 RHEL-09-255064 (Manual)
 
 *PDF pages 338-339*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-255064
 
 #### Profile Applicability
 
@@ -13202,6 +13618,8 @@ CCI-001453 Implement cryptographic mechanisms to protect the integrity of remote
 
 *PDF pages 340-341*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-255065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -13270,6 +13688,8 @@ CCI-001453 Implement cryptographic mechanisms to protect the integrity of remote
 ### 1.216 RHEL-09-255070 (Manual)
 
 *PDF pages 342-343*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-255070
 
 #### Profile Applicability
 
@@ -13342,6 +13762,8 @@ CCI-001453 Implement cryptographic mechanisms to protect the integrity of remote
 
 *PDF pages 344-345*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-255075
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -13413,6 +13835,8 @@ CCI-001453 Implement cryptographic mechanisms to protect the integrity of remote
 
 *PDF pages 346-346*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255080
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -13451,662 +13875,6 @@ HostbasedAuthentication no
 ```
 
 Restart the SSH daemon for the settings to take effect:
-
-```
-$ sudo systemctl restart sshd.service
-```
-
-#### Additional Information
-
-CCI-000366 Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-
-- NIST SP 800-53 Revision 4 :: CM-6 b
-
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-- NIST SP 800-53A :: CM-6.1 (iv)
-
-<a id="rec-1-219"></a>
-
-### 1.219 RHEL-09-255085 (Automated)
-
-*PDF pages 347-347*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must not allow users to override SSH environment variables.
-
-```
-GROUP ID: V-257993
-RULE ID: SV-257993r1045049
-```
-
-#### Rationale
-
-SSH environment options potentially allow users to bypass access restriction in some configurations.
-
-#### Audit
-
-Verify that unattended or automatic logon via SSH is disabled with the following command:
-
-```
-$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*permituserenvironment'
-
-PermitUserEnvironment no
-```
-
-If "PermitUserEnvironment" is set to "yes", is missing completely, or is commented out, this is a finding. If the required value is not set, this is a finding.
-
-#### Remediation
-
-Configure the RHEL 9 SSH daemon to not allow unattended or automatic logon to the system by editing the following line in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
-
-```
-PermitUserEnvironment no
-```
-
-Restart the SSH daemon for the setting to take effect:
-
-```
-$ sudo systemctl restart sshd.service
-```
-
-#### Additional Information
-
-CCI-000366 Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-
-- NIST SP 800-53 Revision 4 :: CM-6 b
-
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-- NIST SP 800-53A :: CM-6.1 (iv)
-
-<a id="rec-1-220"></a>
-
-### 1.220 RHEL-09-255090 (Automated)
-
-*PDF pages 348-349*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must force a frequent session key renegotiation for SSH connections to the server.
-
-```
-GROUP ID: V-257994
-RULE ID: SV-257994r1045051
-```
-
-#### Rationale
-
-Without protection of the transmitted information, confidentiality and integrity may be compromised because unprotected communications can be intercepted and either read or altered.
-
-This requirement applies to both internal and external networks and all types of information system components from which information can be transmitted (e.g., servers, mobile devices, notebook computers, printers, copiers, scanners, and facsimile machines). Communication paths outside the physical protection of a controlled boundary are exposed to the possibility of interception and modification.
-
-Protecting the confidentiality and integrity of organizational information can be accomplished by physical means (e.g., employing physical distribution systems) or by logical means (e.g., employing cryptographic techniques). If physical means of protection are employed, then logical means (cryptography) do not have to be employed, and vice versa.
-
-Session key regeneration limits the chances of a session key becoming compromised.
-
-Satisfies: SRG-OS-000423-GPOS-00187, SRG-OS-000033-GPOS-00014, SRG-OS-000424-GPOS-00188
-
-#### Audit
-
-Verify the SSH server is configured to force frequent session key renegotiation with the following command:
-
-```
-$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*rekeylimit'
-
-RekeyLimit 1G 1h
-```
-
-If "RekeyLimit" does not have a maximum data amount and maximum time defined, is missing, or is commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to force a frequent session key renegotiation for SSH connections to the server by adding or modifying the following line in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
-
-```
-RekeyLimit 1G 1h
-```
-
-Restart the SSH daemon for the settings to take effect.
-
-```
-$ sudo systemctl restart sshd.service
-```
-
-#### Additional Information
-
-CCI-000068 Implement cryptographic mechanisms to protect the confidentiality of remote access sessions.
-
-- NIST SP 800-53 :: AC-17 (2)
-
-- NIST SP 800-53 Revision 4 :: AC-17 (2)
-
-- NIST SP 800-53 Revision 5 :: AC-17 (2)
-
-- NIST SP 800-53A :: AC-17 (2).1
-
-CCI-002418 Protect the confidentiality and/or integrity of transmitted information.
-
-- NIST SP 800-53 Revision 4 :: SC-8
-
-- NIST SP 800-53 Revision 5 :: SC-8
-
-CCI-002421 Implement cryptographic mechanisms to prevent unauthorized disclosure of information and/or detect changes to information during transmission.
-
-- NIST SP 800-53 Revision 4 :: SC-8 (1)
-
-- NIST SP 800-53 Revision 5 :: SC-8 (1)
-
-<a id="rec-1-221"></a>
-
-### 1.221 RHEL-09-255095 (Automated)
-
-*PDF pages 350-351*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive.
-
-```
-GROUP ID: V-257995
-RULE ID: SV-257995r1045053
-```
-
-#### Rationale
-
-Terminating an unresponsive SSH session within a short time period reduces the window of opportunity for unauthorized personnel to take control of a management session enabled on the console or console port that has been left unattended. In addition, quickly terminating an idle SSH session will also free up resources committed by the managed network element.
-
-Terminating network connections associated with communications sessions includes, for example, deallocating associated TCP/IP address/port pairs at the operating system level and deallocating networking assignments at the application level if multiple application sessions are using a single operating system-level network connection. This does not mean the operating system terminates all sessions or network access; it only ends the unresponsive session and releases the resources associated with that session.
-
-RHEL 9 utilizes /etc/ssh/sshd_config for configurations of OpenSSH. Within the sshd_config, the product of the values of "ClientAliveInterval" and "ClientAliveCountMax" are used to establish the inactivity threshold. The "ClientAliveInterval" is a timeout interval in seconds, after which if no data has been received from the client, sshd will send a message through the encrypted channel to request a response from the client. The "ClientAliveCountMax" is the number of client alive messages that may be sent without sshd receiving any messages back from the client. If this threshold is met, sshd will disconnect the client. For more information on these settings and others, refer to the sshd_config man pages.
-
-Satisfies: SRG-OS-000163-GPOS-00072, SRG-OS-000279-GPOS-00109
-
-#### Audit
-
-Verify the "ClientAliveCountMax" is set to "1" by performing the following command:
-
-```
-$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*clientalivecountmax'
-
-ClientAliveCountMax 1
-```
-
-If "ClientAliveCountMax" does not exist, is not set to a value of "1" in "/etc/ssh/sshd_config", or is commented out, this is a finding.
-
-#### Remediation
-
-Note: This setting must be applied in conjunction with RHEL-09-255100 to function correctly. Configure the SSH server to terminate a user session automatically after the SSH client has become unresponsive. Modify or append the following lines in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
-
-```
-ClientAliveCountMax 1
-```
-
-For the changes to take effect, the SSH daemon must be restarted.
-
-```
-$ sudo systemctl restart sshd.service
-```
-
-#### Additional Information
-
-CCI-001133 Terminate the network connection associated with a communications session at the end of the session or after an organization-defined time period of inactivity.
-
-- NIST SP 800-53 :: SC-10
-
-- NIST SP 800-53 Revision 4 :: SC-10
-
-- NIST SP 800-53 Revision 5 :: SC-10
-
-- NIST SP 800-53A :: SC-10.1 (ii)
-
-CCI-002361 Automatically terminate a user session after organization-defined conditions or trigger events requiring session disconnect.
-
-- NIST SP 800-53 Revision 4 :: AC-12
-
-- NIST SP 800-53 Revision 5 :: AC-12
-
-<a id="rec-1-222"></a>
-
-### 1.222 RHEL-09-255100 (Automated)
-
-*PDF pages 352-353*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive.
-
-```
-GROUP ID: V-257996
-RULE ID: SV-257996r1045055
-```
-
-#### Rationale
-
-Terminating an unresponsive SSH session within a short time period reduces the window of opportunity for unauthorized personnel to take control of a management session enabled on the console or console port that has been left unattended. In addition, quickly terminating an idle SSH session will also free up resources committed by the managed network element.
-
-Terminating network connections associated with communications sessions includes, for example, deallocating associated TCP/IP address/port pairs at the operating system level and deallocating networking assignments at the application level if multiple application sessions are using a single operating system-level network connection. This does not mean the operating system terminates all sessions or network access; it only ends the unresponsive session and releases the resources associated with that session.
-
-RHEL 9 utilizes /etc/ssh/sshd_config for configurations of OpenSSH. Within the sshd_config, the product of the values of "ClientAliveInterval" and "ClientAliveCountMax" are used to establish the inactivity threshold. The "ClientAliveInterval" is a timeout interval in seconds, after which if no data has been received from the client, sshd will send a message through the encrypted channel to request a response from the client. The "ClientAliveCountMax" is the number of client alive messages that may be sent without sshd receiving any messages back from the client. If this threshold is met, sshd will disconnect the client. For more information on these settings and others, refer to the sshd_config man pages.
-
-Satisfies: SRG-OS-000126-GPOS-00066, SRG-OS-000163-GPOS-00072, SRG-OS-000279-GPOS-00109, SRG-OS-000395-GPOS-00175
-
-#### Audit
-
-Verify the "ClientAliveInterval" variable is set to a value of "600" or less by performing the following command:
-
-```
-$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*clientaliveinterval'
-
-ClientAliveInterval 600
-```
-
-If "ClientAliveInterval" does not exist, does not have a value of "600" or less in "/etc/ssh/sshd_config", or is commented out, this is a finding.
-
-#### Remediation
-
-Note: This setting must be applied in conjunction with RHEL-09-255095 to function correctly. Configure the SSH server to terminate a user session automatically after the SSH client has been unresponsive for 10 minutes. Modify or append the following lines in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
-
-```
-ClientAliveInterval 600
-```
-
-For the changes to take effect, the SSH daemon must be restarted.
-
-```
-$ sudo systemctl restart sshd.service
-```
-
-#### Additional Information
-
-CCI-001133 Terminate the network connection associated with a communications session at the end of the session or after an organization-defined time period of inactivity.
-
-- NIST SP 800-53 :: SC-10
-
-- NIST SP 800-53 Revision 4 :: SC-10
-
-- NIST SP 800-53 Revision 5 :: SC-10
-
-- NIST SP 800-53A :: SC-10.1 (ii)
-
-CCI-002361 Automatically terminate a user session after organization-defined conditions or trigger events requiring session disconnect.
-
-- NIST SP 800-53 Revision 4 :: AC-12
-
-- NIST SP 800-53 Revision 5 :: AC-12
-
-CCI-002891 Verify session and network connection termination after the completion of nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (7)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (7)
-
-<a id="rec-1-223"></a>
-
-### 1.223 RHEL-09-255105 (Automated)
-
-*PDF pages 354-354*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 SSH server configuration file must be group-owned by root.
-
-```
-GROUP ID: V-257997
-RULE ID: SV-257997r1069370
-```
-
-#### Rationale
-
-Service configuration files enable or disable features of their respective services, which if configured incorrectly, can lead to insecure and vulnerable configurations. Therefore, service configuration files must be owned by the correct group to prevent unauthorized changes.
-
-#### Audit
-
-Verify the group ownership of the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" with the following command:
-
-```
-$ sudo find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c "%G %n"
-{} \;
-
-root /etc/ssh/sshd_config
-root /etc/ssh/sshd_config.d
-root /etc/ssh/sshd_config.d/50-cloud-init.conf
-root /etc/ssh/sshd_config.d/50-redhat.conf
-```
-
-If the "/etc/ssh/sshd_config" file or "/etc/ssh/sshd_config.d" or any files in the sshd_config.d directory do not have a group owner of "root", this is a finding.
-
-#### Remediation
-
-Configure the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" to be group-owned by root with the following command:
-
-```
-$ sudo chgrp root /etc/ssh/sshd_config /etc/ssh/sshd_config.d
-```
-
-#### Additional Information
-
-CCI-000366 Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-
-- NIST SP 800-53 Revision 4 :: CM-6 b
-
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-- NIST SP 800-53A :: CM-6.1 (iv)
-
-<a id="rec-1-224"></a>
-
-### 1.224 RHEL-09-255110 (Automated)
-
-*PDF pages 355-355*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 SSH server configuration file must be owned by root.
-
-```
-GROUP ID: V-257998
-RULE ID: SV-257998r1082181
-```
-
-#### Rationale
-
-Service configuration files enable or disable features of their respective services, which if configured incorrectly, can lead to insecure and vulnerable configurations. Therefore, service configuration files must be owned by the correct group to prevent unauthorized changes.
-
-#### Audit
-
-Verify the ownership of the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" with the following command:
-
-```
-$ sudo find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c "%U %n"
-{} \;
-
-root /etc/ssh/sshd_config
-root /etc/ssh/sshd_config.d
-root /etc/ssh/sshd_config.d/50-cloud-init.conf
-root /etc/ssh/sshd_config.d/50-redhat.conf
-```
-
-If the "/etc/ssh/sshd_config" file or "/etc/ssh/sshd_config.d" or any files in the "sshd_config.d" directory do not have an owner of "root", this is a finding.
-
-#### Remediation
-
-Configure the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" to be owned by root with the following command:
-
-```
-$ sudo chown -R root /etc/ssh/sshd_config /etc/ssh/sshd_config.d
-```
-
-#### Additional Information
-
-CCI-000366 Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-
-- NIST SP 800-53 Revision 4 :: CM-6 b
-
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-- NIST SP 800-53A :: CM-6.1 (iv)
-
-<a id="rec-1-225"></a>
-
-### 1.225 RHEL-09-255115 (Manual)
-
-*PDF pages 356-356*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 SSH server configuration files' permissions must not be modified.
-
-```
-GROUP ID: V-257999
-RULE ID: SV-257999r1082182
-```
-
-#### Rationale
-
-Service configuration files enable or disable features of their respective services, that if configured incorrectly, can lead to insecure and vulnerable configurations. Therefore, service configuration files must have correct permissions (owner, group owner, mode) to prevent unauthorized changes.
-
-#### Audit
-
-Verify the permissions of the "/etc/ssh/sshd_config" file with the following command:
-
-```
-$ sudo rpm --verify openssh-server
-```
-
-If the command returns any output, this is a finding.
-
-#### Remediation
-
-Run the following commands to restore the correct permissions of OpenSSH server configuration files:
-
-```
-$ sudo dnf reinstall -y openssh-server
-$ rpm --setugids openssh-server
-$ rpm --setperms openssh-server
-```
-
-#### Additional Information
-
-CCI-000366 Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-
-- NIST SP 800-53 Revision 4 :: CM-6 b
-
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-- NIST SP 800-53A :: CM-6.1 (iv)
-
-<a id="rec-1-226"></a>
-
-### 1.226 RHEL-09-255120 (Automated)
-
-*PDF pages 357-357*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 SSH private host key files must have mode 0640 or less permissive.
-
-```
-GROUP ID: V-258000
-RULE ID: SV-258000r1045063
-```
-
-#### Rationale
-
-If an unauthorized user obtains the private SSH host key file, the host could be impersonated.
-
-#### Audit
-
-Verify the SSH private host key files have a mode of "0640" or less permissive with the following command:
-
-```
-$ stat -c "%a %n" /etc/ssh/*_key
-
-640 /etc/ssh/ssh_host_dsa_key
-640 /etc/ssh/ssh_host_ecdsa_key
-640 /etc/ssh/ssh_host_ed25519_key
-640 /etc/ssh/ssh_host_rsa_key
-```
-
-If any private host key file has a mode more permissive than "0640", this is a finding.
-
-#### Remediation
-
-Configure the mode of SSH private host key files under "/etc/ssh" to "0640" with the following command:
-
-```
-$ sudo chmod 0640 /etc/ssh/ssh_host*key
-```
-
-Restart the SSH daemon for the changes to take effect:
-
-```
-$ sudo systemctl restart sshd.service
-```
-
-#### Additional Information
-
-CCI-000366 Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-
-- NIST SP 800-53 Revision 4 :: CM-6 b
-
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-- NIST SP 800-53A :: CM-6.1 (iv)
-
-<a id="rec-1-227"></a>
-
-### 1.227 RHEL-09-255125 (Automated)
-
-*PDF pages 358-358*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 SSH public host key files must have mode 0644 or less permissive.
-
-```
-GROUP ID: V-258001
-RULE ID: SV-258001r991589
-```
-
-#### Rationale
-
-If a public host key file is modified by an unauthorized user, the SSH service may be compromised.
-
-#### Audit
-
-Verify the SSH public host key files have a mode of "0644" or less permissive with the following command: Note: SSH public key files may be found in other directories on the system depending on the installation.
-
-```
-$ sudo stat -c "%a %n" /etc/ssh/*.pub
-
-644 /etc/ssh/ssh_host_dsa_key.pub
-644 /etc/ssh/ssh_host_ecdsa_key.pub
-644 /etc/ssh/ssh_host_ed25519_key.pub
-644 /etc/ssh/ssh_host_rsa_key.pub
-```
-
-If any key.pub file has a mode more permissive than "0644", this is a finding.
-
-#### Remediation
-
-Change the mode of public host key files under "/etc/ssh" to "0644" with the following command:
-
-```
-$ sudo chmod 0644 /etc/ssh/*key.pub
-```
-
-Restart the SSH daemon for the changes to take effect:
-
-```
-$ sudo systemctl restart sshd.service
-```
-
-#### Additional Information
-
-CCI-000366 Implement the security configuration settings.
-
-- NIST SP 800-53 :: CM-6 b
-
-- NIST SP 800-53 Revision 4 :: CM-6 b
-
-- NIST SP 800-53 Revision 5 :: CM-6 b
-
-- NIST SP 800-53A :: CM-6.1 (iv)
-
-<a id="rec-1-228"></a>
-
-### 1.228 RHEL-09-255130 (Automated)
-
-*PDF pages 359-359*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 SSH daemon must not allow compression or must only allow compression after successful authentication.
-
-```
-GROUP ID: V-258002
-RULE ID: SV-258002r991589
-```
-
-#### Rationale
-
-If compression is allowed in an SSH connection prior to authentication, vulnerabilities in the compression software could result in compromise of the system from an unauthenticated connection, potentially with root privileges.
-
-#### Audit
-
-Verify the SSH daemon performs compression after a user successfully authenticates with the following command:
-
-```
-$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*compression'
-
-Compression delayed
-```
-
-If the "Compression" keyword is set to "yes", is missing, or the returned line is commented out, this is a finding.
-
-#### Remediation
-
-Configure the SSH daemon to not allow compression. Uncomment the "Compression" keyword in "/etc/ssh/sshd_config" on the system and set the value to "delayed" or "no":
-
-```
-Compression no
-```
-
-The SSH service must be restarted for changes to take effect:
 
 ```
 $ sudo systemctl restart sshd.service

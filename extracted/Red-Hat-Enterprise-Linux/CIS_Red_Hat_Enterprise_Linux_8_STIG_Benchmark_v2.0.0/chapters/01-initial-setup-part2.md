@@ -10,6 +10,8 @@
 
 *PDF pages 268-271*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2; STIG RHEL-08-010430
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -166,6 +168,8 @@ T1068, T1068.000 TA0002 M1050
 ### 1.5.2 Ensure ptrace_scope is restricted (Automated)
 
 *PDF pages 272-276*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1\|2\|3
 
 #### Profile Applicability
 
@@ -332,6 +336,8 @@ T1055, T1055.008 TA0005 M1040
 
 *PDF pages 277-280*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010675
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -469,6 +475,8 @@ T1005, T1005.000 TA0007 M1057
 
 *PDF pages 281-284*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010674
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -602,6 +610,8 @@ T1005, T1005.000 TA0007 M1057
 
 *PDF pages 285-286*
 
+> **Derived for automation** (not CIS text): sysctl kernel.core_pattern=\|/bin/false; STIG RHEL-08-010671
+
 #### Profile Applicability
 
 - STIG
@@ -678,6 +688,8 @@ Severity: CAT II
 ### 1.5.6 Ensure the operating system is not configured to acquire save or process core dumps (Automated)
 
 *PDF pages 287-288*
+
+> **Derived for automation** (not CIS text): systemctl status: systemd-coredump.socket; systemctl disable --now: systemd-coredump.socket; systemctl mask: systemd-coredump.socket; STIG RHEL-08-010672
 
 #### Profile Applicability
 
@@ -757,6 +769,8 @@ Severity: CAT II
 
 *PDF pages 289-290*
 
+> **Derived for automation** (not CIS text): systemctl status: kdump.service; systemctl disable: kdump.service; STIG RHEL-08-010670
+
 #### Profile Applicability
 
 - STIG
@@ -826,6 +840,8 @@ Severity: CAT II
 ### 1.5.8 Ensure the operating system enables hardening for the BPF JIT (Automated)
 
 *PDF pages 291-294*
+
+> **Derived for automation** (not CIS text): sysctl net.core.bpf_jit_harden=2; STIG RHEL-08-040286
 
 #### Profile Applicability
 
@@ -970,6 +986,8 @@ Severity: CAT II
 
 *PDF pages 295-297*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040004
+
 #### Profile Applicability
 
 - STIG
@@ -1055,6 +1073,8 @@ Severity: CAT III
 
 *PDF pages 298-299*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010420
+
 #### Profile Applicability
 
 - STIG
@@ -1121,6 +1141,8 @@ Severity: CAT II
 ### 1.5.11 Ensure the operating system disables the use of user namespaces (Automated)
 
 *PDF pages 300-304*
+
+> **Derived for automation** (not CIS text): sysctl user.max_user_namespaces=0; STIG RHEL-08-040284
 
 #### Profile Applicability
 
@@ -1275,6 +1297,8 @@ Severity: CAT II
 
 *PDF pages 305-308*
 
+> **Derived for automation** (not CIS text): sysctl kernel.kexec_load_disabled=1; STIG RHEL-08-010372
+
 #### Profile Applicability
 
 - STIG
@@ -1415,6 +1439,8 @@ Severity: CAT II
 ### 1.5.13 Ensure the operating system is configured to enable DAC on symlinks (Automated)
 
 *PDF pages 309-313*
+
+> **Derived for automation** (not CIS text): sysctl fs.protected_symlinks=1; STIG RHEL-08-010373
 
 #### Profile Applicability
 
@@ -1561,6 +1587,8 @@ Severity: CAT II
 
 *PDF pages 314-315*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040321
+
 #### Profile Applicability
 
 - STIG
@@ -1623,6 +1651,8 @@ Severity: CAT II
 ### 1.5.15 Ensure the operating system is configured to enable DAC on hardlinks (Automated)
 
 *PDF pages 316-320*
+
+> **Derived for automation** (not CIS text): sysctl fs.protected_hardlinks=1; STIG RHEL-08-010374
 
 #### Profile Applicability
 
@@ -1769,6 +1799,8 @@ Severity: CAT II
 
 *PDF pages 321-322*
 
+> **Derived for automation** (not CIS text): sysctl kernel.kptr_restrict=1; STIG RHEL-08-040283
+
 #### Profile Applicability
 
 - STIG
@@ -1858,6 +1890,8 @@ Severity: CAT II
 ### 1.5.17 Ensure the operating system is configured to restrict access to the kernel message buffer (Automated)
 
 *PDF pages 323-326*
+
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1; STIG RHEL-08-010375
 
 #### Profile Applicability
 
@@ -2006,6 +2040,8 @@ Severity: CAT III
 
 *PDF pages 327-328*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010673
+
 #### Profile Applicability
 
 - STIG
@@ -2070,6 +2106,8 @@ Severity: CAT II
 ### 1.5.19 Ensure the operating system is configured to prevent kernel profiling by unprivileged users (Automated)
 
 *PDF pages 329-332*
+
+> **Derived for automation** (not CIS text): sysctl kernel.perf_event_paranoid=2; STIG RHEL-08-010376
 
 #### Profile Applicability
 
@@ -2217,6 +2255,8 @@ Severity: CAT III
 ### 1.5.20 Ensure the operating system restricts usage of ptrace to descendant processes (Automated)
 
 *PDF pages 333-337*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1; STIG RHEL-08-040282
 
 #### Profile Applicability
 
@@ -2387,6 +2427,8 @@ T1055, T1055.008 TA0005 M1040
 
 *PDF pages 338-342*
 
+> **Derived for automation** (not CIS text): sysctl kernel.unprivileged_bpf_disabled=1; STIG RHEL-08-040281
+
 #### Profile Applicability
 
 - STIG
@@ -2540,6 +2582,8 @@ Severity: CAT II
 
 *PDF pages 343-344*
 
+> **Derived for automation** (not CIS text): systemctl status: ctrl-alt-del.target; systemctl disable: ctrl-alt-del.target; systemctl mask: ctrl-alt-del.target; STIG RHEL-08-040170
+
 #### Profile Applicability
 
 - STIG
@@ -2611,6 +2655,8 @@ Severity: CAT I
 ### 1.5.23 Ensure the operating system implements the Endpoint Security for Linux Threat Prevention tool (Automated)
 
 *PDF pages 345-346*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010001
 
 #### Profile Applicability
 
@@ -2823,6 +2869,8 @@ FIPS mode is enabled.
 ### 1.6.2 Ensure system wide crypto policy is not set in sshd configuration (Automated)
 
 *PDF pages 351-352*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -3486,6 +3534,8 @@ T1040, T1040.000, T1557 TA0006 M1041
 
 *PDF pages 370-373*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010020
+
 #### Profile Applicability
 
 - STIG
@@ -3610,6 +3660,8 @@ T1040, T1040.000, T1557 TA0006 M1041
 
 *PDF pages 374-376*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010090
+
 #### Profile Applicability
 
 - STIG
@@ -3692,6 +3744,8 @@ SEVERITY: CAT II
 
 *PDF pages 377-378*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010287
+
 #### Profile Applicability
 
 - STIG
@@ -3769,6 +3823,8 @@ Severity: CAT II
 
 *PDF pages 379-380*
 
+> **Derived for automation** (not CIS text): systemctl restart: sssd.service; STIG RHEL-08-010400
+
 #### Profile Applicability
 
 - STIG
@@ -3841,6 +3897,8 @@ Severity: CAT II
 ### 1.6.12 Ensure the OpenSSL library is configured to use only ciphers employing FIPS 140-2-approved algorithms (Automated)
 
 *PDF pages 381-383*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010293
 
 #### Profile Applicability
 
@@ -3922,6 +3980,8 @@ Severity: CAT II
 ### 1.6.13 Ensure the OpenSSL library is configured to use only DoD- approved TLS encryption (Automated)
 
 *PDF pages 384-386*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010294
 
 #### Profile Applicability
 
@@ -4011,6 +4071,8 @@ Severity: CAT II
 ### 1.6.14 Ensure the GnuTLS library is configured to only allow DoD- approved SSL/TLS Versions (Automated)
 
 *PDF pages 387-388*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010295
 
 #### Profile Applicability
 
@@ -4445,6 +4507,8 @@ T1222, T1222.002 TA0005 M1022
 
 *PDF pages 402-406*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010060
+
 #### Profile Applicability
 
 - STIG
@@ -4564,6 +4628,8 @@ The GNOME Display Manager (GDM) is a program that manages graphical display serv
 
 *PDF pages 408-409*
 
+> **Derived for automation** (not CIS text): packages remove: gdm
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4620,6 +4686,8 @@ T1543, T1543.002 TA0002
 ### 1.8.2 Ensure GDM login banner is configured (Automated)
 
 *PDF pages 410-413*
+
+> **Derived for automation** (not CIS text): packages remove: gdm; STIG RHEL-08-010049
 
 #### Profile Applicability
 
@@ -4807,6 +4875,8 @@ TA0007
 
 *PDF pages 414-417*
 
+> **Derived for automation** (not CIS text): packages remove: gdm
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4933,6 +5003,8 @@ T1078, T1078.001, T1078.002, T1078.003, T1087, T1087.001, T1087.002 TA0007 M1028
 
 *PDF pages 418-422*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020060
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4961,7 +5033,8 @@ Example key file:
 # Specify the dconf path
 [org/gnome/desktop/screensaver]
 
-# Number of seconds after the screen is blank before locking the screen lock-delay=uint32 5
+# Number of seconds after the screen is blank before locking the screen
+lock-delay=uint32 5
 ```
 
 #### Rationale
@@ -5148,6 +5221,8 @@ T1461 TA0027
 ### 1.8.5 Ensure GDM screen locks cannot be overridden (Automated)
 
 *PDF pages 423-427*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020080
 
 #### Profile Applicability
 
@@ -5350,6 +5425,8 @@ T1456 TA0027
 ### 1.8.6 Ensure GDM automatic mounting of removable media is disabled (Automated)
 
 *PDF pages 428-433*
+
+> **Derived for automation** (not CIS text): packages remove: gdm
 
 #### Profile Applicability
 
@@ -5747,6 +5824,8 @@ T1091, T1091.000 TA0001, TA0008 M1042
 
 *PDF pages 439-440*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010820
+
 #### Profile Applicability
 
 - STIG
@@ -5990,6 +6069,8 @@ T1091
 
 *PDF pages 446-447*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040171
+
 #### Profile Applicability
 
 - STIG
@@ -6199,6 +6280,8 @@ T1091 TA0001, TA0008
 
 *PDF pages 453-454*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020031
+
 #### Profile Applicability
 
 - STIG
@@ -6335,6 +6418,8 @@ T1040, T1040.000, T1056, T1056.001, T1557, T1557.000 TA0002 M1050
 
 *PDF pages 457-459*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020032
+
 #### Profile Applicability
 
 - STIG
@@ -6374,6 +6459,22 @@ Configure the operating system to disable the user list at logon for graphical u
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): `grep` has no file argument and a comma instead of `;` in the PDF; checks /etc/dconf/db/gdm.d/00-login-screen, the file the script writes</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   if ! grep -Pq -- '^\h*\[org/gnome/login-screen\]\h*$' /etc/dconf/db/gdm.d/00-login-screen; then
+      printf '\n%s' "[org/gnome/login-screen]" "disable-user-list=true" >> /etc/dconf/db/gdm.d/00-login-screen
+   else
+      printf '\n%s\n' "disable-user-list=true" >> /etc/dconf/db/gdm.d/00-login-screen
+   fi
+}
+```
+
+</details>
+
 Update the system databases:
 
 ```
@@ -6410,6 +6511,8 @@ Severity: CAT II
 ### 1.8.15 Ensure GDM login banner displays the Mandatory DoD Notice and Consent Banner (Manual)
 
 *PDF pages 460-464*
+
+> **Derived for automation** (not CIS text): systemctl reload: gdm; STIG RHEL-08-010050
 
 #### Profile Applicability
 
@@ -6515,6 +6618,8 @@ SEVERITY: CAT II
 
 *PDF pages 465-467*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020081
+
 #### Profile Applicability
 
 - STIG
@@ -6600,6 +6705,8 @@ Severity: CAT II
 ### 1.8.17 Ensure the operating system prevents users from overriding the screensaver lock-enabled setting for the graphical user interface (Automated)
 
 *PDF pages 468-470*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020082
 
 #### Profile Applicability
 
@@ -6687,6 +6794,8 @@ Severity: CAT II
 
 *PDF pages 471-472*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020050
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6759,6 +6868,8 @@ Severity: CAT II
 
 *PDF pages 473-474*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020030
+
 #### Profile Applicability
 
 - STIG
@@ -6800,7 +6911,8 @@ Configure the operating system to enable a user's session lock until that user r
 Edit the "[org/gnome/desktop/screensaver]" section of the database file and add or update the following lines:
 
 ```
-# Set this to true to lock the screen when the screensaver activates lock-enabled=true
+# Set this to true to lock the screen when the screensaver activates
+lock-enabled=true
 ```
 
 Update the system databases:
@@ -6839,6 +6951,8 @@ Severity: CAT II
 ### 1.9 Ensure the "tmux" package installed (Automated)
 
 *PDF pages 475-476*
+
+> **Derived for automation** (not CIS text): packages install: tmux; STIG RHEL-08-020039
 
 #### Profile Applicability
 
@@ -6908,6 +7022,8 @@ Severity: CAT II
 
 *PDF pages 477-478*
 
+> **Derived for automation** (not CIS text): packages install: rng-tools; STIG RHEL-08-010472
+
 #### Profile Applicability
 
 - STIG
@@ -6973,6 +7089,8 @@ Severity: CAT III
 
 *PDF pages 479-480*
 
+> **Derived for automation** (not CIS text): packages install: mailx; STIG RHEL-08-010358
+
 #### Profile Applicability
 
 - STIG
@@ -7035,6 +7153,8 @@ Severity: CAT II
 ### 1.12 Ensure the operating system accepts PIV credentials (Automated)
 
 *PDF pages 481-482*
+
+> **Derived for automation** (not CIS text): packages install: opensc; STIG RHEL-08-010410
 
 #### Profile Applicability
 
@@ -7106,6 +7226,8 @@ Severity: CAT II
 ### 1.13 Ensure the operating system has the packages required for multifactor authentication (Automated)
 
 *PDF pages 483-484*
+
+> **Derived for automation** (not CIS text): packages install: openssl-pkcs11; STIG RHEL-08-010390
 
 #### Profile Applicability
 

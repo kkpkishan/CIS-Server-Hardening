@@ -22,6 +22,8 @@ sudo supports a plugin architecture for security policies and input/output loggi
 
 *PDF pages 338-339*
 
+> **Derived for automation** (not CIS text): packages query: sudo; packages install: sudo
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -198,6 +200,8 @@ If `cron` and `at` are not installed, this section can be skipped.
 
 *PDF pages 345-346*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; systemctl is-enabled: cron; systemctl status: cron; systemctl enable --now: cron
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -254,6 +258,8 @@ OR Run the following command to remove `cron`:
 
 *PDF pages 347-348*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/crontab owner=root group=root; /etc/crontab mode=u-x,og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -305,6 +311,8 @@ OR Run the following command to remove `cron`:
 ### 5.2.3 Ensure permissions on /etc/cron.hourly are configured (Automated)
 
 *PDF pages 349-350*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -358,6 +366,8 @@ OR Run the following command to remove `cron`
 
 *PDF pages 351-352*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -409,6 +419,8 @@ OR Run the following command to remove `cron`:
 ### 5.2.5 Ensure permissions on /etc/cron.weekly are configured (Automated)
 
 *PDF pages 353-354*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -462,6 +474,8 @@ OR Run the following command to remove `cron`:
 
 *PDF pages 355-356*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -514,6 +528,8 @@ OR Run the following command to remove `cron`:
 
 *PDF pages 357-358*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -565,6 +581,8 @@ OR Run the following command to remove `cron`:
 ### 5.2.8 Ensure cron is restricted to authorized users (Automated)
 
 *PDF pages 359-360*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.allow owner=root group=root; /etc/cron.allow mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -639,6 +657,8 @@ OR Run the following command to remove `cron`
 ### 5.2.9 Ensure at is restricted to authorized users (Automated)
 
 *PDF pages 361-362*
+
+> **Derived for automation** (not CIS text): packages remove: at; /etc/at.allow owner=root group=root; /etc/at.allow mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -733,6 +753,8 @@ o
 ### 5.3.1 Ensure permissions on /etc/ssh/sshd_config are configured (Automated)
 
 *PDF pages 364-365*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=og-rwx
 
 #### Profile Applicability
 

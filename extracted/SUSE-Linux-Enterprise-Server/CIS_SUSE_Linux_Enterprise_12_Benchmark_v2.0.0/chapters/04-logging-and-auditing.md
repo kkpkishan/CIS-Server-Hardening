@@ -161,6 +161,8 @@ max_log_file_action = keep_logs
 
 *PDF pages 168-168*
 
+> **Derived for automation** (not CIS text): systemctl enable: auditd
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -244,6 +246,8 @@ This recommendation is designed around the grub bootloader, if LILO or another b
 
 *PDF pages 170-171*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -306,6 +310,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 
 *PDF pages 172-172*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -350,6 +356,8 @@ Add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.6 Ensure events that modify the system's network environment are collected (Scored)
 
 *PDF pages 173-174*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -419,6 +427,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 
 *PDF pages 175-175*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -455,6 +465,8 @@ Add the following line to the `/etc/audit/audit.rules` file:
 ### 4.1.8 Ensure login and logout events are collected (Scored)
 
 *PDF pages 176-176*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -494,6 +506,8 @@ Add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.9 Ensure session initiation information is collected (Scored)
 
 *PDF pages 177-177*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -539,6 +553,8 @@ The `last` command can be used to read `/var/log/wtmp` (`last` with no parameter
 ### 4.1.10 Ensure discretionary access control permission modification events are collected (Scored)
 
 *PDF pages 178-179*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -603,6 +619,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.11 Ensure unsuccessful unauthorized file access attempts are collected (Scored)
 
 *PDF pages 180-181*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -710,6 +728,8 @@ Add all resulting lines to the `/etc/audit/audit.rules` file.
 
 *PDF pages 184-185*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -765,6 +785,8 @@ This tracks successful and unsuccessful mount commands. File system mounts do no
 ### 4.1.14 Ensure file deletion events by users are collected (Scored)
 
 *PDF pages 186-187*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -822,6 +844,8 @@ At a minimum, configure the audit system to collect file deletion events for all
 
 *PDF pages 188-188*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -860,6 +884,8 @@ Add the following line to the `/etc/audit/audit.rules` file:
 ### 4.1.16 Ensure system administrator actions (sudolog) are collected (Scored)
 
 *PDF pages 189-189*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -901,6 +927,8 @@ The system must be configured with `su` disabled (See Item 5.6 Ensure access to 
 ### 4.1.17 Ensure kernel module loading and unloading is collected (Scored)
 
 *PDF pages 190-191*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -964,6 +992,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 
 *PDF pages 192-192*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2 - Server
@@ -1010,6 +1040,8 @@ The `rsyslog` software is recommended as a replacement for the `syslogd` daemon 
 ### 4.2.1.1 Ensure rsyslog Service is enabled (Scored)
 
 *PDF pages 193-193*
+
+> **Derived for automation** (not CIS text): systemctl enable: rsyslog
 
 #### Profile Applicability
 
@@ -1266,6 +1298,8 @@ The `syslog-ng` software is recommended as a replacement for the `syslogd` daemo
 
 *PDF pages 200-200*
 
+> **Derived for automation** (not CIS text): systemctl enable: syslog-ng
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1496,6 +1530,8 @@ Run the following command to restart `syslog-ng`:
 ### 4.2.3 Ensure rsyslog or syslog-ng is installed (Scored)
 
 *PDF pages 206-206*
+
+> **Derived for automation** (not CIS text): packages query: rsyslog syslog-ng; packages install: rsyslog syslog-ng
 
 #### Profile Applicability
 

@@ -2,11 +2,689 @@
 
 [Back to index](../README.md)
 
+<a id="rec-1-219"></a>
+
+### 1.219 RHEL-09-255085 (Automated)
+
+*PDF pages 347-347*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255085
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must not allow users to override SSH environment variables.
+
+```
+GROUP ID: V-257993
+RULE ID: SV-257993r1045049
+```
+
+#### Rationale
+
+SSH environment options potentially allow users to bypass access restriction in some configurations.
+
+#### Audit
+
+Verify that unattended or automatic logon via SSH is disabled with the following command:
+
+```
+$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*permituserenvironment'
+
+PermitUserEnvironment no
+```
+
+If "PermitUserEnvironment" is set to "yes", is missing completely, or is commented out, this is a finding. If the required value is not set, this is a finding.
+
+#### Remediation
+
+Configure the RHEL 9 SSH daemon to not allow unattended or automatic logon to the system by editing the following line in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
+
+```
+PermitUserEnvironment no
+```
+
+Restart the SSH daemon for the setting to take effect:
+
+```
+$ sudo systemctl restart sshd.service
+```
+
+#### Additional Information
+
+CCI-000366 Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+
+- NIST SP 800-53 Revision 4 :: CM-6 b
+
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+- NIST SP 800-53A :: CM-6.1 (iv)
+
+<a id="rec-1-220"></a>
+
+### 1.220 RHEL-09-255090 (Automated)
+
+*PDF pages 348-349*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255090
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must force a frequent session key renegotiation for SSH connections to the server.
+
+```
+GROUP ID: V-257994
+RULE ID: SV-257994r1045051
+```
+
+#### Rationale
+
+Without protection of the transmitted information, confidentiality and integrity may be compromised because unprotected communications can be intercepted and either read or altered.
+
+This requirement applies to both internal and external networks and all types of information system components from which information can be transmitted (e.g., servers, mobile devices, notebook computers, printers, copiers, scanners, and facsimile machines). Communication paths outside the physical protection of a controlled boundary are exposed to the possibility of interception and modification.
+
+Protecting the confidentiality and integrity of organizational information can be accomplished by physical means (e.g., employing physical distribution systems) or by logical means (e.g., employing cryptographic techniques). If physical means of protection are employed, then logical means (cryptography) do not have to be employed, and vice versa.
+
+Session key regeneration limits the chances of a session key becoming compromised.
+
+Satisfies: SRG-OS-000423-GPOS-00187, SRG-OS-000033-GPOS-00014, SRG-OS-000424-GPOS-00188
+
+#### Audit
+
+Verify the SSH server is configured to force frequent session key renegotiation with the following command:
+
+```
+$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*rekeylimit'
+
+RekeyLimit 1G 1h
+```
+
+If "RekeyLimit" does not have a maximum data amount and maximum time defined, is missing, or is commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to force a frequent session key renegotiation for SSH connections to the server by adding or modifying the following line in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
+
+```
+RekeyLimit 1G 1h
+```
+
+Restart the SSH daemon for the settings to take effect.
+
+```
+$ sudo systemctl restart sshd.service
+```
+
+#### Additional Information
+
+CCI-000068 Implement cryptographic mechanisms to protect the confidentiality of remote access sessions.
+
+- NIST SP 800-53 :: AC-17 (2)
+
+- NIST SP 800-53 Revision 4 :: AC-17 (2)
+
+- NIST SP 800-53 Revision 5 :: AC-17 (2)
+
+- NIST SP 800-53A :: AC-17 (2).1
+
+CCI-002418 Protect the confidentiality and/or integrity of transmitted information.
+
+- NIST SP 800-53 Revision 4 :: SC-8
+
+- NIST SP 800-53 Revision 5 :: SC-8
+
+CCI-002421 Implement cryptographic mechanisms to prevent unauthorized disclosure of information and/or detect changes to information during transmission.
+
+- NIST SP 800-53 Revision 4 :: SC-8 (1)
+
+- NIST SP 800-53 Revision 5 :: SC-8 (1)
+
+<a id="rec-1-221"></a>
+
+### 1.221 RHEL-09-255095 (Automated)
+
+*PDF pages 350-351*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255095
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive.
+
+```
+GROUP ID: V-257995
+RULE ID: SV-257995r1045053
+```
+
+#### Rationale
+
+Terminating an unresponsive SSH session within a short time period reduces the window of opportunity for unauthorized personnel to take control of a management session enabled on the console or console port that has been left unattended. In addition, quickly terminating an idle SSH session will also free up resources committed by the managed network element.
+
+Terminating network connections associated with communications sessions includes, for example, deallocating associated TCP/IP address/port pairs at the operating system level and deallocating networking assignments at the application level if multiple application sessions are using a single operating system-level network connection. This does not mean the operating system terminates all sessions or network access; it only ends the unresponsive session and releases the resources associated with that session.
+
+RHEL 9 utilizes /etc/ssh/sshd_config for configurations of OpenSSH. Within the sshd_config, the product of the values of "ClientAliveInterval" and "ClientAliveCountMax" are used to establish the inactivity threshold. The "ClientAliveInterval" is a timeout interval in seconds, after which if no data has been received from the client, sshd will send a message through the encrypted channel to request a response from the client. The "ClientAliveCountMax" is the number of client alive messages that may be sent without sshd receiving any messages back from the client. If this threshold is met, sshd will disconnect the client. For more information on these settings and others, refer to the sshd_config man pages.
+
+Satisfies: SRG-OS-000163-GPOS-00072, SRG-OS-000279-GPOS-00109
+
+#### Audit
+
+Verify the "ClientAliveCountMax" is set to "1" by performing the following command:
+
+```
+$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*clientalivecountmax'
+
+ClientAliveCountMax 1
+```
+
+If "ClientAliveCountMax" does not exist, is not set to a value of "1" in "/etc/ssh/sshd_config", or is commented out, this is a finding.
+
+#### Remediation
+
+Note: This setting must be applied in conjunction with RHEL-09-255100 to function correctly. Configure the SSH server to terminate a user session automatically after the SSH client has become unresponsive. Modify or append the following lines in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
+
+```
+ClientAliveCountMax 1
+```
+
+For the changes to take effect, the SSH daemon must be restarted.
+
+```
+$ sudo systemctl restart sshd.service
+```
+
+#### Additional Information
+
+CCI-001133 Terminate the network connection associated with a communications session at the end of the session or after an organization-defined time period of inactivity.
+
+- NIST SP 800-53 :: SC-10
+
+- NIST SP 800-53 Revision 4 :: SC-10
+
+- NIST SP 800-53 Revision 5 :: SC-10
+
+- NIST SP 800-53A :: SC-10.1 (ii)
+
+CCI-002361 Automatically terminate a user session after organization-defined conditions or trigger events requiring session disconnect.
+
+- NIST SP 800-53 Revision 4 :: AC-12
+
+- NIST SP 800-53 Revision 5 :: AC-12
+
+<a id="rec-1-222"></a>
+
+### 1.222 RHEL-09-255100 (Automated)
+
+*PDF pages 352-353*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255100
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive.
+
+```
+GROUP ID: V-257996
+RULE ID: SV-257996r1045055
+```
+
+#### Rationale
+
+Terminating an unresponsive SSH session within a short time period reduces the window of opportunity for unauthorized personnel to take control of a management session enabled on the console or console port that has been left unattended. In addition, quickly terminating an idle SSH session will also free up resources committed by the managed network element.
+
+Terminating network connections associated with communications sessions includes, for example, deallocating associated TCP/IP address/port pairs at the operating system level and deallocating networking assignments at the application level if multiple application sessions are using a single operating system-level network connection. This does not mean the operating system terminates all sessions or network access; it only ends the unresponsive session and releases the resources associated with that session.
+
+RHEL 9 utilizes /etc/ssh/sshd_config for configurations of OpenSSH. Within the sshd_config, the product of the values of "ClientAliveInterval" and "ClientAliveCountMax" are used to establish the inactivity threshold. The "ClientAliveInterval" is a timeout interval in seconds, after which if no data has been received from the client, sshd will send a message through the encrypted channel to request a response from the client. The "ClientAliveCountMax" is the number of client alive messages that may be sent without sshd receiving any messages back from the client. If this threshold is met, sshd will disconnect the client. For more information on these settings and others, refer to the sshd_config man pages.
+
+Satisfies: SRG-OS-000126-GPOS-00066, SRG-OS-000163-GPOS-00072, SRG-OS-000279-GPOS-00109, SRG-OS-000395-GPOS-00175
+
+#### Audit
+
+Verify the "ClientAliveInterval" variable is set to a value of "600" or less by performing the following command:
+
+```
+$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*clientaliveinterval'
+
+ClientAliveInterval 600
+```
+
+If "ClientAliveInterval" does not exist, does not have a value of "600" or less in "/etc/ssh/sshd_config", or is commented out, this is a finding.
+
+#### Remediation
+
+Note: This setting must be applied in conjunction with RHEL-09-255095 to function correctly. Configure the SSH server to terminate a user session automatically after the SSH client has been unresponsive for 10 minutes. Modify or append the following lines in the "/etc/ssh/sshd_config" or in a file in "/etc/ssh/sshd_config.d":
+
+```
+ClientAliveInterval 600
+```
+
+For the changes to take effect, the SSH daemon must be restarted.
+
+```
+$ sudo systemctl restart sshd.service
+```
+
+#### Additional Information
+
+CCI-001133 Terminate the network connection associated with a communications session at the end of the session or after an organization-defined time period of inactivity.
+
+- NIST SP 800-53 :: SC-10
+
+- NIST SP 800-53 Revision 4 :: SC-10
+
+- NIST SP 800-53 Revision 5 :: SC-10
+
+- NIST SP 800-53A :: SC-10.1 (ii)
+
+CCI-002361 Automatically terminate a user session after organization-defined conditions or trigger events requiring session disconnect.
+
+- NIST SP 800-53 Revision 4 :: AC-12
+
+- NIST SP 800-53 Revision 5 :: AC-12
+
+CCI-002891 Verify session and network connection termination after the completion of nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (7)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (7)
+
+<a id="rec-1-223"></a>
+
+### 1.223 RHEL-09-255105 (Automated)
+
+*PDF pages 354-354*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config group=root; /etc/ssh/sshd_config.d group=root; STIG RHEL-09-255105
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 SSH server configuration file must be group-owned by root.
+
+```
+GROUP ID: V-257997
+RULE ID: SV-257997r1069370
+```
+
+#### Rationale
+
+Service configuration files enable or disable features of their respective services, which if configured incorrectly, can lead to insecure and vulnerable configurations. Therefore, service configuration files must be owned by the correct group to prevent unauthorized changes.
+
+#### Audit
+
+Verify the group ownership of the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" with the following command:
+
+```
+$ sudo find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c "%G %n"
+{} \;
+
+root /etc/ssh/sshd_config
+root /etc/ssh/sshd_config.d
+root /etc/ssh/sshd_config.d/50-cloud-init.conf
+root /etc/ssh/sshd_config.d/50-redhat.conf
+```
+
+If the "/etc/ssh/sshd_config" file or "/etc/ssh/sshd_config.d" or any files in the sshd_config.d directory do not have a group owner of "root", this is a finding.
+
+#### Remediation
+
+Configure the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" to be group-owned by root with the following command:
+
+```
+$ sudo chgrp root /etc/ssh/sshd_config /etc/ssh/sshd_config.d
+```
+
+#### Additional Information
+
+CCI-000366 Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+
+- NIST SP 800-53 Revision 4 :: CM-6 b
+
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+- NIST SP 800-53A :: CM-6.1 (iv)
+
+<a id="rec-1-224"></a>
+
+### 1.224 RHEL-09-255110 (Automated)
+
+*PDF pages 355-355*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root; /etc/ssh/sshd_config.d owner=root; STIG RHEL-09-255110
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 SSH server configuration file must be owned by root.
+
+```
+GROUP ID: V-257998
+RULE ID: SV-257998r1082181
+```
+
+#### Rationale
+
+Service configuration files enable or disable features of their respective services, which if configured incorrectly, can lead to insecure and vulnerable configurations. Therefore, service configuration files must be owned by the correct group to prevent unauthorized changes.
+
+#### Audit
+
+Verify the ownership of the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" with the following command:
+
+```
+$ sudo find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c "%U %n"
+{} \;
+
+root /etc/ssh/sshd_config
+root /etc/ssh/sshd_config.d
+root /etc/ssh/sshd_config.d/50-cloud-init.conf
+root /etc/ssh/sshd_config.d/50-redhat.conf
+```
+
+If the "/etc/ssh/sshd_config" file or "/etc/ssh/sshd_config.d" or any files in the "sshd_config.d" directory do not have an owner of "root", this is a finding.
+
+#### Remediation
+
+Configure the "/etc/ssh/sshd_config" file and the contents of "/etc/ssh/sshd_config.d" to be owned by root with the following command:
+
+```
+$ sudo chown -R root /etc/ssh/sshd_config /etc/ssh/sshd_config.d
+```
+
+#### Additional Information
+
+CCI-000366 Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+
+- NIST SP 800-53 Revision 4 :: CM-6 b
+
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+- NIST SP 800-53A :: CM-6.1 (iv)
+
+<a id="rec-1-225"></a>
+
+### 1.225 RHEL-09-255115 (Manual)
+
+*PDF pages 356-356*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-255115
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 SSH server configuration files' permissions must not be modified.
+
+```
+GROUP ID: V-257999
+RULE ID: SV-257999r1082182
+```
+
+#### Rationale
+
+Service configuration files enable or disable features of their respective services, that if configured incorrectly, can lead to insecure and vulnerable configurations. Therefore, service configuration files must have correct permissions (owner, group owner, mode) to prevent unauthorized changes.
+
+#### Audit
+
+Verify the permissions of the "/etc/ssh/sshd_config" file with the following command:
+
+```
+$ sudo rpm --verify openssh-server
+```
+
+If the command returns any output, this is a finding.
+
+#### Remediation
+
+Run the following commands to restore the correct permissions of OpenSSH server configuration files:
+
+```
+$ sudo dnf reinstall -y openssh-server
+$ rpm --setugids openssh-server
+$ rpm --setperms openssh-server
+```
+
+#### Additional Information
+
+CCI-000366 Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+
+- NIST SP 800-53 Revision 4 :: CM-6 b
+
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+- NIST SP 800-53A :: CM-6.1 (iv)
+
+<a id="rec-1-226"></a>
+
+### 1.226 RHEL-09-255120 (Automated)
+
+*PDF pages 357-357*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; /etc/ssh/ssh_host*key mode=0640; STIG RHEL-09-255120
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 SSH private host key files must have mode 0640 or less permissive.
+
+```
+GROUP ID: V-258000
+RULE ID: SV-258000r1045063
+```
+
+#### Rationale
+
+If an unauthorized user obtains the private SSH host key file, the host could be impersonated.
+
+#### Audit
+
+Verify the SSH private host key files have a mode of "0640" or less permissive with the following command:
+
+```
+$ stat -c "%a %n" /etc/ssh/*_key
+
+640 /etc/ssh/ssh_host_dsa_key
+640 /etc/ssh/ssh_host_ecdsa_key
+640 /etc/ssh/ssh_host_ed25519_key
+640 /etc/ssh/ssh_host_rsa_key
+```
+
+If any private host key file has a mode more permissive than "0640", this is a finding.
+
+#### Remediation
+
+Configure the mode of SSH private host key files under "/etc/ssh" to "0640" with the following command:
+
+```
+$ sudo chmod 0640 /etc/ssh/ssh_host*key
+```
+
+Restart the SSH daemon for the changes to take effect:
+
+```
+$ sudo systemctl restart sshd.service
+```
+
+#### Additional Information
+
+CCI-000366 Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+
+- NIST SP 800-53 Revision 4 :: CM-6 b
+
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+- NIST SP 800-53A :: CM-6.1 (iv)
+
+<a id="rec-1-227"></a>
+
+### 1.227 RHEL-09-255125 (Automated)
+
+*PDF pages 358-358*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; /etc/ssh/*key.pub mode=0644; STIG RHEL-09-255125
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 SSH public host key files must have mode 0644 or less permissive.
+
+```
+GROUP ID: V-258001
+RULE ID: SV-258001r991589
+```
+
+#### Rationale
+
+If a public host key file is modified by an unauthorized user, the SSH service may be compromised.
+
+#### Audit
+
+Verify the SSH public host key files have a mode of "0644" or less permissive with the following command: Note: SSH public key files may be found in other directories on the system depending on the installation.
+
+```
+$ sudo stat -c "%a %n" /etc/ssh/*.pub
+
+644 /etc/ssh/ssh_host_dsa_key.pub
+644 /etc/ssh/ssh_host_ecdsa_key.pub
+644 /etc/ssh/ssh_host_ed25519_key.pub
+644 /etc/ssh/ssh_host_rsa_key.pub
+```
+
+If any key.pub file has a mode more permissive than "0644", this is a finding.
+
+#### Remediation
+
+Change the mode of public host key files under "/etc/ssh" to "0644" with the following command:
+
+```
+$ sudo chmod 0644 /etc/ssh/*key.pub
+```
+
+Restart the SSH daemon for the changes to take effect:
+
+```
+$ sudo systemctl restart sshd.service
+```
+
+#### Additional Information
+
+CCI-000366 Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+
+- NIST SP 800-53 Revision 4 :: CM-6 b
+
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+- NIST SP 800-53A :: CM-6.1 (iv)
+
+<a id="rec-1-228"></a>
+
+### 1.228 RHEL-09-255130 (Automated)
+
+*PDF pages 359-359*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255130
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 SSH daemon must not allow compression or must only allow compression after successful authentication.
+
+```
+GROUP ID: V-258002
+RULE ID: SV-258002r991589
+```
+
+#### Rationale
+
+If compression is allowed in an SSH connection prior to authentication, vulnerabilities in the compression software could result in compromise of the system from an unauthenticated connection, potentially with root privileges.
+
+#### Audit
+
+Verify the SSH daemon performs compression after a user successfully authenticates with the following command:
+
+```
+$ sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\r' | tr '\n' ' ' | xargs sudo grep -iH '^\s*compression'
+
+Compression delayed
+```
+
+If the "Compression" keyword is set to "yes", is missing, or the returned line is commented out, this is a finding.
+
+#### Remediation
+
+Configure the SSH daemon to not allow compression. Uncomment the "Compression" keyword in "/etc/ssh/sshd_config" on the system and set the value to "delayed" or "no":
+
+```
+Compression no
+```
+
+The SSH service must be restarted for changes to take effect:
+
+```
+$ sudo systemctl restart sshd.service
+```
+
+#### Additional Information
+
+CCI-000366 Implement the security configuration settings.
+
+- NIST SP 800-53 :: CM-6 b
+
+- NIST SP 800-53 Revision 4 :: CM-6 b
+
+- NIST SP 800-53 Revision 5 :: CM-6 b
+
+- NIST SP 800-53A :: CM-6.1 (iv)
+
 <a id="rec-1-229"></a>
 
 ### 1.229 RHEL-09-255135 (Automated)
 
 *PDF pages 360-361*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255135
 
 #### Profile Applicability
 
@@ -67,6 +745,8 @@ CCI-001813 Enforce access restrictions using organization-defined mechanisms.
 
 *PDF pages 362-363*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255140
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -125,6 +805,8 @@ CCI-001813 Enforce access restrictions using organization-defined mechanisms.
 ### 1.231 RHEL-09-255145 (Automated)
 
 *PDF pages 364-364*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255145
 
 #### Profile Applicability
 
@@ -187,6 +869,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 365-365*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255150
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -247,6 +931,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.233 RHEL-09-255155 (Automated)
 
 *PDF pages 366-367*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255155
 
 #### Profile Applicability
 
@@ -309,6 +995,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 368-368*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255160
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -369,6 +1057,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.235 RHEL-09-255165 (Automated)
 
 *PDF pages 369-369*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255165
 
 #### Profile Applicability
 
@@ -431,6 +1121,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 370-371*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-09-255175
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -491,6 +1183,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.237 RHEL-09-271010 (Automated)
 
 *PDF pages 372-375*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271010
 
 #### Profile Applicability
 
@@ -613,6 +1307,8 @@ CCI-001387 For publicly accessible systems, displays references, if any, to audi
 
 *PDF pages 376-378*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -733,6 +1429,8 @@ CCI-001388 For publicly accessible systems, includes a description of the author
 
 *PDF pages 379-380*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -802,6 +1500,8 @@ CCI-001958 Authenticate organization-defined devices and/or types of devices bef
 ### 1.240 RHEL-09-271025 (Manual)
 
 *PDF pages 381-382*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271025
 
 #### Profile Applicability
 
@@ -880,6 +1580,8 @@ CCI-001958 Authenticate organization-defined devices and/or types of devices bef
 
 *PDF pages 383-384*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -937,6 +1639,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 ### 1.242 RHEL-09-271035 (Automated)
 
 *PDF pages 385-386*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271035
 
 #### Profile Applicability
 
@@ -1007,6 +1711,8 @@ CCI-001958 Authenticate organization-defined devices and/or types of devices bef
 
 *PDF pages 387-387*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271040
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -1062,6 +1768,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.244 RHEL-09-271045 (Automated)
 
 *PDF pages 388-389*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271045
 
 #### Profile Applicability
 
@@ -1152,6 +1860,8 @@ CCI-000058 The information system provides the capability for users to directly 
 
 *PDF pages 390-391*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1235,6 +1945,8 @@ CCI-000058 The information system provides the capability for users to directly 
 
 *PDF pages 392-393*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1281,7 +1993,8 @@ $ sudo vi /etc/dconf/db/local.d/00-screensaver
 Edit the "[org/gnome/desktop/screensaver]" section of the database file and add or update the following lines:
 
 ```
-# Set this to true to lock the screen when the screensaver activates lock-enabled=true
+# Set this to true to lock the screen when the screensaver activates
+lock-enabled=true
 ```
 
 Update the system databases:
@@ -1325,6 +2038,8 @@ CCI-000058 The information system provides the capability for users to directly 
 ### 1.247 RHEL-09-271060 (Automated)
 
 *PDF pages 394-395*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271060
 
 #### Profile Applicability
 
@@ -1417,6 +2132,8 @@ CCI-000058 The information system provides the capability for users to directly 
 
 *PDF pages 396-397*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1493,6 +2210,8 @@ CCI-000060 Conceal, via the device lock, information previously visible on the d
 ### 1.249 RHEL-09-271070 (Automated)
 
 *PDF pages 398-399*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271070
 
 #### Profile Applicability
 
@@ -1573,6 +2292,8 @@ CCI-000060 Conceal, via the device lock, information previously visible on the d
 
 *PDF pages 400-401*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271075
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1636,6 +2357,8 @@ CCI-000057 The information system initiates a session lock after the organizatio
 ### 1.251 RHEL-09-271080 (Automated)
 
 *PDF pages 402-403*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271080
 
 #### Profile Applicability
 
@@ -1703,6 +2426,8 @@ CCI-000057 The information system initiates a session lock after the organizatio
 ### 1.252 RHEL-09-271085 (Automated)
 
 *PDF pages 404-405*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271085
 
 #### Profile Applicability
 
@@ -1772,6 +2497,8 @@ CCI-000060 Conceal, via the device lock, information previously visible on the d
 
 *PDF pages 406-407*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271090
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1824,6 +2551,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.254 RHEL-09-271095 (Automated)
 
 *PDF pages 408-408*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271095
 
 #### Profile Applicability
 
@@ -1885,6 +2614,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.255 RHEL-09-271100 (Automated)
 
 *PDF pages 409-410*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271100
 
 #### Profile Applicability
 
@@ -1953,6 +2684,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 411-412*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271105
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2013,6 +2746,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.257 RHEL-09-271110 (Automated)
 
 *PDF pages 413-414*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271110
 
 #### Profile Applicability
 
@@ -2081,6 +2816,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 415-416*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271115
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2144,6 +2881,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.259 RHEL-09-291010 (Automated)
 
 *PDF pages 417-418*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage; STIG RHEL-09-291010
 
 #### Profile Applicability
 
@@ -2213,6 +2952,8 @@ CCI-003959 Prohibit the use or connection of unauthorized hardware components.
 ### 1.260 RHEL-09-291015 (Automated)
 
 *PDF pages 419-420*
+
+> **Derived for automation** (not CIS text): packages install: usbguard; systemctl enable: usbguard; systemctl start: usbguard; systemctl status: usbguard; STIG RHEL-09-291015
 
 #### Profile Applicability
 
@@ -2291,6 +3032,8 @@ CCI-003959 Prohibit the use or connection of unauthorized hardware components.
 
 *PDF pages 421-422*
 
+> **Derived for automation** (not CIS text): systemctl is-active: usbguard; systemctl enable --now: usbguard; STIG RHEL-09-291020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2347,6 +3090,8 @@ CCI-003959 Prohibit the use or connection of unauthorized hardware components.
 ### 1.262 RHEL-09-291025 (Automated)
 
 *PDF pages 423-424*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-291025
 
 #### Profile Applicability
 
@@ -2419,6 +3164,8 @@ CCI-000169 Provide audit record generation capability for the event types the sy
 
 *PDF pages 425-426*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-291030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2473,6 +3220,8 @@ CCI-001958 Authenticate organization-defined devices and/or types of devices bef
 ### 1.264 RHEL-09-291035 (Automated)
 
 *PDF pages 427-428*
+
+> **Derived for automation** (not CIS text): kernel modules: bluetooth; STIG RHEL-09-291035
 
 #### Profile Applicability
 
@@ -2544,6 +3293,8 @@ CCI-001443 Protect wireless access to the system using authentication of users a
 ### 1.265 RHEL-09-291040 (Automated)
 
 *PDF pages 429-430*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-291040
 
 #### Profile Applicability
 
@@ -2627,6 +3378,8 @@ CCI-002421 Implement cryptographic mechanisms to prevent unauthorized disclosure
 
 *PDF pages 431-432*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2686,6 +3439,8 @@ CCI-000199 The information system enforces maximum password lifetime restriction
 
 *PDF pages 433-433*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2743,6 +3498,8 @@ CCI-000199 The information system enforces maximum password lifetime restriction
 
 *PDF pages 434-434*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2798,6 +3555,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 435-436*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2849,6 +3608,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.270 RHEL-09-411030 (Automated)
 
 *PDF pages 437-438*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411030
 
 #### Profile Applicability
 
@@ -2921,6 +3682,8 @@ CCI-000804 Uniquely identify and authenticate non-organizational users or proces
 
 *PDF pages 439-440*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2981,6 +3744,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.272 RHEL-09-411040 (Manual)
 
 *PDF pages 441-442*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411040
 
 #### Profile Applicability
 
@@ -3051,6 +3816,8 @@ CCI-001682 Automatically removes or disables emergency accounts after an organiz
 
 *PDF pages 443-443*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3099,6 +3866,8 @@ CCI-000764 Uniquely identify and authenticate organizational users and associate
 ### 1.274 RHEL-09-411050 (Automated)
 
 *PDF pages 444-445*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411050
 
 #### Profile Applicability
 
@@ -3167,6 +3936,8 @@ CCI-000795 The organization manages information system identifiers by disabling 
 
 *PDF pages 446-447*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3220,6 +3991,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 448-448*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3270,6 +4043,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.277 RHEL-09-411065 (Automated)
 
 *PDF pages 449-450*
+
+> **Derived for automation** (not CIS text): /home/wadea owner=wadea; /home/wadea group=users; /home/wadea mode=0750; STIG RHEL-09-411065
 
 #### Profile Applicability
 
@@ -3329,6 +4104,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 451-452*
 
+> **Derived for automation** (not CIS text): /home/wadea group=users; STIG RHEL-09-411070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3364,6 +4141,16 @@ $ sudo grep $(grep wadea /etc/passwd | awk -F: ‘{print $4}') /etc/group
 admin:x:250:wadea,jonesj,jacksons
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+$ sudo grep $(grep wadea /etc/passwd | awk -F: '{print $4}') /etc/group
+
+admin:x:250:wadea,jonesj,jacksons
+```
+
+</details>
+
 If the user home directory referenced in "/etc/passwd" is not group-owned by that user's primary GID, this is a finding.
 
 #### Remediation
@@ -3391,6 +4178,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.279 RHEL-09-411075 (Automated)
 
 *PDF pages 453-454*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411075
 
 #### Profile Applicability
 
@@ -3454,6 +4243,8 @@ CCI-002238 Automatically lock the account or node for either an organization-def
 ### 1.280 RHEL-09-411080 (Automated)
 
 *PDF pages 455-456*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411080
 
 #### Profile Applicability
 
@@ -3524,6 +4315,8 @@ CCI-002238 Automatically lock the account or node for either an organization-def
 
 *PDF pages 457-458*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411085
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3592,6 +4385,8 @@ CCI-002238 Automatically lock the account or node for either an organization-def
 ### 1.282 RHEL-09-411090 (Automated)
 
 *PDF pages 459-460*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411090
 
 #### Profile Applicability
 
@@ -3662,6 +4457,8 @@ CCI-002238 Automatically lock the account or node for either an organization-def
 
 *PDF pages 461-462*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411095
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3719,6 +4516,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 463-463*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411100
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -3769,6 +4568,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.285 RHEL-09-411105 (Automated)
 
 *PDF pages 464-464*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411105
 
 #### Profile Applicability
 
@@ -3825,6 +4626,8 @@ CCI-000044 Enforce the organization-defined limit of consecutive invalid logon a
 
 *PDF pages 465-465*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-411110
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3873,6 +4676,8 @@ CCI-000764 Uniquely identify and authenticate organizational users and associate
 ### 1.287 RHEL-09-411115 (Automated)
 
 *PDF pages 466-466*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-411115
 
 #### Profile Applicability
 
@@ -3926,6 +4731,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.288 RHEL-09-412035 (Automated)
 
 *PDF pages 467-468*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-412035
 
 #### Profile Applicability
 
@@ -3996,6 +4803,8 @@ CCI-001133 Terminate the network connection associated with a communications ses
 
 *PDF pages 469-470*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-412040
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -4052,6 +4861,8 @@ CCI-000054 Limit the number of concurrent sessions for each organization-defined
 ### 1.290 RHEL-09-412045 (Automated)
 
 *PDF pages 471-471*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-412045
 
 #### Profile Applicability
 
@@ -4114,6 +4925,8 @@ CCI-000044 Enforce the organization-defined limit of consecutive invalid logon a
 
 *PDF pages 472-472*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-412050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4168,6 +4981,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.292 RHEL-09-412055 (Automated)
 
 *PDF pages 473-474*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-412055
 
 #### Profile Applicability
 
@@ -4226,6 +5041,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 475-476*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-412060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4283,6 +5100,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 477-477*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-412065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4337,6 +5156,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.295 RHEL-09-412070 (Automated)
 
 *PDF pages 478-479*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-412070
 
 #### Profile Applicability
 
@@ -4395,6 +5216,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 480-480*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-412075
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -4449,6 +5272,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.297 RHEL-09-412080 (Automated)
 
 *PDF pages 481-481*
+
+> **Derived for automation** (not CIS text): systemctl restart: systemd-logind; STIG RHEL-09-412080
 
 #### Profile Applicability
 
@@ -4510,6 +5335,8 @@ CCI-001133 Terminate the network connection associated with a communications ses
 ### 1.298 RHEL-09-431010 (Automated)
 
 *PDF pages 482-483*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-431010
 
 #### Profile Applicability
 
@@ -4586,6 +5413,8 @@ CCI-002696 Verify correct operation of organization-defined security functions.
 
 *PDF pages 484-484*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-431015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4640,6 +5469,8 @@ CCI-002696 Verify correct operation of organization-defined security functions.
 ### 1.300 RHEL-09-431016 (Manual)
 
 *PDF pages 485-486*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-431016
 
 #### Profile Applicability
 
@@ -4710,6 +5541,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 ### 1.301 RHEL-09-431020 (Automated)
 
 *PDF pages 487-488*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-431020
 
 #### Profile Applicability
 
@@ -4798,6 +5631,8 @@ CCI-000044 Enforce the organization-defined limit of consecutive invalid logon a
 
 *PDF pages 489-490*
 
+> **Derived for automation** (not CIS text): packages install: policycoreutils; STIG RHEL-09-431025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4861,6 +5696,8 @@ CCI-001084 Isolate security functions from nonsecurity functions.
 
 *PDF pages 491-491*
 
+> **Derived for automation** (not CIS text): packages install: policycoreutils-python-utils; STIG RHEL-09-431030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4920,6 +5757,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 492-492*
 
+> **Derived for automation** (not CIS text): packages install: sudo; STIG RHEL-09-432010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4974,6 +5813,8 @@ CCI-002235 Prevent non-privileged users from executing privileged functions.
 ### 1.305 RHEL-09-432015 (Automated)
 
 *PDF pages 493-494*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-432015
 
 #### Profile Applicability
 
@@ -5031,6 +5872,8 @@ CCI-002038 The organization requires users to reauthenticate upon organization-d
 ### 1.306 RHEL-09-432020 (Manual)
 
 *PDF pages 495-496*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-432020
 
 #### Profile Applicability
 
@@ -5091,6 +5934,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 497-498*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-432025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5145,6 +5990,8 @@ CCI-002038 The organization requires users to reauthenticate upon organization-d
 ### 1.308 RHEL-09-432030 (Automated)
 
 *PDF pages 499-499*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-432030
 
 #### Profile Applicability
 
@@ -5204,6 +6051,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.309 RHEL-09-432035 (Automated)
 
 *PDF pages 500-501*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-432035
 
 #### Profile Applicability
 
@@ -5267,6 +6116,8 @@ CCI-002038 The organization requires users to reauthenticate upon organization-d
 ### 1.310 RHEL-09-433010 (Automated)
 
 *PDF pages 502-503*
+
+> **Derived for automation** (not CIS text): packages install: fapolicyd; STIG RHEL-09-433010
 
 #### Profile Applicability
 
@@ -5339,6 +6190,8 @@ CCI-001774 Employ a deny-all, permit-by-exception policy to allow the execution 
 
 *PDF pages 504-505*
 
+> **Derived for automation** (not CIS text): systemctl is-active: fapolicyd; systemctl enable --now: fapolicyd; STIG RHEL-09-433015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5405,6 +6258,8 @@ CCI-001774 Employ a deny-all, permit-by-exception policy to allow the execution 
 ### 1.312 RHEL-09-433016 (Manual)
 
 *PDF pages 506-507*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-433016
 
 #### Profile Applicability
 
@@ -5483,6 +6338,8 @@ CCI-001764 Prevent program execution in accordance with organization-defined pol
 
 *PDF pages 508-509*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611010
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5544,6 +6401,8 @@ CCI-000192 The information system enforces password complexity by the minimum nu
 
 *PDF pages 510-510*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611025
+
 #### Profile Applicability
 
 - SEVERITY: CAT I
@@ -5598,6 +6457,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.315 RHEL-09-611030 (Automated)
 
 *PDF pages 511-512*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611030
 
 #### Profile Applicability
 
@@ -5664,6 +6525,8 @@ CCI-000044 Enforce the organization-defined limit of consecutive invalid logon a
 
 *PDF pages 513-514*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5728,6 +6591,8 @@ CCI-000044 Enforce the organization-defined limit of consecutive invalid logon a
 ### 1.317 RHEL-09-611040 (Automated)
 
 *PDF pages 515-516*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611040
 
 #### Profile Applicability
 
@@ -5796,6 +6661,8 @@ CCI-000193 The information system enforces password complexity by the minimum nu
 
 *PDF pages 517-517*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5850,6 +6717,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.319 RHEL-09-611050 (Automated)
 
 *PDF pages 518-519*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611050
 
 #### Profile Applicability
 
@@ -5924,6 +6793,8 @@ CCI-000196 The information system, for password-based authentication, stores onl
 
 *PDF pages 520-521*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611055
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -5996,6 +6867,8 @@ CCI-000196 The information system, for password-based authentication, stores onl
 ### 1.321 RHEL-09-611060 (Automated)
 
 *PDF pages 522-524*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611060
 
 #### Profile Applicability
 
@@ -6096,6 +6969,8 @@ CCI-000205 The information system enforces minimum password length.
 
 *PDF pages 525-526*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6154,6 +7029,8 @@ CCI-000193 The information system enforces password complexity by the minimum nu
 ### 1.323 RHEL-09-611070 (Automated)
 
 *PDF pages 527-528*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611070
 
 #### Profile Applicability
 
@@ -6214,6 +7091,8 @@ CCI-000194 The information system enforces password complexity by the minimum nu
 
 *PDF pages 529-530*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611075
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6273,6 +7152,8 @@ CCI-000198 The information system enforces minimum password lifetime restriction
 
 *PDF pages 531-531*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611080
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6328,6 +7209,8 @@ CCI-000198 The information system enforces minimum password lifetime restriction
 
 *PDF pages 532-533*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611085
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6382,6 +7265,8 @@ CCI-002038 The organization requires users to reauthenticate upon organization-d
 ### 1.327 RHEL-09-611090 (Automated)
 
 *PDF pages 534-535*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611090
 
 #### Profile Applicability
 
@@ -6448,6 +7333,8 @@ CCI-000205 The information system enforces minimum password length.
 
 *PDF pages 536-537*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611100
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6505,6 +7392,8 @@ CCI-001619 The information system enforces password complexity by the minimum nu
 
 *PDF pages 538-538*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611105
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6559,6 +7448,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.330 RHEL-09-611110 (Automated)
 
 *PDF pages 539-540*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611110
 
 #### Profile Applicability
 
@@ -6617,6 +7508,8 @@ CCI-000192 The information system enforces password complexity by the minimum nu
 
 *PDF pages 541-542*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611115
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6673,6 +7566,8 @@ CCI-004066 For password-based authentication, enforce organization-defined compo
 ### 1.332 RHEL-09-611120 (Automated)
 
 *PDF pages 543-544*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611120
 
 #### Profile Applicability
 
@@ -6733,6 +7628,8 @@ CCI-000195 The information system, for password-based authentication, when new p
 
 *PDF pages 545-546*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611125
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6791,6 +7688,8 @@ CCI-000195 The information system, for password-based authentication, when new p
 ### 1.334 RHEL-09-611130 (Automated)
 
 *PDF pages 547-548*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611130
 
 #### Profile Applicability
 
@@ -6851,6 +7750,8 @@ CCI-000195 The information system, for password-based authentication, when new p
 
 *PDF pages 549-550*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611135
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -6909,6 +7810,8 @@ CCI-000196 The information system, for password-based authentication, stores onl
 ### 1.336 RHEL-09-611140 (Automated)
 
 *PDF pages 551-552*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611140
 
 #### Profile Applicability
 
@@ -6969,6 +7872,8 @@ CCI-000196 The information system, for password-based authentication, stores onl
 
 *PDF pages 553-553*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611145
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7017,6 +7922,8 @@ CCI-002038 The organization requires users to reauthenticate upon organization-d
 ### 1.338 RHEL-09-611155 (Automated)
 
 *PDF pages 554-554*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-611155
 
 #### Profile Applicability
 
@@ -7076,6 +7983,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.339 RHEL-09-611160 (Manual)
 
 *PDF pages 555-557*
+
+> **Derived for automation** (not CIS text): systemctl restart: pcscd; STIG RHEL-09-611160
 
 #### Profile Applicability
 
@@ -7196,6 +8105,8 @@ CCI-001942 The information system implements replay-resistant authentication mec
 
 *PDF pages 558-559*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611165
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7264,6 +8175,8 @@ CCI-001948 The information system implements multifactor authentication for remo
 ### 1.341 RHEL-09-611170 (Automated)
 
 *PDF pages 560-561*
+
+> **Derived for automation** (not CIS text): systemctl restart: sssd.service; STIG RHEL-09-611170
 
 #### Profile Applicability
 
@@ -7343,6 +8256,8 @@ CCI-001948 The information system implements multifactor authentication for remo
 
 *PDF pages 562-562*
 
+> **Derived for automation** (not CIS text): packages install: pcsc-lite; STIG RHEL-09-611175
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7400,6 +8315,8 @@ CCI-001948 The information system implements multifactor authentication for remo
 
 *PDF pages 563-563*
 
+> **Derived for automation** (not CIS text): systemctl is-active: pcscd.socket; systemctl enable --now: pcscd.socket; STIG RHEL-09-611180
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7454,6 +8371,8 @@ CCI-001948 The information system implements multifactor authentication for remo
 ### 1.344 RHEL-09-611185 (Automated)
 
 *PDF pages 564-565*
+
+> **Derived for automation** (not CIS text): packages install: opensc; STIG RHEL-09-611185
 
 #### Profile Applicability
 
@@ -7522,6 +8441,8 @@ CCI-001948 The information system implements multifactor authentication for remo
 
 *PDF pages 566-567*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611190
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7581,6 +8502,8 @@ CCI-000186 For public key-based authentication, enforce authorized access to the
 
 *PDF pages 568-569*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611195
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7638,6 +8561,8 @@ CCI-000213 Enforce approved authorizations for logical access to information and
 
 *PDF pages 570-571*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-611200
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7694,6 +8619,8 @@ CCI-000213 Enforce approved authorizations for logical access to information and
 ### 1.348 RHEL-09-631010 (Manual)
 
 *PDF pages 572-574*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-631010
 
 #### Profile Applicability
 
@@ -7781,6 +8708,8 @@ CCI-001991 The information system, for PKI-based authentication, implements a lo
 
 *PDF pages 575-576*
 
+> **Derived for automation** (not CIS text): systemctl restart: sssd.service; STIG RHEL-09-631015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7848,6 +8777,8 @@ CCI-000187 For public key-based authentication, map the authenticated identity t
 
 *PDF pages 577-578*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-631020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -7906,6 +8837,8 @@ CCI-002007 Prohibit the use of cached authenticators after an organization-defin
 ### 1.351 RHEL-09-651010 (Automated)
 
 *PDF pages 579-581*
+
+> **Derived for automation** (not CIS text): packages install: aide; STIG RHEL-09-651010
 
 #### Profile Applicability
 
@@ -8026,6 +8959,8 @@ CCI-002696 Verify correct operation of organization-defined security functions.
 
 *PDF pages 582-584*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-651015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8066,7 +9001,9 @@ $ sudo grep aide /etc/crontab /var/spool/cron/root
 /var/spool/cron/root: 30 04 * * * root usr/sbin/aide
 
 $ sudo more /etc/cron.daily/aide
+```
 
+```
 #!/bin/bash
 /usr/sbin/aide --check | /bin/mail -s "$HOSTNAME - Daily aide integrity check run" root@sysname.mil
 ```
@@ -8079,7 +9016,9 @@ Configure the file integrity tool to run automatically on the system at least we
 
 ```
 $ sudo more /etc/cron.daily/aide
+```
 
+```
 #!/bin/bash
 /usr/sbin/aide --check | /bin/mail -s "$HOSTNAME - Daily aide integrity check run" root@sysname.mil
 ```
@@ -8109,6 +9048,8 @@ CCI-002702 Shut the system down, restart the system, and/or initiate organizatio
 ### 1.353 RHEL-09-651020 (Manual)
 
 *PDF pages 585-586*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-651020
 
 #### Profile Applicability
 
@@ -8162,6 +9103,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.354 RHEL-09-651025 (Automated)
 
 *PDF pages 587-589*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-651025
 
 #### Profile Applicability
 
@@ -8266,6 +9209,8 @@ CCI-001496 Implement cryptographic mechanisms to protect the integrity of audit 
 
 *PDF pages 590-590*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-651030
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -8319,6 +9264,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 591-591*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-651035
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -8371,6 +9318,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.357 RHEL-09-652010 (Automated)
 
 *PDF pages 592-593*
+
+> **Derived for automation** (not CIS text): packages install: rsyslogd; STIG RHEL-09-652010
 
 #### Profile Applicability
 
@@ -8439,6 +9388,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 
 *PDF pages 594-594*
 
+> **Derived for automation** (not CIS text): packages install: rsyslog-gnutls; STIG RHEL-09-652015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8500,6 +9451,8 @@ CCI-000803 Implement mechanisms for authentication to a cryptographic module tha
 
 *PDF pages 595-595*
 
+> **Derived for automation** (not CIS text): systemctl is-active: rsyslog; systemctl enable --now: rsyslog; STIG RHEL-09-652020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8554,6 +9507,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.360 RHEL-09-652025 (Manual)
 
 *PDF pages 596-598*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog.service; STIG RHEL-09-652025
 
 #### Profile Applicability
 
@@ -8639,6 +9594,8 @@ CCI-000366 Implement the security configuration settings.
 
 *PDF pages 599-599*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog.service; STIG RHEL-09-652030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8700,6 +9657,8 @@ CCI-000067 Employ automated mechanisms to monitor remote access methods.
 
 *PDF pages 600-601*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-652040
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8758,6 +9717,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 ### 1.363 RHEL-09-652045 (Automated)
 
 *PDF pages 602-603*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-652045
 
 #### Profile Applicability
 
@@ -8818,6 +9779,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 
 *PDF pages 604-605*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-652050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -8874,6 +9837,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 ### 1.365 RHEL-09-652055 (Manual)
 
 *PDF pages 606-607*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-652055
 
 #### Profile Applicability
 
@@ -8935,6 +9900,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 ### 1.366 RHEL-09-652060 (Automated)
 
 *PDF pages 608-609*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog.service; STIG RHEL-09-652060
 
 #### Profile Applicability
 
@@ -9008,6 +9975,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.367 RHEL-09-653010 (Automated)
 
 *PDF pages 610-615*
+
+> **Derived for automation** (not CIS text): packages install: audit; STIG RHEL-09-653010
 
 #### Profile Applicability
 
@@ -9260,6 +10229,8 @@ CCI-001814 The Information system supports auditing of the enforcement actions.
 
 *PDF pages 616-621*
 
+> **Derived for automation** (not CIS text): systemctl status: auditd.service; systemctl enable --now: auditd; STIG RHEL-09-653015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9501,6 +10472,8 @@ CCI-001814 The Information system supports auditing of the enforcement actions.
 
 *PDF pages 622-623*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9558,6 +10531,8 @@ CCI-000140 Take organization-defined actions upon audit failure include, shuttin
 
 *PDF pages 624-625*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9614,6 +10589,8 @@ CCI-000140 Take organization-defined actions upon audit failure include, shuttin
 ### 1.371 RHEL-09-653030 (Manual)
 
 *PDF pages 626-627*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653030
 
 #### Profile Applicability
 
@@ -9680,6 +10657,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 
 *PDF pages 628-629*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9730,6 +10709,8 @@ CCI-001855 Provide a warning to organization-defined personnel, roles, and/or lo
 ### 1.373 RHEL-09-653040 (Automated)
 
 *PDF pages 630-631*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653040
 
 #### Profile Applicability
 
@@ -9782,6 +10763,8 @@ CCI-001855 Provide a warning to organization-defined personnel, roles, and/or lo
 
 *PDF pages 632-632*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -9832,6 +10815,8 @@ CCI-001855 Provide a warning to organization-defined personnel, roles, and/or lo
 ### 1.375 RHEL-09-653050 (Automated)
 
 *PDF pages 633-634*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653050
 
 #### Profile Applicability
 
@@ -9885,6 +10870,8 @@ CCI-001855 Provide a warning to organization-defined personnel, roles, and/or lo
 ### 1.376 RHEL-09-653055 (Automated)
 
 *PDF pages 635-636*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653055
 
 #### Profile Applicability
 
@@ -9940,6 +10927,8 @@ CCI-000140 Take organization-defined actions upon audit failure include, shuttin
 ### 1.377 RHEL-09-653060 (Automated)
 
 *PDF pages 637-638*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653060
 
 #### Profile Applicability
 
@@ -10008,6 +10997,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 
 *PDF pages 639-640*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653065
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10064,6 +11055,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 ### 1.379 RHEL-09-653070 (Automated)
 
 *PDF pages 641-642*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653070
 
 #### Profile Applicability
 
@@ -10134,6 +11127,8 @@ CCI-001855 Provide a warning to organization-defined personnel, roles, and/or lo
 
 *PDF pages 643-644*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653075
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10194,6 +11189,8 @@ CCI-000169 Provide audit record generation capability for the event types the sy
 ### 1.381 RHEL-09-653080 (Automated)
 
 *PDF pages 645-646*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653080
 
 #### Profile Applicability
 
@@ -10302,6 +11299,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 647-648*
 
+> **Derived for automation** (not CIS text): /var/log/audit owner=root; STIG RHEL-09-653085
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10396,6 +11395,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 ### 1.383 RHEL-09-653090 (Automated)
 
 *PDF pages 649-650*
+
+> **Derived for automation** (not CIS text): /var/log/audit/[audit_log_file] mode=0600; STIG RHEL-09-653090
 
 #### Profile Applicability
 
@@ -10514,6 +11515,8 @@ CCI-001314 Reveal error messages only to organization-defined personnel or roles
 
 *PDF pages 651-651*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653095
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10570,6 +11573,8 @@ CCI-000154 Provide the capability to centrally review and analyze audit records 
 ### 1.385 RHEL-09-653100 (Automated)
 
 *PDF pages 652-653*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653100
 
 #### Profile Applicability
 
@@ -10644,6 +11649,8 @@ CCI-001487 Ensure that audit records containing information that establishes the
 
 *PDF pages 654-654*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-653105
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10700,6 +11707,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.387 RHEL-09-653110 (Automated)
 
 *PDF pages 655-655*
+
+> **Derived for automation** (not CIS text): /etc/audit/rules.d/audit.rules mode=0640; /etc/audit/rules.d/[customrulesfile].rules mode=0640; /etc/audit/auditd.conf mode=0640; STIG RHEL-09-653110
 
 #### Profile Applicability
 
@@ -10758,6 +11767,8 @@ CCI-000171 Allow organization-defined personnel or roles to select the event typ
 
 *PDF pages 656-656*
 
+> **Derived for automation** (not CIS text): /etc/audit/auditd.conf mode=0640; STIG RHEL-09-653115
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -10812,6 +11823,8 @@ CCI-000171 Allow organization-defined personnel or roles to select the event typ
 ### 1.389 RHEL-09-653120 (Automated)
 
 *PDF pages 657-658*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653120
 
 #### Profile Applicability
 
@@ -10879,6 +11892,8 @@ CCI-001849 Allocate audit log storage capacity to accommodate organization-defin
 ### 1.390 RHEL-09-653125 (Manual)
 
 *PDF pages 659-660*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-653125
 
 #### Profile Applicability
 
@@ -10952,6 +11967,8 @@ CCI-000139 Alert organization-defined personnel or roles within an organization-
 
 *PDF pages 661-661*
 
+> **Derived for automation** (not CIS text): packages install: audispd-plugins; STIG RHEL-09-653130
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11006,6 +12023,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 ### 1.392 RHEL-09-654010 (Automated)
 
 *PDF pages 662-663*
+
+> **Derived for automation** (not CIS text): 5 audit rules; STIG RHEL-09-654010
 
 #### Profile Applicability
 
@@ -11074,6 +12093,8 @@ CCI-002234 Log the execution of privileged functions.
 ### 1.393 RHEL-09-654015 (Automated)
 
 *PDF pages 664-666*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-09-654015
 
 #### Profile Applicability
 
@@ -11182,6 +12203,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 667-669*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-09-654020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11288,6 +12311,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.395 RHEL-09-654025 (Automated)
 
 *PDF pages 670-672*
+
+> **Derived for automation** (not CIS text): 8 audit rules; STIG RHEL-09-654025
 
 #### Profile Applicability
 
@@ -11400,6 +12425,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 673-674*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11495,6 +12522,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 675-677*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -11577,972 +12606,6 @@ CCI-000169 Provide audit record generation capability for the event types the sy
 - NIST SP 800-53 Revision 5 :: AU-12 a
 
 - NIST SP 800-53A :: AU-12.1 (ii)
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-398"></a>
-
-### 1.398 RHEL-09-654040 (Automated)
-
-*PDF pages 678-680*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the setfacl command.
-
-```
-GROUP ID: V-258182
-RULE ID: SV-258182r1045331
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit the execution of the "setfacl" command with the following command:
-
-```
-$ sudo auditctl -l | grep setfacl
-
--a always,exit -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod
-```
-
-If the command does not return a line, or the line is commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "setfacl" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
-
-```
--a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-399"></a>
-
-### 1.399 RHEL-09-654045 (Automated)
-
-*PDF pages 681-683*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the chcon command.
-
-```
-GROUP ID: V-258183
-RULE ID: SV-258183r1045334
-```
-
-#### Rationale
-
-Without generating audit records that are specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account that is being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000468-GPOS-00212, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit the execution of the "chcon" command with the following command:
-
-```
-$ sudo auditctl -l | grep chcon
-
--a always,exit -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod
-```
-
-If the command does not return a line, or the line is commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "chcon" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
-
-```
--a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-400"></a>
-
-### 1.400 RHEL-09-654050 (Automated)
-
-*PDF pages 684-686*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the semanage command.
-
-```
-GROUP ID: V-258184
-RULE ID: SV-258184r1045337
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit the execution of the "semanage" command with the following command:
-
-```
-$ sudo auditctl -l | grep semanage
-
--a always,exit -S all -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update
-```
-
-If the command does not return a line, or the line is commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "semanage" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
-
-```
--a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-- 
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-401"></a>
-
-### 1.401 RHEL-09-654055 (Automated)
-
-*PDF pages 687-689*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the setfiles command.
-
-```
-GROUP ID: V-258185
-RULE ID: SV-258185r1045340
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit the execution of the "setfiles" command with the following command:
-
-```
-$ sudo auditctl -l | grep setfiles
-
--a always,exit -S all -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update
-```
-
-If the command does not return a line, or the line is commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "setfiles" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
-
-```
--a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-- 
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-402"></a>
-
-### 1.402 RHEL-09-654060 (Automated)
-
-*PDF pages 690-692*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the setsebool command.
-
-```
-GROUP ID: V-258186
-RULE ID: SV-258186r1045343
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit the execution of the "setsebool" command with the following command:
-
-```
-$ sudo auditctl -l | grep setsebool
-
--a always,exit -S all -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged
-```
-
-If the command does not return a line, or the line is commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "setsebool " command by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
-
-```
--a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-403"></a>
-
-### 1.403 RHEL-09-654065 (Automated)
-
-*PDF pages 693-695*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the rename, unlink, rmdir, renameat, and unlinkat system calls.
-
-```
-GROUP ID: V-258187
-RULE ID: SV-258187r1045346
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000466-GPOS-00210, SRG-OS-000467-GPOS-00211, SRG-OS-000468-GPOS-00212
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit successful/unsuccessful attempts to use the "rename", "unlink", "rmdir", "renameat", and "unlinkat" system calls with the following command:
-
-```
-$ sudo auditctl -l | grep 'rename\|unlink\|rmdir'
-
--a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
--a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
-```
-
-If the command does not return an audit rule for "rename", "unlink", "rmdir", "renameat", and "unlinkat" or any of the lines returned are commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "rename", "unlink", "rmdir", "renameat", and "unlinkat" system calls by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
-
-```
--a always,exit -F arch=b32 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete
--a always,exit -F arch=b64 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-404"></a>
-
-### 1.404 RHEL-09-654070 (Automated)
-
-*PDF pages 696-699*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the truncate, ftruncate, creat, open, openat, and open_by_handle_at system calls.
-
-```
-GROUP ID: V-258188
-RULE ID: SV-258188r1045349
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000064-GPOS-00033, SRG-OS-000458-GPOS-00203, SRG-OS-000461-GPOS-00205
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit successful/unsuccessful attempts to use the "truncate", "ftruncate", "creat", "open", "openat", and "open_by_handle_at" system calls with the following command:
-
-```
-$ sudo auditctl -l | grep 'open\b\|openat\|open_by_handle_at\|truncate\|creat'
-
--a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
--a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
--a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
--a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
-```
-
-If the output does not produce rules containing "-F exit=-EPERM", this is a finding. If the output does not produce rules containing "-F exit=-EACCES", this is a finding. If the command does not return an audit rule for "truncate", "ftruncate", "creat", "open", "openat", and "open_by_handle_at" or any of the lines returned are commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "truncate", "ftruncate", "creat", "open", "openat", and "open_by_handle_at" system calls by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
-
-```
--a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
--a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
-
--a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
--a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-405"></a>
-
-### 1.405 RHEL-09-654075 (Automated)
-
-*PDF pages 700-702*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the delete_module system call.
-
-```
-GROUP ID: V-258189
-RULE ID: SV-258189r1045352
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000471-GPOS-00216, SRG-OS-000477-GPOS-00222
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit the execution of the "delete_module" system call with the following command:
-
-```
-$ sudo auditctl -l | grep delete_module
-
--a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
--a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
-```
-
-If both the "b32" and "b64" audit rules are not defined for the "delete_module" system call, or any of the lines returned are commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "delete_module" system call by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
-
-```
--a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
--a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-- 
-
-CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
-
-- NIST SP 800-53 :: AU-12 c
-
-- NIST SP 800-53 Revision 4 :: AU-12 c
-
-- NIST SP 800-53 Revision 5 :: AU-12 c
-
-- NIST SP 800-53A :: AU-12.1 (iv)
-
-CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
-
-- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
-
-- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
-
-<a id="rec-1-406"></a>
-
-### 1.406 RHEL-09-654080 (Automated)
-
-*PDF pages 703-705*
-
-#### Profile Applicability
-
-- SEVERITY: CAT II
-
-#### Description
-
-RHEL 9 must audit all uses of the init_module and finit_module system calls.
-
-```
-GROUP ID: V-258190
-RULE ID: SV-258190r1045355
-```
-
-#### Rationale
-
-Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
-
-Audit records can be generated from various components within the information system (e.g., module or policy filter).
-
-When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
-
-The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
-
-Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000471-GPOS-00216, SRG-OS-000477-GPOS-00222
-
-#### Audit
-
-Verify that RHEL 9 is configured to audit the execution of the "init_module" and "finit_module" system calls with the following command:
-
-```
-$ sudo auditctl -l | grep init_module
-
--a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
--a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
-```
-
-If both the "b32" and "b64" audit rules are not defined for the "init_module" system call, or any of the lines returned are commented out, this is a finding.
-
-#### Remediation
-
-Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "init_module" and "finit_module" system calls by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
-
-```
--a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
--a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
-```
-
-To load the rules to the kernel immediately, use the following command:
-
-```
-$ sudo augenrules --load
-```
-
-#### Additional Information
-
-CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
-
-- NIST SP 800-53 :: AU-3
-
-- NIST SP 800-53 Revision 4 :: AU-3
-
-- NIST SP 800-53 Revision 5 :: AU-3 a
-
-- NIST SP 800-53A :: AU-3.1
-
-CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
-
-- NIST SP 800-53 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 4 :: AU-3 (1)
-
-- NIST SP 800-53 Revision 5 :: AU-3 (1)
-
-- NIST SP 800-53A :: AU-3 (1).1 (ii)
-
-CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
-
-- NIST SP 800-53 :: AU-12 a
-
-- NIST SP 800-53 Revision 4 :: AU-12 a
-
-- NIST SP 800-53 Revision 5 :: AU-12 a
-
-- NIST SP 800-53A :: AU-12.1 (ii)
-
-- 
 
 CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
 

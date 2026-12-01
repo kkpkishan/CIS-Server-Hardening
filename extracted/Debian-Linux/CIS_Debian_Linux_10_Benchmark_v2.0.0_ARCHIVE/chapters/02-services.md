@@ -50,6 +50,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 
 *PDF pages 236-239*
 
+> **Derived for automation** (not CIS text): packages query: chrony ntp; packages install: chrony ntp; packages remove: ntp chrony; systemctl is-enabled: systemd-timesyncd.service; systemctl stop: systemd-timesyncd.service; systemctl mask --now: systemd-timesyncd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -229,6 +231,8 @@ More information on chrony can be found at: http://chrony.tuxfamily.org/.
 
 *PDF pages 241-244*
 
+> **Derived for automation** (not CIS text): packages remove: chrony; systemctl restart: chronyd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -342,6 +346,8 @@ T1070, T1070.002, T1562, T1562.001 TA0002 M1022
 
 *PDF pages 245-246*
 
+> **Derived for automation** (not CIS text): packages remove: chrony
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -406,6 +412,8 @@ T1070, T1070.002, T1562, T1562.001 TA0002 M1022
 ### 2.1.2.3 Ensure chrony is enabled and running (Automated)
 
 *PDF pages 247-248*
+
+> **Derived for automation** (not CIS text): packages remove: chrony; systemctl is-enabled: chrony.service; systemctl is-active: chrony.service; systemctl unmask: chrony.service; systemctl enable --now: chrony.service
 
 #### Profile Applicability
 
@@ -505,6 +513,8 @@ To disable a configuration file supplied by the vendor, the recommended way is t
 ### 2.1.3.1 Ensure systemd-timesyncd configured with authorized timeserver (Automated)
 
 *PDF pages 251-253*
+
+> **Derived for automation** (not CIS text): systemctl try-reload-or-restart: systemd-timesyncd; systemctl mask --now: systemd-timesyncd
 
 #### Profile Applicability
 
@@ -624,6 +634,8 @@ T1070, T1070.002, T1562, T1562.001 TA0002 M1022
 
 *PDF pages 254-255*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-timesyncd.service; systemctl is-active: systemd-timesyncd.service; systemctl unmask: systemd-timesyncd.service; systemctl enable --now: systemd-timesyncd.service; systemctl mask --now: systemd-timesyncd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -712,6 +724,8 @@ T1070, T1070.002, T1562, T1562.001 TA0002 M1022
 ### 2.1.4.1 Ensure ntp access control is configured (Automated)
 
 *PDF pages 257-260*
+
+> **Derived for automation** (not CIS text): packages remove: ntp
 
 #### Profile Applicability
 
@@ -831,6 +845,8 @@ T1070, T1070.002, T1498, T1498.002, T1562, T1562.001 TA0002 M1022
 
 *PDF pages 261-263*
 
+> **Derived for automation** (not CIS text): packages remove: ntp; systemctl restart: ntp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -942,6 +958,8 @@ T1070, T1070.002, T1498, T1498.002, T1562, T1562.001 TA0002 M1022
 
 *PDF pages 264-265*
 
+> **Derived for automation** (not CIS text): packages remove: ntp; systemctl restart: ntp.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1022,6 +1040,8 @@ user ntp
 ### 2.1.4.4 Ensure ntp is enabled and running (Automated)
 
 *PDF pages 266-267*
+
+> **Derived for automation** (not CIS text): packages remove: ntp; systemctl is-enabled: ntp.service; systemctl is-active: ntp.service; systemctl unmask: ntp.service; systemctl enable --now: ntp.service
 
 #### Profile Applicability
 
@@ -1161,6 +1181,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 271-272*
 
+> **Derived for automation** (not CIS text): packages query: avahi-daemon; packages remove: avahi-daemon; systemctl stop: avahi-daaemon.service avahi-daemon.socket
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1217,6 +1239,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.3 Ensure CUPS is not installed (Automated)
 
 *PDF pages 273-274*
+
+> **Derived for automation** (not CIS text): packages query: cups; packages remove: cups
 
 #### Profile Applicability
 
@@ -1279,6 +1303,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 275-276*
 
+> **Derived for automation** (not CIS text): packages query: isc-dhcp-server; packages remove: isc-dhcp-server
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1335,6 +1361,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.5 Ensure LDAP server is not installed (Automated)
 
 *PDF pages 277-278*
+
+> **Derived for automation** (not CIS text): packages query: slapd; packages remove: slapd
 
 #### Profile Applicability
 
@@ -1393,6 +1421,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 279-280*
 
+> **Derived for automation** (not CIS text): packages query: nfs-kernel-server; packages remove: nfs-kernel-server
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1441,6 +1471,8 @@ Run the following command to remove `nfs`:
 ### 2.2.7 Ensure DNS Server is not installed (Automated)
 
 *PDF pages 281-282*
+
+> **Derived for automation** (not CIS text): packages query: bind9; packages remove: bind9
 
 #### Profile Applicability
 
@@ -1496,6 +1528,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.8 Ensure FTP Server is not installed (Automated)
 
 *PDF pages 283-284*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd
 
 #### Profile Applicability
 
@@ -1556,6 +1590,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 285-286*
 
+> **Derived for automation** (not CIS text): packages query: apache2; packages remove: apache2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1614,6 +1650,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.10 Ensure IMAP and POP3 server are not installed (Automated)
 
 *PDF pages 287-288*
+
+> **Derived for automation** (not CIS text): packages query: dovecot-imapd dovecot-pop3d; packages remove: dovecot-imapd dovecot-pop3d
 
 #### Profile Applicability
 
@@ -1674,6 +1712,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 289-290*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1728,6 +1768,8 @@ T1005, T1005.000, T1039, T1039.000, T1083, T1083.000, T1135, T1135.000, T1203, T
 ### 2.2.12 Ensure HTTP Proxy Server is not installed (Automated)
 
 *PDF pages 291-292*
+
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid
 
 #### Profile Applicability
 
@@ -1787,6 +1829,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.13 Ensure SNMP Server is not installed (Automated)
 
 *PDF pages 293-294*
+
+> **Derived for automation** (not CIS text): packages query: snmpd; packages remove: snmpd
 
 #### Profile Applicability
 
@@ -1855,6 +1899,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 295-296*
 
+> **Derived for automation** (not CIS text): packages query: nis; packages remove: nis
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1910,6 +1956,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 
 *PDF pages 297-298*
 
+> **Derived for automation** (not CIS text): packages query: dnsmasq; packages remove: dnsmasq
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1964,6 +2012,8 @@ T1203, T1203.000, T1210, T1210.000, T1543, T1543.002 TA0008 M1042
 ### 2.2.16 Ensure mail transfer agent is configured for local-only mode (Automated)
 
 *PDF pages 299-300*
+
+> **Derived for automation** (not CIS text): systemctl restart: postfix
 
 #### Profile Applicability
 
@@ -2031,6 +2081,8 @@ T1018, T1018.000, T1210, T1210.000 TA0008 M1042
 ### 2.2.17 Ensure rsync service is either not installed or is masked (Automated)
 
 *PDF pages 301-302*
+
+> **Derived for automation** (not CIS text): packages remove: rsync; systemctl is-active: rsync; systemctl is-enabled: rsync; systemctl stop: rsync; systemctl mask: rsync
 
 #### Profile Applicability
 
@@ -2113,6 +2165,8 @@ A number of insecure services exist. While disabling the servers prevents a loca
 
 *PDF pages 304-305*
 
+> **Derived for automation** (not CIS text): packages query: nis; packages remove: nis
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2171,6 +2225,8 @@ T1203, T1203.000, T1543, T1543.002 TA0008 M1042
 ### 2.3.2 Ensure rsh client is not installed (Automated)
 
 *PDF pages 306-307*
+
+> **Derived for automation** (not CIS text): packages query: rsh-client; packages remove: rsh-client
 
 #### Profile Applicability
 
@@ -2231,6 +2287,8 @@ T1040, T1040.000, T1203, T1203.000, T1543, T1543.002 TA0008 M1041, M1042
 
 *PDF pages 308-309*
 
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2289,6 +2347,8 @@ T1203, T1203.000, T1543, T1543.002 TA0006, TA0008 M1041, M1042
 ### 2.3.4 Ensure telnet client is not installed (Automated)
 
 *PDF pages 310-311*
+
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
 
 #### Profile Applicability
 
@@ -2349,6 +2409,8 @@ T1040, T1040.000, T1203, T1203.000, T1543, T1543.002 TA0006, TA0008 M1041, M1042
 
 *PDF pages 312-313*
 
+> **Derived for automation** (not CIS text): packages query: ldap-utils; packages remove: ldap-utils
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2407,6 +2469,8 @@ T1203, T1203.000, T1543, T1543.002 TA0008 M1042
 ### 2.3.6 Ensure RPC is not installed (Automated)
 
 *PDF pages 314-315*
+
+> **Derived for automation** (not CIS text): packages query: rpcbind; packages remove: rpcbind
 
 #### Profile Applicability
 

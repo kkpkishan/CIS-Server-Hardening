@@ -16,6 +16,8 @@ This section contains recommendations for password policy.
 
 *PDF pages 38-40*
 
+> **Derived for automation** (not CIS text): Enforce password history = 24 or more password(s); STIG WN22-AC-000040
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -90,6 +92,8 @@ Severity: CAT II
 
 *PDF pages 41-42*
 
+> **Derived for automation** (not CIS text): Maximum password age = 365 or fewer days, but not 0
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -148,6 +152,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.3 Ensure 'Maximum password age' is set to '60 or fewer days, but not 0' (STIG only) (Automated)
 
 *PDF pages 43-45*
+
+> **Derived for automation** (not CIS text): Maximum password age = 60 or fewer days, but not 0; STIG WN22-AC-000050
 
 #### Profile Applicability
 
@@ -221,6 +227,8 @@ Severity: CAT II
 
 *PDF pages 46-47*
 
+> **Derived for automation** (not CIS text): Minimum password age = 1 or more day(s); STIG WN22-AC-000060
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -290,6 +298,8 @@ Severity: CAT II
 ### 1.1.5 Ensure 'Minimum password length' is set to '14 or more character(s)' (Automated)
 
 *PDF pages 48-50*
+
+> **Derived for automation** (not CIS text): Minimum password length = 14 or more character(s); STIG WN22-AC-000070
 
 #### Profile Applicability
 
@@ -364,6 +374,8 @@ Severity: CAT II
 ### 1.1.6 Ensure 'Password must meet complexity requirements' is set to 'Enabled' (Automated)
 
 *PDF pages 51-53*
+
+> **Derived for automation** (not CIS text): Password must meet complexity requirements = Enabled; STIG WN22-AC-000080
 
 #### Profile Applicability
 
@@ -449,6 +461,8 @@ Severity: CAT II
 
 *PDF pages 54-55*
 
+> **Derived for automation** (not CIS text): Store passwords using reversible encryption = Disabled; STIG WN22-AC-000090
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -523,6 +537,8 @@ This section contains recommendations for account lockout policy.
 
 *PDF pages 57-59*
 
+> **Derived for automation** (not CIS text): Account lockout duration = 15 or more minute(s); STIG WN22-AC-000010
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -595,6 +611,8 @@ Severity: CAT II
 
 *PDF pages 60-61*
 
+> **Derived for automation** (not CIS text): Account lockout threshold = 5 or fewer invalid logon attempt(s), but not 0
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -653,6 +671,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.2.3 Ensure 'Account lockout threshold' is set to '3 or fewer invalid logon attempt(s), but not 0' (STIG only) (Automated)
 
 *PDF pages 62-63*
+
+> **Derived for automation** (not CIS text): Account lockout threshold = 3 or fewer invalid logon attempt(s), but not 0; STIG WN22-AC-000020
 
 #### Profile Applicability
 
@@ -722,6 +742,8 @@ Severity: CAT II
 
 *PDF pages 64-65*
 
+> **Derived for automation** (not CIS text): Allow Administrator account lockout = Enabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -775,6 +797,8 @@ Disabled. (The built-in Administrator account is not subject to the account lock
 ### 1.2.5 Ensure 'Reset account lockout counter after' is set to '15 or more minute(s)' (Automated)
 
 *PDF pages 66-68*
+
+> **Derived for automation** (not CIS text): Reset account lockout counter after = 15 or more minute(s); STIG WN22-AC-000030
 
 #### Profile Applicability
 
@@ -852,6 +876,8 @@ This section contains recommendations for Kerberos Policy.
 
 *PDF pages 70-70*
 
+> **Derived for automation** (not CIS text): Enforce user logon restrictions = Enabled; STIG WN22-DC-000020
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -902,6 +928,8 @@ Severity: CAT II
 ### 1.3.2 Ensure 'Maximum lifetime for service ticket' is set to '600 or fewer minutes, but not 0' (STIG DC only) (Manual)
 
 *PDF pages 71-72*
+
+> **Derived for automation** (not CIS text): Maximum lifetime for service ticket = 600 or fewer minutes, but not 0; STIG WN22-DC-000030
 
 #### Profile Applicability
 
@@ -956,6 +984,8 @@ Severity: CAT II
 
 *PDF pages 73-74*
 
+> **Derived for automation** (not CIS text): Maximum lifetime for user ticket = 10 or fewer hours, but not 0; STIG WN22-DC-000040
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1007,6 +1037,8 @@ Severity: CAT II
 
 *PDF pages 75-75*
 
+> **Derived for automation** (not CIS text): Maximum lifetime for user ticket renewal = 7 or fewer days; STIG WN22-DC-000050
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1057,6 +1089,8 @@ Severity: CAT II
 ### 1.3.5 Ensure 'Maximum tolerance for computer clock synchronization' is set to '5 or fewer minutes' (STIG DC only) (Manual)
 
 *PDF pages 76-77*
+
+> **Derived for automation** (not CIS text): Maximum tolerance for computer clock synchronization = 5 or fewer minutes; STIG WN22-DC-000060
 
 #### Profile Applicability
 

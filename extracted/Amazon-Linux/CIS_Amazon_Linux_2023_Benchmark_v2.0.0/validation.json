@@ -2,6 +2,8 @@
  "status": "PASS",
  "errors": [],
  "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 342,
  "missing_fields": {},
@@ -71,6 +73,7 @@
  "shell_syntax": {
   "checked": 1149,
   "passed": 1104,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "1.1.2.3.1",
@@ -365,11 +368,27 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "script": 187,
-   "expected_output": 451,
-   "command": 896,
+   "command": 992,
+   "expected_output": 355,
    "file_content": 171,
    "other": 7
-  }
+  },
+  "derived": {
+   "audit_rules": 33,
+   "file_content_blocks": 149,
+   "file_permissions": 32,
+   "kernel_modules": 8,
+   "mount": 24,
+   "packages": 40,
+   "paths": 307,
+   "placeholders": 72,
+   "script_variables": 68,
+   "services": 44,
+   "sshd": 16,
+   "stat_expected": 16,
+   "sysctl": 37
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 160417,

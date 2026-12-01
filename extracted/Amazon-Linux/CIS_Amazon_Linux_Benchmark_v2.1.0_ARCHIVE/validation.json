@@ -4,6 +4,8 @@
  "warnings": [
   "This PDF does not state the CIS Controls version of its mappings; version is null"
  ],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 216,
  "missing_fields": {},
@@ -24,6 +26,7 @@
  "shell_syntax": {
   "checked": 212,
   "passed": 204,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "3.4.1",
@@ -95,11 +98,24 @@
   "with_additional_information": 0,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "expected_output": 101,
+   "expected_output": 83,
    "file_content": 101,
-   "command": 276,
+   "command": 294,
    "script": 15
-  }
+  },
+  "derived": {
+   "audit_rules": 14,
+   "file_content_blocks": 83,
+   "file_permissions": 22,
+   "kernel_modules": 12,
+   "mount": 16,
+   "packages": 16,
+   "paths": 158,
+   "placeholders": 38,
+   "stat_expected": 22,
+   "sysctl": 14
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 44815,

@@ -14,6 +14,8 @@ Directories that are used for system-wide functions can be further protected by 
 
 *PDF pages 9-9*
 
+> **Derived for automation** (not CIS text): mount /tmp: separate partition
+
 #### Profile Applicability
 
 Level 1
@@ -52,6 +54,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 
 *PDF pages 9-10*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
 Level 1
@@ -88,6 +92,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 ### 2.3 Set nosuid option for /tmp Partition (Scored)
 
 *PDF pages 10-11*
+
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
 
 #### Profile Applicability
 
@@ -126,6 +132,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 11-11*
 
+> **Derived for automation** (not CIS text): mount /tmp: noexec
+
 #### Profile Applicability
 
 Level 1
@@ -162,6 +170,8 @@ Edit the `/etc/fstab` file and add `noexec` to the fourth field (mounting option
 ### 2.5 Create Separate Partition for /var (Scored)
 
 *PDF pages 11-12*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -244,6 +254,8 @@ and edit the `/etc/fstab` file to contain the following line:
 
 *PDF pages 13-14*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 Level 1
@@ -282,6 +294,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 
 *PDF pages 14-15*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
 Level 1
@@ -319,6 +333,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 ### 2.9 Create Separate Partition for /home (Scored)
 
 *PDF pages 15-15*
+
+> **Derived for automation** (not CIS text): mount /home: separate partition
 
 #### Profile Applicability
 
@@ -485,6 +501,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 18-19*
 
+> **Derived for automation** (not CIS text): mount /run/shm: nodev
+
 #### Profile Applicability
 
 Level 1
@@ -522,6 +540,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 
 *PDF pages 19-19*
 
+> **Derived for automation** (not CIS text): mount /run/shm: nosuid
+
 #### Profile Applicability
 
 Level 1
@@ -558,6 +578,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 ### 2.16 Add noexec Option to /run/shm Partition (Scored)
 
 *PDF pages 19-20*
+
+> **Derived for automation** (not CIS text): mount /run/shm: noexec
 
 #### Profile Applicability
 
@@ -626,6 +648,8 @@ This feature prevents the ability to delete or rename files in world writable di
 
 *PDF pages 21-21*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
 Level 2
@@ -660,6 +684,8 @@ install cramfs /bin/true
 ### 2.19 Disable Mounting of freevxfs Filesystems (Not Scored)
 
 *PDF pages 21-22*
+
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
 
 #### Profile Applicability
 
@@ -696,6 +722,8 @@ install freevxfs /bin/true
 
 *PDF pages 22-22*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 Level 2
@@ -730,6 +758,8 @@ install jffs2 /bin/true
 ### 2.21 Disable Mounting of hfs Filesystems (Not Scored)
 
 *PDF pages 22-23*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -766,6 +796,8 @@ install hfs /bin/true
 
 *PDF pages 23-23*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 Level 2
@@ -801,6 +833,8 @@ install hfsplus /bin/true
 
 *PDF pages 24-24*
 
+> **Derived for automation** (not CIS text): kernel modules: squashfs
+
 #### Profile Applicability
 
 Level 2
@@ -835,6 +869,8 @@ install squashfs /bin/true
 ### 2.24 Disable Mounting of udf Filesystems (Not Scored)
 
 *PDF pages 24-25*
+
+> **Derived for automation** (not CIS text): kernel modules: udf
 
 #### Profile Applicability
 

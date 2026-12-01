@@ -38,6 +38,8 @@ Notes:
 
 *PDF pages 130-131*
 
+> **Derived for automation** (not CIS text): packages query: chrony ntp; packages install: chrony ntp; systemctl is-enabled: systemd-timesyncd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -109,6 +111,8 @@ On virtual systems where host based time synchronization is available consult yo
 ### 2.1.1.2 Ensure systemd-timesyncd is configured (Manual)
 
 *PDF pages 132-134*
+
+> **Derived for automation** (not CIS text): packages remove: ntp chrony; systemctl is-enabled: systemd-timesyncd.service; systemctl enable: systemd-timesyncd.service; systemctl start: systemd-timesyncd.service
 
 #### Profile Applicability
 
@@ -242,6 +246,8 @@ The systemd-timesyncd service specifically implements only SNTP. This minimalist
 
 *PDF pages 135-136*
 
+> **Derived for automation** (not CIS text): packages remove: ntp; systemctl is-enabled: systemd-timesyncd; systemctl mask --now: systemd-timesyncd
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -337,6 +343,8 @@ user _chrony
 ### 2.1.1.4 Ensure ntp is configured (Automated)
 
 *PDF pages 137-139*
+
+> **Derived for automation** (not CIS text): packages query: chrony; systemctl is-enabled: systemd-timesyncd; systemctl mask --now: systemd-timesyncd
 
 #### Profile Applicability
 
@@ -502,6 +510,8 @@ apt purge xserver-xorg*
 
 *PDF pages 141-141*
 
+> **Derived for automation** (not CIS text): packages query: avahi-daemon; packages remove: avahi-daemon; systemctl stop: avahi-daaemon.service avahi-daemon.socket
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -547,6 +557,8 @@ Run the following commands to remove `avahi-daemon`:
 ### 2.1.4 Ensure CUPS is not installed (Automated)
 
 *PDF pages 142-143*
+
+> **Derived for automation** (not CIS text): packages query: cups; packages remove: cups
 
 #### Profile Applicability
 
@@ -600,6 +612,8 @@ Run one of the following commands to remove `cups` :
 
 *PDF pages 144-144*
 
+> **Derived for automation** (not CIS text): packages query: isc-dhcp-server; packages remove: isc-dhcp-server
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -647,6 +661,8 @@ Run the following command to remove `isc-dhcp-server`:
 ### 2.1.6 Ensure LDAP server is not installed (Automated)
 
 *PDF pages 145-145*
+
+> **Derived for automation** (not CIS text): packages query: slapd; packages remove: slapd
 
 #### Profile Applicability
 
@@ -696,6 +712,8 @@ Run one of the following commands to remove `slapd`:
 
 *PDF pages 146-146*
 
+> **Derived for automation** (not CIS text): packages query: nfs-kernel-server; packages remove: nfs-kernel-server
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -740,6 +758,8 @@ Run the following command to remove `nfs`:
 
 *PDF pages 147-147*
 
+> **Derived for automation** (not CIS text): packages query: bind9; packages remove: bind9
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -783,6 +803,8 @@ Run the following commands to disable `DNS server`:
 ### 2.1.9 Ensure FTP Server is not installed (Automated)
 
 *PDF pages 148-148*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd
 
 #### Profile Applicability
 
@@ -832,6 +854,8 @@ Additional FTP servers also exist and should be audited.
 
 *PDF pages 149-149*
 
+> **Derived for automation** (not CIS text): packages query: apache2; packages remove: apache2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -879,6 +903,8 @@ Several httpd servers exist and can use other service names. `apache2` and `ngin
 ### 2.1.11 Ensure IMAP and POP3 server are not installed (Automated)
 
 *PDF pages 150-151*
+
+> **Derived for automation** (not CIS text): packages query: dovecot-imapd dovecot-pop3d; packages remove: dovecot-imapd dovecot-pop3d
 
 #### Profile Applicability
 
@@ -929,6 +955,8 @@ Several IMAP/POP3 servers exist and can use other service names. `courier-imap` 
 
 *PDF pages 152-152*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -972,6 +1000,8 @@ Run the following command to remove `samba`:
 ### 2.1.13 Ensure HTTP Proxy Server is not installed (Automated)
 
 *PDF pages 153-153*
+
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid
 
 #### Profile Applicability
 
@@ -1020,6 +1050,8 @@ Several HTTP proxy servers exist. These and other services should be checked
 ### 2.1.14 Ensure SNMP Server is not installed (Automated)
 
 *PDF pages 154-155*
+
+> **Derived for automation** (not CIS text): packages query: snmpd; packages remove: snmpd
 
 #### Profile Applicability
 
@@ -1078,6 +1110,8 @@ Run the following command to remove `snmpd`:
 ### 2.1.15 Ensure mail transfer agent is configured for local-only mode (Automated)
 
 *PDF pages 156-157*
+
+> **Derived for automation** (not CIS text): systemctl restart: exim4
 
 #### Profile Applicability
 
@@ -1139,6 +1173,8 @@ Restart exim4:
 
 *PDF pages 158-158*
 
+> **Derived for automation** (not CIS text): packages query: rsync; packages remove: rsync
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1182,6 +1218,8 @@ Run the following command to remove `rsync`:
 ### 2.1.17 Ensure NIS Server is not installed (Automated)
 
 *PDF pages 159-159*
+
+> **Derived for automation** (not CIS text): packages query: nis; packages remove: nis
 
 #### Profile Applicability
 
@@ -1233,6 +1271,8 @@ Note: This should not be considered a comprehensive list of insecure service cli
 
 *PDF pages 161-162*
 
+> **Derived for automation** (not CIS text): packages query: nis; packages remove: nis
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1280,6 +1320,8 @@ Uninstall `nis`:
 ### 2.2.2 Ensure rsh client is not installed (Automated)
 
 *PDF pages 163-164*
+
+> **Derived for automation** (not CIS text): packages query: rsh-client; packages remove: rsh-client
 
 #### Profile Applicability
 
@@ -1329,6 +1371,8 @@ Uninstall `rsh`:
 
 *PDF pages 165-165*
 
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1376,6 +1420,8 @@ Uninstall `talk`:
 ### 2.2.4 Ensure telnet client is not installed (Automated)
 
 *PDF pages 166-167*
+
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
 
 #### Profile Applicability
 
@@ -1425,6 +1471,8 @@ Uninstall `telnet`:
 
 *PDF pages 168-169*
 
+> **Derived for automation** (not CIS text): packages query: ldap-utils; packages remove: ldap-utils
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1472,6 +1520,8 @@ Uninstall `ldap-utils`:
 ### 2.2.6 Ensure RPC is not installed (Automated)
 
 *PDF pages 170-170*
+
+> **Derived for automation** (not CIS text): packages query: rpcbind; packages remove: rpcbind
 
 #### Profile Applicability
 

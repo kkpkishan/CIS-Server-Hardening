@@ -224,6 +224,25 @@ Run the following script to update the access on the private keys used by the op
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): `fi` missing before `done` in the PDF</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_sshd_cmd="$(readlink -e /usr/sbin/sshd || readlink -e /sbin/sshd)"
+   l_keygen="$(readlink -e /usr/bin/ssh-keygen || readlink -e /bin/ssh-keygen)"
+      while IFS= read -r l_file; do
+      if "$l_keygen" -lf &>/dev/null "$l_file"; then
+         chown root:root "$l_file"
+         chmod 0600 "$l_file"
+      fi
+   done < <("$l_sshd_cmd" -T | awk '$1=="hostkey" {print $2".pub"}' 2>/dev/null)
+}
+```
+
+</details>
+
 #### Default Value
 
 Mode: "0600" Owner: "root" Group: "root"
@@ -354,6 +373,8 @@ Mode: "0644" Owner: "root" Group: "root"
 
 *PDF pages 563-565*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -457,6 +478,8 @@ None
 
 *PDF pages 566-567*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -525,6 +548,8 @@ Banner /etc/issue.net
 ### 5.1.6 Ensure sshd Ciphers are configured (Automated)
 
 *PDF pages 568-570*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -625,6 +650,8 @@ Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-g
 
 *PDF pages 571-573*
 
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -720,6 +747,8 @@ https://github.com/openssh/openssh-portable/blob/V_8_9/serverloop.c#L137
 
 *PDF pages 574-575*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -792,6 +821,8 @@ DisableForwarding yes
 ### 5.1.9 Ensure sshd GSSAPIAuthentication is disabled (Automated)
 
 *PDF pages 576-577*
+
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
 
 #### Profile Applicability
 
@@ -868,6 +899,8 @@ GSSAPIAuthentication no
 
 *PDF pages 578-579*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -939,6 +972,8 @@ HostbasedAuthentication no
 
 *PDF pages 580-581*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1001,6 +1036,8 @@ IgnoreRhosts yes
 ### 5.1.12 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 582-584*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=-diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
 
 #### Profile Applicability
 
@@ -1097,6 +1134,8 @@ mlkem768x25519-sha256 # Only supported by version 9.9 and greater
 
 *PDF pages 585-586*
 
+> **Derived for automation** (not CIS text): sshd logingracetime=60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1159,6 +1198,8 @@ LoginGraceTime 120
 ### 5.1.14 Ensure sshd LogLevel is configured (Automated)
 
 *PDF pages 587-588*
+
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
 
 #### Profile Applicability
 
@@ -1236,6 +1277,8 @@ LogLevel INFO
 ### 5.1.15 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 589-591*
+
+> **Derived for automation** (not CIS text): sshd macs=-hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-sha1-96,umac-64@openssh.com,hmac-md5-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com
 
 #### Profile Applicability
 
@@ -1322,6 +1365,8 @@ MACs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.
 
 *PDF pages 592-593*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1393,6 +1438,8 @@ MaxAuthTries 6
 
 *PDF pages 594-595*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1451,6 +1498,8 @@ MaxStartups 10:30:100
 ### 5.1.18 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 596-597*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1531,6 +1580,8 @@ MaxSessions 10
 
 *PDF pages 598-599*
 
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1601,6 +1652,8 @@ PermitEmptyPasswords no
 ### 5.1.20 Ensure sshd PermitRootLogin is disabled (Automated)
 
 *PDF pages 600-601*
+
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
 
 #### Profile Applicability
 
@@ -1673,6 +1726,8 @@ PermitRootLogin without-password
 
 *PDF pages 602-603*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1735,6 +1790,8 @@ PermitUserEnvironment no
 ### 5.1.22 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 604-605*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -1901,6 +1958,8 @@ OpenSSH 10.0: Made `mlkem768x25519-sha256` the default key agreement algorithm. 
 
 *PDF pages 609-610*
 
+> **Derived for automation** (not CIS text): sshd listenaddress=192.168.1.14:22
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1988,6 +2047,8 @@ https://www.freedesktop.org/software/polkit/docs/0.105/pkexec.1.html
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 612-613*
+
+> **Derived for automation** (not CIS text): packages query: sudo; packages install: sudo
 
 #### Profile Applicability
 
@@ -2504,6 +2565,8 @@ Updated versions of PAM and authselect include additional functionality
 ### 5.3.1.1 Ensure latest version of pam is installed (Automated)
 
 *PDF pages 628-628*
+
+> **Derived for automation** (not CIS text): packages query: pam; packages update: zypper
 
 #### Profile Applicability
 

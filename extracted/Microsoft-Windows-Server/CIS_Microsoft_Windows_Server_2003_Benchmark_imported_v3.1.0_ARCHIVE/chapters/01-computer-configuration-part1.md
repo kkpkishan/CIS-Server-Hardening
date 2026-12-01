@@ -18,6 +18,8 @@
 
 *PDF pages 18-18*
 
+> **Derived for automation** (not CIS text): Maximum lifetime for service ticket =
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -55,6 +57,8 @@ Computer Configuration\Windows Settings\Security Settings\Account Policies\Kerbe
 ### 1.1.1.1.1.2 Configure 'Enforce user logon restrictions' (Manual)
 
 *PDF pages 19-19*
+
+> **Derived for automation** (not CIS text): Enforce user logon restrictions =
 
 #### Profile Applicability
 
@@ -96,6 +100,8 @@ Computer Configuration\Windows Settings\Security Settings\Account Policies\Kerbe
 
 *PDF pages 20-20*
 
+> **Derived for automation** (not CIS text): Maximum lifetime for user ticket =
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -133,6 +139,8 @@ Computer Configuration\Windows Settings\Security Settings\Account Policies\Kerbe
 ### 1.1.1.1.1.4 Configure 'Maximum tolerance for computer clock synchronization' (Manual)
 
 *PDF pages 21-22*
+
+> **Derived for automation** (not CIS text): Maximum tolerance for computer clock synchronization =
 
 #### Profile Applicability
 
@@ -176,6 +184,8 @@ Computer Configuration\Windows Settings\Security Settings\Account Policies\Kerbe
 
 *PDF pages 23-23*
 
+> **Derived for automation** (not CIS text): Maximum lifetime for user ticket renewal =
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -215,6 +225,8 @@ Computer Configuration\Windows Settings\Security Settings\Account Policies\Kerbe
 ### 1.1.1.1.2.1 Set 'Reset account lockout counter after' to '15' or more (Automated)
 
 *PDF pages 25-26*
+
+> **Derived for automation** (not CIS text): Reset account lockout counter after = 15
 
 #### Profile Applicability
 
@@ -258,6 +270,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `R
 
 *PDF pages 27-28*
 
+> **Derived for automation** (not CIS text): Account lockout duration = 15
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -299,6 +313,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `A
 ### 1.1.1.1.2.3 Set 'Account lockout threshold' is set to '6' or fewer (Automated)
 
 *PDF pages 29-30*
+
+> **Derived for automation** (not CIS text): Account lockout threshold = 6
 
 #### Profile Applicability
 
@@ -360,6 +376,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `A
 
 *PDF pages 32-33*
 
+> **Derived for automation** (not CIS text): Maximum password age = 60
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -404,6 +422,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `M
 
 *PDF pages 34-35*
 
+> **Derived for automation** (not CIS text): Enforce password history = 24
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -446,6 +466,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `E
 
 *PDF pages 36-36*
 
+> **Derived for automation** (not CIS text): Store passwords using reversible encryption = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -485,6 +507,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `S
 ### 1.1.1.1.3.4 Set 'Minimum password age' to '1' or more (Automated)
 
 *PDF pages 37-38*
+
+> **Derived for automation** (not CIS text): Minimum password age = 1
 
 #### Profile Applicability
 
@@ -529,6 +553,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `M
 ### 1.1.1.1.3.5 Set 'Password must meet complexity requirements' to 'Enabled' (Automated)
 
 *PDF pages 39-40*
+
+> **Derived for automation** (not CIS text): Password must meet complexity requirements = Enabled
 
 #### Profile Applicability
 
@@ -594,6 +620,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `P
 
 *PDF pages 41-42*
 
+> **Derived for automation** (not CIS text): Minimum password length = 14
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -642,6 +670,8 @@ Navigate to the Group Policy UI path expressed in the Audit procedure and set `M
 
 *PDF pages 44-45*
 
+> **Derived for automation** (not CIS text): Domain controller: Allow server operators to schedule tasks = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:SubmitControl
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -684,6 +714,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 46-47*
 
+> **Derived for automation** (not CIS text): Accounts: Guest account status = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -723,6 +755,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.3 Set 'Accounts: Limit local account use of blank passwords to console logon only' to 'Enabled' (Automated)
 
 *PDF pages 48-49*
+
+> **Derived for automation** (not CIS text): Accounts: Limit local account use of blank passwords to console logon only = Enabled; HKLM\System\CurrentControlSet\Control\Lsa:LimitBlankPasswordUse
 
 #### Profile Applicability
 
@@ -772,6 +806,8 @@ Not defined
 
 *PDF pages 50-50*
 
+> **Derived for automation** (not CIS text): Domain controller: Refuse machine account password changes = Disabled; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:RefusePasswordChange
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -814,6 +850,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 51-52*
 
+> **Derived for automation** (not CIS text): Accounts: Administrator account status = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -855,6 +893,8 @@ Enabled
 ### 1.1.1.2.1.6 Set 'System objects: Default owner for objects created by members of the Administrators group' to 'Object creator' (Automated)
 
 *PDF pages 53-54*
+
+> **Derived for automation** (not CIS text): System objects: Default owner for objects created by members of the Administrators group = Object creator; HKLM\System\CurrentControlSet\Control\Lsa:nodefaultadminowner
 
 #### Profile Applicability
 
@@ -904,6 +944,8 @@ Administrators
 
 *PDF pages 55-56*
 
+> **Derived for automation** (not CIS text): Network access: Shares that can be accessed anonymously = None; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters:NullSessionShares
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -952,6 +994,8 @@ COMCFG DFS$
 
 *PDF pages 57-58*
 
+> **Derived for automation** (not CIS text): Interactive logon: Smart card removal behavior = Lock Workstation; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:scremoveoption
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -995,6 +1039,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.9 Set 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' to 'Require message integrity,Require message confidentiality,Require NTLMv2 session security,Require 128-bit encryption' (Automated)
 
 *PDF pages 59-60*
+
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) clients = Require message integrity,Require message confidentiality,Require NTLMv2 session security,Require 128-bit encryption; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinClientSec
 
 #### Profile Applicability
 
@@ -1044,6 +1090,8 @@ No minimum
 
 *PDF pages 61-62*
 
+> **Derived for automation** (not CIS text): Devices: Prevent users from installing printer drivers = Enabled; HKLM\System\CurrentControlSet\Control\Print\Providers\LanMan Print Services\Servers:AddPrinterDrivers
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1092,6 +1140,8 @@ Enabled
 
 *PDF pages 63-64*
 
+> **Derived for automation** (not CIS text): Devices: Unsigned driver installation behavior = Warn but allow installation; HKLM\Software\Microsoft\Driver Signing:Policy
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1135,6 +1185,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.12 Set 'Recovery console: Allow floppy copy and access to all drives and all folders' to 'Disabled' (Automated)
 
 *PDF pages 65-65*
+
+> **Derived for automation** (not CIS text): Recovery console: Allow floppy copy and access to all drives and all folders = Disabled; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Setup\RecoveryConsole:setcommand
 
 #### Profile Applicability
 
@@ -1180,6 +1232,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 66-67*
 
+> **Derived for automation** (not CIS text): MSS: (DisableSavePassword) Prevent the dial- up password from being saved (recommended) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\RasMan\Parameters:DisableSavePassword; HKLM\System\CurrentControlSet\Services\LanmanServer\ Parameters\ subkey
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1223,6 +1277,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.14 Set 'Network access: Restrict anonymous access to Named Pipes and Shares' to 'Enabled' (Automated)
 
 *PDF pages 68-69*
+
+> **Derived for automation** (not CIS text): Network access: Restrict anonymous access to Named Pipes and Shares = Enabled; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters:restrictnullsessaccess; HKLM\System \CurrentControlSet\Services\LanManServer\Parameters registry key. This registry value toggles null session shares on or off to control whether the server service restricts unauthenticated clients' access to named resources. Null sessions are a weakness that can be exploited through shares (including the default shares) on computers in your environment
 
 #### Profile Applicability
 
@@ -1272,6 +1328,8 @@ Not Defined
 
 *PDF pages 70-71*
 
+> **Derived for automation** (not CIS text): MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning = 90; HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Security:WarningLevel; HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Security\ registry key. The entry appears as MSS:(WarningLevel) Percentage threshold for the security event log at which the system will generate a warning in the SCE. This setting can generate a security audit in the Security event log when the log reaches a user-defined threshold. Note If log settings are configured to Overwrite events as needed or Overwrite events older than x days, this event will not be generated
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1315,6 +1373,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.16 Set 'MSS: (SynAttackProtect) Syn attack protection level (protects against DoS)' to 'Connections time out sooner if a SYN attack is detected' (Automated)
 
 *PDF pages 72-73*
+
+> **Derived for automation** (not CIS text): MSS: (SynAttackProtect) Syn attack protection level (protects against DoS) = Connections time out sooner if a SYN attack is detected; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:SynAttackProtect
 
 #### Profile Applicability
 
@@ -1360,6 +1420,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 74-75*
 
+> **Derived for automation** (not CIS text): System settings: Use Certificate Rules on Windows Executables for Software Restriction Policies = Enabled; HKLM\Software\Policies\Microsoft\Windows\Safer\CodeIdentifiers:AuthenticodeEnabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1403,6 +1465,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.18 Set 'MSS: (AutoShareServer) Enable Administrative Shares (recommended except for highly secure environments)' to 'Enabled' (Automated)
 
 *PDF pages 76-77*
+
+> **Derived for automation** (not CIS text): MSS: (AutoShareServer) Enable Administrative Shares (recommended except for highly secure environments) = Enabled; HKLM\System\CurrentControlSet\Services\LanmanServer\Parameters:AutoShareServer
 
 #### Profile Applicability
 
@@ -1452,6 +1516,8 @@ Enabled
 
 *PDF pages 78-79*
 
+> **Derived for automation** (not CIS text): Shutdown: Clear virtual memory pagefile = Disabled; HKLM\System\CurrentControlSet\Control\Session Manager\Memory Management:ClearPageFileAtShutdown
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1500,6 +1566,8 @@ Disabled
 
 *PDF pages 80-81*
 
+> **Derived for automation** (not CIS text): Domain member: Disable machine account password changes = Disabled; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:disablepasswordchange
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1544,6 +1612,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 82-82*
 
+> **Derived for automation** (not CIS text): Microsoft network server: Amount of idle time required before suspending session = 15; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters:autodisconnect
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1587,6 +1657,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.22 Set 'MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers' to 'Enabled' (Automated)
 
 *PDF pages 83-84*
+
+> **Derived for automation** (not CIS text): MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers = Enabled; HKLM\System\CurrentControlSet\Services\Netbt\Parameters:NoNameReleaseOnDemand; HKLM\System\CurrentControlSet\Services\Netbt\ Parameters\ registry key. The entry appears as MSS:(NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers in the SCE. NetBIOS over TCP/IP is a network protocol that among other things provides a way to easily resolve NetBIOS names that are registered on Windowsbased systems to the IP addresses that are configured on those systems. This setting determines whether the computer releases its NetBIOS name when it receives a name-release request
 
 #### Profile Applicability
 
@@ -1636,6 +1708,8 @@ Enabled
 
 *PDF pages 85-86*
 
+> **Derived for automation** (not CIS text): Devices: Restrict CD-ROM access to locally logged-on user only =; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:AllocateCDRoms
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1684,6 +1758,8 @@ Disabled
 
 *PDF pages 87-88*
 
+> **Derived for automation** (not CIS text): MSS: (KeepAliveTime) How often keep-alive packets are sent in milliseconds = 300000 or 5 minutes (recommended); HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:KeepAliveTime; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\ registry key. The entry appears as MSS:(KeepAliveTime) How often keep-alive packets are sent in milliseconds (300,000 is recommended) in the SCE. This value controls how often TCP attempts to verify that an idle connection is still intact by sending a keep-alive packet. If the remote computer is still reachable, it acknowledges the keep-alive packet
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1727,6 +1803,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.25 Set 'Shutdown: Allow system to be shut down without having to log on' to 'Disabled' (Automated)
 
 *PDF pages 89-90*
+
+> **Derived for automation** (not CIS text): Shutdown: Allow system to be shut down without having to log on = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:ShutdownWithoutLogon
 
 #### Profile Applicability
 
@@ -1776,6 +1854,8 @@ Disabled
 
 *PDF pages 91-91*
 
+> **Derived for automation** (not CIS text): Interactive logon: Do not display last user name = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:DontDisplayLastUserName
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1819,6 +1899,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.27 Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (Automated)
 
 *PDF pages 92-94*
+
+> **Derived for automation** (not CIS text): Network security: LAN Manager authentication level = Send NTLMv2 response only. Refuse LM & NTLM; HKLM\System\CurrentControlSet\Control\Lsa:LmCompatibilityLevel
 
 #### Profile Applicability
 
@@ -1870,6 +1952,8 @@ Send NTLM response only
 
 *PDF pages 95-97*
 
+> **Derived for automation** (not CIS text): DCOM: Machine Access Restrictions in Security Descriptor Definition Language (SDDL) syntax =; HKLM\Software\policies\Microsoft\windows NT\DCOM:MachineAccessRestriction
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1917,6 +2001,8 @@ Not defined
 ### 1.1.1.2.1.29 Configure 'MSS: (Hidden) Hide Computer From the Browse List (not recommended except for highly secure environments)' (Manual)
 
 *PDF pages 98-99*
+
+> **Derived for automation** (not CIS text): MSS: (Hidden) Hide Computer From the Browse List (not recommended except for highly secure environments) =; HKLM\System\CurrentControlSet\Services\Lanmanserver\Parameters:Hidden; HKLM\System\CurrentControlSet\Services\Lanmanserver\Parameters\ registry key. The entry appears as MSS: (Hidden) Hide Computer From the Browse List (not recommended except for highly secure environments) in the SCE. You can configure a computer so that it does not send announcements to browsers on the domain. If you do so, you hide the computer from the Browse list, which means that the computer will stop announcing itself to other computers on the same network. An attacker who knows the name of a computer can more easily gather additional information about the system. You can enable this setting to remove one method that an attacker might use to gather information about computers on the network. Also, this setting can help reduce network traffic when enabled. However, the security benefits of this setting are small because attackers can use alternative methods to identify and locate potential targets. For this reason, Microsoft recommends to configure this setting to Enabled in high security environments, and to configure it to Not Defined in enterprise environments. For additional information, see the Knowledge Base article 321710, HOW TO:Hide a Windows 2000-Based Computer from the Browser List
 
 #### Profile Applicability
 
@@ -1966,6 +2052,8 @@ Disabled
 
 *PDF pages 100-101*
 
+> **Derived for automation** (not CIS text): MSS: (AutoAdminLogon) Enable Automatic Logon (not recommended) = Disabled; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:AutoAdminLogon; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\ registry key. The entry appears as MSS:(AutoAdminLogon) Enable Automatic Logon (not recommended) in the Security Configuration Editor. This setting is separate from the Welcome screen feature in Windows XP and Windows Vista; if that feature is disabled, this setting is not disabled. If you configure a computer for automatic logon, anyone who can physically gain access to the computer can also gain access to everything that is on the computer, including any network or networks to which the computer is connected. Also, if you enable automatic logon, the password is stored in the registry in plaintext, and the specific registry key that stores this value is remotely readable by the Authenticated Users group. For additional information, see the Knowledge Base article 315231, How to turn on automatic logon in Windows XP
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2009,6 +2097,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.31 Set 'Network security: Minimum session security for NTLM SSP based (including secure RPC) servers' to 'Require message integrity,Require message confidentiality,Require NTLMv2 session security,Require 128-bit encryption' (Automated)
 
 *PDF pages 102-103*
+
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) servers = Require message integrity,Require message confidentiality,Require NTLMv2 session security,Require 128-bit encryption; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinServerSec
 
 #### Profile Applicability
 
@@ -2058,6 +2148,8 @@ No minimum
 
 *PDF pages 104-105*
 
+> **Derived for automation** (not CIS text): System objects: Require case insensitivity for non-Windows subsystems = Enabled; HKLM\System\CurrentControlSet\Control\Session Manager\Kernel:ObCaseInsensitive
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2101,6 +2193,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.33 Configure 'DCOM: Machine Launch Restrictions in Security Descriptor Definition Language (SDDL) syntax' (Manual)
 
 *PDF pages 106-107*
+
+> **Derived for automation** (not CIS text): DCOM: Machine Launch Restrictions in Security Descriptor Definition Language (SDDL) syntax =; HKLM\Software\policies\Microsoft\windows NT\DCOM:MachineLaunchRestriction
 
 #### Profile Applicability
 
@@ -2150,6 +2244,8 @@ Not defined
 
 *PDF pages 108-109*
 
+> **Derived for automation** (not CIS text): System settings: Optional subsystems =; HKLM\System\CurrentControlSet\Control\Session Manager\SubSystems:optional
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2193,6 +2289,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.35 Set 'Devices: Allowed to format and eject removable media' to 'Administrators' (Automated)
 
 *PDF pages 110-111*
+
+> **Derived for automation** (not CIS text): Devices: Allowed to format and eject removable media = Administrators; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:AllocateDASD
 
 #### Profile Applicability
 
@@ -2242,6 +2340,8 @@ Administrators
 
 *PDF pages 112-113*
 
+> **Derived for automation** (not CIS text): Microsoft network client: Digitally sign communications (always) = Enabled; HKLM\System\CurrentControlSet\Services\LanmanWorkstation\Parameters:RequireSecuritySignature
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2285,6 +2385,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.37 Set 'Interactive logon: Prompt user to change password before expiration' to '14' (Automated)
 
 *PDF pages 114-114*
+
+> **Derived for automation** (not CIS text): Interactive logon: Prompt user to change password before expiration = 14; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:passwordexpirywarning
 
 #### Profile Applicability
 
@@ -2330,6 +2432,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 115-115*
 
+> **Derived for automation** (not CIS text): Domain member: Maximum machine account password age = 30
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2369,6 +2473,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.39 Set 'MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended)' to 'Enabled' (Automated)
 
 *PDF pages 116-117*
+
+> **Derived for automation** (not CIS text): MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended) = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager:SafeDllSearchMode; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\ registry key. The entry appears as MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended) in the SCE. The DLL search order can be configured to search for DLLs that are requested by running processes in one of two ways:. Search folders specified in the system path first, and then search the current working folder. . Search current working folder first, and then search the folders specified in the system path. When enabled, the registry value is set to 1. With a setting of 1, the system first searches the folders that are specified in the system path and then searches the current working folder. When disabled the registry value is set to 0 and the system first searches the current working folder and then searches the folders that are specified in the system path
 
 #### Profile Applicability
 
@@ -2418,6 +2524,8 @@ Enabled
 
 *PDF pages 118-119*
 
+> **Derived for automation** (not CIS text): Interactive logon: Display user information when the session is locked =; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:DontDisplayLockedUserId
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2466,6 +2574,8 @@ Not defined
 
 *PDF pages 120-121*
 
+> **Derived for automation** (not CIS text): MSS: (TcpMaxDataRetransmissions) How many times unacknowledged data is retransmitted (3 recommended, 5 is default) = 3; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:TcpMaxDataRetransmissions; HKLM\System\CurrentControlSet\Services\Tcpip \Parameters\ registry key. The entry appears as MSS:(TcpMaxDataRetransmissions) How many times unacknowledged data is retransmitted (3 recommended, 5 is default) in the SCE. This setting controls the number of times that TCP retransmits an individual data segment (non-connect segment) before the connection is aborted. The retransmission time-out is doubled with each successive retransmission on a connection. It is reset when responses resume. The base time-out value is dynamically determined by the measured round-trip time on the connection
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2509,6 +2619,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.42 Set 'Domain member: Digitally sign secure channel data (when possible)' to 'Enabled' (Automated)
 
 *PDF pages 122-123*
+
+> **Derived for automation** (not CIS text): Domain member: Digitally sign secure channel data (when possible) = Enabled; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:signsecurechannel
 
 #### Profile Applicability
 
@@ -2554,6 +2666,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 124-125*
 
+> **Derived for automation** (not CIS text): Domain member: Digitally encrypt secure channel data (when possible) = Enabled; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:sealsecurechannel
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2598,6 +2712,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 126-127*
 
+> **Derived for automation** (not CIS text): Domain controller: LDAP server signing requirements =; HKLM\System\CurrentControlSet\Services\NTDS\Parameters:ldapserverintegrity
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2639,6 +2755,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.45 Set 'Microsoft network client: Send unencrypted password to third-party SMB servers' to 'Disabled' (Automated)
 
 *PDF pages 128-129*
+
+> **Derived for automation** (not CIS text): Microsoft network client: Send unencrypted password to third-party SMB servers = Disabled; HKLM\System\CurrentControlSet\Services\LanmanWorkstation\Parameters:EnablePlainTextPassword
 
 #### Profile Applicability
 
@@ -2683,6 +2801,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.46 Set 'Interactive logon: Do not require CTRL+ALT+DEL' to 'Disabled' (Automated)
 
 *PDF pages 130-131*
+
+> **Derived for automation** (not CIS text): Interactive logon: Do not require CTRL+ALT+DEL = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:DisableCAD
 
 #### Profile Applicability
 
@@ -2732,6 +2852,8 @@ Disabled
 
 *PDF pages 132-133*
 
+> **Derived for automation** (not CIS text): Interactive logon: Message title for users attempting to log on =; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeCaption
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2775,6 +2897,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.48 Configure 'Interactive logon: Message text for users attempting to log on' (Manual)
 
 *PDF pages 134-135*
+
+> **Derived for automation** (not CIS text): Interactive logon: Message text for users attempting to log on =; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeText
 
 #### Profile Applicability
 
@@ -2820,6 +2944,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 136-137*
 
+> **Derived for automation** (not CIS text): MSS: (ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires (0 recommended) = 0; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:ScreenSaverGracePeriod; HKLM\SYSTEM\Software\Microsoft\ Windows NT\CurrentVersion\Winlogon\ registry key. The entry appears as MSS:(ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires (0 recommended) in the SCE. Windows includes a grace period between when the screen saver is launched and when the console is actually locked automatically when screen saver locking is enabled. This setting is configured to 0 seconds for both of the environments that are discussed in this guide
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2863,6 +2989,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.50 Set 'Microsoft network client: Digitally sign communications (if server agrees)' to 'Enabled' (Automated)
 
 *PDF pages 138-139*
+
+> **Derived for automation** (not CIS text): Microsoft network client: Digitally sign communications (if server agrees) = Enabled; HKLM\System\CurrentControlSet\Services\LanmanWorkstation\Parameters:EnableSecuritySignature
 
 #### Profile Applicability
 
@@ -2908,6 +3036,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 140-141*
 
+> **Derived for automation** (not CIS text): Domain member: Digitally encrypt or sign secure channel data (always) = Enabled; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:requiresignorseal
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2952,6 +3082,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 142-143*
 
+> **Derived for automation** (not CIS text): System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links) = Enabled; HKLM\System\CurrentControlSet\Control\Session Manager:ProtectionMode
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2995,6 +3127,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.53 Set 'Network security: Do not store LAN Manager hash value on next password change' to 'Enabled' (Automated)
 
 *PDF pages 144-145*
+
+> **Derived for automation** (not CIS text): Network security: Do not store LAN Manager hash value on next password change = Enabled; HKLM\System\CurrentControlSet\Control\Lsa:NoLMHash
 
 #### Profile Applicability
 
@@ -3044,6 +3178,8 @@ Disabled
 
 *PDF pages 146-147*
 
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths and sub-paths = System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP Server Software\Microsoft\Windows NT\CurrentVersion\Print Sof; HKLM\System\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedPaths:Machine
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3092,6 +3228,8 @@ System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Service
 
 *PDF pages 148-149*
 
+> **Derived for automation** (not CIS text): System cryptography: Force strong key protection for user keys stored on the computer =; HKLM\Software\Policies\Microsoft\Cryptography:ForceKeyProtection
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3135,6 +3273,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.56 Set 'MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing)' to 'Highest protection, source routing is completely disabled' (Automated)
 
 *PDF pages 150-151*
+
+> **Derived for automation** (not CIS text): MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing) = Highest protection, source routing is completely disabled; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:DisableIPSourceRouting; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\ registry key. The entry appears as MSS:(DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing) in the SCE. IP source routing is a mechanism that allows the sender to determine the IP route that a datagram should take through the network. It is recommended to configure this setting to Not Defined for enterprise environments and to Highest Protection for high security environments to completely disable source routing
 
 #### Profile Applicability
 
@@ -3180,6 +3320,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 152-153*
 
+> **Derived for automation** (not CIS text): MSS: (PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses (could lead to DoS) = Disabled; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:PerformRouterDiscovery; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\ registry key. The entry appears as MSS:(PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses (could lead to DoS) in the SCE. This setting is used to enable or disable the Internet Router Discovery Protocol (IRDP), which allows the system to detect and configure default gateway addresses automatically as described in RFC 1256 on a per-interface basis
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3223,6 +3365,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.58 Set 'MSS: (TcpMaxConnectResponseRetransmissions) SYN-ACK retransmissions when a connection request is not acknowledged' to '3 & 6 seconds, half-open connections dropped after 21 seconds' (Automated)
 
 *PDF pages 154-155*
+
+> **Derived for automation** (not CIS text): MSS: (TcpMaxConnectResponseRetransmissions) SYN-ACK retransmissions when a connection request is not acknowledged = 3 & 6 seconds, half-open connections dropped after 21 seconds; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:TcpMaxConnectResponseRetransmissions
 
 #### Profile Applicability
 
@@ -3268,6 +3412,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 156-157*
 
+> **Derived for automation** (not CIS text): Microsoft network server: Disconnect clients when logon hours expire = Enabled; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters:enableforcedlogoff
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3312,6 +3458,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 158-158*
 
+> **Derived for automation** (not CIS text): Network access: Let Everyone permissions apply to anonymous users = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:EveryoneIncludesAnonymous
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3355,6 +3503,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.61 Set 'Microsoft network server: Digitally sign communications (always)' to 'Enabled' (Automated)
 
 *PDF pages 159-160*
+
+> **Derived for automation** (not CIS text): Microsoft network server: Digitally sign communications (always) = Enabled; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters:requiresecuritysignature
 
 #### Profile Applicability
 
@@ -3404,6 +3554,8 @@ Enabled
 
 *PDF pages 161-162*
 
+> **Derived for automation** (not CIS text): Network security: LDAP client signing requirements = Negotiate signing; HKLM\System\CurrentControlSet\Services\LDAP:LDAPClientIntegrity
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3448,6 +3600,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 163-164*
 
+> **Derived for automation** (not CIS text): Devices: Allow undock without having to log on = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:undockwithoutlogon
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3491,6 +3645,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.64 Set 'Audit: Audit the access of global system objects' to 'Disabled' (Automated)
 
 *PDF pages 165-166*
+
+> **Derived for automation** (not CIS text): Audit: Audit the access of global system objects = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:AuditBaseObjects
 
 #### Profile Applicability
 
@@ -3540,6 +3696,8 @@ Disabled
 
 *PDF pages 167-168*
 
+> **Derived for automation** (not CIS text): MSS: (AutoReboot) Allow Windows to automatically restart after a system crash (recommended except for highly secure environments) = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\CrashControl:AutoReboot; HKLM\System\CurrentControlSet\Control\CrashControl\ subkey
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3587,6 +3745,8 @@ Enabled
 ### 1.1.1.2.1.66 Set 'Interactive logon: Require smart card' to 'Disabled' (Automated)
 
 *PDF pages 169-170*
+
+> **Derived for automation** (not CIS text): Interactive logon: Require smart card = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:scforceoption
 
 #### Profile Applicability
 
@@ -3636,6 +3796,8 @@ Disabled
 
 *PDF pages 171-172*
 
+> **Derived for automation** (not CIS text): Devices: Restrict floppy access to locally logged-on user only =; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:AllocateFloppies
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3684,6 +3846,8 @@ Disabled
 
 *PDF pages 173-174*
 
+> **Derived for automation** (not CIS text): Network access: Allow anonymous SID/Name translation = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3723,6 +3887,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.69 Set 'Domain member: Require strong (Windows 2000 or later) session key' to 'Enabled' (Automated)
 
 *PDF pages 175-176*
+
+> **Derived for automation** (not CIS text): Domain member: Require strong (Windows 2000 or later) session key = Enabled; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:requirestrongkey
 
 #### Profile Applicability
 
@@ -3767,6 +3933,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.70 Set 'Network access: Remotely accessible registry paths' to 'System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion' (Automated)
 
 *PDF pages 177-178*
+
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths = System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion; HKLM\System\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedExactPaths:Machine
 
 #### Profile Applicability
 
@@ -3816,6 +3984,8 @@ System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control
 
 *PDF pages 179-180*
 
+> **Derived for automation** (not CIS text): Interactive logon: Number of previous logons to cache (in case domain controller is not available) = 0; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:cachedlogonscount
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3859,6 +4029,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.72 Configure 'Network access: Named Pipes that can be accessed anonymously' (Manual)
 
 *PDF pages 181-182*
+
+> **Derived for automation** (not CIS text): Network access: Named Pipes that can be accessed anonymously =; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters:NullSessionPipes
 
 #### Profile Applicability
 
@@ -3908,6 +4080,8 @@ COMNAP COMNODE SQL\QUERY SPOOLSS EPMAPPER LOCATOR TrkWks TrkSvr
 
 *PDF pages 183-184*
 
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts and shares = Enabled; HKLM\System\CurrentControlSet\Control\Lsa:RestrictAnonymous
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -3951,6 +4125,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.74 Set 'Recovery console: Allow automatic administrative logon' to 'Disabled' (Automated)
 
 *PDF pages 185-185*
+
+> **Derived for automation** (not CIS text): Recovery console: Allow automatic administrative logon = Disabled; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Setup\RecoveryConsole:securitylevel
 
 #### Profile Applicability
 
@@ -3996,6 +4172,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 186-187*
 
+> **Derived for automation** (not CIS text): Audit: Shut down system immediately if unable to log security audits = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:crashonauditfail
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4039,6 +4217,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.76 Set 'Microsoft network server: Digitally sign communications (if client agrees)' to 'Enabled' (Automated)
 
 *PDF pages 188-189*
+
+> **Derived for automation** (not CIS text): Microsoft network server: Digitally sign communications (if client agrees) = Enabled; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters:enablesecuritysignature
 
 #### Profile Applicability
 
@@ -4088,6 +4268,8 @@ Enabled
 
 *PDF pages 190-191*
 
+> **Derived for automation** (not CIS text): Network access: Sharing and security model for local accounts = Classic - local users authenticate as themselves; HKLM\System\CurrentControlSet\Control\Lsa:ForceGuest
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4136,6 +4318,8 @@ Classic - local users authenticate as themselves
 
 *PDF pages 192-193*
 
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts = Enabled; HKLM\System\CurrentControlSet\Control\Lsa:RestrictAnonymousSAM
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4180,6 +4364,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 194-195*
 
+> **Derived for automation** (not CIS text): Interactive logon: Require Domain Controller authentication to unlock workstation = Enabled; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon:ForceUnlockLogon
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4223,6 +4409,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.80 Set 'Network access: Do not allow storage of credentials or .NET Passports for network authentication' to 'Enabled' (Automated)
 
 *PDF pages 196-197*
+
+> **Derived for automation** (not CIS text): Network access: Do not allow storage of credentials or .NET Passports for network authentication = Enabled; HKLM\System\CurrentControlSet\Control\Lsa:DisableDomainCreds
 
 #### Profile Applicability
 
@@ -4272,6 +4460,8 @@ Disabled
 
 *PDF pages 198-198*
 
+> **Derived for automation** (not CIS text): MSS: (EnableDeadGWDetect) Allow automatic detection of dead network gateways (could lead to DoS) = Disabled; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:EnableDeadGWDetect
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4316,6 +4506,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 
 *PDF pages 199-200*
 
+> **Derived for automation** (not CIS text): System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:FIPSAlgorithmPolicy; HKLM\System\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy, with Windows Vista and later versions of Windows it is stored at HKLM\System\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy\Enabled. This means that you must use Windows XP or Windows Server 2003 to edit group policies and security templates which will be applied to computers running Windows XP or Windows Server 2003. However, when editing group policies or security templates which will be applied to computers running Windows Vista or Windows Server 2008 you must use Windows Vista or Windows Server 2008
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4359,6 +4551,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.83 Set 'Audit: Audit the use of Backup and Restore privilege' to 'Disabled' (Automated)
 
 *PDF pages 201-202*
+
+> **Derived for automation** (not CIS text): Audit: Audit the use of Backup and Restore privilege = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:fullprivilegeauditing
 
 #### Profile Applicability
 
@@ -4408,6 +4602,8 @@ Disabled
 
 *PDF pages 203-204*
 
+> **Derived for automation** (not CIS text): MSS: (EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes = Disabled; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:EnableICMPRedirect; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\ registry key. The entry appears as MSS:(EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes in the SCE. Internet Control Message Protocol (ICMP) redirects cause the stack to plumb host routes. These routes override the Open Shortest Path First (OSPF)generated routes. It is recommended to configure this setting to Not Defined for enterprise environments and to Disabled for high security environments
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4451,6 +4647,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.1.2.1.85 Set 'MSS: (NoDefaultExempt) Configure IPSec exemptions for various types of network traffic.' to 'Only ISAKMP is exempt (recommended for Windows Server 2003)' (Automated)
 
 *PDF pages 205-206*
+
+> **Derived for automation** (not CIS text): MSS: (NoDefaultExempt) Configure IPSec exemptions for various types of network traffic. = Only ISAKMP is exempt (recommended for Windows Server 2003); HKLM\System\CurrentControlSet\Services\IPSEC:NoDefaultExempt; HKLM\System\CurrentControlSet\Services\IPSEC\ registry key. The entry appears as MSS:(NoDefaultExempt) Configure IPSec exemptions for various types of network traffic in the SCE. The default exemptions to IPsec policy filters are documented in the online help for the specific operating system. These filters make it possible for Internet Key Exchange (IKE) and the Kerberos authentication protocol to function. The filters also make it possible for the network Quality of Service (QoS) to be signaled (RSVP) when the data traffic is secured by IPsec, and for traffic that IPsec might not secure such as multicast and broadcast traffic. IPsec is increasingly used for basic host-firewall packet filtering, particularly in Internet-exposed scenarios, and the affect of these default exemptions has not been fully understood. Therefore, some IPsec administrators may create IPsec policies that they think are secure, but are not actually secure against inbound attacks that use the default exemptions. For additional information, see the Knowledge Base article 811832, IPSec Default Exemptions Can Be Used to Bypass IPsec Protection in Some Scenarios
 
 #### Profile Applicability
 
@@ -4502,6 +4700,8 @@ Enabled
 
 *PDF pages 208-209*
 
+> **Derived for automation** (not CIS text): Audit directory service access = Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4539,6 +4739,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Audit P
 ### 1.1.1.2.2.2 Set 'Audit account logon events' to 'Success, Failure' (Automated)
 
 *PDF pages 210-211*
+
+> **Derived for automation** (not CIS text): Audit account logon events = Success, Failure
 
 #### Profile Applicability
 
@@ -4584,6 +4786,8 @@ Success
 
 *PDF pages 212-213*
 
+> **Derived for automation** (not CIS text): Audit logon events = Success, Failure
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4627,6 +4831,8 @@ Success
 ### 1.1.1.2.2.4 Set 'Audit process tracking' to 'No Auditing' (Automated)
 
 *PDF pages 214-215*
+
+> **Derived for automation** (not CIS text): Audit process tracking = No Auditing
 
 #### Profile Applicability
 
@@ -4672,6 +4878,8 @@ Not defined
 
 *PDF pages 216-218*
 
+> **Derived for automation** (not CIS text): Audit account management = Success, Failure
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4711,6 +4919,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Audit P
 ### 1.1.1.2.2.6 Set 'Audit policy change' to 'Success' (minimum) or 'Success and Failure' (Automated)
 
 *PDF pages 219-220*
+
+> **Derived for automation** (not CIS text): Audit policy change = Success' (minimum) or 'Success and Failure
 
 #### Profile Applicability
 
@@ -4752,6 +4962,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Audit P
 
 *PDF pages 221-222*
 
+> **Derived for automation** (not CIS text): Audit system events = Success' (minimum) or 'Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4792,6 +5004,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Audit P
 
 *PDF pages 223-224*
 
+> **Derived for automation** (not CIS text): Audit privilege use = Failure' (minimum) or 'Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4831,6 +5045,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Audit P
 ### 1.1.1.2.2.9 Configure 'Audit object access' (Manual)
 
 *PDF pages 225-226*
+
+> **Derived for automation** (not CIS text): Audit object access =
 
 #### Profile Applicability
 
@@ -4874,6 +5090,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Audit P
 
 *PDF pages 228-229*
 
+> **Derived for automation** (not CIS text): Allow log on through Terminal Services = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4915,6 +5133,8 @@ Administrators, Remote Desktop Users
 ### 1.1.1.2.3.2 Set 'Allow log on through Terminal Services' to 'Administrators, Remote desktop Users' (Automated)
 
 *PDF pages 230-231*
+
+> **Derived for automation** (not CIS text): Allow log on through Terminal Services = Administrators, Remote desktop Users
 
 #### Profile Applicability
 
@@ -4958,6 +5178,8 @@ Administrators, Remote Desktop Users
 
 *PDF pages 232-232*
 
+> **Derived for automation** (not CIS text): Take ownership of files or other objects = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4997,6 +5219,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.4 Set 'Enable computer and user accounts to be trusted for delegation' to 'Administrators' (Automated)
 
 *PDF pages 233-233*
+
+> **Derived for automation** (not CIS text): Enable computer and user accounts to be trusted for delegation = Administrators
 
 #### Profile Applicability
 
@@ -5040,6 +5264,8 @@ Administrators
 
 *PDF pages 234-234*
 
+> **Derived for automation** (not CIS text): Enable computer and user accounts to be trusted for delegation =
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5081,6 +5307,8 @@ Administrators
 ### 1.1.1.2.3.6 Set 'Remove computer from docking station' to 'Administrators' (Automated)
 
 *PDF pages 235-236*
+
+> **Derived for automation** (not CIS text): Remove computer from docking station = Administrators
 
 #### Profile Applicability
 
@@ -5126,6 +5354,8 @@ Administrators, Power Users
 
 *PDF pages 237-237*
 
+> **Derived for automation** (not CIS text): Create permanent shared objects =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5170,6 +5400,8 @@ No One
 
 *PDF pages 238-239*
 
+> **Derived for automation** (not CIS text): Debug programs = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5209,6 +5441,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.9 Configure 'Load and unload device drivers' (Manual)
 
 *PDF pages 240-240*
+
+> **Derived for automation** (not CIS text): Load and unload device drivers =
 
 #### Profile Applicability
 
@@ -5250,6 +5484,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 
 *PDF pages 241-242*
 
+> **Derived for automation** (not CIS text): Adjust memory quotas for a process = Administrators, LOCAL SERVICE, NETWORK SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5290,6 +5526,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 
 *PDF pages 243-243*
 
+> **Derived for automation** (not CIS text): Generate security audits =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5329,6 +5567,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.12 Set 'Shut down the system' to 'Administrators' (Automated)
 
 *PDF pages 244-245*
+
+> **Derived for automation** (not CIS text): Shut down the system = Administrators
 
 #### Profile Applicability
 
@@ -5374,6 +5614,8 @@ Administrators, Power Users, Backup Operators
 
 *PDF pages 246-246*
 
+> **Derived for automation** (not CIS text): Increase scheduling priority =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5414,6 +5656,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 
 *PDF pages 247-247*
 
+> **Derived for automation** (not CIS text): Replace a process level token = LOCAL SERVICE, NETWORK SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5453,6 +5697,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.15 Configure 'Add workstations to domain' (Manual)
 
 *PDF pages 248-249*
+
+> **Derived for automation** (not CIS text): Add workstations to domain =
 
 #### Profile Applicability
 
@@ -5495,6 +5741,8 @@ No One
 ### 1.1.1.2.3.16 Configure 'Change the system time' (Manual)
 
 *PDF pages 250-251*
+
+> **Derived for automation** (not CIS text): Change the system time =
 
 #### Profile Applicability
 
@@ -5540,6 +5788,8 @@ Administrators, Power Users
 
 *PDF pages 252-253*
 
+> **Derived for automation** (not CIS text): Restore files and directories =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5579,6 +5829,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.18 Configure 'Create a token object' (Manual)
 
 *PDF pages 254-255*
+
+> **Derived for automation** (not CIS text): Create a token object =
 
 #### Profile Applicability
 
@@ -5624,6 +5876,8 @@ No One
 
 *PDF pages 256-256*
 
+> **Derived for automation** (not CIS text): Synchronize directory service data =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5667,6 +5921,8 @@ Not Defined
 ### 1.1.1.2.3.20 Set 'Profile system performance' to 'Administrators' (Automated)
 
 *PDF pages 257-258*
+
+> **Derived for automation** (not CIS text): Profile system performance = Administrators
 
 #### Profile Applicability
 
@@ -5712,6 +5968,8 @@ Administrators
 
 *PDF pages 259-260*
 
+> **Derived for automation** (not CIS text): Access this computer from the network =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5755,6 +6013,8 @@ Everyone, Administrators, Users, Power Users, Backup Operators
 ### 1.1.1.2.3.22 Set 'Profile single process' to 'Administrators' (Automated)
 
 *PDF pages 261-262*
+
+> **Derived for automation** (not CIS text): Profile single process = Administrators
 
 #### Profile Applicability
 
@@ -5800,6 +6060,8 @@ Administrators, Power Users
 
 *PDF pages 263-264*
 
+> **Derived for automation** (not CIS text): Impersonate a client after authentication =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5844,6 +6106,8 @@ Administrators, SERVICE
 
 *PDF pages 265-265*
 
+> **Derived for automation** (not CIS text): Create a pagefile = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5883,6 +6147,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.25 Set 'Deny log on as a batch job' to 'Guests' (Automated)
 
 *PDF pages 266-267*
+
+> **Derived for automation** (not CIS text): Deny log on as a batch job = Guests
 
 #### Profile Applicability
 
@@ -5928,6 +6194,8 @@ No One
 
 *PDF pages 268-269*
 
+> **Derived for automation** (not CIS text): Deny log on through Terminal Services = Guests
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -5971,6 +6239,8 @@ No one
 ### 1.1.1.2.3.27 Configure 'Act as part of the operating system' (Manual)
 
 *PDF pages 270-270*
+
+> **Derived for automation** (not CIS text): Act as part of the operating system =
 
 #### Profile Applicability
 
@@ -6016,6 +6286,8 @@ No one
 
 *PDF pages 271-271*
 
+> **Derived for automation** (not CIS text): Back up files and directories =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6055,6 +6327,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.29 Set 'Log on as a service' to 'NETWORK SERVICE' (Automated)
 
 *PDF pages 272-273*
+
+> **Derived for automation** (not CIS text): Log on as a service = NETWORK SERVICE
 
 #### Profile Applicability
 
@@ -6100,6 +6374,8 @@ NETWORK SERVICE
 
 *PDF pages 274-275*
 
+> **Derived for automation** (not CIS text): Deny access to this computer from the network = ANONYMOUS LOGON, Guests
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6144,6 +6420,8 @@ SUPPORT_388945a0
 
 *PDF pages 276-276*
 
+> **Derived for automation** (not CIS text): Perform volume maintenance tasks =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6183,6 +6461,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.32 Configure 'Deny log on locally' (Manual)
 
 *PDF pages 277-278*
+
+> **Derived for automation** (not CIS text): Deny log on locally =
 
 #### Profile Applicability
 
@@ -6228,6 +6508,8 @@ SUPPORT_388945a0
 
 *PDF pages 279-280*
 
+> **Derived for automation** (not CIS text): Allow log on locally = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6271,6 +6553,8 @@ Administrators, Users, Power Users, Backup Operators (Administrators, Backup Ope
 ### 1.1.1.2.3.34 Configure 'Create global objects' (Manual)
 
 *PDF pages 281-281*
+
+> **Derived for automation** (not CIS text): Create global objects =
 
 #### Profile Applicability
 
@@ -6316,6 +6600,8 @@ Administrators, SERVICE
 
 *PDF pages 282-283*
 
+> **Derived for automation** (not CIS text): Bypass traverse checking =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6359,6 +6645,8 @@ Everyone, Administrators, Users, Power Users, Backup Operators
 ### 1.1.1.2.3.36 Configure 'Deny log on as a service' (Manual)
 
 *PDF pages 284-285*
+
+> **Derived for automation** (not CIS text): Deny log on as a service =
 
 #### Profile Applicability
 
@@ -6404,6 +6692,8 @@ No one
 
 *PDF pages 286-286*
 
+> **Derived for automation** (not CIS text): Manage auditing and security log = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6443,6 +6733,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.38 Configure 'Lock pages in memory' (Manual)
 
 *PDF pages 287-287*
+
+> **Derived for automation** (not CIS text): Lock pages in memory =
 
 #### Profile Applicability
 
@@ -6488,6 +6780,8 @@ No one
 
 *PDF pages 288-288*
 
+> **Derived for automation** (not CIS text): Force shutdown from a remote system =
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6528,6 +6822,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 
 *PDF pages 289-289*
 
+> **Derived for automation** (not CIS text): Modify firmware environment values = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6567,6 +6863,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.1.2.3.41 Configure 'Log on as a batch job' (Manual)
 
 *PDF pages 290-291*
+
+> **Derived for automation** (not CIS text): Log on as a batch job =
 
 #### Profile Applicability
 
@@ -6614,6 +6912,8 @@ LOCAL SERVICE, SUPPORT_388945a0
 
 *PDF pages 293-294*
 
+> **Derived for automation** (not CIS text): Retention method for system log = Overwrites events as needed
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -6647,348 +6947,4 @@ Computer Configuration\Windows Settings\Security Settings\Event Log\Retention me
 #### References
 
 1. CCE-3422-3
-
-<a id="rec-1-1-1-3-2"></a>
-
-### 1.1.1.3.2 Set 'Maximum application log size' to '16384' (Automated)
-
-*PDF pages 295-296*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This policy setting specifies the maximum size of the Application event log. In Windows Vista and Windows Server 2008 this setting has been replaced by another called System, located at Computer Configuration\Administrative Templates\Windows Components\Event Log Service. If both this setting and the new one are configured the settingatComputer Configuration\Administrative Templates\Windows Components\Event Log Service will take precedence.
-
-#### Rationale
-
-If events are not recorded it may be difficult or impossible to determine the root cause of system problems or the unauthorized activities of malicious users
-
-#### Impact
-
-When event logs fill to capacity, they will stop recording information unless the retention method for each is set so that the computer will overwrite the oldest entries with the most recent ones. To mitigate the risk of loss of recent data, you can configure the retention method so that older events are overwritten as needed. The consequence of this configuration is that older events will be removed from the logs. Attackers can take advantage of such a configuration, because they can generate a large number of extraneous events to overwrite any evidence of their attack. These risks can be somewhat reduced if you automate the archival and backup of event log data. Ideally, all specifically monitored events should be sent to a server that uses Microsoft Operations Manager (MOM) or some other automated monitoring tool. Such a configuration is particularly important because an attacker who successfully compromises a server could clear the Security log. If all events are sent to a monitoring server, then you will be able to gather forensic information about the attacker's activities.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
-
-#### Remediation
-
-To implement the recommended configuration state, set the following Group Policy setting to `16384`.
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Maximum application log size
-```
-
-#### Default Value
-
-16384 KB
-
-#### References
-
-1. CCE-3550-1
-
-<a id="rec-1-1-1-3-3"></a>
-
-### 1.1.1.3.3 Set 'Retention method for security log' to 'Overwrites events as needed' (Automated)
-
-*PDF pages 297-298*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This policy setting determines the wrapping method for the Security log. It is imperative that the Security log is archived regularly if historical events are desirable for either forensics or troubleshooting purposes. Overwriting events as needed ensures that the log always stores the most recent events, although this configuration could result in a loss of historical data.
-
-#### Rationale
-
-If you significantly increase the number of objects to audit in your organization, there is a risk that the Security log will reach its capacity and force the computer to shut down. If such a shutdown occurs, the computer will be unusable until an administrator clears the Security log. To prevent such a shutdown, you can disable the Audit: Shut down system immediately if unable to log security audits setting that is described in Security Options and then increase the Security log size. If you set the Event log retention method to Manual or Overwrite events by days, it is possible for important recent events to not be recorded or for a DoS attack to occur.
-
-#### Impact
-
-When event logs fill to capacity, they will stop recording information unless the retention method is set so that the computer can overwrite the oldest entries with the most recent ones.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
-
-#### Remediation
-
-To implement the recommended configuration state, set the following Group Policy setting to `WhenNeeded`.
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Retention method for security log
-```
-
-#### References
-
-1. CCE-3484-3
-
-<a id="rec-1-1-1-3-4"></a>
-
-### 1.1.1.3.4 Set 'Maximum system log size' to '16384' (Automated)
-
-*PDF pages 299-300*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This policy setting specifies the maximum size of the System event log. In Windows Vista and Windows Server 2008 this setting has been replaced by another called System, located at Computer Configuration\Administrative Templates\Windows Components\Event Log Service. If both this setting and the new one are configured the settingatComputer Configuration\Administrative Templates\Windows Components\Event Log Service will take precedence.
-
-#### Rationale
-
-If events are not recorded it may be difficult or impossible to determine the root cause of system problems or the unauthorized activities of malicious users
-
-#### Impact
-
-When event logs fill to capacity, they will stop recording information unless the retention method for each is set so that the computer will overwrite the oldest entries with the most recent ones. To mitigate the risk of loss of recent data, you can configure the retention method so that older events are overwritten as needed. The consequence of this configuration is that older events will be removed from the logs. Attackers can take advantage of such a configuration, because they can generate a large number of extraneous events to overwrite any evidence of their attack. These risks can be somewhat reduced if you automate the archival and backup of event log data. Ideally, all specifically monitored events should be sent to a server that uses Microsoft Operations Manager (MOM) or some other automated monitoring tool. Such a configuration is particularly important because an attacker who successfully compromises a server could clear the Security log. If all events are sent to a monitoring server, then you will be able to gather forensic information about the attacker's activities.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
-
-#### Remediation
-
-To implement the recommended configuration state, set the following Group Policy setting to `16384`.
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Maximum system log size
-```
-
-#### Default Value
-
-16384 KB
-
-#### References
-
-1. CCE-3506-3
-
-<a id="rec-1-1-1-3-5"></a>
-
-### 1.1.1.3.5 Set 'Maximum security log size' to '81920' (Automated)
-
-*PDF pages 301-302*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This policy setting specifies the maximum size of the System event log. In Windows Vista and Windows Server 2008 this setting has been replaced by another called System, located at Computer Configuration\Administrative Templates\Windows Components\Event Log Service. If both this setting and the new one are configured the settingatComputer Configuration\Administrative Templates\Windows Components\Event Log Service will take precedence.
-
-#### Rationale
-
-If you significantly increase the number of objects to audit in your organization, there is a risk that the Security log will reach its capacity and force the computer to shut down if you enabled the Audit: Shut down system immediately if unable to log security audits setting. If such a shutdown occurs, the computer will be unusable until an administrator clears the Security log. To prevent such a shutdown, you can disable the Audit: Shut down system immediately if unable to log security audits setting that is described in Chapter 5, "Security Options," and increase the Security log size. Alternatively, you can configure automatic log rotation as described in the Microsoft Knowledge Base article "The event log stops logging events before reaching the maximum log size" at http://support.microsoft.com/default.aspx?kbid=312571.
-
-#### Impact
-
-When event logs fill to capacity, they will stop recording information unless the retention method for each is set so that the computer will overwrite the oldest entries with the most recent ones. To mitigate the risk of loss of recent data, you can configure the retention method so that older events are overwritten as needed. The consequence of this configuration is that older events will be removed from the logs. Attackers can take advantage of such a configuration, because they can generate a large number of extraneous events to overwrite any evidence of their attack. These risks can be somewhat reduced if you automate the archival and backup of event log data. Ideally, all specifically monitored events should be sent to a server that uses Microsoft Operations Manager (MOM) or some other automated monitoring tool. Such a configuration is particularly important because an attacker who successfully compromises a server could clear the Security log. If all events are sent to a monitoring server, then you will be able to gather forensic information about the attacker's activities.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
-
-#### Remediation
-
-To implement the recommended configuration state, set the following Group Policy setting to `81920`.
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Maximum security log size
-```
-
-#### Default Value
-
-16384 KB
-
-#### References
-
-1. CCE-3343-1
-
-<a id="rec-1-1-1-3-6"></a>
-
-### 1.1.1.3.6 Set 'Retention method for application log' to 'Overwrites events as needed' (Automated)
-
-*PDF pages 303-304*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This policy setting determines the wrapping method for the Application log. It is imperative that the Application log is archived regularly if historical events are desirable for either forensics or troubleshooting purposes. Overwriting events as needed ensures that the log always stores the most recent events, although this configuration could result in a loss of historical data.
-
-#### Rationale
-
-If you significantly increase the number of objects to audit in your organization, there is a risk that the Security log will reach its capacity and force the computer to shut down. If such a shutdown occurs, the computer will be unusable until an administrator clears the Security log. To prevent such a shutdown, you can disable the Audit: Shut down system immediately if unable to log security audits setting that is described in Security Options and then increase the Security log size. If you set the Event log retention method to Manual or Overwrite events by days, it is possible for important recent events to not be recorded or for a DoS attack to occur.
-
-#### Impact
-
-When event logs fill to capacity, they will stop recording information unless the retention method is set so that the computer can overwrite the oldest entries with the most recent ones.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
-
-#### Remediation
-
-To implement the recommended configuration state, set the following Group Policy setting to `WhenNeeded`.
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Retention method for application log
-```
-
-#### References
-
-1. CCE-17457-3
-
-<a id="rec-1-1-1-3-7"></a>
-
-### 1.1.1.3.7 Configure 'Retain system log' (Manual)
-
-*PDF pages 305-305*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This setting turns on and off the option to retain the system log and works in conjunction with the Retention method for system log setting.
-
-#### Rationale
-
-If you archive the log at scheduled intervals: 1. Open the Properties dialog box for this policy setting. 2. Specify the appropriate number of days in the Retain application log setting. 3. Select Overwrite events by days for the event log retention method. Also, ensure that the maximum log size is large enough to accommodate the interval.
-
-#### Impact
-
-None. This is the default configuration.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed for your organization.
-
-#### Remediation
-
-Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Retain system log
-```
-
-#### Default Value
-
-Not defined
-
-#### References
-
-1. CCE-3512-1
-
-<a id="rec-1-1-1-3-8"></a>
-
-### 1.1.1.3.8 Configure 'Retain security log' (Manual)
-
-*PDF pages 306-306*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This setting is the toggle setting to retain the security log and works with the Retention method for the security log setting.
-
-#### Rationale
-
-If you archive the log at scheduled intervals: 1. Open the Properties dialog box for this policy setting. 2. Specify the appropriate number of days in the Retain application log setting. 3. Select Overwrite events by days for the event log retention method. Also, ensure that the maximum log size is large enough to accommodate the interval.
-
-#### Impact
-
-None. This is the default configuration.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed for your organization.
-
-#### Remediation
-
-Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Retain security log
-```
-
-#### Default Value
-
-Not defined
-
-#### References
-
-1. CCE-3127-8
-
-<a id="rec-1-1-1-3-9"></a>
-
-### 1.1.1.3.9 Configure 'Retain application log' (Manual)
-
-*PDF pages 307-307*
-
-#### Profile Applicability
-
-- Level 1 - Member Server
-
-- Level 1 - Domain Controller
-
-#### Description
-
-This setting is the toggle setting to retain the application log and works in conjunction with the retention method for application logs setting.
-
-#### Rationale
-
-If you archive the log at scheduled intervals: 1. Open the Properties dialog box for this policy setting. 2. Specify the appropriate number of days in the Retain application log setting. 3. Select Overwrite events by days for the event log retention method. Also, ensure that the maximum log size is large enough to accommodate the interval.
-
-#### Impact
-
-None. This is the default configuration.
-
-#### Audit
-
-Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed for your organization.
-
-#### Remediation
-
-Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
-
-```
-Computer Configuration\Windows Settings\Security Settings\Event Log\Retain application log
-```
-
-#### Default Value
-
-Not defined
-
-#### References
-
-1. CCE-3567-5
 

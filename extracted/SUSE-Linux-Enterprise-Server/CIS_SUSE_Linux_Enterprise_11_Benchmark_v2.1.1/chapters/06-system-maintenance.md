@@ -133,6 +133,8 @@ Since packages and important files may change with new updates and releases, it 
 
 *PDF pages 329-329*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=644
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -177,6 +179,8 @@ Run the following command to set permissions on `/etc/passwd`:
 ### 6.1.3 Ensure permissions on /etc/shadow are configured (Automated)
 
 *PDF pages 330-330*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=shadow; /etc/shadow mode=o-rwx,g-wx
 
 #### Profile Applicability
 
@@ -223,6 +227,8 @@ Run the following commands to set permissions on `/etc/shadow`:
 
 *PDF pages 331-331*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=644
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -268,6 +274,8 @@ Run the following command to set permissions on `/etc/group`:
 
 *PDF pages 332-332*
 
+> **Derived for automation** (not CIS text): /etc/passwd.old owner=root group=root; /etc/passwd.old mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -312,6 +320,8 @@ Run the following command to set permissions on `/etc/passwd.old`:
 ### 6.1.6 Ensure permissions on /etc/shadow.old are configured (Automated)
 
 *PDF pages 333-334*
+
+> **Derived for automation** (not CIS text): /etc/shadow.old owner=root group=root; /etc/shadow.old owner=root group=shadow; /etc/shadow.old mode=o-rwx,g-rw
 
 #### Profile Applicability
 
@@ -359,6 +369,8 @@ Run the one of the following chown commands as appropriate and the chmod to set 
 ### 6.1.7 Ensure permissions on /etc/group.old are configured (Automated)
 
 *PDF pages 335-335*
+
+> **Derived for automation** (not CIS text): /etc/group.old owner=root group=root; /etc/group.old mode=u-x,go-wx
 
 #### Profile Applicability
 

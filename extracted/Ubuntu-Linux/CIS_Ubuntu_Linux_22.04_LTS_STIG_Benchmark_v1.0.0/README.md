@@ -9,6 +9,9 @@ Source PDF: `CIS_Ubuntu_Linux_22.04_LTS_STIG_Benchmark_v1.0.0.pdf` · released 0
 | Level 1 / Level 2 | 0 / 0 |
 | Word coverage | 67,840 / 67,840 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 
@@ -152,10 +155,10 @@ Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `inde
 | [1.129](chapters/01-stig-rules-part1.md#rec-1-129) | UBTU-22-653060 | Automated | SEVERITY: CAT II |
 | [1.130](chapters/01-stig-rules-part1.md#rec-1-130) | UBTU-22-653065 | Automated | SEVERITY: CAT II |
 | [1.131](chapters/01-stig-rules-part1.md#rec-1-131) | UBTU-22-653070 | Automated | SEVERITY: CAT II |
-| [1.132](chapters/01-stig-rules-part1.md#rec-1-132) | UBTU-22-653075 | Automated | SEVERITY: CAT II |
-| [1.133](chapters/01-stig-rules-part1.md#rec-1-133) | UBTU-22-654010 | Automated | SEVERITY: CAT II |
-| [1.134](chapters/01-stig-rules-part1.md#rec-1-134) | UBTU-22-654015 | Automated | SEVERITY: CAT II |
-| [1.135](chapters/01-stig-rules-part1.md#rec-1-135) | UBTU-22-654020 | Automated | SEVERITY: CAT II |
+| [1.132](chapters/01-stig-rules-part2.md#rec-1-132) | UBTU-22-653075 | Automated | SEVERITY: CAT II |
+| [1.133](chapters/01-stig-rules-part2.md#rec-1-133) | UBTU-22-654010 | Automated | SEVERITY: CAT II |
+| [1.134](chapters/01-stig-rules-part2.md#rec-1-134) | UBTU-22-654015 | Automated | SEVERITY: CAT II |
+| [1.135](chapters/01-stig-rules-part2.md#rec-1-135) | UBTU-22-654020 | Automated | SEVERITY: CAT II |
 | [1.136](chapters/01-stig-rules-part2.md#rec-1-136) | UBTU-22-654025 | Automated | SEVERITY: CAT II |
 | [1.137](chapters/01-stig-rules-part2.md#rec-1-137) | UBTU-22-654030 | Automated | SEVERITY: CAT II |
 | [1.138](chapters/01-stig-rules-part2.md#rec-1-138) | UBTU-22-654035 | Automated | SEVERITY: CAT II |

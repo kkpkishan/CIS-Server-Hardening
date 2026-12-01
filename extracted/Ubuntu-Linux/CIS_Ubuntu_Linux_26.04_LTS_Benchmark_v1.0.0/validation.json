@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "Code blocks containing typographic quotes/dashes: ['3.2.7:remediation', '5.2.3:remediation']"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 350,
  "missing_fields": {},
@@ -28,6 +28,7 @@
  "shell_syntax": {
   "checked": 1025,
   "passed": 1000,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "1.3.1.3",
@@ -202,11 +203,29 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "script": 186,
-   "expected_output": 297,
-   "command": 1008,
+   "command": 1047,
+   "expected_output": 258,
    "file_content": 155,
    "other": 18
-  }
+  },
+  "derived": {
+   "audit_rules": 33,
+   "file_content_blocks": 137,
+   "file_permissions": 35,
+   "kernel_modules": 18,
+   "mount": 24,
+   "nist_800_53": 305,
+   "packages": 46,
+   "paths": 337,
+   "placeholders": 44,
+   "script_variables": 82,
+   "services": 71,
+   "sshd": 18,
+   "stat_expected": 22,
+   "stig": 119,
+   "sysctl": 36
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 174849,

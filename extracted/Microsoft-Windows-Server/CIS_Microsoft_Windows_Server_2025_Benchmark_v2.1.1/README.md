@@ -9,6 +9,9 @@ Source PDF: `CIS_Microsoft_Windows_Server_2025_Benchmark_v2.1.1.pdf` · released
 | Level 1 / Level 2 | 341 / 79 |
 | Word coverage | 155,625 / 155,625 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

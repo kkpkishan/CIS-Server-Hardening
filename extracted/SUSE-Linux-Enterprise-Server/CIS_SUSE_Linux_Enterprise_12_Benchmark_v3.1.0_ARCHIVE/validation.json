@@ -2,8 +2,7 @@
  "status": "PASS_WITH_WARNINGS",
  "errors": [],
  "warnings": [
-  "No Summary Table in this PDF: completeness checked against its Table of Contents",
-  "Code blocks containing typographic quotes/dashes: ['3.1.1:remediation', '5.2.2:audit', '5.2.3:audit']"
+  "No Summary Table in this PDF: completeness checked against its Table of Contents"
  ],
  "toc_crosscheck": {
   "listed_in_toc": 214,
@@ -27,7 +26,17 @@
  },
  "shell_syntax": {
   "checked": 295,
-  "passed": 285,
+  "passed": 284,
+  "corrected": [
+   {
+    "id": "3.1.1",
+    "field": "remediation",
+    "page": 184,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "2.4",
@@ -92,6 +101,9 @@
   ],
   "failed": []
  },
+ "info": [
+  "1 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 214,
   "sections": 42,
@@ -111,12 +123,27 @@
   "with_additional_information": 3,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "expected_output": 181,
+   "expected_output": 152,
    "file_content": 142,
-   "command": 369,
+   "command": 398,
    "other": 10,
    "script": 22
-  }
+  },
+  "derived": {
+   "audit_rules": 14,
+   "file_content_blocks": 88,
+   "file_permissions": 20,
+   "kernel_modules": 5,
+   "mount": 15,
+   "packages": 41,
+   "paths": 165,
+   "placeholders": 46,
+   "services": 20,
+   "sshd": 4,
+   "stat_expected": 21,
+   "sysctl": 18
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 65584,

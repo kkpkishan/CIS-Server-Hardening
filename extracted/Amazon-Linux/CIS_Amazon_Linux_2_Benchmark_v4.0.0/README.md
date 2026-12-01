@@ -8,7 +8,10 @@ Source PDF: `CIS_Amazon_Linux_2_Benchmark_v4.0.0.pdf` · released 03-26-2026
 | Assessment status | not stated in this PDF |
 | Level 1 / Level 2 | 225 / 62 |
 | Word coverage | 123,708 / 123,708 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 2 warnings; see `validation.json`) |
+| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 1 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

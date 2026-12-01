@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "1 shell blocks fail `bash -n` (no <placeholder> in them): ['6.1.2.3'] - check these against the PDF"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 306,
  "missing_fields": {},
@@ -24,6 +24,16 @@
  "shell_syntax": {
   "checked": 751,
   "passed": 731,
+  "corrected": [
+   {
+    "id": "6.1.2.3",
+    "field": "remediation",
+    "page": 705,
+    "reasons": [
+     "closing quote of the grep pattern is missing in the PDF"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "2.1.22",
@@ -140,15 +150,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
    }
   ],
-  "failed": [
-   {
-    "id": "6.1.2.3",
-    "field": "remediation",
-    "page": 705,
-    "error": "/bin/bash: line 8: unexpected EOF while looking for matching `''"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "1 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 306,
   "sections": 69,
@@ -169,11 +175,29 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "script": 156,
-   "expected_output": 270,
-   "command": 725,
+   "command": 790,
+   "expected_output": 205,
    "file_content": 162,
    "other": 12
-  }
+  },
+  "derived": {
+   "audit_rules": 19,
+   "file_content_blocks": 148,
+   "file_permissions": 25,
+   "kernel_modules": 15,
+   "mount": 24,
+   "nist_800_53": 282,
+   "packages": 44,
+   "paths": 290,
+   "placeholders": 42,
+   "script_variables": 72,
+   "services": 45,
+   "sshd": 18,
+   "stat_expected": 15,
+   "stig": 83,
+   "sysctl": 30
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 145863,

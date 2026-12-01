@@ -8,7 +8,10 @@ Source PDF: `CIS_Red_Hat_Enterprise_Linux_9_STIG_Benchmark_v1.0.0.pdf` · releas
 | Automated / Manual | 394 / 58 |
 | Level 1 / Level 2 | 0 / 0 |
 | Word coverage | 125,203 / 125,203 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| Validation | **PASS_WITH_WARNINGS** (0 errors, 6 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 6 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 
@@ -272,16 +275,16 @@ This profile is intended for servers and workstations.
 | [1.216](chapters/01-stig-rules-part1.md#rec-1-216) | RHEL-09-255070 | Manual | SEVERITY: CAT II |
 | [1.217](chapters/01-stig-rules-part1.md#rec-1-217) | RHEL-09-255075 | Manual | SEVERITY: CAT II |
 | [1.218](chapters/01-stig-rules-part1.md#rec-1-218) | RHEL-09-255080 | Automated | SEVERITY: CAT II |
-| [1.219](chapters/01-stig-rules-part1.md#rec-1-219) | RHEL-09-255085 | Automated | SEVERITY: CAT II |
-| [1.220](chapters/01-stig-rules-part1.md#rec-1-220) | RHEL-09-255090 | Automated | SEVERITY: CAT II |
-| [1.221](chapters/01-stig-rules-part1.md#rec-1-221) | RHEL-09-255095 | Automated | SEVERITY: CAT II |
-| [1.222](chapters/01-stig-rules-part1.md#rec-1-222) | RHEL-09-255100 | Automated | SEVERITY: CAT II |
-| [1.223](chapters/01-stig-rules-part1.md#rec-1-223) | RHEL-09-255105 | Automated | SEVERITY: CAT II |
-| [1.224](chapters/01-stig-rules-part1.md#rec-1-224) | RHEL-09-255110 | Automated | SEVERITY: CAT II |
-| [1.225](chapters/01-stig-rules-part1.md#rec-1-225) | RHEL-09-255115 | Manual | SEVERITY: CAT II |
-| [1.226](chapters/01-stig-rules-part1.md#rec-1-226) | RHEL-09-255120 | Automated | SEVERITY: CAT II |
-| [1.227](chapters/01-stig-rules-part1.md#rec-1-227) | RHEL-09-255125 | Automated | SEVERITY: CAT II |
-| [1.228](chapters/01-stig-rules-part1.md#rec-1-228) | RHEL-09-255130 | Automated | SEVERITY: CAT II |
+| [1.219](chapters/01-stig-rules-part2.md#rec-1-219) | RHEL-09-255085 | Automated | SEVERITY: CAT II |
+| [1.220](chapters/01-stig-rules-part2.md#rec-1-220) | RHEL-09-255090 | Automated | SEVERITY: CAT II |
+| [1.221](chapters/01-stig-rules-part2.md#rec-1-221) | RHEL-09-255095 | Automated | SEVERITY: CAT II |
+| [1.222](chapters/01-stig-rules-part2.md#rec-1-222) | RHEL-09-255100 | Automated | SEVERITY: CAT II |
+| [1.223](chapters/01-stig-rules-part2.md#rec-1-223) | RHEL-09-255105 | Automated | SEVERITY: CAT II |
+| [1.224](chapters/01-stig-rules-part2.md#rec-1-224) | RHEL-09-255110 | Automated | SEVERITY: CAT II |
+| [1.225](chapters/01-stig-rules-part2.md#rec-1-225) | RHEL-09-255115 | Manual | SEVERITY: CAT II |
+| [1.226](chapters/01-stig-rules-part2.md#rec-1-226) | RHEL-09-255120 | Automated | SEVERITY: CAT II |
+| [1.227](chapters/01-stig-rules-part2.md#rec-1-227) | RHEL-09-255125 | Automated | SEVERITY: CAT II |
+| [1.228](chapters/01-stig-rules-part2.md#rec-1-228) | RHEL-09-255130 | Automated | SEVERITY: CAT II |
 | [1.229](chapters/01-stig-rules-part2.md#rec-1-229) | RHEL-09-255135 | Automated | SEVERITY: CAT II |
 | [1.230](chapters/01-stig-rules-part2.md#rec-1-230) | RHEL-09-255140 | Automated | SEVERITY: CAT II |
 | [1.231](chapters/01-stig-rules-part2.md#rec-1-231) | RHEL-09-255145 | Automated | SEVERITY: CAT II |
@@ -451,15 +454,15 @@ This profile is intended for servers and workstations.
 | [1.395](chapters/01-stig-rules-part2.md#rec-1-395) | RHEL-09-654025 | Automated | SEVERITY: CAT II |
 | [1.396](chapters/01-stig-rules-part2.md#rec-1-396) | RHEL-09-654030 | Automated | SEVERITY: CAT II |
 | [1.397](chapters/01-stig-rules-part2.md#rec-1-397) | RHEL-09-654035 | Automated | SEVERITY: CAT II |
-| [1.398](chapters/01-stig-rules-part2.md#rec-1-398) | RHEL-09-654040 | Automated | SEVERITY: CAT II |
-| [1.399](chapters/01-stig-rules-part2.md#rec-1-399) | RHEL-09-654045 | Automated | SEVERITY: CAT II |
-| [1.400](chapters/01-stig-rules-part2.md#rec-1-400) | RHEL-09-654050 | Automated | SEVERITY: CAT II |
-| [1.401](chapters/01-stig-rules-part2.md#rec-1-401) | RHEL-09-654055 | Automated | SEVERITY: CAT II |
-| [1.402](chapters/01-stig-rules-part2.md#rec-1-402) | RHEL-09-654060 | Automated | SEVERITY: CAT II |
-| [1.403](chapters/01-stig-rules-part2.md#rec-1-403) | RHEL-09-654065 | Automated | SEVERITY: CAT II |
-| [1.404](chapters/01-stig-rules-part2.md#rec-1-404) | RHEL-09-654070 | Automated | SEVERITY: CAT II |
-| [1.405](chapters/01-stig-rules-part2.md#rec-1-405) | RHEL-09-654075 | Automated | SEVERITY: CAT II |
-| [1.406](chapters/01-stig-rules-part2.md#rec-1-406) | RHEL-09-654080 | Automated | SEVERITY: CAT II |
+| [1.398](chapters/01-stig-rules-part3.md#rec-1-398) | RHEL-09-654040 | Automated | SEVERITY: CAT II |
+| [1.399](chapters/01-stig-rules-part3.md#rec-1-399) | RHEL-09-654045 | Automated | SEVERITY: CAT II |
+| [1.400](chapters/01-stig-rules-part3.md#rec-1-400) | RHEL-09-654050 | Automated | SEVERITY: CAT II |
+| [1.401](chapters/01-stig-rules-part3.md#rec-1-401) | RHEL-09-654055 | Automated | SEVERITY: CAT II |
+| [1.402](chapters/01-stig-rules-part3.md#rec-1-402) | RHEL-09-654060 | Automated | SEVERITY: CAT II |
+| [1.403](chapters/01-stig-rules-part3.md#rec-1-403) | RHEL-09-654065 | Automated | SEVERITY: CAT II |
+| [1.404](chapters/01-stig-rules-part3.md#rec-1-404) | RHEL-09-654070 | Automated | SEVERITY: CAT II |
+| [1.405](chapters/01-stig-rules-part3.md#rec-1-405) | RHEL-09-654075 | Automated | SEVERITY: CAT II |
+| [1.406](chapters/01-stig-rules-part3.md#rec-1-406) | RHEL-09-654080 | Automated | SEVERITY: CAT II |
 | [1.407](chapters/01-stig-rules-part3.md#rec-1-407) | RHEL-09-654085 | Automated | SEVERITY: CAT II |
 | [1.408](chapters/01-stig-rules-part3.md#rec-1-408) | RHEL-09-654090 | Automated | SEVERITY: CAT II |
 | [1.409](chapters/01-stig-rules-part3.md#rec-1-409) | RHEL-09-654095 | Automated | SEVERITY: CAT II |

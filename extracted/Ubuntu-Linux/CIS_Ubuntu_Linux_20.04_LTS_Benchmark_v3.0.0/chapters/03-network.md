@@ -18,6 +18,8 @@ To reduce the attack surface of a system, unused devices should be disabled.
 
 *PDF pages 328-330*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -208,6 +210,8 @@ T1011, T1011.000, T1595, T1595.001, T1595.002 TA0010 M1028
 
 *PDF pages 334-336*
 
+> **Derived for automation** (not CIS text): packages query: bluez; packages remove: bluez; systemctl is-enabled: bluetooth.service; systemctl is-active: bluetooth.service; systemctl stop: bluetooth.service; systemctl mask: bluetooth.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -310,6 +314,8 @@ The Linux kernel modules support several network protocols that are not commonly
 ### 3.2.1 Ensure dccp kernel module is not available (Automated)
 
 *PDF pages 338-341*
+
+> **Derived for automation** (not CIS text): kernel modules: dccp
 
 #### Profile Applicability
 
@@ -510,6 +516,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 
 *PDF pages 342-346*
 
+> **Derived for automation** (not CIS text): kernel modules: tipc
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -709,6 +717,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 
 *PDF pages 347-351*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -907,6 +917,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 ### 3.2.4 Ensure sctp kernel module is not available (Automated)
 
 *PDF pages 352-356*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -1143,6 +1155,8 @@ The system's loaded kernel parameters and the files they're configured in can be
 
 *PDF pages 358-362*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.ip_forward=0 net.ipv4.route.flush=1 net.ipv6.conf.all.forwarding=0 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1351,6 +1365,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 
 *PDF pages 363-367*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1539,6 +1555,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 
 *PDF pages 368-372*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1705,6 +1723,8 @@ T1562, T1562.006 TA0040 M1053
 ### 3.3.4 Ensure broadcast icmp requests are ignored (Automated)
 
 *PDF pages 373-377*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -1878,6 +1898,8 @@ T1498, T1498.001 TA0040 M1037
 ### 3.3.5 Ensure icmp redirects are not accepted (Automated)
 
 *PDF pages 378-382*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv4.route.flush=1 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -2107,6 +2129,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 
 *PDF pages 383-387*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2280,6 +2304,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 ### 3.3.7 Ensure reverse path filtering is enabled (Automated)
 
 *PDF pages 388-392*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -2464,6 +2490,8 @@ T1498, T1498.001 TA0006, TA0040 M1030, M1042
 ### 3.3.8 Ensure source routed packets are not accepted (Automated)
 
 *PDF pages 393-398*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv4.route.flush=1 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -2693,6 +2721,8 @@ T1590, T1590.005 TA0007
 
 *PDF pages 399-403*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2868,6 +2898,8 @@ T1562, T1562.006 TA0005
 
 *PDF pages 404-408*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1; STIG UBTU-20-010412
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3038,6 +3070,8 @@ T1499, T1499.001 TA0040 M1037
 ### 3.3.11 Ensure ipv6 router advertisements are not accepted (Automated)
 
 *PDF pages 409-413*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6= net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 

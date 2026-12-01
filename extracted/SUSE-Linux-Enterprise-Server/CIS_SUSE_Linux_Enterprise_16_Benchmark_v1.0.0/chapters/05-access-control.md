@@ -123,6 +123,8 @@ Access: (0600/-rw-------) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 563-565*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010490
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -205,6 +207,25 @@ Run the following script to update the access on the private keys used by the op
    done < <("$l_sshd_cmd" -T | awk '$1=="hostkey" {print $2".pub"}' 2>/dev/null)
 }
 ```
+
+<details><summary>Corrected copy (not CIS text): `fi` missing before `done` in the PDF</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   l_sshd_cmd="$(readlink -e /usr/sbin/sshd || readlink -e /sbin/sshd)"
+   l_keygen="$(readlink -e /usr/bin/ssh-keygen || readlink -e /bin/ssh-keygen)"
+      while IFS= read -r l_file; do
+      if "$l_keygen" -lf &>/dev/null "$l_file"; then
+         chown root:root "$l_file"
+         chmod 0600 "$l_file"
+      fi
+   done < <("$l_sshd_cmd" -T | awk '$1=="hostkey" {print $2".pub"}' 2>/dev/null)
+}
+```
+
+</details>
 
 #### Default Value
 
@@ -346,6 +367,8 @@ Mode: "0644" Owner: "root" Group: "root"
 
 *PDF pages 569-571*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -443,6 +466,8 @@ None
 
 *PDF pages 572-573*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -505,6 +530,8 @@ Banner /etc/issue.net
 ### 5.1.6 Ensure sshd Ciphers are configured (Automated)
 
 *PDF pages 574-576*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -613,6 +640,8 @@ Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-g
 
 *PDF pages 577-579*
 
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -700,6 +729,8 @@ https://bugzilla.redhat.com/show_bug.cgi?id=1873547 https://github.com/openssh/o
 
 *PDF pages 580-581*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -770,6 +801,8 @@ DisableForwarding yes
 ### 5.1.9 Ensure sshd GSSAPIAuthentication is disabled (Automated)
 
 *PDF pages 582-583*
+
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
 
 #### Profile Applicability
 
@@ -844,6 +877,8 @@ GSSAPIAuthentication no
 
 *PDF pages 584-585*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -913,6 +948,8 @@ HostbasedAuthentication no
 
 *PDF pages 586-587*
 
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -975,6 +1012,8 @@ IgnoreRhosts yes
 ### 5.1.12 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 588-590*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=-diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
 
 #### Profile Applicability
 
@@ -1069,6 +1108,8 @@ mlkem768x25519-sha256 # Only supported by version 9.9 and greater
 
 *PDF pages 591-592*
 
+> **Derived for automation** (not CIS text): sshd logingracetime=60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1131,6 +1172,8 @@ LoginGraceTime 120
 ### 5.1.14 Ensure sshd LogLevel is configured (Automated)
 
 *PDF pages 593-594*
+
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
 
 #### Profile Applicability
 
@@ -1203,6 +1246,8 @@ LogLevel INFO
 ### 5.1.15 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 595-597*
+
+> **Derived for automation** (not CIS text): sshd macs=-hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-sha1-96,umac-64@openssh.com,hmac-md5-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com
 
 #### Profile Applicability
 
@@ -1286,6 +1331,8 @@ MACs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.
 
 *PDF pages 598-599*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1353,6 +1400,8 @@ MaxAuthTries 6
 
 *PDF pages 600-601*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1409,6 +1458,8 @@ MaxStartups 10:30:100
 ### 5.1.18 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 602-603*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1485,6 +1536,8 @@ MaxSessions 10
 
 *PDF pages 604-605*
 
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1551,6 +1604,8 @@ PermitEmptyPasswords no
 ### 5.1.20 Ensure sshd PermitRootLogin is disabled (Automated)
 
 *PDF pages 606-607*
+
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
 
 #### Profile Applicability
 
@@ -1619,6 +1674,8 @@ PermitRootLogin without-password
 
 *PDF pages 608-609*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1681,6 +1738,8 @@ PermitUserEnvironment no
 ### 5.1.22 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 610-611*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -1829,6 +1888,8 @@ OpenSSH 9.0: Introduced `sntrup761x25519-sha512` as the first post-quantum key a
 
 *PDF pages 615-616*
 
+> **Derived for automation** (not CIS text): sshd listenaddress=192.168.1.14:22
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1902,6 +1963,8 @@ sudoers - default sudo security policy plugin The sudoers policy plugin determin
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 618-619*
+
+> **Derived for automation** (not CIS text): packages query: sudo; packages install: sudo
 
 #### Profile Applicability
 
@@ -2377,6 +2440,8 @@ Updated versions of PAM and authselect include additional functionality
 ### 5.3.1.1 Ensure latest version of pam is installed (Automated)
 
 *PDF pages 634-634*
+
+> **Derived for automation** (not CIS text): packages query: pam; packages update: zypper
 
 #### Profile Applicability
 
@@ -3803,6 +3868,8 @@ A value of -1 will disable password expiration.
 
 *PDF pages 679-681*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020180
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4942,6 +5009,8 @@ The audit and remediation in this recommendation apply to bash and shell. If oth
 
 *PDF pages 716-718*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020353
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5048,6 +5117,8 @@ UMASK 022
 ### 5.4.3.4 Ensure default user umask in /etc/profile.d is configured (Automated)
 
 *PDF pages 719-722*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020351
 
 #### Profile Applicability
 

@@ -9,6 +9,9 @@ Source PDF: `CIS BottleRocket Benchmark V1.0.0 PDF.pdf` · released 08-11-2022
 | Level 1 / Level 2 | 13 / 15 |
 | Word coverage | 8,549 / 8,549 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

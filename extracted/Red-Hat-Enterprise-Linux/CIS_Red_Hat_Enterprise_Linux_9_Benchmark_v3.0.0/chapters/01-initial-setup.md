@@ -34,6 +34,8 @@ Using `/bin/false` as the command in disabling a particular module serves two pu
 
 *PDF pages 25-28*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs; STIG RHEL-08-040025
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -174,6 +176,8 @@ Example:
 
 *PDF pages 29-32*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -303,6 +307,8 @@ Example:
 ### 1.1.1.3 Ensure hfs kernel module is not available (Automated)
 
 *PDF pages 33-35*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -434,6 +440,8 @@ printf '%s\n' "" "blacklist hfs" >> /etc/modprobe.d/60-hfs.conf
 
 *PDF pages 36-39*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -564,6 +572,8 @@ Example:
 
 *PDF pages 40-43*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -693,6 +703,8 @@ Example:
 ### 1.1.1.6 Ensure overlay kernel module is not available (Automated)
 
 *PDF pages 44-47*
+
+> **Derived for automation** (not CIS text): kernel modules: overlay overlayfs
 
 #### Profile Applicability
 
@@ -830,6 +842,8 @@ Example:
 
 *PDF pages 48-51*
 
+> **Derived for automation** (not CIS text): kernel modules: squashfs; STIG ALMA-09-030160
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -961,6 +975,8 @@ Example:
 ### 1.1.1.8 Ensure udf kernel module is not available (Automated)
 
 *PDF pages 52-54*
+
+> **Derived for automation** (not CIS text): kernel modules: udf; STIG ALMA-09-030380
 
 #### Profile Applicability
 
@@ -1095,6 +1111,8 @@ Example:
 ### 1.1.1.9 Ensure firewire-core kernel module is not available (Automated)
 
 *PDF pages 55-58*
+
+> **Derived for automation** (not CIS text): kernel modules: firewire_core firewire-core firewire; STIG RHEL-08-040026
 
 #### Profile Applicability
 
@@ -1233,6 +1251,8 @@ Example:
 ### 1.1.1.10 Ensure usb-storage kernel module is not available (Automated)
 
 *PDF pages 59-62*
+
+> **Derived for automation** (not CIS text): kernel modules: usb_storage usb-storage; STIG RHEL-08-040080
 
 #### Profile Applicability
 
@@ -1389,6 +1409,8 @@ Use of USBGuard and construction of USB device policies should be done in alignm
 ### 1.1.1.11 Ensure unused filesystems kernel modules are not available (Manual)
 
 *PDF pages 63-69*
+
+> **Derived for automation** (not CIS text): kernel modules: gfs2
 
 #### Profile Applicability
 
@@ -1675,6 +1697,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 
 *PDF pages 73-76*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount; STIG RHEL-08-010543
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1814,6 +1838,8 @@ These parameters accept a suffix k, m or g and can be changed on remount. The si
 
 *PDF pages 77-78*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev; STIG RHEL-08-040123
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1893,6 +1919,8 @@ See the fstab(5) manual page for more information.
 
 *PDF pages 79-80*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid; STIG RHEL-08-040124
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1971,6 +1999,8 @@ See the fstab(5) manual page for more information.
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 81-82*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec; STIG RHEL-08-040125
 
 #### Profile Applicability
 
@@ -2130,6 +2160,8 @@ tmpfs
 
 *PDF pages 86-87*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev; STIG RHEL-08-040120
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2211,6 +2243,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 
 *PDF pages 88-89*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid; STIG RHEL-08-040121
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2291,6 +2325,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 90-91*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec; STIG RHEL-08-040122
 
 #### Profile Applicability
 
@@ -2385,6 +2421,8 @@ The following script can be run to find user's home directories:
 
 *PDF pages 93-95*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2473,6 +2511,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 96-97*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2541,6 +2581,8 @@ Run the following command to remount `/home` with the configured options:
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition (Automated)
 
 *PDF pages 98-99*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -2616,6 +2658,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 ### 1.1.2.4.1 Ensure separate partition exists for /var (Automated)
 
 *PDF pages 101-103*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -2709,6 +2753,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 104-105*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2777,6 +2823,8 @@ Run the following command to remount `/var` with the configured options:
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 106-107*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -2852,6 +2900,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 ### 1.1.2.5.1 Ensure separate partition exists for /var/tmp (Automated)
 
 *PDF pages 109-110*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
 
 #### Profile Applicability
 
@@ -2936,6 +2986,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 111-112*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3011,6 +3063,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 
 *PDF pages 113-114*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid; STIG RHEL-08-040133
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3085,6 +3139,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 115-116*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -3162,6 +3218,8 @@ The `/var/log` directory is used by system services to store log data.
 ### 1.1.2.6.1 Ensure separate partition exists for /var/log (Automated)
 
 *PDF pages 118-120*
+
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
 
 #### Profile Applicability
 
@@ -3255,6 +3313,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 121-122*
 
+> **Derived for automation** (not CIS text): mount /var/log: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3330,6 +3390,8 @@ Run the following command to remount `/var/log` with the configured options:
 
 *PDF pages 123-124*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3404,6 +3466,8 @@ Run the following command to remount `/var/log` with the configured options:
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 125-126*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -3481,6 +3545,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 ### 1.1.2.7.1 Ensure separate partition exists for /var/log/audit (Automated)
 
 *PDF pages 128-130*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
 
 #### Profile Applicability
 
@@ -3574,6 +3640,8 @@ Migrate the existing contents into the new filesystem and activate the mount usi
 
 *PDF pages 131-132*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev; STIG RHEL-08-040129
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3649,6 +3717,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 
 *PDF pages 133-134*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid; STIG RHEL-08-040130
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3723,6 +3793,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 135-136*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec; STIG RHEL-08-040131
 
 #### Profile Applicability
 
@@ -3916,6 +3988,8 @@ Update your package manager GPG keys in accordance with site policy.
 ### 1.2.1.2 Ensure gpgcheck is configured (Automated)
 
 *PDF pages 142-143*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010370
 
 #### Profile Applicability
 
@@ -4265,6 +4339,8 @@ Outdated software is exposed to publicly known vulnerabilities; the release note
 
 *PDF pages 153-154*
 
+> **Derived for automation** (not CIS text): packages update: dnf
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4375,6 +4451,8 @@ This section provides guidance for the configuration of the `targeted` policy.
 ### 1.3.1.1 Ensure SELinux is installed (Automated)
 
 *PDF pages 158-159*
+
+> **Derived for automation** (not CIS text): packages query: libselinux; packages install: libselinux
 
 #### Profile Applicability
 
@@ -4698,6 +4776,8 @@ Run one of the following commands to set SELinux's running mode:
 
 *PDF pages 168-170*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010170
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4938,6 +5018,8 @@ Occasionally certain daemons such as backup or centralized management software m
 
 *PDF pages 174-175*
 
+> **Derived for automation** (not CIS text): packages query: mcstrans; packages remove: mcstrans
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4988,6 +5070,8 @@ Run the following command to uninstall `mcstrans`:
 ### 1.3.1.8 Ensure SETroubleshoot is not installed (Automated)
 
 *PDF pages 176-177*
+
+> **Derived for automation** (not CIS text): packages query: setroubleshoot; packages remove: setroubleshoot
 
 #### Profile Applicability
 
@@ -5059,6 +5143,8 @@ These recommendations are written for the GRUB2 bootloader. If LILO or another b
 ### 1.4.1 Ensure bootloader password is set (Automated)
 
 *PDF pages 180-181*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010140
 
 #### Profile Applicability
 
@@ -5139,6 +5225,8 @@ Confirm password: <password>
 ### 1.4.2 Ensure access to bootloader config is configured (Automated)
 
 *PDF pages 182-184*
+
+> **Derived for automation** (not CIS text): /boot/grub2/grub.cfg owner=root group=root; /boot/grub2/grub.cfg mode=u-x,go-rwx; /boot/grub2/grubenv owner=root group=root; STIG RHEL-09-212025
 
 #### Profile Applicability
 
@@ -5461,6 +5549,8 @@ All configuration files are sorted in lexicographic order regardless of the dire
 
 *PDF pages 193-196*
 
+> **Derived for automation** (not CIS text): sysctl fs.protected_hardlinks=1; STIG RHEL-08-010374
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5618,6 +5708,8 @@ fs.protected_hardlinks = 0
 
 *PDF pages 197-200*
 
+> **Derived for automation** (not CIS text): sysctl fs.protected_symlinks=1; STIG RHEL-08-010374
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5773,6 +5865,8 @@ fs.protected_symlinks = 0
 
 *PDF pages 201-204*
 
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5923,6 +6017,8 @@ fs.suid_dumpable = 0
 ### 1.5.4 Ensure kernel.dmesg_restrict is configured (Automated)
 
 *PDF pages 205-208*
+
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1; STIG RHEL-08-010375
 
 #### Profile Applicability
 
@@ -6087,6 +6183,8 @@ kernel.dmesg_restrict = 0
 ### 1.5.5 Ensure kernel.kptr_restrict is configured (Automated)
 
 *PDF pages 209-212*
+
+> **Derived for automation** (not CIS text): sysctl kernel.kptr_restrict=2\|{N}; STIG RHEL-08-040283
 
 #### Profile Applicability
 
@@ -6260,6 +6358,8 @@ kernel.kptr_restrict = 1
 
 *PDF pages 213-216*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2; STIG RHEL-08-010430
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6421,6 +6521,8 @@ kernel.randomize_va_space = 2
 ### 1.5.7 Ensure kernel.yama.ptrace_scope is configured (Automated)
 
 *PDF pages 217-221*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=2\|{N}; STIG RHEL-08-040282
 
 #### Profile Applicability
 
@@ -6614,6 +6716,8 @@ Ptrace is very rarely used by regular applications and is mostly used by debugge
 
 *PDF pages 222-223*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010673
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6712,6 +6816,8 @@ None
 ### 1.5.9 Ensure systemd-coredump ProcessSizeMax is configured (Automated)
 
 *PDF pages 224-226*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-coredump.socket; STIG RHEL-08-010675
 
 #### Profile Applicability
 
@@ -6840,6 +6946,8 @@ ProcessSizeMax=2G
 ### 1.5.10 Ensure systemd-coredump Storage is configured (Automated)
 
 *PDF pages 227-229*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-coredump.socket; STIG RHEL-08-010674
 
 #### Profile Applicability
 
@@ -8114,6 +8222,8 @@ Two points apply to every recommendation in this section:
 
 *PDF pages 266-270*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010049
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -8342,6 +8452,8 @@ If a different GUI login service is in use, consult your documentation and apply
 
 *PDF pages 271-274*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-020032
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -8510,6 +8622,8 @@ If a different GUI login service is in use and required on the system, consult y
 ### 1.8.3 Ensure GDM screen lock is configured (Automated)
 
 *PDF pages 275-280*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020031
 
 #### Profile Applicability
 
@@ -8747,6 +8861,8 @@ Example script:
 
 *PDF pages 281-285*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-271020
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -8940,6 +9056,8 @@ Example script:
 ### 1.8.5 Ensure GDM autorun-never is configured (Automated)
 
 *PDF pages 286-288*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-271030
 
 #### Profile Applicability
 
@@ -9144,7 +9262,8 @@ Example File:
 # See /usr/share/gdm/gdm.schemas for a list of available options.
 
 [daemon]
-# Uncomment the line below to force the login screen to use Xorg #WaylandEnable=false
+# Uncomment the line below to force the login screen to use Xorg
+#WaylandEnable=false
 
 # Enabling automatic login
 #  AutomaticLoginEnable = true

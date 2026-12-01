@@ -2,9 +2,10 @@
  "status": "PASS_WITH_WARNINGS",
  "errors": [],
  "warnings": [
-  "287 recommendations have no Automated/Manual status in this PDF",
-  "1 shell blocks fail `bash -n` (no <placeholder> in them): ['5.2.2'] - check these against the PDF"
+  "287 recommendations have no Automated/Manual status in this PDF"
  ],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 287,
  "missing_fields": {},
@@ -25,6 +26,16 @@
  "shell_syntax": {
   "checked": 663,
   "passed": 650,
+  "corrected": [
+   {
+    "id": "5.2.2",
+    "field": "remediation",
+    "page": 448,
+    "reasons": [
+     "`fi` missing before `done` in the PDF"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "2.2.22",
@@ -99,15 +110,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
    }
   ],
-  "failed": [
-   {
-    "id": "5.2.2",
-    "field": "remediation",
-    "page": 448,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `done'"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "1 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 287,
   "sections": 60,
@@ -128,11 +135,29 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "script": 113,
-   "expected_output": 215,
-   "command": 752,
+   "command": 776,
+   "expected_output": 191,
    "other": 21,
    "file_content": 144
-  }
+  },
+  "derived": {
+   "audit_rules": 19,
+   "file_content_blocks": 126,
+   "file_permissions": 24,
+   "kernel_modules": 10,
+   "mount": 24,
+   "nist_800_53": 256,
+   "packages": 37,
+   "paths": 257,
+   "placeholders": 43,
+   "script_variables": 62,
+   "services": 39,
+   "sshd": 18,
+   "stat_expected": 13,
+   "stig": 97,
+   "sysctl": 34
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 123708,

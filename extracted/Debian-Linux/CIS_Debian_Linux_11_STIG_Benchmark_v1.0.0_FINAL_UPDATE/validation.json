@@ -1,10 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "Code blocks containing typographic quotes/dashes: ['1.1.1.2:remediation', '1.1.1.4:audit', '1.1.1.4:remediation', '1.1.1.5:audit', '1.1.1.5:remediation', '1.1.1.6:audit', '1.1.1.6:remediation', '1.1.1.7:audit', '1.1.1.7:remediation', '1.1.1.8:audit', '1.1.1.8:remediation', '1.1.1.9:remediation', '1.7.2:remediation', '5.2.2.7:audit']",
-  "14 shell blocks fail `bash -n` (no <placeholder> in them): ['1.1.1.2', '1.1.1.4', '1.1.1.5', '1.1.1.6', '1.1.1.7', '1.1.1.8', '1.1.1.9', '1.7.2', '5.1.1.5'] - check these against the PDF"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 387,
  "missing_fields": {},
@@ -25,6 +24,120 @@
  "shell_syntax": {
   "checked": 602,
   "passed": 574,
+  "corrected": [
+   {
+    "id": "1.1.1.2",
+    "field": "remediation",
+    "page": 31,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.4",
+    "field": "audit",
+    "page": 39,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.4",
+    "field": "remediation",
+    "page": 41,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.5",
+    "field": "audit",
+    "page": 44,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.5",
+    "field": "remediation",
+    "page": 46,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.6",
+    "field": "audit",
+    "page": 49,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.6",
+    "field": "remediation",
+    "page": 51,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.7",
+    "field": "audit",
+    "page": 54,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.7",
+    "field": "remediation",
+    "page": 56,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.8",
+    "field": "audit",
+    "page": 59,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.8",
+    "field": "remediation",
+    "page": 61,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.1.1.9",
+    "field": "remediation",
+    "page": 66,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.7.2",
+    "field": "remediation",
+    "page": 216,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "5.1.1.5",
+    "field": "audit",
+    "page": 781,
+    "reasons": [
+     "a backtick closes a single-quoted pattern in the PDF; replaced by a quote"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "2.4",
@@ -111,93 +224,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
    }
   ],
-  "failed": [
-   {
-    "id": "1.1.1.2",
-    "field": "remediation",
-    "page": 31,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.4",
-    "field": "audit",
-    "page": 39,
-    "error": "/bin/bash: line 17: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.4",
-    "field": "remediation",
-    "page": 41,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.5",
-    "field": "audit",
-    "page": 44,
-    "error": "/bin/bash: line 17: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.5",
-    "field": "remediation",
-    "page": 46,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.6",
-    "field": "audit",
-    "page": 49,
-    "error": "/bin/bash: line 17: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.6",
-    "field": "remediation",
-    "page": 51,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.7",
-    "field": "audit",
-    "page": 54,
-    "error": "/bin/bash: line 17: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.7",
-    "field": "remediation",
-    "page": 56,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.8",
-    "field": "audit",
-    "page": 59,
-    "error": "/bin/bash: line 17: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.8",
-    "field": "remediation",
-    "page": 61,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.1.1.9",
-    "field": "remediation",
-    "page": 66,
-    "error": "/bin/bash: line 15: syntax error near unexpected token `('"
-   },
-   {
-    "id": "1.7.2",
-    "field": "remediation",
-    "page": 216,
-    "error": "/bin/bash: line 35: syntax error near unexpected token `('"
-   },
-   {
-    "id": "5.1.1.5",
-    "field": "audit",
-    "page": 781,
-    "error": "/bin/bash: line 1: unexpected EOF while looking for matching `''"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "14 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 387,
   "sections": 71,
@@ -218,11 +249,30 @@
   "with_mitre_attack_mappings": 273,
   "code_blocks": {
    "script": 101,
-   "command": 766,
-   "expected_output": 167,
+   "command": 796,
+   "expected_output": 137,
    "file_content": 177,
    "other": 43
-  }
+  },
+  "derived": {
+   "audit_rules": 35,
+   "file_content_blocks": 147,
+   "file_permissions": 30,
+   "kernel_modules": 13,
+   "mitre": 273,
+   "mount": 26,
+   "nist_800_53": 352,
+   "packages": 61,
+   "paths": 310,
+   "placeholders": 40,
+   "script_variables": 51,
+   "services": 51,
+   "sshd": 16,
+   "stat_expected": 8,
+   "stig": 133,
+   "sysctl": 15
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 164467,

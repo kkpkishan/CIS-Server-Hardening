@@ -8,7 +8,10 @@ Source PDF: `CIS_Microsoft_Windows_Server_2012_Benchmark_v1.0.0_ARCHIVE.pdf`
 | Assessment status | not stated in this PDF |
 | Level 1 / Level 2 | 245 / 0 |
 | Word coverage | 85,049 / 85,049 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 3 warnings; see `validation.json`) |
+| Validation | **PASS_WITH_WARNINGS** (0 errors, 2 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 
@@ -145,18 +148,18 @@ Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `inde
 | [1.1.3.10.15](chapters/01-computer-configuration-part1.md#rec-1-1-3-10-15) | Set 'MSS: (ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires (0 recommended)' to '0' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
 | [1.1.3.10.16](chapters/01-computer-configuration-part1.md#rec-1-1-3-10-16) | Set 'MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning' to '0.9 or less' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
 | [1.1.3.11.1](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-1) | Configure 'Network access: Do not allow storage of passwords and credentials for network authentication' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.2](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-2) | Configure 'Network access: Named Pipes that can be accessed anonymously' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.3](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-3) | Configure 'Network access: Shares that can be accessed anonymously' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.4](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-4) | Set 'Network access: Allow anonymous SID/Name translation' to 'Disabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.5](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-5) | Set 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' to 'Enabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.6](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-6) | Set 'Network access: Do not allow anonymous enumeration of SAM accounts' to 'Enabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.7](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-7) | Set 'Network access: Let Everyone permissions apply to anonymous users' to 'Disabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.8](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-8) | Set 'Network access: Remotely accessible registry paths and sub-paths' to 'System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP Server Software\Microsoft\Windows NT\CurrentVersion\Print Softwar | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.9](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-9) | Set 'Network access: Remotely accessible registry paths' to 'System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.10](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-10) | Set 'Network access: Restrict anonymous access to Named Pipes and Shares' to 'Enabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.11.11](chapters/01-computer-configuration-part1.md#rec-1-1-3-11-11) | Set 'Network access: Sharing and security model for local accounts' to 'Classic - local users authenticate as themselves' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.12.1](chapters/01-computer-configuration-part1.md#rec-1-1-3-12-1) | Configure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |
-| [1.1.3.12.2](chapters/01-computer-configuration-part1.md#rec-1-1-3-12-2) | Configure 'Network Security: Configure encryption types allowed for Kerberos' | Not Scored | Level 1 - Domain Controller Level 1 - Member Server |
+| [1.1.3.11.2](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-2) | Configure 'Network access: Named Pipes that can be accessed anonymously' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.3](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-3) | Configure 'Network access: Shares that can be accessed anonymously' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.4](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-4) | Set 'Network access: Allow anonymous SID/Name translation' to 'Disabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.5](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-5) | Set 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' to 'Enabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.6](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-6) | Set 'Network access: Do not allow anonymous enumeration of SAM accounts' to 'Enabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.7](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-7) | Set 'Network access: Let Everyone permissions apply to anonymous users' to 'Disabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.8](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-8) | Set 'Network access: Remotely accessible registry paths and sub-paths' to 'System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP Server Software\Microsoft\Windows NT\CurrentVersion\Print Softwar | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.9](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-9) | Set 'Network access: Remotely accessible registry paths' to 'System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.10](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-10) | Set 'Network access: Restrict anonymous access to Named Pipes and Shares' to 'Enabled' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.11.11](chapters/01-computer-configuration-part2.md#rec-1-1-3-11-11) | Set 'Network access: Sharing and security model for local accounts' to 'Classic - local users authenticate as themselves' | Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.12.1](chapters/01-computer-configuration-part2.md#rec-1-1-3-12-1) | Configure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |
+| [1.1.3.12.2](chapters/01-computer-configuration-part2.md#rec-1-1-3-12-2) | Configure 'Network Security: Configure encryption types allowed for Kerberos' | Not Scored | Level 1 - Domain Controller Level 1 - Member Server |
 | [1.1.3.12.3](chapters/01-computer-configuration-part2.md#rec-1-1-3-12-3) | Configure 'Network security: Force logoff when logon hours expire' | Not Scored | Domain Controller, Level 1 - Member Server |
 | [1.1.3.12.4](chapters/01-computer-configuration-part2.md#rec-1-1-3-12-4) | Configure 'Network Security: Restrict NTLM: Add remote server exceptions for NTLM authentication' | Not Scored | Domain Controller, Level 1 - Member Server |
 | [1.1.3.12.5](chapters/01-computer-configuration-part2.md#rec-1-1-3-12-5) | Configure 'Network Security: Restrict NTLM: Add server exceptions in this domain' | Not Scored | Level 1 - Domain Controller, Level 1 - Member Server |

@@ -48,6 +48,8 @@ start on runlevel [2345]
 
 *PDF pages 100-101*
 
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+
 #### Profile Applicability
 
 Level 1
@@ -82,6 +84,8 @@ If the above command emits no output then the system is not configured as recomm
 ### 9.1.3 Set User/Group Owner and Permission on /etc/cron.hourly (Scored)
 
 *PDF pages 101-102*
+
+> **Derived for automation** (not CIS text): /etc/cron.hourly owner=root group=root; /etc/cron.hourly mode=og-rwx
 
 #### Profile Applicability
 
@@ -118,6 +122,8 @@ If the above command emits no output then the system is not configured as recomm
 
 *PDF pages 102-102*
 
+> **Derived for automation** (not CIS text): /etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
+
 #### Profile Applicability
 
 Level 1
@@ -152,6 +158,8 @@ If the above command emits no output then the system is not configured as recomm
 ### 9.1.5 Set User/Group Owner and Permission on /etc/cron.weekly (Scored)
 
 *PDF pages 102-103*
+
+> **Derived for automation** (not CIS text): /etc/cron.weekly owner=root group=root; /etc/cron.weekly mode=og-rwx
 
 #### Profile Applicability
 
@@ -188,6 +196,8 @@ If the above command emits no output then the system is not configured as recomm
 
 *PDF pages 103-104*
 
+> **Derived for automation** (not CIS text): /etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
+
 #### Profile Applicability
 
 Level 1
@@ -223,6 +233,8 @@ If the above command emits no output then the system is not configured as recomm
 
 *PDF pages 104-105*
 
+> **Derived for automation** (not CIS text): /etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+
 #### Profile Applicability
 
 Level 1
@@ -257,6 +269,8 @@ If the above command emits no output then the system is not configured as recomm
 ### 9.1.8 Restrict at/cron to Authorized Users (Scored)
 
 *PDF pages 105-105*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=og-rwx; /etc/at.allow mode=og-rwx; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -515,6 +529,8 @@ LogLevel INFO
 ### 9.3.3 Set Permissions on /etc/ssh/sshd_config (Scored)
 
 *PDF pages 110-110*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=600
 
 #### Profile Applicability
 

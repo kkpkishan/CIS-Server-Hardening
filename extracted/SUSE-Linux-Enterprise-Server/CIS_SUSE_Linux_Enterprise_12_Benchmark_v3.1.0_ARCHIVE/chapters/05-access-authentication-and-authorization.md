@@ -28,6 +28,8 @@ If `cron` and `at` are not installed, this section can be skipped.
 
 *PDF pages 328-328*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: cron; systemctl status: cron; systemctl enable --now: cron
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -80,6 +82,8 @@ Run the following command to enable and start `cron`:
 ### 5.1.2 Ensure permissions on /etc/crontab are configured (Automated)
 
 *PDF pages 329-330*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/crontab owner=root group=root; /etc/crontab mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -138,6 +142,8 @@ Run the following command to remove `cron`:
 
 *PDF pages 331-332*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -194,6 +200,8 @@ Run the following command to remove `cron`
 ### 5.1.4 Ensure permissions on /etc/cron.daily are configured (Automated)
 
 *PDF pages 333-334*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
 
 #### Profile Applicability
 
@@ -252,6 +260,8 @@ Run the following command to remove `cron`:
 
 *PDF pages 335-336*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -308,6 +318,8 @@ Run the following command to remove `cron`:
 ### 5.1.6 Ensure permissions on /etc/cron.monthly are configured (Automated)
 
 *PDF pages 337-338*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
 
 #### Profile Applicability
 
@@ -366,6 +378,8 @@ Run the following command to remove `cron`:
 
 *PDF pages 339-340*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -422,6 +436,8 @@ Run the following command to remove `cron`:
 ### 5.1.8 Ensure cron is restricted to authorized users (Automated)
 
 *PDF pages 341-342*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.allow owner=root group=root; /etc/cron.allow mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -501,6 +517,8 @@ Run the following command to remove `cron`
 ### 5.1.9 Ensure at is restricted to authorized users (Automated)
 
 *PDF pages 343-344*
+
+> **Derived for automation** (not CIS text): packages remove: at; /etc/at.allow owner=root group=root; /etc/at.allow mode=u-x,og-rwx
 
 #### Profile Applicability
 
@@ -596,6 +614,8 @@ Run the following command to reload the sshd configuration:
 ### 5.2.1 Ensure permissions on /etc/ssh/sshd_config are configured (Automated)
 
 *PDF pages 346-346*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=og-rwx
 
 #### Profile Applicability
 
@@ -865,6 +885,8 @@ DenyGroups <grouplist>
 ### 5.2.5 Ensure SSH LogLevel is appropriate (Automated)
 
 *PDF pages 355-356*
+
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
 
 #### Profile Applicability
 
@@ -1274,6 +1296,8 @@ PermitUserEnvironment no
 
 *PDF pages 364-366*
 
+> **Derived for automation** (not CIS text): sshd ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1409,6 +1433,8 @@ Ciphers chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gc
 ### 5.2.14 Ensure only strong MAC algorithms are used (Automated)
 
 *PDF pages 367-369*
+
+> **Derived for automation** (not CIS text): sshd macs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
 
 #### Profile Applicability
 
@@ -1554,6 +1580,8 @@ MACs umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.
 ### 5.2.15 Ensure only strong Key Exchange algorithms are used (Automated)
 
 *PDF pages 370-372*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
 
 #### Profile Applicability
 

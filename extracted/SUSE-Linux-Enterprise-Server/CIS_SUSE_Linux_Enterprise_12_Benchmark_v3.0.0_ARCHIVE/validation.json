@@ -3,8 +3,7 @@
  "errors": [],
  "warnings": [
   "No Summary Table in this PDF: completeness checked against its Table of Contents",
-  "IG marks missing in the PDF for some uses of a control (CIS omission): {'v7 5.1': ['1.9', '5.6', '5.7'], 'v7 3.4': ['1.8'], 'v7 3.5': ['1.8'], 'v7 9.2': ['2.4']}",
-  "Code blocks containing typographic quotes/dashes: ['3.1.1:remediation', '5.3.3:audit']"
+  "IG marks missing in the PDF for some uses of a control (CIS omission): {'v7 5.1': ['1.9', '5.6', '5.7'], 'v7 3.4': ['1.8'], 'v7 3.5': ['1.8'], 'v7 9.2': ['2.4']}"
  ],
  "toc_crosscheck": {
   "listed_in_toc": 214,
@@ -28,7 +27,17 @@
  },
  "shell_syntax": {
   "checked": 294,
-  "passed": 284,
+  "passed": 283,
+  "corrected": [
+   {
+    "id": "3.1.1",
+    "field": "remediation",
+    "page": 187,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "2.4",
@@ -93,6 +102,9 @@
   ],
   "failed": []
  },
+ "info": [
+  "1 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 214,
   "sections": 42,
@@ -112,12 +124,26 @@
   "with_additional_information": 10,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "expected_output": 192,
+   "expected_output": 167,
    "file_content": 134,
-   "command": 380,
+   "command": 405,
    "other": 6,
    "script": 22
-  }
+  },
+  "derived": {
+   "audit_rules": 14,
+   "file_content_blocks": 88,
+   "file_permissions": 20,
+   "kernel_modules": 4,
+   "mount": 15,
+   "packages": 45,
+   "paths": 165,
+   "placeholders": 44,
+   "services": 22,
+   "stat_expected": 21,
+   "sysctl": 18
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 56784,

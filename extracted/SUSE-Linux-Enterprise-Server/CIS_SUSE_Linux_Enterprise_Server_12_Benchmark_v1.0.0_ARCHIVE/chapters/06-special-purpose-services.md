@@ -12,6 +12,8 @@ This section describes services that are installed on servers that specifically 
 
 *PDF pages 49-49*
 
+> **Derived for automation** (not CIS text): packages query: xorg-x11
+
 #### Profile Applicability
 
   Level 1
@@ -46,6 +48,8 @@ Uninstall X Windows:
 ### 6.2 Ensure Avahi Server is not enabled (Scored)
 
 *PDF pages 49-50*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: avahi-daemon; systemctl disable: avahi-daemon
 
 #### Profile Applicability
 
@@ -85,6 +89,8 @@ In addition, edit the `/etc/sysconfig/network/config` file and set `LINKLOCAL_IN
 
 *PDF pages 50-51*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: cups
+
 #### Profile Applicability
 
   Level 1
@@ -122,6 +128,8 @@ Ensure result is not enabled.
 ### 6.4 Ensure DHCP Server is not enabled (Scored)
 
 *PDF pages 51-52*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: dhcpd; systemctl disable: dhcpd
 
 #### Profile Applicability
 
@@ -226,6 +234,8 @@ NTPD_OPTIONS="-g -u ntp:ntp"
 
 *PDF pages 53-54*
 
+> **Derived for automation** (not CIS text): packages query: openldap2 openldap2-client; packages remove: openldap2 openldap2-client
+
 #### Profile Applicability
 
   Level 1
@@ -266,6 +276,8 @@ Uninstall openldap:
 ### 6.7 Ensure NFS and RPC are not enabled (Not Scored)
 
 *PDF pages 54-54*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: nfsserver rpcbind; systemctl disable: nfsserver rpcbind
 
 #### Profile Applicability
 
@@ -340,6 +352,8 @@ Disable DNS Server:
 
 *PDF pages 55-56*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: vsftpd; systemctl disable: vsftpd
+
 #### Profile Applicability
 
   Level 1
@@ -373,6 +387,8 @@ Ensure result is not enabled.
 ### 6.10 Ensure HTTP Server is not enabled (Not Scored)
 
 *PDF pages 56-56*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: apache2; systemctl disable: apache2
 
 #### Profile Applicability
 
@@ -408,6 +424,8 @@ Ensure result is not enabled.
 
 *PDF pages 56-57*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: dovecot; systemctl disable: dovecot
+
 #### Profile Applicability
 
   Level 1
@@ -442,6 +460,8 @@ Ensure result is not enabled.
 
 *PDF pages 57-57*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: smb; systemctl disable: smb
+
 #### Profile Applicability
 
   Level 1
@@ -475,6 +495,8 @@ Ensure result is not enabled.
 ### 6.13 Ensure HTTP Proxy Server is not enabled (Not Scored)
 
 *PDF pages 57-58*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: squid; systemctl disable: squid
 
 #### Profile Applicability
 
@@ -588,6 +610,8 @@ Restart postfix:
 
 *PDF pages 59-60*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyncd; systemctl disable: rsyncd
+
 #### Profile Applicability
 
   Level 1
@@ -621,6 +645,8 @@ Ensure result is not enabled.
 ### 6.17 Ensure Biosdevname is not enabled (Scored)
 
 *PDF pages 60-61*
+
+> **Derived for automation** (not CIS text): packages query: biosdevname; packages remove: biosdevname
 
 #### Profile Applicability
 

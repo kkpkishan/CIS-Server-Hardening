@@ -12,6 +12,8 @@ This section contains recommendations for system services.
 
 *PDF pages 252-253*
 
+> **Derived for automation** (not CIS text): Print Spooler (Spooler) = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Spooler:Start
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller

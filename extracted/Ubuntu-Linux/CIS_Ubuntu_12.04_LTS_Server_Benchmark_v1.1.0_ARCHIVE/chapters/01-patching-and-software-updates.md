@@ -10,6 +10,8 @@
 
 *PDF pages 7-8*
 
+> **Derived for automation** (not CIS text): packages update: apt-get
+
 #### Profile Applicability
 
 Level 1

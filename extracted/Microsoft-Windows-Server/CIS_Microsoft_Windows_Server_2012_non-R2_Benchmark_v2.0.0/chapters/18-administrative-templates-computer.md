@@ -22,6 +22,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 379-380*
 
+> **Derived for automation** (not CIS text): HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\GPExtensions\{D76B9641-3288-4f75-942D-087DE603E3EA}:DllName
+
 #### Profile Applicability
 
   Level 1 - Member Server
@@ -71,6 +73,8 @@ Not Configured
 ### 18.2.2 (L1) Ensure 'Do not allow password expiration time longer than required by policy' is set to 'Enabled' (MS only) (Scored)
 
 *PDF pages 381-382*
+
+> **Derived for automation** (not CIS text): Do not allow password expiration time longer than required by policy = Enabled; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PwdExpirationProtectionEnabled
 
 #### Profile Applicability
 
@@ -123,6 +127,8 @@ Not Configured
 ### 18.2.3 (L1) Ensure 'Enable Local Admin Password Management' is set to 'Enabled' (MS only) (Scored)
 
 *PDF pages 383-384*
+
+> **Derived for automation** (not CIS text): Enable Local Admin Password Management = Enabled; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:AdmPwdEnabled
 
 #### Profile Applicability
 
@@ -177,6 +183,8 @@ Not Configured
 ### 18.2.4 (L1) Ensure 'Password Settings: Password Complexity' is set to 'Enabled: Large letters + small letters + numbers + special characters' (MS only) (Scored)
 
 *PDF pages 385-386*
+
+> **Derived for automation** (not CIS text): Password Settings: Password Complexity = Enabled: Large letters + small letters + numbers + special characters; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PasswordComplexity
 
 #### Profile Applicability
 
@@ -234,6 +242,8 @@ Not Configured
 
 *PDF pages 387-388*
 
+> **Derived for automation** (not CIS text): Password Settings: Password Length = Enabled: 15 or more; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PasswordLength
+
 #### Profile Applicability
 
   Level 1 - Member Server
@@ -285,6 +295,8 @@ Not Configured
 ### 18.2.6 (L1) Ensure 'Password Settings: Password Age (Days)' is set to 'Enabled: 30 or fewer' (MS only) (Scored)
 
 *PDF pages 389-390*
+
+> **Derived for automation** (not CIS text): Password Settings: Password Age (Days) = Enabled: 30 or fewer; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PasswordAgeDays
 
 #### Profile Applicability
 
@@ -344,6 +356,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 391-392*
 
+> **Derived for automation** (not CIS text): MSS: (AutoAdminLogon) Enable Automatic Logon (not recommended) = Disabled; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\AutoAdminLogon
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -398,6 +412,8 @@ Not defined
 
 *PDF pages 393-394*
 
+> **Derived for automation** (not CIS text): MSS: (DisableIPSourceRouting IPv6) IP source routing protection level (protects against packet spoofing) = Enabled: Highest protection, source routing is completely disabled; HKLM\System\CurrentControlSet\Services\Tcpip6\Parameters\DisableIPSourceRouting
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -449,6 +465,8 @@ Not defined
 ### 18.3.3 (L1) Ensure 'MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing)' is set to 'Enabled: Highest protection, source routing is completely disabled' (Scored)
 
 *PDF pages 395-396*
+
+> **Derived for automation** (not CIS text): MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing) = Enabled: Highest protection, source routing is completely disabled; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters\DisableIPSourceRouting
 
 #### Profile Applicability
 
@@ -502,6 +520,8 @@ Not defined
 
 *PDF pages 397-398*
 
+> **Derived for automation** (not CIS text): MSS: (EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes = Disabled; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:EnableICMPRedirect
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -554,6 +574,8 @@ Enabled
 
 *PDF pages 399-400*
 
+> **Derived for automation** (not CIS text): MSS: (KeepAliveTime) How often keep-alive packets are sent in milliseconds = Enabled: 300,000 or 5 minutes (recommended); HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:KeepAliveTime
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -605,6 +627,8 @@ Not Configured
 ### 18.3.6 (L1) Ensure 'MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers' is set to 'Enabled' (Scored)
 
 *PDF pages 401-402*
+
+> **Derived for automation** (not CIS text): MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers = Enabled; HKLM\System\CurrentControlSet\Services\NetBT\Parameters:nonamereleaseondemand
 
 #### Profile Applicability
 
@@ -660,6 +684,8 @@ Not Configured
 
 *PDF pages 403-404*
 
+> **Derived for automation** (not CIS text): MSS: (PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses (could lead to DoS) = Disabled; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:PerformRouterDiscovery
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -711,6 +737,8 @@ Not Configured
 ### 18.3.8 (L1) Ensure 'MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended)' is set to 'Enabled' (Scored)
 
 *PDF pages 405-406*
+
+> **Derived for automation** (not CIS text): MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended) = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\SafeDllSearchMode
 
 #### Profile Applicability
 
@@ -768,6 +796,8 @@ Not defined
 
 *PDF pages 407-408*
 
+> **Derived for automation** (not CIS text): MSS: (ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires (0 recommended) = Enabled: 5 or fewer seconds; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\ScreenSaverGracePeriod
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -819,6 +849,8 @@ Computer Configuration\Policies\Administrative Templates\MSS (Legacy)\MSS: (Scre
 ### 18.3.10 (L2) Ensure 'MSS: (TcpMaxDataRetransmissions IPv6) How many times unacknowledged data is retransmitted' is set to 'Enabled: 3' (Scored)
 
 *PDF pages 409-410*
+
+> **Derived for automation** (not CIS text): MSS: (TcpMaxDataRetransmissions IPv6) How many times unacknowledged data is retransmitted = Enabled: 3; HKLM\System\CurrentControlSet\Services\TCPIP6\Parameters:tcpmaxdataretransmissions
 
 #### Profile Applicability
 
@@ -872,6 +904,8 @@ Not Configured
 
 *PDF pages 411-412*
 
+> **Derived for automation** (not CIS text): MSS: (TcpMaxDataRetransmissions) How many times unacknowledged data is retransmitted = Enabled: 3; HKLM\System\CurrentControlSet\Services\Tcpip\Parameters:tcpmaxdataretransmissions
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -923,6 +957,8 @@ Not Configured
 ### 18.3.12 (L1) Ensure 'MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning' is set to 'Enabled: 90% or less' (Scored)
 
 *PDF pages 413-414*
+
+> **Derived for automation** (not CIS text): MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning = Enabled: 90% or less; HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Security\WarningLevel
 
 #### Profile Applicability
 
@@ -1014,6 +1050,8 @@ This section contains recommendations for Link-Layer Topology Discovery settings
 
 *PDF pages 416-417*
 
+> **Derived for automation** (not CIS text): Turn on Mapper I/O (LLTDIO) driver = Disabled; HKLM\Software\Policies\Microsoft\Windows\LLTD:AllowLLTDIOOnDomain HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\LLTD:AllowLLTDIOOnPublicNet HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\LLTD:EnableLLTDIO HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\LLTD:ProhibitLLTDIOOnPrivateNet
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -1065,6 +1103,8 @@ Not Configured.
 ### 18.4.8.2 (L2) Ensure 'Turn on Responder (RSPNDR) driver' is set to 'Disabled' (Scored)
 
 *PDF pages 418-419*
+
+> **Derived for automation** (not CIS text): Turn on Responder (RSPNDR) driver = Disabled; HKLM\Software\Policies\Microsoft\Windows\LLTD:AllowRspndrOnDomain HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\LLTD:AllowRspndrOnPublicNet HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\LLTD:EnableRspndr HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\LLTD:ProhibitRspndrOnPrivateNet
 
 #### Profile Applicability
 
@@ -1125,6 +1165,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 ### 18.4.9.2 (L2) Ensure 'Turn off Microsoft Peer-to-Peer Networking Services' is set to 'Enabled' (Scored)
 
 *PDF pages 420-421*
+
+> **Derived for automation** (not CIS text): Turn off Microsoft Peer-to-Peer Networking Services = Enabled; HKLM\Software\Policies\Microsoft\Peernet:Disabled
 
 #### Profile Applicability
 
@@ -1190,6 +1232,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 422-423*
 
+> **Derived for automation** (not CIS text): Prohibit installation and configuration of Network Bridge on your DNS domain network = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections:NC_AllowNetBridge_NLA
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1241,6 +1285,8 @@ By default, this setting is not configured.
 ### 18.4.10.3 (L1) Ensure 'Require domain users to elevate when setting a network's location' is set to 'Enabled' (Scored)
 
 *PDF pages 424-425*
+
+> **Derived for automation** (not CIS text): Require domain users to elevate when setting a network's location = Enabled; HKLM\Software\Policies\Microsoft\Windows\Network Connections:NC_StdDomainUserSetLocation
 
 #### Profile Applicability
 
@@ -1305,6 +1351,8 @@ The Group Policy settings contained within this section are provided by the Grou
 ### 18.4.13.1 (L1) Ensure 'Hardened UNC Paths' is set to 'Enabled, with "Require Mutual Authentication" and "Require Integrity" set for all NETLOGON and SYSVOL shares' (Scored)
 
 *PDF pages 426-428*
+
+> **Derived for automation** (not CIS text): Hardened UNC Paths = Enabled, with "Require Mutual Authentication" and "Require Integrity" set for all NETLOGON and SYSVOL shares; HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths:\\*\NETLOGON HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths:\\*\SYSVOL
 
 #### Profile Applicability
 
@@ -1409,6 +1457,8 @@ This section contains TCP/IP parameter configuration settings.
 
 *PDF pages 429-430*
 
+> **Derived for automation** (not CIS text): DisabledComponents = 0xff (255); HKLM\SYSTEM\CurrentControlSet\Services\TCPIP6\Parameters:DisabledComponents
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -1461,6 +1511,8 @@ This section contains recommendations for Windows Connect Now settings.
 
 *PDF pages 431-432*
 
+> **Derived for automation** (not CIS text): Configuration of wireless settings using Windows Connect Now = Disabled; HKLM\Software\Policies\Microsoft\Windows\WCN\Registrars:EnableRegistrars HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WCN\Registrars:DisableUPnPRegistrar HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WCN\Registrars:DisableInBand802DOT11Registrar HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WCN\Registrars:DisableFlashConfigRegistrar HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WCN\Registrars:DisableWPDRegistrar
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -1510,6 +1562,8 @@ The default for this policy setting allows operations over all media.
 ### 18.4.19.2 (L2) Ensure 'Prohibit access of the Windows Connect Now wizards' is set to 'Enabled' (Scored)
 
 *PDF pages 433-434*
+
+> **Derived for automation** (not CIS text): Prohibit access of the Windows Connect Now wizards = Enabled; HKLM\Software\Policies\Microsoft\Windows\WCN\UI:DisableWcnUi
 
 #### Profile Applicability
 
@@ -1565,6 +1619,8 @@ This section contains recommendations for Windows Connection Manager settings.
 
 *PDF pages 435-436*
 
+> **Derived for automation** (not CIS text): Minimize the number of simultaneous connections to the Internet or a Windows Domain = Enabled; HKLM\Software\Policies\Microsoft\Windows\WcmSvc\GroupPolicy:fMinimizeConnections
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1614,6 +1670,8 @@ Not Configured
 ### 18.4.20.2 (L2) Ensure 'Prohibit connection to non-domain networks when connected to domain authenticated network' is set to 'Enabled' (MS only) (Scored)
 
 *PDF pages 437-438*
+
+> **Derived for automation** (not CIS text): Prohibit connection to non-domain networks when connected to domain authenticated network = Enabled; HKLM\Software\Policies\Microsoft\Windows\WcmSvc\GroupPolicy:fBlockNonDomain
 
 #### Profile Applicability
 
@@ -1685,6 +1743,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 439-440*
 
+> **Derived for automation** (not CIS text): Apply UAC restrictions to local accounts on network logons = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\LocalAccountTokenFilterPolicy
+
 #### Profile Applicability
 
   Level 1 - Member Server
@@ -1742,6 +1802,8 @@ Enabled
 ### 18.6.2 (L1) Ensure 'WDigest Authentication' is set to 'Disabled' (Scored)
 
 *PDF pages 441-442*
+
+> **Derived for automation** (not CIS text): WDigest Authentication = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest\UseLogonCredential
 
 #### Profile Applicability
 
@@ -1810,6 +1872,8 @@ This section contains settings related to auditing of process creation events.
 ### 18.8.2.1 (L1) Ensure 'Include command line in process creation events' is set to 'Disabled' (Scored)
 
 *PDF pages 443-444*
+
+> **Derived for automation** (not CIS text): Include command line in process creation events = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit:ProcessCreationIncludeCmdLine_Enabled
 
 #### Profile Applicability
 
@@ -1900,6 +1964,8 @@ This section contains recommendations for configuring boot-start driver initiali
 ### 18.8.11.1 (L1) Ensure 'Boot-Start Driver Initialization Policy' is set to 'Enabled: Good, unknown and bad but critical' (Scored)
 
 *PDF pages 446-447*
+
+> **Derived for automation** (not CIS text): Boot-Start Driver Initialization Policy = Enabled: Good, unknown and bad but critical; HKLM\System\CurrentControlSet\Policies\EarlyLaunch\DriverLoadPolicy
 
 #### Profile Applicability
 
@@ -1999,6 +2065,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 449-450*
 
+> **Derived for automation** (not CIS text): Configure registry policy processing: Do not apply during periodic background processing = Enabled: FALSE; HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\NoBackgroundPolicy
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -2049,6 +2117,8 @@ Not configured
 
 *PDF pages 451-452*
 
+> **Derived for automation** (not CIS text): Configure registry policy processing: Process even if the Group Policy objects have not changed = Enabled: TRUE; HKLM\Software\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}\NoGPOListChanges
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -2094,6 +2164,8 @@ Computer Configuration\Policies\Administrative Templates\System\Group Policy\Con
 ### 18.8.18.4 (L1) Ensure 'Turn off background refresh of Group Policy' is set to 'Disabled' (Scored)
 
 *PDF pages 453-454*
+
+> **Derived for automation** (not CIS text): Turn off background refresh of Group Policy = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System:DisableBkGndGroupPolicy
 
 #### Profile Applicability
 
@@ -2159,6 +2231,8 @@ This section contains recommendations related to Internet Communication settings
 
 *PDF pages 455-456*
 
+> **Derived for automation** (not CIS text): Turn off access to the Store = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer:NoUseStoreOpenWith
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2209,6 +2283,8 @@ Not Configured.
 
 *PDF pages 457-458*
 
+> **Derived for automation** (not CIS text): Turn off downloading of print drivers over HTTP = Enabled; HKLM\Software\Policies\Microsoft\Windows NT\Printers\DisableWebPnPDownload
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2258,6 +2334,8 @@ Not configured
 ### 18.8.19.1.3 (L2) Ensure 'Turn off handwriting personalization data sharing' is set to 'Enabled' (Scored)
 
 *PDF pages 459-460*
+
+> **Derived for automation** (not CIS text): Turn off handwriting personalization data sharing = Enabled; HKLM\Software\Policies\Microsoft\Windows\TabletPC:PreventHandwritingDataSharing
 
 #### Profile Applicability
 
@@ -2313,6 +2391,8 @@ Not Configured. If you do not configure this policy, Tablet PC users can choose 
 
 *PDF pages 461-462*
 
+> **Derived for automation** (not CIS text): Turn off handwriting recognition error reporting = Enabled; HKLM\Software\Policies\Microsoft\Windows\HandwritingErrorReports:PreventHandwritingErrorReports
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2365,6 +2445,8 @@ Not Configured. If you do not configure this policy Tablet PC users can report h
 
 *PDF pages 463-464*
 
+> **Derived for automation** (not CIS text): Turn off Internet Connection Wizard if URL connection is referring to Microsoft.com = Enabled; HKLM\Software\Policies\Microsoft\Windows\Internet Connection Wizard:ExitOnMSICW
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2414,6 +2496,8 @@ Not Configured. If you disable or do not configure this policy setting, users ca
 ### 18.8.19.1.6 (L2) Ensure 'Turn off Internet download for Web publishing and online ordering wizards' is set to 'Enabled' (Scored)
 
 *PDF pages 465-466*
+
+> **Derived for automation** (not CIS text): Turn off Internet download for Web publishing and online ordering wizards = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoWebServices
 
 #### Profile Applicability
 
@@ -2465,6 +2549,8 @@ Not configured
 
 *PDF pages 467-468*
 
+> **Derived for automation** (not CIS text): Turn off printing over HTTP = Enabled; HKLM\Software\Policies\Microsoft\Windows NT\Printers\DisableHTTPPrinting
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2514,6 +2600,8 @@ Not configured
 ### 18.8.19.1.8 (L2) Ensure 'Turn off Registration if URL connection is referring to Microsoft.com' is set to 'Enabled' (Scored)
 
 *PDF pages 469-470*
+
+> **Derived for automation** (not CIS text): Turn off Registration if URL connection is referring to Microsoft.com = Enabled; HKLM\Software\Policies\Microsoft\Windows\Registration Wizard Control:NoRegistration
 
 #### Profile Applicability
 
@@ -2565,6 +2653,8 @@ Not Configured. If you disable or do not configure this policy setting, users ca
 
 *PDF pages 471-472*
 
+> **Derived for automation** (not CIS text): Turn off Search Companion content file updates = Enabled; HKLM\Software\Policies\Microsoft\SearchCompanion\DisableContentFileUpdates
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2614,6 +2704,8 @@ Not configured
 ### 18.8.19.1.10 (L2) Ensure 'Turn off the "Order Prints" picture task' is set to 'Enabled' (Scored)
 
 *PDF pages 473-474*
+
+> **Derived for automation** (not CIS text): Turn off the "Order Prints" picture task = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoOnlinePrintsWizard
 
 #### Profile Applicability
 
@@ -2667,6 +2759,8 @@ Not Configured. If you disable or do not configure this policy setting, the task
 
 *PDF pages 475-476*
 
+> **Derived for automation** (not CIS text): Turn off the "Publish to Web" task for files and folders = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoPublishingWizard
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2716,6 +2810,8 @@ Not configured
 ### 18.8.19.1.12 (L2) Ensure 'Turn off the Windows Messenger Customer Experience Improvement Program' is set to 'Enabled' (Scored)
 
 *PDF pages 477-478*
+
+> **Derived for automation** (not CIS text): Turn off the Windows Messenger Customer Experience Improvement Program = Enabled; HKLM\Software\Policies\Microsoft\Messenger\Client\CEIP
 
 #### Profile Applicability
 
@@ -2767,6 +2863,8 @@ Not configured
 
 *PDF pages 479-480*
 
+> **Derived for automation** (not CIS text): Turn off Windows Customer Experience Improvement Program = Enabled; HKLM\Software\Policies\Microsoft\SQMClient\Windows:CEIPEnable
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2816,6 +2914,8 @@ Not Configured If you do not configure this policy setting, users have the choic
 ### 18.8.19.1.14 (L2) Ensure 'Turn off Windows Error Reporting' is set to 'Enabled' (Scored)
 
 *PDF pages 481-482*
+
+> **Derived for automation** (not CIS text): Turn off Windows Error Reporting = Enabled; HKLM\Software\Policies\Microsoft\Windows\Windows Error Reporting:Disabled
 
 #### Profile Applicability
 
@@ -2885,6 +2985,8 @@ This section contains recommendations for Locale Services settings.
 
 *PDF pages 483-484*
 
+> **Derived for automation** (not CIS text): Disallow copying of user input methods to the system account for sign-in = Enabled; HKLM\Software\Policies\Microsoft\Control Panel\International:BlockUserInputMethodsForSignIn
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -2939,6 +3041,8 @@ This section contains recommendations related to the logon process and lock scre
 
 *PDF pages 485-486*
 
+> **Derived for automation** (not CIS text): Do not display network selection UI = Enabled; HKLM\Software\Policies\Microsoft\Windows\System\DontDisplayNetworkSelectionUI
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -2986,6 +3090,8 @@ Computer Configuration\Policies\Administrative Templates\System\Logon\Do not dis
 ### 18.8.24.2 (L1) Ensure 'Do not enumerate connected users on domain- joined computers' is set to 'Enabled' (Scored)
 
 *PDF pages 487-488*
+
+> **Derived for automation** (not CIS text): Do not enumerate connected users on domain- joined computers = Enabled; HKLM\Software\Policies\Microsoft\Windows\System\DontEnumerateConnectedUsers
 
 #### Profile Applicability
 
@@ -3041,6 +3147,8 @@ Not configured
 
 *PDF pages 489-490*
 
+> **Derived for automation** (not CIS text): Enumerate local users on domain-joined computers = Disabled; HKLM\Software\Policies\Microsoft\Windows\System\EnumerateLocalUsers
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -3094,6 +3202,8 @@ Not configured
 ### 18.8.24.4 (L1) Ensure 'Turn off app notifications on the lock screen' is set to 'Enabled' (Scored)
 
 *PDF pages 491-492*
+
+> **Derived for automation** (not CIS text): Turn off app notifications on the lock screen = Enabled; HKLM\Software\Policies\Microsoft\Windows\System:DisableLockScreenAppNotifications
 
 #### Profile Applicability
 
@@ -3150,6 +3260,8 @@ Not configured
 ### 18.8.24.5 (L1) Ensure 'Turn on convenience PIN sign-in' is set to 'Disabled' (Scored)
 
 *PDF pages 493-494*
+
+> **Derived for automation** (not CIS text): Turn on convenience PIN sign-in = Disabled; HKLM\Software\Policies\Microsoft\Windows\System\AllowDomainPINLogon
 
 #### Profile Applicability
 
@@ -3243,6 +3355,8 @@ This section contains recommendations related to Power Management Sleep mode.
 
 *PDF pages 495-496*
 
+> **Derived for automation** (not CIS text): Require a password when a computer wakes (on battery) = Enabled; HKLM\Software\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51\DCSettingIndex
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -3294,6 +3408,8 @@ Not configured
 ### 18.8.28.4.2 (L2) Ensure 'Require a password when a computer wakes (plugged in)' is set to 'Enabled' (Scored)
 
 *PDF pages 497-498*
+
+> **Derived for automation** (not CIS text): Require a password when a computer wakes (plugged in) = Enabled; HKLM\Software\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51\ACSettingIndex
 
 #### Profile Applicability
 
@@ -3354,6 +3470,8 @@ This section contains recommendations related to Remote Assistance.
 ### 18.8.30.1 (L1) Ensure 'Configure Offer Remote Assistance' is set to 'Disabled' (Scored)
 
 *PDF pages 499-501*
+
+> **Derived for automation** (not CIS text): Configure Offer Remote Assistance = Disabled; HKLM\Software\policies\Microsoft\Windows NT\Terminal Services\fAllowUnsolicited
 
 #### Profile Applicability
 
@@ -3422,6 +3540,8 @@ Not configured
 ### 18.8.30.2 (L1) Ensure 'Configure Solicited Remote Assistance' is set to 'Disabled' (Scored)
 
 *PDF pages 502-503*
+
+> **Derived for automation** (not CIS text): Configure Solicited Remote Assistance = Disabled; HKLM\Software\policies\Microsoft\Windows NT\Terminal Services\fAllowToGetHelp
 
 #### Profile Applicability
 
@@ -3495,6 +3615,8 @@ This section contains recommendations related to Remote Procedure Call.
 
 *PDF pages 504-505*
 
+> **Derived for automation** (not CIS text): Enable RPC Endpoint Mapper Client Authentication = Enabled; HKLM\Software\Policies\Microsoft\Windows NT\Rpc\EnableAuthEpResolution
+
 #### Profile Applicability
 
   Level 1 - Member Server
@@ -3550,6 +3672,8 @@ Not configured
 ### 18.8.31.2 (L2) Ensure 'Restrict Unauthenticated RPC clients' is set to 'Enabled: Authenticated' (MS only) (Scored)
 
 *PDF pages 506-507*
+
+> **Derived for automation** (not CIS text): Restrict Unauthenticated RPC clients = Enabled: Authenticated; HKLM\Software\Policies\Microsoft\Windows NT\Rpc\RestrictRemoteClients
 
 #### Profile Applicability
 
@@ -3659,6 +3783,8 @@ This section contains recommendations related to the Microsoft Support Diagnosti
 
 *PDF pages 510-511*
 
+> **Derived for automation** (not CIS text): Microsoft Support Diagnostic Tool: Turn on MSDT interactive communication with support provider = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\ScriptedDiagnosticsProvider\Policy:DisableQueryRemoteServer
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -3734,6 +3860,8 @@ This section contains recommendations related to Windows Performance PerfTrack.
 ### 18.8.38.11.1 (L2) Ensure 'Enable/Disable PerfTrack' is set to 'Disabled' (Scored)
 
 *PDF pages 512-513*
+
+> **Derived for automation** (not CIS text): Enable/Disable PerfTrack = Disabled; HKLM\Software\Policies\Microsoft\Windows\WDI\{9c5a40da-b965-4fc3-8781-88dd50a6299d}:ScenarioExecutionEnabled
 
 #### Profile Applicability
 
@@ -3811,6 +3939,8 @@ This section contains recommendations related to Time Providers.
 
 *PDF pages 514-515*
 
+> **Derived for automation** (not CIS text): Enable Windows NTP Client = Enabled; HKLM\SOFTWARE\Policies\Microsoft\W32Time\TimeProviders\NtpClient:Enabled
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -3860,6 +3990,8 @@ Not Configured. The local computer clock does not synchronize time with NTP serv
 ### 18.8.43.1.2 (L2) Ensure 'Enable Windows NTP Server' is set to 'Disabled' (MS only) (Scored)
 
 *PDF pages 516-516*
+
+> **Derived for automation** (not CIS text): Enable Windows NTP Server = Disabled; HKLM\SOFTWARE\Policies\Microsoft\W32Time\TimeProviders\NtpServer:Enabled
 
 #### Profile Applicability
 
@@ -3951,6 +4083,8 @@ This section contains recommendations for AutoPlay policies.
 
 *PDF pages 519-520*
 
+> **Derived for automation** (not CIS text): Disallow Autoplay for non-volume devices = Enabled; HKLM\Software\Policies\Microsoft\Windows\Explorer:NoAutoplayfornonVolume
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4000,6 +4134,8 @@ Not Configured. If you disable or do not configure this policy setting, AutoPlay
 ### 18.9.8.2 (L1) Ensure 'Set the default behavior for AutoRun' is set to 'Enabled: Do not execute any autorun commands' (Scored)
 
 *PDF pages 521-522*
+
+> **Derived for automation** (not CIS text): Set the default behavior for AutoRun = Enabled: Do not execute any autorun commands; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoAutorun
 
 #### Profile Applicability
 
@@ -4054,6 +4190,8 @@ Not Configured
 ### 18.9.8.3 (L1) Ensure 'Turn off Autoplay' is set to 'Enabled: All drives' (Scored)
 
 *PDF pages 523-524*
+
+> **Derived for automation** (not CIS text): Turn off Autoplay = Enabled: All drives; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoDriveTypeAutoRun
 
 #### Profile Applicability
 
@@ -4131,6 +4269,8 @@ This section contains recommendations related to the Credential User Interface.
 
 *PDF pages 525-526*
 
+> **Derived for automation** (not CIS text): Do not display the password reveal button = Enabled; HKLM\Software\Policies\Microsoft\Windows\CredUI:DisablePasswordReveal
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4180,6 +4320,8 @@ By default the password reveal button is displayed after a user types a password
 ### 18.9.13.2 (L1) Ensure 'Enumerate administrator accounts on elevation' is set to 'Disabled' (Scored)
 
 *PDF pages 527-528*
+
+> **Derived for automation** (not CIS text): Enumerate administrator accounts on elevation = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\CredUI\EnumerateAdministrators
 
 #### Profile Applicability
 
@@ -4275,6 +4417,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 530-530*
 
+> **Derived for automation** (not CIS text): EMET 5.5 = or higher is installed
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4302,6 +4446,8 @@ Install EMET 5.5 or higher.
 ### 18.9.22.2 (L1) Ensure 'Default Action and Mitigation Settings' is set to 'Enabled' (plus subsettings) (Scored)
 
 *PDF pages 531-532*
+
+> **Derived for automation** (not CIS text): Default Action and Mitigation Settings = Enabled; HKLM\Software\Policies\Microsoft\EMET\SysSettings:AntiDetours HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\EMET\SysSettings:BannedFunctions HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\EMET\SysSettings:DeepHooks HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\EMET\SysSettings:ExploitAction
 
 #### Profile Applicability
 
@@ -4353,6 +4499,8 @@ Not Configured
 
 *PDF pages 533-533*
 
+> **Derived for automation** (not CIS text): Default Protections for Internet Explorer = Enabled; HKLM\Software\Policies\Microsoft\EMET\Defaults\IE
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4397,6 +4545,8 @@ Computer Configuration\Policies\Administrative Templates\Windows Components\EMET
 
 *PDF pages 534-534*
 
+> **Derived for automation** (not CIS text): Default Protections for Popular Software = Enabled; HKLM\Software\Policies\Microsoft\EMET\Defaults
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4437,6 +4587,8 @@ Computer Configuration\Policies\Administrative Templates\Windows Components\EMET
 
 *PDF pages 535-535*
 
+> **Derived for automation** (not CIS text): Default Protections for Recommended Software = Enabled; HKLM\Software\Policies\Microsoft\EMET\Defaults
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4476,6 +4628,8 @@ Computer Configuration\Policies\Administrative Templates\Windows Components\EMET
 ### 18.9.22.6 (L1) Ensure 'System ASLR' is set to 'Enabled: Application Opt- In' (Scored)
 
 *PDF pages 536-536*
+
+> **Derived for automation** (not CIS text): System ASLR = Enabled: Application Opt- In; HKLM\Software\Policies\Microsoft\EMET\SysSettings\ASLR
 
 #### Profile Applicability
 
@@ -4521,6 +4675,8 @@ Computer Configuration\Policies\Administrative Templates\Windows Components\EMET
 
 *PDF pages 537-537*
 
+> **Derived for automation** (not CIS text): System DEP = Enabled: Application Opt- Out; HKLM\Software\Policies\Microsoft\EMET\SysSettings\DEP
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4564,6 +4720,8 @@ Computer Configuration\Policies\Administrative Templates\Windows Components\EMET
 ### 18.9.22.8 (L1) Ensure 'System SEHOP' is set to 'Enabled: Application Opt- Out' (Scored)
 
 *PDF pages 538-539*
+
+> **Derived for automation** (not CIS text): System SEHOP = Enabled: Application Opt- Out; HKLM\Software\Policies\Microsoft\EMET\SysSettings\SEHOP
 
 #### Profile Applicability
 
@@ -4621,6 +4779,8 @@ This section contains recommendations for configuring the Application Event Log.
 
 *PDF pages 540-541*
 
+> **Derived for automation** (not CIS text): Application: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\Retention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4674,6 +4834,8 @@ Disabled
 ### 18.9.24.1.2 (L1) Ensure 'Application: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Scored)
 
 *PDF pages 542-543*
+
+> **Derived for automation** (not CIS text): Application: Specify the maximum log file size (KB) = Enabled: 32,768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\MaxSize
 
 #### Profile Applicability
 
@@ -4733,6 +4895,8 @@ This section contains recommendations for configuring the Security Event Log.
 
 *PDF pages 544-545*
 
+> **Derived for automation** (not CIS text): Security: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\Retention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4788,6 +4952,8 @@ Disabled
 ### 18.9.24.2.2 (L1) Ensure 'Security: Specify the maximum log file size (KB)' is set to 'Enabled: 196,608 or greater' (Scored)
 
 *PDF pages 546-547*
+
+> **Derived for automation** (not CIS text): Security: Specify the maximum log file size (KB) = Enabled: 196,608 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\MaxSize
 
 #### Profile Applicability
 
@@ -4847,6 +5013,8 @@ This section contains recommendations for configuring the Setup Event Log.
 
 *PDF pages 548-549*
 
+> **Derived for automation** (not CIS text): Setup: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Setup\Retention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -4904,6 +5072,8 @@ Disabled
 ### 18.9.24.3.2 (L1) Ensure 'Setup: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Scored)
 
 *PDF pages 550-551*
+
+> **Derived for automation** (not CIS text): Setup: Specify the maximum log file size (KB) = Enabled: 32,768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Setup\MaxSize
 
 #### Profile Applicability
 
@@ -4963,6 +5133,8 @@ This section contains recommendations for configuring the System Event Log.
 
 *PDF pages 552-553*
 
+> **Derived for automation** (not CIS text): System: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\System\Retention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -5020,6 +5192,8 @@ Disabled
 ### 18.9.24.4.2 (L1) Ensure 'System: Specify the maximum log file size (KB)' is set to 'Enabled: 32,768 or greater' (Scored)
 
 *PDF pages 554-555*
+
+> **Derived for automation** (not CIS text): System: Specify the maximum log file size (KB) = Enabled: 32,768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\System\MaxSize
 
 #### Profile Applicability
 
@@ -5097,6 +5271,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 557-558*
 
+> **Derived for automation** (not CIS text): Configure Windows SmartScreen = Enabled: Require approval from an administrator before running downloaded unknown software; HKLM\Software\Policies\Microsoft\Windows\System\EnableSmartScreen
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -5153,6 +5329,8 @@ Not configured
 
 *PDF pages 559-560*
 
+> **Derived for automation** (not CIS text): Turn off Data Execution Prevention for Explorer = Disabled; HKLM\Software\Policies\Microsoft\Windows\Explorer\NoDataExecutionPrevention
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -5203,6 +5381,8 @@ Not configured
 
 *PDF pages 561-562*
 
+> **Derived for automation** (not CIS text): Turn off heap termination on corruption = Disabled; HKLM\Software\Policies\Microsoft\Windows\Explorer:NoHeapTerminationOnCorruption
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -5252,6 +5432,8 @@ Default value is not configured.
 ### 18.9.28.5 (L1) Ensure 'Turn off shell protocol protected mode' is set to 'Disabled' (Scored)
 
 *PDF pages 563-564*
+
+> **Derived for automation** (not CIS text): Turn off shell protocol protected mode = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:PreXPSP2ShellProtocolBehavior
 
 #### Profile Applicability
 
@@ -5332,6 +5514,8 @@ This section contains settings for Locations and Sensors.
 ### 18.9.35.1 (L2) Ensure 'Turn off location' is set to 'Enabled' (Scored)
 
 *PDF pages 566-567*
+
+> **Derived for automation** (not CIS text): Turn off location = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors:DisableLocation
 
 #### Profile Applicability
 
@@ -5459,6 +5643,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 570-571*
 
+> **Derived for automation** (not CIS text): Do not allow passwords to be saved = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\DisablePasswordSaving
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -5521,6 +5707,8 @@ This section contains recommendations for Connections to the Remote Desktop Sess
 
 *PDF pages 572-573*
 
+> **Derived for automation** (not CIS text): Restrict Remote Desktop Services users to a single Remote Desktop Services session = Enabled; HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services:fSingleSessionPerUser
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -5577,6 +5765,8 @@ This section contains recommendations related to Remote Desktop Session Host Dev
 
 *PDF pages 574-575*
 
+> **Derived for automation** (not CIS text): Do not allow COM port redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisableCcm
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -5626,6 +5816,8 @@ If you do not configure this policy setting, COM port redirection is not specifi
 ### 18.9.48.3.3.2 (L1) Ensure 'Do not allow drive redirection' is set to 'Enabled' (Scored)
 
 *PDF pages 576-577*
+
+> **Derived for automation** (not CIS text): Do not allow drive redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\fDisableCdm
 
 #### Profile Applicability
 
@@ -5681,6 +5873,8 @@ Disabled
 
 *PDF pages 578-579*
 
+> **Derived for automation** (not CIS text): Do not allow LPT port redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisableLPT
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -5730,6 +5924,8 @@ By default, Remote Desktop Services allows LPT port redirection.
 ### 18.9.48.3.3.4 (L2) Ensure 'Do not allow supported Plug and Play device redirection' is set to 'Enabled' (Scored)
 
 *PDF pages 580-581*
+
+> **Derived for automation** (not CIS text): Do not allow supported Plug and Play device redirection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fDisablePNPRedir
 
 #### Profile Applicability
 
@@ -5805,6 +6001,8 @@ This section contains recommendations related to Remote Desktop Session Host Sec
 
 *PDF pages 582-583*
 
+> **Derived for automation** (not CIS text): Always prompt for password upon connection = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\fPromptForPassword
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -5857,6 +6055,8 @@ Not configured
 
 *PDF pages 584-585*
 
+> **Derived for automation** (not CIS text): Require secure RPC communication = Enabled; HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services:fEncryptRPCTraffic
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -5908,6 +6108,8 @@ Not Configured. If you do not configure this policy setting, unsecured communica
 ### 18.9.48.3.9.3 (L1) Ensure 'Set client connection encryption level' is set to 'Enabled: High Level' (Scored)
 
 *PDF pages 586-587*
+
+> **Derived for automation** (not CIS text): Set client connection encryption level = Enabled: High Level; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\MinEncryptionLevel
 
 #### Profile Applicability
 
@@ -5963,6 +6165,8 @@ This section contains recommendations related to Remote Desktop Session Host Ses
 
 *PDF pages 588-589*
 
+> **Derived for automation** (not CIS text): Set time limit for active but idle Remote Desktop Services sessions = Enabled: 15 minutes or less; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:MaxIdleTime
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -6012,6 +6216,8 @@ By default, Remote Desktop Services allows sessions to remain active but idle fo
 ### 18.9.48.3.10.2 (L2) Ensure 'Set time limit for disconnected sessions' is set to 'Enabled: 1 minute' (Scored)
 
 *PDF pages 590-591*
+
+> **Derived for automation** (not CIS text): Set time limit for disconnected sessions = Enabled: 1 minute; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:MaxDisconnectionTime
 
 #### Profile Applicability
 
@@ -6067,6 +6273,8 @@ This section contains recommendations related to Remote Desktop Session Host Ses
 
 *PDF pages 592-593*
 
+> **Derived for automation** (not CIS text): Do not delete temp folders upon exit = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:DeleteTempDirsOnExit
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -6116,6 +6324,8 @@ Not Configured
 ### 18.9.48.3.11.2 (L1) Ensure 'Do not use temporary folders per session' is set to 'Disabled' (Scored)
 
 *PDF pages 594-595*
+
+> **Derived for automation** (not CIS text): Do not use temporary folders per session = Disabled; HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services:PerSessionTempDir
 
 #### Profile Applicability
 
@@ -6172,6 +6382,8 @@ This section contains recommendations related to RSS feeds.
 ### 18.9.49.1 (L1) Ensure 'Prevent downloading of enclosures' is set to 'Enabled' (Scored)
 
 *PDF pages 596-597*
+
+> **Derived for automation** (not CIS text): Prevent downloading of enclosures = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds:DisableEnclosureDownload
 
 #### Profile Applicability
 
@@ -6234,6 +6446,8 @@ The Group Policy settings contained within this section are provided by the Grou
 ### 18.9.50.2 (L1) Ensure 'Allow indexing of encrypted files' is set to 'Disabled' (Scored)
 
 *PDF pages 598-599*
+
+> **Derived for automation** (not CIS text): Allow indexing of encrypted files = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search\AllowIndexingEncryptedStoresOrItems
 
 #### Profile Applicability
 
@@ -6313,6 +6527,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 601-602*
 
+> **Derived for automation** (not CIS text): Turn off KMS Client Online AVS Validation = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Software Protection Platform:NoGenTicket
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -6371,6 +6587,8 @@ The Group Policy settings contained within this section are provided by the Grou
 
 *PDF pages 603-604*
 
+> **Derived for automation** (not CIS text): Turn off Automatic Download of updates on Win8 machines = Disabled; HKLM\SOFTWARE\Policies\Microsoft\WindowsStore:AutoDownload
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -6421,6 +6639,8 @@ Not Configured
 
 *PDF pages 605-606*
 
+> **Derived for automation** (not CIS text): Turn off the offer to update to the latest version of Windows = Enabled; HKLM\SOFTWARE\Policies\Microsoft\WindowsStore:DisableOSUpgrade
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -6470,6 +6690,8 @@ Not Configured
 ### 18.9.58.3 (L2) Ensure 'Turn off the Store application' is set to 'Enabled' (Scored)
 
 *PDF pages 607-608*
+
+> **Derived for automation** (not CIS text): Turn off the Store application = Enabled; HKLM\SOFTWARE\Policies\Microsoft\WindowsStore:RemoveWindowsStore
 
 #### Profile Applicability
 
@@ -6567,6 +6789,8 @@ This section contains recommendations related to Microsoft MAPS.
 
 *PDF pages 610-611*
 
+> **Derived for automation** (not CIS text): Join Microsoft MAPS = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Spynet:SpynetReporting
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -6626,6 +6850,8 @@ This section contains recommendations related to Windows Error Reporting consent
 ### 18.9.67.2.1 (L1) Ensure 'Configure Default consent' is set to 'Enabled: Always ask before sending data' (Scored)
 
 *PDF pages 612-613*
+
+> **Derived for automation** (not CIS text): Configure Default consent = Enabled: Always ask before sending data; HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting\Consent:DefaultConsent
 
 #### Profile Applicability
 
@@ -6691,6 +6917,8 @@ This section contains recommendations related to Windows Installer.
 
 *PDF pages 614-615*
 
+> **Derived for automation** (not CIS text): Allow user control over installs = Disabled; HKLM\Software\Policies\Microsoft\Windows\Installer:EnableUserControl
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -6740,6 +6968,8 @@ Not Configured
 ### 18.9.69.2 (L1) Ensure 'Always install with elevated privileges' is set to 'Disabled' (Scored)
 
 *PDF pages 616-617*
+
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKLM\Software\Policies\Microsoft\Windows\Installer\AlwaysInstallElevated
 
 #### Profile Applicability
 
@@ -6798,6 +7028,8 @@ Not configured
 ### 18.9.69.3 (L2) Ensure 'Prevent Internet Explorer security prompt for Windows Installer scripts' is set to 'Disabled' (Scored)
 
 *PDF pages 618-619*
+
+> **Derived for automation** (not CIS text): Prevent Internet Explorer security prompt for Windows Installer scripts = Disabled; HKLM\Software\Policies\Microsoft\Windows\Installer:SafeForScripting
 
 #### Profile Applicability
 
@@ -6893,6 +7125,8 @@ This section contains recommendations related to Windows PowerShell.
 
 *PDF pages 621-622*
 
+> **Derived for automation** (not CIS text): Turn on PowerShell Script Block Logging = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging:EnableScriptBlockLogging
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -6940,6 +7174,8 @@ Not Configured
 ### 18.9.79.2 (L1) Ensure 'Turn on PowerShell Transcription' is set to 'Disabled' (Scored)
 
 *PDF pages 623-624*
+
+> **Derived for automation** (not CIS text): Turn on PowerShell Transcription = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription:EnableTranscripting
 
 #### Profile Applicability
 
@@ -7001,6 +7237,8 @@ This section contains recommendations related to the WinRM client.
 
 *PDF pages 625-626*
 
+> **Derived for automation** (not CIS text): Allow Basic authentication = Disabled; HKLM\Software\Policies\Microsoft\Windows\WinRM\Client\AllowBasic
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -7055,6 +7293,8 @@ Not configured
 
 *PDF pages 627-628*
 
+> **Derived for automation** (not CIS text): Allow unencrypted traffic = Disabled; HKLM\Software\Policies\Microsoft\Windows\WinRM\Client\AllowUnencryptedTraffic
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -7108,6 +7348,8 @@ Not configured
 ### 18.9.81.1.3 (L1) Ensure 'Disallow Digest authentication' is set to 'Enabled' (Scored)
 
 *PDF pages 629-630*
+
+> **Derived for automation** (not CIS text): Disallow Digest authentication = Enabled; HKLM\Software\Policies\Microsoft\Windows\WinRM\Client\AllowDigest
 
 #### Profile Applicability
 
@@ -7167,6 +7409,8 @@ This section contains recommendations related to the WinRM service.
 
 *PDF pages 631-632*
 
+> **Derived for automation** (not CIS text): Allow Basic authentication = Disabled; HKLM\Software\Policies\Microsoft\Windows\WinRM\Service\AllowBasic
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -7221,6 +7465,8 @@ Not configured
 
 *PDF pages 633-634*
 
+> **Derived for automation** (not CIS text): Allow unencrypted traffic = Disabled; HKLM\Software\Policies\Microsoft\Windows\WinRM\Service\AllowUnencryptedTraffic
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -7274,6 +7520,8 @@ Not configured
 ### 18.9.81.2.3 (L1) Ensure 'Disallow WinRM from storing RunAs credentials' is set to 'Enabled' (Scored)
 
 *PDF pages 635-636*
+
+> **Derived for automation** (not CIS text): Disallow WinRM from storing RunAs credentials = Enabled; HKLM\Software\Policies\Microsoft\Windows\WinRM\Service\DisableRunAs
 
 #### Profile Applicability
 
@@ -7336,6 +7584,8 @@ This section contains settings related to Windows Remote Shell.
 ### 18.9.82.1 (L2) Ensure 'Allow Remote Shell Access' is set to 'Disabled' (Scored)
 
 *PDF pages 637-638*
+
+> **Derived for automation** (not CIS text): Allow Remote Shell Access = Disabled; HKLM\Software\Policies\Microsoft\Windows\WinRM\Service\WinRS:AllowRemoteShellAccess
 
 #### Profile Applicability
 
@@ -7403,6 +7653,8 @@ This section contains recommendations related to Windows Update.
 
 *PDF pages 639-640*
 
+> **Derived for automation** (not CIS text): Configure Automatic Updates = Enabled; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\NoAutoUpdate
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -7463,6 +7715,8 @@ Download the updates automatically and notify when they are ready to be installe
 
 *PDF pages 641-642*
 
+> **Derived for automation** (not CIS text): Configure Automatic Updates: Scheduled install day = 0 - Every day; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\ScheduledInstallDay
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -7522,6 +7776,8 @@ Not Defined
 ### 18.9.85.3 (L1) Ensure 'No auto-restart with logged on users for scheduled automatic updates installations' is set to 'Disabled' (Scored)
 
 *PDF pages 643-644*
+
+> **Derived for automation** (not CIS text): No auto-restart with logged on users for scheduled automatic updates installations = Disabled; HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\NoAutoRebootWithLoggedOnUsers
 
 #### Profile Applicability
 

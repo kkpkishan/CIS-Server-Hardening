@@ -16,6 +16,8 @@ This section provides recommendations for configuring access to the critical acc
 
 *PDF pages 1034-1035*
 
+> **Derived for automation** (not CIS text): /etc/passwd mode=u-x,go-wx; /etc/passwd owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -75,6 +77,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.2 Ensure access to /etc/passwd- is configured (Automated)
 
 *PDF pages 1036-1037*
+
+> **Derived for automation** (not CIS text): /etc/passwd- mode=u-x,go-wx; /etc/passwd- owner=root group=root
 
 #### Profile Applicability
 
@@ -136,6 +140,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: { 0/ root)
 
 *PDF pages 1038-1039*
 
+> **Derived for automation** (not CIS text): /etc/group mode=u-x,go-wx; /etc/group owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -195,6 +201,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.4 Ensure access to /etc/group- is configured (Automated)
 
 *PDF pages 1040-1041*
+
+> **Derived for automation** (not CIS text): /etc/group- mode=u-x,go-wx; /etc/group- owner=root group=root
 
 #### Profile Applicability
 
@@ -256,6 +264,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 1042-1043*
 
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow mode=0000
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -315,6 +325,8 @@ Access: (0/----------) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.6 Ensure access to /etc/shadow- is configured (Automated)
 
 *PDF pages 1044-1045*
+
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=root; /etc/shadow- mode=0000
 
 #### Profile Applicability
 
@@ -376,6 +388,8 @@ Access: (0/----------) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 1046-1047*
 
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=root; /etc/gshadow mode=0000
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -435,6 +449,8 @@ Access: (0/----------) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.8 Ensure access to /etc/gshadow- is configured (Automated)
 
 *PDF pages 1048-1049*
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=root; /etc/gshadow- mode=0000
 
 #### Profile Applicability
 
@@ -496,6 +512,8 @@ Access: (0/----------) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 1050-1051*
 
+> **Derived for automation** (not CIS text): /etc/shells mode=u-x,go-wx; /etc/shells owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -555,6 +573,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.10 Ensure access to /etc/security/opasswd is configured (Automated)
 
 *PDF pages 1052-1053*
+
+> **Derived for automation** (not CIS text): /etc/security/opasswd mode=u-x,go-rwx; /etc/security/opasswd owner=root group=root; /etc/security/opasswd.old mode=u-x,go-rwx
 
 #### Profile Applicability
 

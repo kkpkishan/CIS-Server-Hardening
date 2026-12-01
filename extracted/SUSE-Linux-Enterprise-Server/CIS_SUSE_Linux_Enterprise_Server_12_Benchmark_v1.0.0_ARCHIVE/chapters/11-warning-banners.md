@@ -16,6 +16,8 @@ Guidelines published by the US Department of Defense require that warning messag
 
 *PDF pages 144-145*
 
+> **Derived for automation** (not CIS text): /etc/motd owner=root group=root; /etc/motd mode=644; /etc/issue owner=root group=root
+
 #### Profile Applicability
 
   Level 1

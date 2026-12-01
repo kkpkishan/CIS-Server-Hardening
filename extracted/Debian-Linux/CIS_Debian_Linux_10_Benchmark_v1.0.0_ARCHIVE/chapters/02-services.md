@@ -16,6 +16,8 @@ inetd is a super-server daemon that provides internet services and passes connec
 
 *PDF pages 131-132*
 
+> **Derived for automation** (not CIS text): packages query: xinetd; packages remove: xinetd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -121,6 +123,8 @@ If access to a physical host's clock is available and configured according to si
 
 *PDF pages 136-137*
 
+> **Derived for automation** (not CIS text): packages query: chrony ntp; packages install: ntp; systemctl is-enabled: systemd-timesyncd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -188,6 +192,8 @@ systemd-timesyncd is part of systemd. Some versions of systemd have been compile
 ### 2.2.1.2 Ensure systemd-timesyncd is configured (Not Scored)
 
 *PDF pages 138-140*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-timesyncd.service; systemctl enable: systemd-timesyncd.service; systemctl start: systemd-timesyncd.service
 
 #### Profile Applicability
 
@@ -474,6 +480,8 @@ apt purge xserver-xorg*
 
 *PDF pages 147-148*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: avahi-daemon; systemctl disable --now: avahi-daemon
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -523,6 +531,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.4 Ensure CUPS is not enabled (Scored)
 
 *PDF pages 149-150*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: cups; systemctl disable --now: cups
 
 #### Profile Applicability
 
@@ -581,6 +591,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.5 Ensure DHCP Server is not enabled (Scored)
 
 *PDF pages 151-152*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: isc-dhcp-server isc-dhcp-server6; systemctl disable --now: isc-dhcp-server isc-dhcp-server6
 
 #### Profile Applicability
 
@@ -646,6 +658,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 
 *PDF pages 153-154*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: slapd; systemctl disable --now: slapd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -699,6 +713,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.7 Ensure NFS and RPC are not enabled (Scored)
 
 *PDF pages 155-156*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: nfs-server; systemctl disable --now: nfs-server rpcbind
 
 #### Profile Applicability
 
@@ -760,6 +776,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 
 *PDF pages 157-157*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: bind9; systemctl disable --now: bind9
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -809,6 +827,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.9 Ensure FTP Server is not enabled (Scored)
 
 *PDF pages 158-159*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: vsftpd; systemctl disable --now: vsftpd
 
 #### Profile Applicability
 
@@ -862,6 +882,8 @@ Additional FTP servers also exist and should be audited.
 
 *PDF pages 160-161*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: apache2; systemctl disable --now: apache2
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -913,6 +935,8 @@ Several httpd servers exist and can use other service names. `apache`, `apache2`
 ### 2.2.11 Ensure email services are not enabled (Scored)
 
 *PDF pages 162-163*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: dovecot; systemctl disable --now: dovecot
 
 #### Profile Applicability
 
@@ -966,6 +990,8 @@ Several IMAP/POP3 servers exist and can use other service names. `courier-imap` 
 
 *PDF pages 164-165*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: smbd; systemctl disable --now: smbd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1015,6 +1041,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.13 Ensure HTTP Proxy Server is not enabled (Scored)
 
 *PDF pages 166-167*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: squid; systemctl disable --now: squid
 
 #### Profile Applicability
 
@@ -1068,6 +1096,8 @@ On some distributions the squid service is known as `squid3`, not `squid`. Sever
 
 *PDF pages 168-169*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: snmpd; systemctl disable --now: snmpd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1117,6 +1147,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.15 Ensure mail transfer agent is configured for local-only mode (Scored)
 
 *PDF pages 170-171*
+
+> **Derived for automation** (not CIS text): systemctl restart: exim4
 
 #### Profile Applicability
 
@@ -1180,6 +1212,8 @@ This recommendation is designed around the exim4 mail server, depending on your 
 
 *PDF pages 172-172*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsync; systemctl disable --now: rsync
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1229,6 +1263,8 @@ Additional methods of disabling a service exist. Consult your distribution docum
 ### 2.2.17 Ensure NIS Server is not enabled (Scored)
 
 *PDF pages 173-174*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: nis; systemctl disable --now: nis
 
 #### Profile Applicability
 
@@ -1424,6 +1460,8 @@ apt purge talk
 
 *PDF pages 181-182*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1469,6 +1507,8 @@ Uninstall `telnet`:
 ### 2.3.5 Ensure LDAP client is not installed (Scored)
 
 *PDF pages 183-184*
+
+> **Derived for automation** (not CIS text): packages query: ldap-utils; packages remove: ldap-utils
 
 #### Profile Applicability
 

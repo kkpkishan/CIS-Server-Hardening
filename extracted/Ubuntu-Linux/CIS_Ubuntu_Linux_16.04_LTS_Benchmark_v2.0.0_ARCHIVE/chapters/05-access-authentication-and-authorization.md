@@ -24,6 +24,8 @@ Notes:
 
 *PDF pages 353-354*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: cron; systemctl status: cron; systemctl enable --now: cron
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -78,6 +80,8 @@ Run the following command to enable and start `cron`:
 
 *PDF pages 355-356*
 
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -128,6 +132,8 @@ Run the following commands to set ownership and permissions on `/etc/crontab` :
 
 *PDF pages 357-358*
 
+> **Derived for automation** (not CIS text): /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -175,6 +181,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.ho
 ### 5.1.4 Ensure permissions on /etc/cron.daily are configured (Automated)
 
 *PDF pages 359-360*
+
+> **Derived for automation** (not CIS text): /etc/cron.daily/ owner=root group=root; /etc/cron.daily/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -226,6 +234,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.da
 
 *PDF pages 361-362*
 
+> **Derived for automation** (not CIS text): /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -274,6 +284,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.we
 
 *PDF pages 363-364*
 
+> **Derived for automation** (not CIS text): /etc/cron.monthly/ owner=root group=root; /etc/cron.monthly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -321,6 +333,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.mo
 ### 5.1.7 Ensure permissions on /etc/cron.d are configured (Automated)
 
 *PDF pages 365-366*
+
+> **Derived for automation** (not CIS text): /etc/cron.d/ owner=root group=root; /etc/cron.d/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -371,6 +385,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.d`
 ### 5.1.8 Ensure cron is restricted to authorized users (Automated)
 
 *PDF pages 367-368*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=g-wx,o-rwx; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -446,6 +462,8 @@ Run the following commands to set permissions and ownership for `/etc/cron.allow
 
 *PDF pages 369-370*
 
+> **Derived for automation** (not CIS text): /etc/at.allow mode=g-wx,o-rwx; /etc/at.allow owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -519,6 +537,8 @@ sudo supports a plugin architecture for security policies and input/output loggi
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 372-373*
+
+> **Derived for automation** (not CIS text): packages query: sudo sudo-ldap; packages install: sudo sudo-ldap
 
 #### Profile Applicability
 
@@ -701,6 +721,8 @@ o
 ### 5.3.1 Ensure permissions on /etc/ssh/sshd_config are configured (Automated)
 
 *PDF pages 378-379*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=og-rwx
 
 #### Profile Applicability
 

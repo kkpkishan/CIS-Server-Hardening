@@ -42,6 +42,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 231-231*
 
+> **Derived for automation** (not CIS text): packages query: audit; packages install: audit
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -87,6 +89,8 @@ Run the following command to Install auditd
 ### 4.1.1.2 Ensure auditd service is enabled and running (Automated)
 
 *PDF pages 232-232*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl status: auditd; systemctl enable --now: auditd
 
 #### Profile Applicability
 
@@ -413,6 +417,8 @@ Run the following command to update the grub2 configuration:
 
 *PDF pages 242-244*
 
+> **Derived for automation** (not CIS text): 9 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -510,6 +516,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 
 *PDF pages 245-246*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -578,6 +586,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 ### 4.1.5 Ensure events that modify the system's network environment are collected (Automated)
 
 *PDF pages 247-250*
+
+> **Derived for automation** (not CIS text): 9 audit rules
 
 #### Profile Applicability
 
@@ -755,6 +765,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 
 *PDF pages 251-252*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -823,6 +835,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 ### 4.1.7 Ensure login and logout events are collected (Automated)
 
 *PDF pages 253-254*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -899,6 +913,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 
 *PDF pages 255-256*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -971,6 +987,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 ### 4.1.9 Ensure discretionary access control permission modification events are collected (Automated)
 
 *PDF pages 257-259*
+
+> **Derived for automation** (not CIS text): 12 audit rules
 
 #### Profile Applicability
 
@@ -1097,6 +1115,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 ### 4.1.10 Ensure unsuccessful unauthorized file access attempts are collected (Automated)
 
 *PDF pages 260-262*
+
+> **Derived for automation** (not CIS text): 10 audit rules
 
 #### Profile Applicability
 
@@ -1287,6 +1307,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 
 *PDF pages 265-267*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1398,6 +1420,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 ### 4.1.13 Ensure file deletion events by users are collected (Automated)
 
 *PDF pages 268-270*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -1518,6 +1542,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 
 *PDF pages 271-272*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1583,6 +1609,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 ### 4.1.15 Ensure system administrator actions (sudolog) are collected (Automated)
 
 *PDF pages 273-274*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1654,6 +1682,8 @@ Example: `vi /etc/audit/rules.d/actions.rules` and add the following line:
 ### 4.1.16 Ensure kernel module loading and unloading is collected (Automated)
 
 *PDF pages 275-277*
+
+> **Derived for automation** (not CIS text): 7 audit rules
 
 #### Profile Applicability
 
@@ -1763,6 +1793,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 
 *PDF pages 278-279*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1821,6 +1853,8 @@ The `rsyslog` software is recommended as a replacement for the `syslogd` daemon 
 
 *PDF pages 282-282*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1874,6 +1908,8 @@ Run the following command to install rsyslog:
 ### 4.2.1.2 Ensure rsyslog Service is enabled and running (Automated)
 
 *PDF pages 283-283*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl status: rsyslog; systemctl enable --now: rsyslog
 
 #### Profile Applicability
 
@@ -1988,6 +2024,8 @@ $FileCreateMode 0640
 
 *PDF pages 286-287*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2057,6 +2095,8 @@ Run the following command to reload the `rsyslogd` configuration:
 
 *PDF pages 288-289*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2114,6 +2154,8 @@ Run the following command to reload the `rsyslogd` configuration:
 ### 4.2.1.6 Ensure remote rsyslog messages are only accepted on designated log hosts. (Manual)
 
 *PDF pages 290-291*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 

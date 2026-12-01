@@ -63,6 +63,8 @@ In order to configure firewall rules for Netfilter or nftables, a firewall utili
 
 *PDF pages 545-546*
 
+> **Derived for automation** (not CIS text): packages query: firewalld; packages install: firewalld
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -176,6 +178,8 @@ FirewallBackend=nftables
 ### 4.1.3 Ensure firewalld.service is configured (Automated)
 
 *PDF pages 549-549*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld.service; systemctl is-active: firewalld.service; systemctl unmask: firewalld.service; systemctl enable --now: firewalld.service
 
 #### Profile Applicability
 

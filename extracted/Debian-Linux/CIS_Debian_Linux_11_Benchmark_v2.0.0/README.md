@@ -8,7 +8,10 @@ Source PDF: `CIS_Debian_Linux_11_Benchmark_v2.0.0.pdf` · released 03-29-2024
 | Automated / Manual | 281 / 19 |
 | Level 1 / Level 2 | 233 / 67 |
 | Word coverage | 139,449 / 139,449 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 1 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

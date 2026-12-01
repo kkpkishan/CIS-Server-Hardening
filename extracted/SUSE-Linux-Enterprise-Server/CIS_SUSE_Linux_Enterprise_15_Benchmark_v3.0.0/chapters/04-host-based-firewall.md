@@ -57,6 +57,8 @@ Sample securezone zone xml file
 
 *PDF pages 533-534*
 
+> **Derived for automation** (not CIS text): packages query: firewalld; packages install: firewalld
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -660,6 +662,8 @@ Reload firewalld for changes to take effect
 ### 4.1.8 Ensure firewalld.service is configured (Automated)
 
 *PDF pages 549-550*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld.service; systemctl is-active: firewalld.service; systemctl unmask: firewalld.service; systemctl enable --now: firewalld.service
 
 #### Profile Applicability
 

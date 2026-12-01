@@ -16,6 +16,8 @@ Directories that are used for system-wide functions can be further protected by 
 
 *PDF pages 9-10*
 
+> **Derived for automation** (not CIS text): mount /tmp: separate partition
+
 #### Profile Applicability
 
   Level 1
@@ -51,6 +53,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 ### 1.1.2 Set nodev option for /tmp Partition (Scored)
 
 *PDF pages 10-11*
+
+> **Derived for automation** (not CIS text): mount /tmp: nodev
 
 #### Profile Applicability
 
@@ -89,6 +93,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 
 *PDF pages 11-11*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
   Level 1
@@ -126,6 +132,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 11-12*
 
+> **Derived for automation** (not CIS text): mount /tmp: noexec
+
 #### Profile Applicability
 
   Level 1
@@ -162,6 +170,8 @@ Edit the `/etc/fstab` file and add `noexec` to the fourth field (mounting option
 ### 1.1.5 Create Separate Partition for /var (Scored)
 
 *PDF pages 12-13*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -241,6 +251,8 @@ and edit the `/etc/fstab` file to contain the following line:
 
 *PDF pages 13-14*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
   Level 1
@@ -276,6 +288,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 
 *PDF pages 14-15*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
   Level 1
@@ -308,6 +322,8 @@ For new installations, check the box to "Review and modify partitioning" and cre
 ### 1.1.9 Create Separate Partition for /home (Scored)
 
 *PDF pages 15-16*
+
+> **Derived for automation** (not CIS text): mount /home: separate partition
 
 #### Profile Applicability
 
@@ -471,6 +487,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 18-19*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
   Level 1
@@ -508,6 +526,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 
 *PDF pages 19-20*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
   Level 1
@@ -544,6 +564,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 ### 1.1.16 Add noexec Option to /dev/shm Partition (Scored)
 
 *PDF pages 20-20*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -612,6 +634,8 @@ This feature prevents the ability to delete or rename files in world writable di
 
 *PDF pages 21-21*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
   Level 2
@@ -646,6 +670,8 @@ install cramfs /bin/true
 ### 1.1.19 Disable Mounting of freevxfs Filesystems (Not Scored)
 
 *PDF pages 22-22*
+
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
 
 #### Profile Applicability
 
@@ -682,6 +708,8 @@ install freevxfs /bin/true
 
 *PDF pages 22-23*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
   Level 2
@@ -716,6 +744,8 @@ install jffs2 /bin/true
 ### 1.1.21 Disable Mounting of hfs Filesystems (Not Scored)
 
 *PDF pages 23-23*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -752,6 +782,8 @@ install hfs /bin/true
 
 *PDF pages 23-24*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
   Level 2
@@ -787,6 +819,8 @@ install hfsplus /bin/true
 
 *PDF pages 24-25*
 
+> **Derived for automation** (not CIS text): kernel modules: squashfs
+
 #### Profile Applicability
 
   Level 2
@@ -821,6 +855,8 @@ install squashfs /bin/true
 ### 1.1.24 Disable Mounting of udf Filesystems (Not Scored)
 
 *PDF pages 25-25*
+
+> **Derived for automation** (not CIS text): kernel modules: udf
 
 #### Profile Applicability
 
@@ -862,6 +898,8 @@ For the purpose of this benchmark, the requirement is to ensure that a patch man
 ### 1.2.1 Verify Amazon GPG Key is Installed (Scored)
 
 *PDF pages 26-27*
+
+> **Derived for automation** (not CIS text): packages query: gpg-pubkey
 
 #### Profile Applicability
 
@@ -935,6 +973,8 @@ gpgcheck=1
 ### 1.2.3 Obtain Software Package Updates with yum (Not Scored)
 
 *PDF pages 27-28*
+
+> **Derived for automation** (not CIS text): packages update: yum
 
 #### Profile Applicability
 
@@ -1239,6 +1279,8 @@ SELINUXTYPE=targeted
 
 *PDF pages 34-34*
 
+> **Derived for automation** (not CIS text): packages query: setroubleshoot; packages remove: setroubleshoot
+
 #### Profile Applicability
 
   Level 2
@@ -1269,6 +1311,8 @@ setroubleshoot.<package version>.<hardware platform>
 ### 1.4.5 Remove MCS Translation Service (mcstrans) (Scored)
 
 *PDF pages 34-35*
+
+> **Derived for automation** (not CIS text): packages query: mcstrans; packages remove: mcstrans
 
 #### Profile Applicability
 
@@ -1335,6 +1379,8 @@ Investigate any unconfined daemons found during the audit action.
 
 *PDF pages 35-36*
 
+> **Derived for automation** (not CIS text): packages query: libselinux libselinux-utils policycoreutils
+
 #### Profile Applicability
 
   Level 2
@@ -1384,6 +1430,8 @@ yum install selinux-policy-targeted
 
 *PDF pages 37-37*
 
+> **Derived for automation** (not CIS text): /etc/grub.conf owner=root group=root
+
 #### Profile Applicability
 
   Level 1
@@ -1417,6 +1465,8 @@ If the above command emits no output then the system is not configured as recomm
 ### 1.5.2 Set Permissions on /etc/grub.conf (Scored)
 
 *PDF pages 37-38*
+
+> **Derived for automation** (not CIS text): /etc/grub.conf mode=og-rwx
 
 #### Profile Applicability
 
@@ -1498,6 +1548,8 @@ password --md5 [Encrypted Password]
 
 *PDF pages 39-39*
 
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
+
 #### Profile Applicability
 
   Level 1
@@ -1540,6 +1592,8 @@ fs.suid_dumpable = 0
 ### 1.6.2 Enable Randomized Virtual Memory Region Placement (Scored)
 
 *PDF pages 39-40*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
 
 #### Profile Applicability
 

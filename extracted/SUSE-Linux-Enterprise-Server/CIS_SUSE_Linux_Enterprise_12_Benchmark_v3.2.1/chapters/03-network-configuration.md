@@ -16,6 +16,8 @@ To reduce the attack surface of a system, unused network protocols and devices s
 
 *PDF pages 192-193*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -86,6 +88,14 @@ Run the following command to update the `grub2` configuration:
 ```
 # grub2-mkconfig –o /boot/grub2/grub.cfg
 ```
+
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+# grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+</details>
 
 **- OR -** To disable IPv6 through sysctl settings: Set the following parameters in `/etc/sysctl.conf` or a `/etc/sysctl.d/*` file:
 
@@ -175,6 +185,8 @@ The following network parameters are intended for use if the system is to act as
 
 *PDF pages 197-199*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0\|0; net.ipv6.conf.all.forwarding=0\|0; net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -255,6 +267,8 @@ Run the following commands to restore the default parameters and set the active 
 
 *PDF pages 200-201*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -321,6 +335,8 @@ The following network parameters are intended for use on both host only and rout
 ### 3.3.1 Ensure source routed packets are not accepted (Automated)
 
 *PDF pages 203-206*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0 net.ipv6.conf.all.disable_ipv6= net.ipv4.route.flush=1 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -443,6 +459,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 207-209*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.conf.all.disable_ipv6= net.ipv4.route.flush=1 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -558,6 +576,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 210-211*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -620,6 +640,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.4 Ensure suspicious packets are logged (Automated)
 
 *PDF pages 212-213*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -685,6 +707,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 214-215*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -741,6 +765,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 216-217*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -796,6 +822,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.7 Ensure Reverse Path Filtering is enabled (Automated)
 
 *PDF pages 218-219*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -862,6 +890,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 220-221*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -917,6 +947,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.9 Ensure IPv6 router advertisements are not accepted (Automated)
 
 *PDF pages 222-224*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.conf.all.disable_ipv6= net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -1017,6 +1049,8 @@ The Linux kernel modules support several network protocols that are not commonly
 
 *PDF pages 226-227*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1064,6 +1098,8 @@ install dccp /bin/true
 ### 3.4.2 Ensure SCTP is disabled (Automated)
 
 *PDF pages 228-229*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -1124,6 +1160,8 @@ This section provides guidance for installing, enabling, removing, and disabling
 ### 3.5.1.1 Ensure iptables package is installed (Automated)
 
 *PDF pages 231-231*
+
+> **Derived for automation** (not CIS text): packages install: iptables
 
 #### Profile Applicability
 
@@ -1469,6 +1507,8 @@ ip6tables -A INPUT -p tcp --dport 22 -m state --state NEW -j ACCEPT
 
 *PDF pages 240-242*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1547,6 +1587,8 @@ Run the following commands to implement the loopback rules:
 
 *PDF pages 243-244*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1613,6 +1655,8 @@ Configure iptables in accordance with site policy. The following commands will i
 ### 3.5.3.3 Ensure IPv6 firewall rules exist for all open ports (Automated)
 
 *PDF pages 245-247*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -1700,6 +1744,8 @@ For each port identified in the audit which does not have a firewall rule establ
 ### 3.5.3.4 Ensure IPv6 default deny firewall policy (Automated)
 
 *PDF pages 248-249*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 

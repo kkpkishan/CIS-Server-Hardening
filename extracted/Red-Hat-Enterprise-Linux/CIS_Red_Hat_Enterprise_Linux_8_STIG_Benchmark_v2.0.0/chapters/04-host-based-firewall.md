@@ -261,6 +261,8 @@ Example:
 
 *PDF pages 772-775*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld.service nftables.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -390,6 +392,8 @@ T1562, T1562.004 TA0005
 
 *PDF pages 776-777*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -473,6 +477,8 @@ Run the following command to make new settings persistent:
 ### 4.1.1.4 Ensure nftables established connections are configured (Manual)
 
 *PDF pages 778-779*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables.service
 
 #### Profile Applicability
 
@@ -603,6 +609,8 @@ accept
 
 *PDF pages 782-784*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040030
+
 #### Profile Applicability
 
 - STIG
@@ -676,6 +684,8 @@ Severity: CAT II
 
 *PDF pages 785-786*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld; systemctl enable --now: firewalld; STIG RHEL-08-040101
+
 #### Profile Applicability
 
 - STIG
@@ -747,6 +757,8 @@ Severity: CAT II
 
 *PDF pages 787-788*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages install: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -807,6 +819,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 4.1.5 Ensure a single firewall configuration utility is in use (Automated)
 
 *PDF pages 789-792*
+
+> **Derived for automation** (not CIS text): packages query: firewalld nftables; packages install: nftables; systemctl stop: nftables firewalld; systemctl mask --now: nftables firewalld
 
 #### Profile Applicability
 
@@ -952,6 +966,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 793-794*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040150
+
 #### Profile Applicability
 
 - STIG
@@ -1019,6 +1035,8 @@ Severity: CAT II
 ### 4.1.7 Ensure "firewalld" is installed (Automated)
 
 *PDF pages 795-796*
+
+> **Derived for automation** (not CIS text): packages install: firewalld.noarch; STIG RHEL-08-040100
 
 #### Profile Applicability
 
@@ -1090,6 +1108,8 @@ Severity: CAT II
 ### 4.1.8 Ensure "firewalld" is configured to employ a deny-all, allow- by-exception policy for allowing connections to other systems (Manual)
 
 *PDF pages 797-798*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-040090
 
 #### Profile Applicability
 

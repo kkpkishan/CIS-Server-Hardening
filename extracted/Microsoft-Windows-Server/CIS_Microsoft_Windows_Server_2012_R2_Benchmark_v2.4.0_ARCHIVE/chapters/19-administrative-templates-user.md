@@ -38,6 +38,8 @@ This Group Policy section is provided by the Group Policy template `ControlPanel
 
 *PDF pages 847-848*
 
+> **Derived for automation** (not CIS text): Enable screen saver = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaveActive
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -96,6 +98,8 @@ Enabling/disabling the screen saver is managed locally by the user.
 ### 19.1.3.2 (L1) Ensure 'Force specific screen saver: Screen saver executable name' is set to 'Enabled: scrnsave.scr' (Scored)
 
 *PDF pages 849-850*
+
+> **Derived for automation** (not CIS text): Force specific screen saver: Screen saver executable name = Enabled: scrnsave.scr; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Control Panel\Desktop:SCRNSAVE.EXE
 
 #### Profile Applicability
 
@@ -158,6 +162,8 @@ Disabled. (Users can select any screen saver.)
 
 *PDF pages 851-852*
 
+> **Derived for automation** (not CIS text): Password protect the screen saver = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaverIsSecure
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -216,6 +222,8 @@ Whether or not to password protect each screen saver is managed locally by the u
 ### 19.1.3.4 (L1) Ensure 'Screen saver timeout' is set to 'Enabled: 900 seconds or fewer, but not 0' (Scored)
 
 *PDF pages 853-854*
+
+> **Derived for automation** (not CIS text): Screen saver timeout = Enabled: 900 seconds or fewer, but not 0; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaveTimeOut
 
 #### Profile Applicability
 
@@ -309,6 +317,8 @@ This Group Policy section is provided by the Group Policy template `WPN.admx/adm
 ### 19.5.1.1 (L1) Ensure 'Turn off toast notifications on the lock screen' is set to 'Enabled' (Scored)
 
 *PDF pages 856-857*
+
+> **Derived for automation** (not CIS text): Turn off toast notifications on the lock screen = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications:NoToastApplicationNotificationOnLockScreen
 
 #### Profile Applicability
 
@@ -417,6 +427,8 @@ This Group Policy section is provided by the Group Policy template `Windows.admx
 
 *PDF pages 860-861*
 
+> **Derived for automation** (not CIS text): Turn off Help Experience Improvement Program = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Assistance\Client\1.0:NoImplicitFeedback
+
 #### Profile Applicability
 
   Level 2 - Domain Controller
@@ -508,6 +520,8 @@ This Group Policy section is provided by the Group Policy template `AttachmentMa
 
 *PDF pages 863-864*
 
+> **Derived for automation** (not CIS text): Do not preserve zone information in file attachments = Disabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments:SaveZoneInformation
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -568,6 +582,8 @@ Disabled. (Windows marks file attachments with their zone information.)
 ### 19.7.4.2 (L1) Ensure 'Notify antivirus programs when opening attachments' is set to 'Enabled' (Scored)
 
 *PDF pages 865-866*
+
+> **Derived for automation** (not CIS text): Notify antivirus programs when opening attachments = Enabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments:ScanWithAntiVirus
 
 #### Profile Applicability
 
@@ -767,6 +783,8 @@ This Group Policy section is provided by the Group Policy template `Sharing.admx
 
 *PDF pages 872-873*
 
+> **Derived for automation** (not CIS text): Prevent users from sharing files within their profile. = Enabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoInplaceSharing
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -920,6 +938,8 @@ This Group Policy section is provided by the Group Policy template `MSI.admx/adm
 
 *PDF pages 878-880*
 
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\Installer:AlwaysInstallElevated
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1019,6 +1039,8 @@ This Group Policy section is provided by the Group Policy template `WindowsMedia
 ### 19.7.45.2.1 (L2) Ensure 'Prevent Codec Download' is set to 'Enabled' (Scored)
 
 *PDF pages 883-884*
+
+> **Derived for automation** (not CIS text): Prevent Codec Download = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\WindowsMediaPlayer:PreventCodecDownload
 
 #### Profile Applicability
 

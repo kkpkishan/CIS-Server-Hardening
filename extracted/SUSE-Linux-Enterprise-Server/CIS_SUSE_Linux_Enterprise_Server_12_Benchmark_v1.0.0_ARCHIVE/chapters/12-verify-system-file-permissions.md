@@ -81,6 +81,8 @@ Correct any discrepancies found and rerun the command until output is clean or r
 
 *PDF pages 149-150*
 
+> **Derived for automation** (not CIS text): /etc/passwd mode=644
+
 #### Profile Applicability
 
   Level 1
@@ -115,6 +117,8 @@ If the permissions of the `/etc/passwd` file are incorrect, run the following co
 ### 12.3 Verify Permissions on /etc/shadow (Scored)
 
 *PDF pages 150-150*
+
+> **Derived for automation** (not CIS text): /etc/shadow mode=o-rwx,g-rw
 
 #### Profile Applicability
 
@@ -151,6 +155,8 @@ If the permissions of the `/etc/shadow` file are incorrect, run the following co
 
 *PDF pages 150-151*
 
+> **Derived for automation** (not CIS text): /etc/group mode=644
+
 #### Profile Applicability
 
   Level 1
@@ -185,6 +191,8 @@ If the permissions of the `/etc/group` file are incorrect, run the following com
 ### 12.5 Verify User/Group Ownership on /etc/passwd (Scored)
 
 *PDF pages 151-152*
+
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root
 
 #### Profile Applicability
 
@@ -221,6 +229,8 @@ If the user and group ownership of the `/etc/passwd` file are incorrect, run the
 
 *PDF pages 152-153*
 
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=shadow
+
 #### Profile Applicability
 
   Level 1
@@ -255,6 +265,8 @@ If the ownership of the `/etc/shadow` file are incorrect, run the following comm
 ### 12.7 Verify User/Group Ownership on /etc/group (Scored)
 
 *PDF pages 153-153*
+
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root
 
 #### Profile Applicability
 

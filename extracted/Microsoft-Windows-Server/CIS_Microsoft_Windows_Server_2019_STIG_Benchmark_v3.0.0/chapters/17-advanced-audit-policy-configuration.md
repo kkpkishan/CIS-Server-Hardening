@@ -16,6 +16,8 @@ This section contains recommendations for configuring the Account Logon audit po
 
 *PDF pages 457-458*
 
+> **Derived for automation** (not CIS text): Audit Credential Validation = Success and Failure; auditpol Credential Validation; STIG WN19-AU-000070
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -97,6 +99,8 @@ Severity: CAT II
 
 *PDF pages 459-460*
 
+> **Derived for automation** (not CIS text): Audit Kerberos Authentication Service = Success and Failure; auditpol Kerberos Authentication Service
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -157,6 +161,8 @@ Success.
 ### 17.1.3 Ensure 'Audit Kerberos Service Ticket Operations' is set to 'Success and Failure' (DC Only) (Automated)
 
 *PDF pages 461-462*
+
+> **Derived for automation** (not CIS text): Audit Kerberos Service Ticket Operations = Success and Failure; auditpol Kerberos Service Ticket Operations
 
 #### Profile Applicability
 
@@ -222,6 +228,8 @@ This section contains recommendations for configuring the Account Management aud
 ### 17.2.1 Ensure 'Audit Application Group Management' is set to 'Success and Failure' (Automated)
 
 *PDF pages 464-465*
+
+> **Derived for automation** (not CIS text): Audit Application Group Management = Success and Failure; auditpol Application Group Management
 
 #### Profile Applicability
 
@@ -289,6 +297,8 @@ No Auditing.
 ### 17.2.2 Ensure 'Audit Computer Account Management' is set to include 'Success' (DC only) (Automated)
 
 *PDF pages 466-467*
+
+> **Derived for automation** (not CIS text): Audit Computer Account Management' is set to include 'Success = to include: Success; auditpol Computer Account Management; STIG WN19-DC-000230
 
 #### Profile Applicability
 
@@ -363,6 +373,8 @@ Severity: CAT II
 ### 17.2.3 Ensure 'Audit Distribution Group Management' is set to include 'Success' (DC only) (Automated)
 
 *PDF pages 468-469*
+
+> **Derived for automation** (not CIS text): Audit Distribution Group Management' is set to include 'Success = to include: Success; auditpol Distribution Group Management
 
 #### Profile Applicability
 
@@ -449,6 +461,8 @@ No Auditing.
 
 *PDF pages 470-471*
 
+> **Derived for automation** (not CIS text): Audit Other Account Management Events' is set to include 'Success = to include: Success; auditpol Other Account Management Events
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -507,6 +521,8 @@ No Auditing.
 ### 17.2.5 Ensure 'Audit Other Account Management Events' is set to include 'Success' (STIG only) (Automated)
 
 *PDF pages 472-473*
+
+> **Derived for automation** (not CIS text): Audit Other Account Management Events' is set to include 'Success = to include: Success; STIG WN19-AU-000090
 
 #### Profile Applicability
 
@@ -573,6 +589,8 @@ Severity: CAT II
 ### 17.2.6 Ensure 'Audit Security Group Management' is set to include 'Success' (Automated)
 
 *PDF pages 474-476*
+
+> **Derived for automation** (not CIS text): Audit Security Group Management' is set to include 'Success = to include: Success; auditpol Security Group Management; STIG WN19-AU-000100
 
 #### Profile Applicability
 
@@ -678,6 +696,8 @@ Severity: CAT II
 ### 17.2.7 Ensure 'Audit User Account Management' is set to 'Success and Failure' (Automated)
 
 *PDF pages 477-479*
+
+> **Derived for automation** (not CIS text): Audit User Account Management = Success and Failure; auditpol User Account Management; STIG WN19-AU-000110
 
 #### Profile Applicability
 
@@ -787,6 +807,8 @@ This section contains recommendations for configuring the Detailed Tracking audi
 
 *PDF pages 481-482*
 
+> **Derived for automation** (not CIS text): Audit PNP Activity' is set to include 'Success = to include: Success; auditpol PNP Activity; STIG WN19-AU-000130
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -860,6 +882,8 @@ Severity: CAT II
 ### 17.3.2 Ensure 'Audit Process Creation' is set to include 'Success' (Automated)
 
 *PDF pages 483-484*
+
+> **Derived for automation** (not CIS text): Audit Process Creation' is set to include 'Success = to include: Success; auditpol Process Creation; STIG WN19-AU-000140
 
 #### Profile Applicability
 
@@ -943,6 +967,8 @@ This section contains recommendations for configuring the Directory Services Acc
 
 *PDF pages 486-487*
 
+> **Derived for automation** (not CIS text): Audit Directory Service Access' is set to include 'Failure = to include: Failure; auditpol Directory Service Access
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -999,6 +1025,8 @@ Success.
 ### 17.4.2 Ensure 'Audit Directory Service Changes' is set to include 'Success' (DC only) (Automated)
 
 *PDF pages 488-489*
+
+> **Derived for automation** (not CIS text): Audit Directory Service Changes' is set to include 'Success = to include: Success; auditpol Directory Service Changes
 
 #### Profile Applicability
 
@@ -1065,6 +1093,8 @@ No Auditing.
 
 *PDF pages 490-491*
 
+> **Derived for automation** (not CIS text): Audit Directory Service Access' is set to include 'Success and Failure = to include: Success and Failure; STIG WN19-DC-000240
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1130,6 +1160,8 @@ This section contains recommendations for configuring the Logon/Logoff audit pol
 ### 17.5.1 Ensure 'Audit Account Lockout' is set to include 'Failure' (Automated)
 
 *PDF pages 493-494*
+
+> **Derived for automation** (not CIS text): Audit Account Lockout' is set to include 'Failure = to include: Failure; auditpol Account Lockout; STIG WN19-AU-000160
 
 #### Profile Applicability
 
@@ -1206,6 +1238,8 @@ Severity: CAT II
 
 *PDF pages 495-496*
 
+> **Derived for automation** (not CIS text): Audit Group Membership' is set to include 'Success = to include: Success; auditpol Group Membership; STIG WN19-AU-000170
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1279,6 +1313,8 @@ Severity: CAT II
 ### 17.5.3 Ensure 'Audit Logoff' is set to include 'Success' (Automated)
 
 *PDF pages 497-498*
+
+> **Derived for automation** (not CIS text): Audit Logoff' is set to include 'Success = to include: Success; auditpol Logoff; STIG WN19-AU-000180
 
 #### Profile Applicability
 
@@ -1356,6 +1392,8 @@ Severity: CAT II
 ### 17.5.4 Ensure 'Audit Logon' is set to 'Success and Failure' (Automated)
 
 *PDF pages 499-500*
+
+> **Derived for automation** (not CIS text): Audit Logon = Success and Failure; auditpol Logon; STIG WN19-AU-000190
 
 #### Profile Applicability
 
@@ -1438,6 +1476,8 @@ Severity: CAT II
 
 *PDF pages 501-502*
 
+> **Derived for automation** (not CIS text): Audit Other Logon/Logoff Events = Success and Failure; auditpol Other Logon/Logoff Events
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1515,6 +1555,8 @@ No Auditing.
 ### 17.5.6 Ensure 'Audit Special Logon' is set to include 'Success' (Automated)
 
 *PDF pages 503-504*
+
+> **Derived for automation** (not CIS text): Audit Special Logon' is set to include 'Success = to include: Success; auditpol Special Logon; STIG WN19-AU-000210
 
 #### Profile Applicability
 
@@ -1595,6 +1637,8 @@ This section contains recommendations for configuring the Object Access audit po
 
 *PDF pages 506-507*
 
+> **Derived for automation** (not CIS text): Audit Detailed File Share' is set to include 'Failure = to include: Failure; auditpol Detailed File Share
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1655,6 +1699,8 @@ No Auditing.
 
 *PDF pages 508-509*
 
+> **Derived for automation** (not CIS text): Audit File Share = Success and Failure; auditpol File Share
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1714,6 +1760,8 @@ No Auditing.
 ### 17.6.3 Ensure 'Audit Other Object Access Events' is set to 'Success and Failure' (Automated)
 
 *PDF pages 510-511*
+
+> **Derived for automation** (not CIS text): Audit Other Object Access Events = Success and Failure; auditpol Audit Other Object Access Events; STIG WN19-AU-000220
 
 #### Profile Applicability
 
@@ -1807,6 +1855,8 @@ Severity: CAT II
 
 *PDF pages 512-513*
 
+> **Derived for automation** (not CIS text): Audit Removable Storage = Success and Failure; auditpol Removable Storage; STIG WN19-AU-000240
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1885,6 +1935,8 @@ This section contains recommendations for configuring the Policy Change audit po
 
 *PDF pages 515-516*
 
+> **Derived for automation** (not CIS text): Audit Audit Policy Change' is set to include 'Success = include: Success; auditpol Audit Policy Change
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1960,6 +2012,8 @@ Success.
 ### 17.7.2 Ensure 'Audit Authentication Policy Change' is set to include 'Success' (Automated)
 
 *PDF pages 517-519*
+
+> **Derived for automation** (not CIS text): Audit Authentication Policy Change' is set to include 'Success = to include: Success; auditpol Authentication Policy Change; STIG WN19-AU-000280
 
 #### Profile Applicability
 
@@ -2056,6 +2110,8 @@ Severity: CAT II
 
 *PDF pages 520-521*
 
+> **Derived for automation** (not CIS text): Audit Audit Policy Change' is set to include 'Success and Failure = Success, which differs from the STIG recommended state; STIG WN19-AU-000260
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2136,6 +2192,8 @@ Severity: CAT II
 ### 17.7.4 Ensure 'Audit Authorization Policy Change' is set to include 'Success' (Automated)
 
 *PDF pages 522-524*
+
+> **Derived for automation** (not CIS text): Audit Authorization Policy Change' is set to include 'Success = to include: Success; auditpol Authorization Policy Change; STIG WN19-AU-000290
 
 #### Profile Applicability
 
@@ -2222,6 +2280,8 @@ Severity: CAT II
 
 *PDF pages 525-526*
 
+> **Derived for automation** (not CIS text): Audit MPSSVC Rule-Level Policy Change = Success and Failure; auditpol MPSSVC Rule-Level Policy Change
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2307,6 +2367,8 @@ No Auditing.
 
 *PDF pages 527-528*
 
+> **Derived for automation** (not CIS text): Audit Other Policy Change Events' is set to include 'Failure = to include: Failure; auditpol Other Policy Change Events
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2385,6 +2447,8 @@ This section contains recommendations for configuring the Privilege Use audit po
 ### 17.8.1 Ensure 'Audit Sensitive Privilege Use' is set to 'Success and Failure' (Automated)
 
 *PDF pages 530-531*
+
+> **Derived for automation** (not CIS text): Audit Sensitive Privilege Use = Success and Failure; auditpol Sensitive Privilege Use
 
 #### Profile Applicability
 
@@ -2481,6 +2545,8 @@ This section contains recommendations for configuring the System audit policy.
 
 *PDF pages 533-535*
 
+> **Derived for automation** (not CIS text): Audit IPsec Driver = Success and Failure; auditpol IPsec Driver; STIG WN19-AU-000320
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2574,6 +2640,8 @@ Severity: CAT II
 ### 17.9.2 Ensure 'Audit Other System Events' is set to 'Success and Failure' (Automated)
 
 *PDF pages 536-538*
+
+> **Derived for automation** (not CIS text): Audit Other System Events = Success and Failure; auditpol Other System Events; STIG WN19-AU-000340
 
 #### Profile Applicability
 
@@ -2673,6 +2741,8 @@ Severity: CAT II
 
 *PDF pages 539-540*
 
+> **Derived for automation** (not CIS text): Audit Security State Change' is set to include 'Success = to include: Success; auditpol Security State Change; STIG WN19-AU-000360
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2752,6 +2822,8 @@ Severity: CAT II
 ### 17.9.4 Ensure 'Audit Security System Extension' is set to include 'Success' (Automated)
 
 *PDF pages 541-542*
+
+> **Derived for automation** (not CIS text): Audit Security System Extension' is set to include 'Success = to include: Success; auditpol Security System Extension; STIG WN19-AU-000370
 
 #### Profile Applicability
 
@@ -2834,6 +2906,8 @@ Severity: CAT II
 ### 17.9.5 Ensure 'Audit System Integrity' is set to 'Success and Failure' (Automated)
 
 *PDF pages 543-544*
+
+> **Derived for automation** (not CIS text): Audit System Integrity = Success and Failure; auditpol System Integrity; STIG WN19-AU-000380
 
 #### Profile Applicability
 

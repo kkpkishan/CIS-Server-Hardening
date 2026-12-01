@@ -32,6 +32,8 @@ Using `/bin/false` as the command in disabling a particular module serves two pu
 
 *PDF pages 24-26*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -155,6 +157,8 @@ Example:
 ### 1.1.1.2 Ensure firewire-core kernel module is not available (Automated)
 
 *PDF pages 27-29*
+
+> **Derived for automation** (not CIS text): kernel modules: firewire_core firewire-core firewire
 
 #### Profile Applicability
 
@@ -280,6 +284,8 @@ Example:
 
 *PDF pages 30-32*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -403,6 +409,8 @@ Example:
 ### 1.1.1.4 Ensure hfs kernel module is not available (Automated)
 
 *PDF pages 33-35*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -528,6 +536,8 @@ printf '%s\n' "" "blacklist hfs" >> /etc/modprobe.d/60-hfs.conf
 
 *PDF pages 36-38*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -652,6 +662,8 @@ Example:
 
 *PDF pages 39-41*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -775,6 +787,8 @@ Example:
 ### 1.1.1.7 Ensure overlay kernel module is not available (Automated)
 
 *PDF pages 42-44*
+
+> **Derived for automation** (not CIS text): kernel modules: overlay overlayfs
 
 #### Profile Applicability
 
@@ -903,6 +917,8 @@ Example:
 ### 1.1.1.8 Ensure squashfs kernel module is not available (Automated)
 
 *PDF pages 45-47*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -1034,6 +1050,8 @@ Example:
 
 *PDF pages 48-50*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1163,6 +1181,8 @@ Example:
 ### 1.1.1.10 Ensure unused filesystems kernel modules are not available (Manual)
 
 *PDF pages 51-57*
+
+> **Derived for automation** (not CIS text): kernel modules: gfs2
 
 #### Profile Applicability
 
@@ -1445,6 +1465,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 
 *PDF pages 59-62*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1568,6 +1590,8 @@ These parameters accept a suffix k, m or g and can be changed on remount. The si
 
 *PDF pages 63-64*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1639,6 +1663,8 @@ See the fstab(5) manual page for more information.
 
 *PDF pages 65-66*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1709,6 +1735,8 @@ See the fstab(5) manual page for more information.
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 67-68*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec
 
 #### Profile Applicability
 
@@ -1856,6 +1884,8 @@ tmpfs   /dev/shm        tmpfs     defaults,rw,nosuid,nodev,noexec,relatime,size=
 
 *PDF pages 72-73*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1925,6 +1955,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 
 *PDF pages 74-75*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1993,6 +2025,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 76-77*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -2076,6 +2110,8 @@ The following script can be run to find user's home directories:
 
 *PDF pages 79-80*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2143,6 +2179,8 @@ When modifying `/home` it is advisable to bring the system to emergency mode (so
 
 *PDF pages 81-82*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2209,6 +2247,8 @@ Run the following command to remount `/home` with the configured options:
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition (Automated)
 
 *PDF pages 83-84*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -2281,6 +2321,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 
 *PDF pages 86-87*
 
+> **Derived for automation** (not CIS text): mount /var: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2350,6 +2392,8 @@ When modifying `/var` it is advisable to bring the system to emergency mode (so 
 
 *PDF pages 88-89*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2416,6 +2460,8 @@ Run the following command to remount `/var` with the configured options:
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 90-91*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -2488,6 +2534,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 
 *PDF pages 93-94*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2557,6 +2605,8 @@ When modifying `/var/tmp` it is advisable to bring the system to emergency mode 
 
 *PDF pages 95-96*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2624,6 +2674,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 
 *PDF pages 97-98*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2690,6 +2742,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 99-100*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -2762,6 +2816,8 @@ The `/var/log` directory is used by system services to store log data.
 
 *PDF pages 102-103*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2826,6 +2882,8 @@ When modifying `/var/log` it is advisable to bring the system to emergency mode 
 ### 1.1.2.6.2 Ensure nodev option set on /var/log partition (Automated)
 
 *PDF pages 104-105*
+
+> **Derived for automation** (not CIS text): mount /var/log: nodev
 
 #### Profile Applicability
 
@@ -2894,6 +2952,8 @@ Run the following command to remount `/var/log` with the configured options:
 
 *PDF pages 106-107*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2960,6 +3020,8 @@ Run the following command to remount `/var/log` with the configured options:
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 108-109*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -3032,6 +3094,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 
 *PDF pages 111-112*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3096,6 +3160,8 @@ When modifying `/var/log/audit` it is advisable to bring the system to emergency
 ### 1.1.2.7.2 Ensure nodev option set on /var/log/audit partition (Automated)
 
 *PDF pages 113-114*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev
 
 #### Profile Applicability
 
@@ -3164,6 +3230,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 
 *PDF pages 115-116*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3230,6 +3298,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 117-118*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec
 
 #### Profile Applicability
 
@@ -3617,6 +3687,8 @@ For further information about Fedora repositories see: https://docs.fedoraprojec
 
 *PDF pages 131-132*
 
+> **Derived for automation** (not CIS text): packages update: zypper
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3708,6 +3780,8 @@ AppArmor provides a Mandatory Access Control (MAC) system that greatly augments 
 ### 1.3.1.1 Ensure apparmor packages are installed (Automated)
 
 *PDF pages 134-135*
+
+> **Derived for automation** (not CIS text): packages query: apparmor-parser apparmor-profiles apparmor-utils libapparmor1; packages install: apparmor-parser apparmor-profiles apparmor-utils libapparmor1
 
 #### Profile Applicability
 
@@ -4107,6 +4181,8 @@ This recommendation is designed around the grub2 bootloader, if LILO or another 
 
 *PDF pages 147-148*
 
+> **Derived for automation** (not CIS text): /boot/grub2/grub.cfg owner=root group=root; /boot/grub2/grub.cfg mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4227,6 +4303,8 @@ This section includes Recommendations covering kernel parameters.
 ### 1.5.1 Ensure fs.protected_hardlinks is configured (Automated)
 
 *PDF pages 151-155*
+
+> **Derived for automation** (not CIS text): sysctl fs.protected_hardlinks=1
 
 #### Profile Applicability
 
@@ -4391,6 +4469,8 @@ fs.protected_hardlinks = 0
 
 *PDF pages 156-160*
 
+> **Derived for automation** (not CIS text): sysctl fs.protected_symlinks=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4551,6 +4631,8 @@ fs.protected_symlinks = 0
 ### 1.5.3 Ensure fs.suid_dumpable is configured (Automated)
 
 *PDF pages 161-165*
+
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -4721,6 +4803,8 @@ fs.suid_dumpable = 0
 
 *PDF pages 166-170*
 
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4881,6 +4965,8 @@ kernel.dmesg_restrict = 0
 ### 1.5.5 Ensure kernel.kptr_restrict is configured (Automated)
 
 *PDF pages 171-175*
+
+> **Derived for automation** (not CIS text): sysctl kernel.kptr_restrict=2\|{N}
 
 #### Profile Applicability
 
@@ -5049,6 +5135,8 @@ kernel.kptr_restrict = 1
 
 *PDF pages 176-180*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5206,6 +5294,8 @@ kernel.randomize_va_space = 2
 
 *PDF pages 181-184*
 
+> **Derived for automation** (not CIS text): systemctl reload: systemd-coredump.socket
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5348,6 +5438,8 @@ ProcessSizeMax=2G
 ### 1.5.8 Ensure systemd-coredump Storage is configured (Automated)
 
 *PDF pages 185-188*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-coredump.socket
 
 #### Profile Applicability
 
@@ -5518,6 +5610,8 @@ The following predefined policies are included:
 ### 1.6.1 Ensure crypto-policies-scripts package is installed (Automated)
 
 *PDF pages 191-192*
+
+> **Derived for automation** (not CIS text): packages query: crypto-policies-scripts; packages install: crypto-policies-scripts
 
 #### Profile Applicability
 
@@ -5700,6 +5794,8 @@ FIPS mode is enabled.
 ### 1.6.3 Ensure system wide crypto policy is not set in sshd configuration (Automated)
 
 *PDF pages 197-198*
+
+> **Derived for automation** (not CIS text): systemctl reload: sshd
 
 #### Profile Applicability
 
@@ -7562,7 +7658,8 @@ Example File:
 # See /usr/share/gdm/gdm.schemas for a list of available options.
 
 [daemon]
-# Uncomment the line below to force the login screen to use Xorg #WaylandEnable=false
+# Uncomment the line below to force the login screen to use Xorg
+#WaylandEnable=false
 
 # Enabling automatic login
 #  AutomaticLoginEnable = true

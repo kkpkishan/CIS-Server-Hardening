@@ -8,7 +8,10 @@ Source PDF: `CIS_Microsoft_Windows_Server_2003_Benchmark__imported__v3.1.0_ARCHI
 | Automated / Manual | 119 / 101 |
 | Level 1 / Level 2 | 220 / 0 |
 | Word coverage | 67,906 / 67,906 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 
@@ -187,14 +190,14 @@ Items in this profile apply to Member Servers and intend to:
 | [1.1.1.2.3.40](chapters/01-computer-configuration-part1.md#rec-1-1-1-2-3-40) | Set 'Modify firmware environment values' to 'Administrators' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
 | [1.1.1.2.3.41](chapters/01-computer-configuration-part1.md#rec-1-1-1-2-3-41) | Configure 'Log on as a batch job' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
 | [1.1.1.3.1](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-1) | Set 'Retention method for system log' to 'Overwrites events as needed' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.2](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-2) | Set 'Maximum application log size' to '16384' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.3](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-3) | Set 'Retention method for security log' to 'Overwrites events as needed' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.4](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-4) | Set 'Maximum system log size' to '16384' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.5](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-5) | Set 'Maximum security log size' to '81920' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.6](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-6) | Set 'Retention method for application log' to 'Overwrites events as needed' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.7](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-7) | Configure 'Retain system log' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.8](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-8) | Configure 'Retain security log' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
-| [1.1.1.3.9](chapters/01-computer-configuration-part1.md#rec-1-1-1-3-9) | Configure 'Retain application log' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.2](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-2) | Set 'Maximum application log size' to '16384' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.3](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-3) | Set 'Retention method for security log' to 'Overwrites events as needed' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.4](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-4) | Set 'Maximum system log size' to '16384' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.5](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-5) | Set 'Maximum security log size' to '81920' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.6](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-6) | Set 'Retention method for application log' to 'Overwrites events as needed' | Automated | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.7](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-7) | Configure 'Retain system log' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.8](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-8) | Configure 'Retain security log' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
+| [1.1.1.3.9](chapters/01-computer-configuration-part2.md#rec-1-1-1-3-9) | Configure 'Retain application log' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
 | [1.2.1.1.1.1.1](chapters/01-computer-configuration-part2.md#rec-1-2-1-1-1-1-1) | Configure 'Windows Firewall: Allow ICMP exceptions' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
 | [1.2.1.1.1.1.2](chapters/01-computer-configuration-part2.md#rec-1-2-1-1-1-1-2) | Configure 'Windows Firewall: Define inbound port exceptions' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |
 | [1.2.1.1.1.1.3](chapters/01-computer-configuration-part2.md#rec-1-2-1-1-1-1-3) | Configure 'Windows Firewall: Prohibit unicast response to multicast or broadcast requests' | Manual | Level 1 - Member Server, Level 1 - Domain Controller |

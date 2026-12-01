@@ -106,6 +106,8 @@ Investigate the results to ensure any discrepancies found are understood and sup
 
 *PDF pages 458-458*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=u-x,g-wx,o-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -151,6 +153,8 @@ Run the following commands to set owner, group, and permissions on `/etc/passwd`
 ### 6.1.3 Ensure permissions on /etc/shadow are configured (Automated)
 
 *PDF pages 459-460*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -198,6 +202,8 @@ Run the following commands to set owner, group, and permissions on `/etc/shadow`
 
 *PDF pages 461-461*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=u-x,g-wx,o-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -243,6 +249,8 @@ Run the following commands to set owner, group, and permissions on `/etc/group` 
 ### 6.1.5 Ensure permissions on /etc/passwd- are configured (Automated)
 
 *PDF pages 462-462*
+
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root group=root; /etc/passwd- mode=u-x,go-wx
 
 #### Profile Applicability
 
@@ -290,6 +298,8 @@ Run the following commands to set owner, group, and permissions on `/etc/passwd-
 
 *PDF pages 463-464*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=shadow; /etc/shadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -335,6 +345,8 @@ Run the following commands to set owner, group, and permissions on `/etc/shadow-
 ### 6.1.7 Ensure permissions on /etc/group- are configured (Automated)
 
 *PDF pages 465-465*
+
+> **Derived for automation** (not CIS text): /etc/group- owner=root group=root; /etc/group- mode=u-x,go-wx
 
 #### Profile Applicability
 

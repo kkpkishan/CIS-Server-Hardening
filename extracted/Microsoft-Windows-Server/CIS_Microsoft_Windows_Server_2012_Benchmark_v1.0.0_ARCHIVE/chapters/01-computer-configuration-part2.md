@@ -2,11 +2,617 @@
 
 [Back to index](../README.md)
 
+<a id="rec-1-1-3-11-2"></a>
+
+### 1.1.3.11.2 Configure 'Network access: Named Pipes that can be accessed anonymously' (Not Scored)
+
+*PDF pages 200-201*
+
+> **Derived for automation** (not CIS text): Network access: Named Pipes that can be accessed anonymously =; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters\NullSessi onPipes
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which communication sessions, or pipes, will have attributes and permissions that allow anonymous access. Note: When you configure this setting you specify a list of one or more objects. The delimiter used when entering the list is a line feed or carriage return, that is, type the first object on the list, press the Enter button, type the next object, press Enter again, etc. The setting value is stored as a comma-delimited list in group policy security templates. It is also rendered as a comma-delimited list in Group Policy Editor's display pane and the Resultant Set of Policy console. It is recorded in the registry as a line-feed delimited list in a REG_MULTI_SZ value. Configure this setting in a manner that is consistent with the security and operational requirements of your organization.
+
+#### Rationale
+
+You can restrict access over named pipes such as COMNAP and LOCATOR to help prevent unauthorized access to the network. The default list of named pipes and their purpose is provided in the following list: COMNAP - SNABase named pipe. Systems Network Architecture (SNA) is a collection of network protocols that were originally developed for IBM mainframe computers. COMNODE - SNA Server named pipe. SQL\QUERY - Default named pipe for SQL Server. SPOOLSS - Named pipe for the Print Spooler service. EPMAPPER - End Point Mapper named pipe. LOCATOR - Remote Procedure Call Locator service named pipe. TrkWks - Distributed Link Tracking Client named pipe. TrkSvr - Distributed Link Tracking Server named pipe.
+
+#### Impact
+
+This configuration will disable null session access over named pipes, and applications that rely on this feature or on unauthenticated access to named pipes will no longer function. For example, with Microsoft Commercial Internet System 1.0, the Internet Mail Service runs under the Inetinfo process. Inetinfo starts in the context of the System account. When Internet Mail Service needs to query the Microsoft SQL Server database, it uses the System account, which uses null credentials to access a SQL pipe on the computer that runs SQL Server. To avoid this problem, refer to the Microsoft Knowledge Base article How to access network files from IIS applications, which is located at http://support.microsoft.com/default.aspx?scid=207671.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\NullSessi onPipes
+```
+
+#### Remediation
+
+Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
+
+#### Default Value
+
+None
+
+#### References
+
+1. CCE-25466-4
+
+<a id="rec-1-1-3-11-3"></a>
+
+### 1.1.3.11.3 Configure 'Network access: Shares that can be accessed anonymously' (Not Scored)
+
+*PDF pages 201-202*
+
+> **Derived for automation** (not CIS text): Network access: Shares that can be accessed anonymously =; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters\NullSessi onShares
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which network shares can be accessed by anonymous users. The default configuration for this policy setting has little effect because all users have to be authenticated before they can access shared resources on the server. Note: It can be very dangerous to add other shares to this Group Policy setting. Any network user can access any shares that are listed, which could exposure or corrupt sensitive data. Note: When you configure this setting you specify a list of one or more objects. The delimiter used when entering the list is a line feed or carriage return, that is, type the first object on the list, press the Enter button, type the next object, press Enter again, etc. The setting value is stored as a comma-delimited list in group policy security templates. It is also rendered as a comma-delimited list in Group Policy Editor's display pane and the Resultant Set of Policy console. It is recorded in the registry as a line-feed delimited list in a REG_MULTI_SZ value. Configure this setting in a manner that is consistent with the security and operational requirements of your organization.
+
+#### Rationale
+
+It is very dangerous to enable this setting. Any shares that are listed can be accessed by any network user, which could lead to the exposure or corruption of sensitive data.
+
+#### Impact
+
+There should be little impact because this is the default configuration. Only authenticated users will have access to shared resources on the server.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\NullSessi onShares
+```
+
+#### Remediation
+
+Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
+
+#### Default Value
+
+Not defined
+
+#### References
+
+1. CCE-25592-7
+
+<a id="rec-1-1-3-11-4"></a>
+
+### 1.1.3.11.4 Set 'Network access: Allow anonymous SID/Name translation' to 'Disabled' (Scored)
+
+*PDF pages 202-204*
+
+> **Derived for automation** (not CIS text): Network access: Allow anonymous SID/Name translation = Disabled
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines whether an anonymous user can request security identifier (SID) attributes for another user, or use a SID to obtain its corresponding user name. Disable this policy setting to prevent unauthenticated users from obtaining user names that are associated with their respective SIDs. The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+If this policy setting is enabled, a user with local access could use the well-known Administrator's SID to learn the real name of the built-in Administrator account, even if it has been renamed. That person could then use the account name to initiate a password guessing attack.
+
+#### Impact
+
+Disabled is the default configuration for this policy setting on member computers; therefore it will have no impact on them. The default configuration for domain controllers is Enabled. If you disable this policy setting on domain controllers, legacy computers may be unable to communicate with Windows Server 2003based domains. For example, the following computers may not work: a €¢ Windows NT 4.0based Remote Access Service servers. a €¢ Microsoft SQL Serversa „¢ that run on Windows NT 3.xbased or Windows NT 4.0based computers. a €¢ Remote Access Service or Microsoft SQL servers that run on Windows 2000based computers and are located in Windows NT 3.x domains or Windows NT 4.0 domains.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed.
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `Disabled`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Allow anonymous SID/Name translation
+```
+
+#### Default Value
+
+Disabled
+
+#### References
+
+1. CCE-24597-7
+
+<a id="rec-1-1-3-11-5"></a>
+
+### 1.1.3.11.5 Set 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' to 'Enabled' (Scored)
+
+*PDF pages 204-205*
+
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts and shares = Enabled; HKLM\System\CurrentControlSet\Control\Lsa\RestrictAnonymous
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the ability of anonymous users to enumerate SAM accounts as well as shares. If you enable this policy setting, anonymous users will not be able to enumerate domain account user names and network share names on the workstations in your environment. The Network access: Do not allow anonymous enumeration of SAM accounts and shares setting is configured to Enabled for the two environments that are discussed in this guide. The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+An unauthorized user could anonymously list account names and shared resources and use the information to attempt to guess passwords or perform social engineering attacks.
+
+#### Impact
+
+It will be impossible to grant access to users of another domain across a one-way trust because administrators in the trusting domain will be unable to enumerate lists of accounts in the other domain. Users who access file and print servers anonymously will be unable to list the shared network resources on those servers; the users will have to authenticate before they can view the lists of shared folders and printers.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Lsa\RestrictAnonymous
+```
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `Enabled`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Do not allow anonymous enumeration of SAM accounts and shares
+```
+
+#### Default Value
+
+Disabled
+
+#### References
+
+1. CCE-24774-2
+
+<a id="rec-1-1-3-11-6"></a>
+
+### 1.1.3.11.6 Set 'Network access: Do not allow anonymous enumeration of SAM accounts' to 'Enabled' (Scored)
+
+*PDF pages 205-206*
+
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts = Enabled; HKLM\System\CurrentControlSet\Control\Lsa\RestrictAnonymousSAM
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting controls the ability of anonymous users to enumerate the accounts in the Security Accounts Manager (SAM). If you enable this policy setting, users with anonymous connections cannot enumerate domain account user names on the workstations in your environment. This policy setting also allows additional restrictions on anonymous connections. The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+An unauthorized user could anonymously list account names and use the information to perform social engineering attacks or attempt to guess passwords. (Social engineering attacks try to deceive users in some way to obtain passwords or some form of security information.)
+
+#### Impact
+
+It will be impossible to establish trusts with Windows NT 4.0based domains. Also, client computers that run older versions of the Windows operating system such as Windows NT 3.51 and Windows 95 will experience problems when they try to use resources on the server.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Lsa\RestrictAnonymousSAM
+```
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `Enabled`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Do not allow anonymous enumeration of SAM accounts
+```
+
+#### Default Value
+
+Enabled
+
+#### References
+
+1. CCE-23082-1
+
+<a id="rec-1-1-3-11-7"></a>
+
+### 1.1.3.11.7 Set 'Network access: Let Everyone permissions apply to anonymous users' to 'Disabled' (Scored)
+
+*PDF pages 206-207*
+
+> **Derived for automation** (not CIS text): Network access: Let Everyone permissions apply to anonymous users = Disabled; HKLM\System\CurrentControlSet\Control\Lsa\EveryoneIncludesAnonymous
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines what additional permissions are assigned for anonymous connections to the computer. If you enable this policy setting, anonymous Windows users are allowed to perform certain activities, such as enumerate the names of domain accounts and network shares. An unauthorized user could anonymously list account names and shared resources and use the information to guess passwords or perform social engineering attacks. The recommended state for this setting is: `Disabled`.
+
+#### Rationale
+
+An unauthorized user could anonymously list account names and shared resources and use the information to attempt to guess passwords, perform social engineering attacks, or launch DoS attacks.
+
+#### Impact
+
+None. This is the default configuration.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Lsa\EveryoneIncludesAnonymous
+```
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `Disabled`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Let Everyone permissions apply to anonymous users
+```
+
+#### Default Value
+
+Disabled
+
+#### References
+
+1. CCE-23807-1
+
+<a id="rec-1-1-3-11-8"></a>
+
+### 1.1.3.11.8 Set 'Network access: Remotely accessible registry paths and sub-paths' to 'System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP Server Software\Microsoft\Windows NT\CurrentVersion\Print Softwar (Scored)
+
+*PDF pages 207-209*
+
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths and sub-paths = System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP Server Software\Microsoft\Windows NT\CurrentVersion\Print Softwar; HKLM\System\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedPa ths\Machine
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which registry paths and sub-paths will be accessible when an application or process references the WinReg key to determine access permissions. Note: In Windows XP this setting is called "Network access: Remotely accessible registry paths," the setting with that same name in Windows Vista, Windows Server 2008, and Windows Server 2003 does not exist in Windows XP. Note: When you configure this setting you specify a list of one or more objects. The delimiter used when entering the list is a line feed or carriage return, that is, type the first object on the list, press the Enter button, type the next object, press Enter again, etc. The setting value is stored as a comma-delimited list in group policy security templates. It is also rendered as a comma-delimited list in Group Policy Editor's display pane and the Resultant Set of Policy console. It is recorded in the registry as a line-feed delimited list in a REG_MULTI_SZ value. The recommended state for this setting is:
+
+```
+System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Services\Eventlog
+Software\Microsoft\OLAP Server
+Software\Microsoft\Windows NT\CurrentVersion\Print
+Software\Microsoft\Windows NT\CurrentVersion\Windows System\CurrentControlSet\Control\ContentIndex System\CurrentControlSet\Control\Terminal Server System\CurrentControlSet\Control\Terminal Server\UserConfig System\CurrentControlSet\Control\Terminal Server\DefaultUserConfiguration Software\Microsoft\Windows NT\CurrentVersion\Perflib System\CurrentControlSet\Services\SysmonLog
+```
+
+#### Rationale
+
+The registry contains sensitive computer configuration information that could be used by an attacker to facilitate unauthorized activities. The fact that the default ACLs assigned throughout the registry are fairly restrictive and help to protect the registry from access by unauthorized users reduces the risk of such an attack.
+
+#### Impact
+
+Remote management tools such as the Microsoft Baseline Security Analyzer and Microsoft Systems Management Server require remote access to the registry to properly monitor and manage those computers. If you remove the default registry paths from the list of accessible ones, such remote management tools could fail. Note: If you want to allow remote access, you must also enable the Remote Registry service.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedPa ths\Machine
+```
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `System\CurrentControlSet\Control\Print\Printers`
+
+```
+System\CurrentControlSet\Services\Eventlog Software\Microsoft\OLAP Server Software\Microsoft\Windows NT\CurrentVersion\Print Software\Microsoft\Windows NT\CurrentVersion\Windows System\CurrentControlSet\Control\ContentIndex System\CurrentControlSet\Control\Terminal Server System\CurrentControlSet\Control\Terminal Server\UserConfig System\CurrentControlSet\Control\Terminal Server\DefaultUserConfiguration Software\Microsoft\Windows
+                                                     NT\CurrentVersion\Perflib
+```
+
+`System\CurrentControlSet\Services\SysmonLog`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Remotely accessible registry paths and sub-paths
+```
+
+#### Default Value
+
+System\CurrentControlSet\Control\Print\Printers,System\CurrentControlSet\Services\Ev entlog,Software\Microsoft\OLAP Server,Software\Microsoft\Windows NT\CurrentVersion\Print,Software\Microsoft\Windows NT\CurrentVersion\Windows,System\CurrentControlSet\Control\ContentIndex,System\C urrentControlSet\Control\Terminal Server,System\CurrentControlSet\Control\Terminal Server\UserConfig,System\CurrentControlSet\Control\Terminal Server\DefaultUserConfiguration,Software\Microsoft\Windows NT\CurrentVersion\Perflib,System\CurrentControlSet\Services\SysmonLog
+
+#### References
+
+1. CCE-25426-8
+
+<a id="rec-1-1-3-11-9"></a>
+
+### 1.1.3.11.9 Set 'Network access: Remotely accessible registry paths' to 'System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion' (Scored)
+
+*PDF pages 209-211*
+
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths = System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion; HKLM\System\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedEx actPaths\Machine
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines which registry paths will be accessible after referencing the WinReg key to determine access permissions to the paths. Note: This setting does not exist in Windows XP. There was a setting with that name in Windows XP, but it is called "Network access: Remotely accessible registry paths and subpaths" in Windows Server 2003, Windows Vista, and Windows Server 2008. Note: When you configure this setting you specify a list of one or more objects. The delimiter used when entering the list is a line feed or carriage return, that is, type the first object on the list, press the Enter button, type the next object, press Enter again, etc. The setting value is stored as a comma-delimited list in group policy security templates. It is also rendered as a comma-delimited list in Group Policy Editor's display pane and the Resultant Set of Policy console. It is recorded in the registry as a line-feed delimited list in a REG_MULTI_SZ value. The recommended state for this setting is:
+
+```
+System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications Software\Microsoft\Windows NT\CurrentVersion
+```
+
+#### Rationale
+
+The registry is a database that contains computer configuration information, and much of the information is sensitive. An attacker could use this information to facilitate unauthorized activities. To reduce the risk of such an attack, suitable ACLs are assigned throughout the registry to help protect it from access by unauthorized users.
+
+#### Impact
+
+Remote management tools such as the Microsoft Baseline Security Analyzer and Microsoft Systems Management Server require remote access to the registry to properly monitor and manage those computers. If you remove the default registry paths from the list of accessible ones, such remote management tools could fail. Note: If you want to allow remote access, you must also enable the Remote Registry service.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedEx actPaths\Machine
+```
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to
+
+```
+     System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control\Server Applications
+```
+
+`Software\Microsoft\Windows NT\CurrentVersion`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Remotely accessible registry paths
+```
+
+#### Default Value
+
+System\CurrentControlSet\Control\ProductOptions,System\CurrentControlSet\Control\S erver Applications,Software\Microsoft\Windows NT\CurrentVersion
+
+#### References
+
+1. CCE-23899-8
+
+<a id="rec-1-1-3-11-10"></a>
+
+### 1.1.3.11.10 Set 'Network access: Restrict anonymous access to Named Pipes and Shares' to 'Enabled' (Scored)
+
+*PDF pages 211-212*
+
+> **Derived for automation** (not CIS text): Network access: Restrict anonymous access to Named Pipes and Shares = Enabled; HKLM\System\CurrentControlSet\Services\LanManServer\Parameters\restrictn ullsessaccess; HKLM\System \CurrentControlSet\Services\LanManServer\Parameters registry key. This registry value toggles null session shares on or off to control whether the server service restricts unauthenticated clients' access to named resources. Null sessions are a weakness that can be exploited through shares (including the default shares) on computers in your environment. The recommended state for this setting is:Enabled
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+When enabled, this policy setting restricts anonymous access to only those shares and pipes that are named in the Network access: Named pipes that can be accessed anonymously and Network access: Shares that can be accessed anonymously settings. This policy setting controls null session access to shares on your computers by adding RestrictNullSessAccess with the value 1 in the HKLM\System \CurrentControlSet\Services\LanManServer\Parameters registry key. This registry value toggles null session shares on or off to control whether the server service restricts unauthenticated clients' access to named resources. Null sessions are a weakness that can be exploited through shares (including the default shares) on computers in your environment. The recommended state for this setting is: `Enabled`.
+
+#### Rationale
+
+Null sessions are a weakness that can be exploited through shares (including the default shares) on computers in your environment.
+
+#### Impact
+
+You can enable this policy setting to restrict null session access for unauthenticated users to all server pipes and shared folders except those that are listed in the NullSessionPipes and NullSessionShares entries. If you choose to enable this setting and are supporting Windows NT 4.0 domains, you should check if any of the named pipes are required to maintain trust relationships between the domains, and then add the pipe to the Network access: Named pipes that can be accessed anonymously: - COMNAPSNA session access - COMNODESNA session access - SQL\QUERYSQL instance access - SPOOLSSSpooler service - LLSRPCLicense Logging service - NetlogonNet Logon service - LsarpcLSA access - SamrRemote access to SAM objects - browserComputer Browser service Previous to the release of Windows Server 2003 with Service Pack 1 (SP1) these named pipes were allowed anonymous access by default, but with the increased hardening in Windows Server 2003 with SP1 these pipes must be explicitly added if needed.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters\restrictn ullsessaccess
+```
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `Enabled`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Restrict anonymous access to Named Pipes and Shares
+```
+
+#### Default Value
+
+Enabled
+
+#### References
+
+1. CCE-24564-7
+
+<a id="rec-1-1-3-11-11"></a>
+
+### 1.1.3.11.11 Set 'Network access: Sharing and security model for local accounts' to 'Classic - local users authenticate as themselves' (Scored)
+
+*PDF pages 212-213*
+
+> **Derived for automation** (not CIS text): Network access: Sharing and security model for local accounts = Classic - local users authenticate as themselves; HKLM\System\CurrentControlSet\Control\Lsa\ForceGuest
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+This policy setting determines how network logons that use local accounts are authenticated. The Classic option allows precise control over access to resources, including the ability to assign different types of access to different users for the same resource. The Guest only option allows you to treat all users equally. In this context, all users authenticate as Guest only to receive the same access level to a given resource. The recommended state for this setting is: `Classic - local users authenticate as themselves`.
+
+#### Rationale
+
+With the Guest only model, any user who can authenticate to your computer over the network does so with guest privileges, which probably means that they will not have write access to shared resources on that computer. Although this restriction does increase security, it makes it more difficult for authorized users to access shared resources on those computers because ACLs on those resources must include access control entries (ACEs) for the Guest account. With the Classic model, local accounts should be password protected. Otherwise, if Guest access is enabled, anyone can use those user accounts to access shared system resources.
+
+#### Impact
+
+None. This is the default configuration.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Lsa\ForceGuest
+```
+
+#### Remediation
+
+To implement the recommended configuration state, set the following Group Policy setting to `Classic - local users authenticate as themselves`.
+
+```
+Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options\Network access: Sharing and security model for local accounts
+```
+
+#### Default Value
+
+Classic - local users authenticate as themselves
+
+#### References
+
+1. CCE-22742-1
+
+## 1.1.3.12 Network security
+
+<a id="rec-1-1-3-12-1"></a>
+
+### 1.1.3.12.1 Configure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' (Not Scored)
+
+*PDF pages 213-214*
+
+> **Derived for automation** (not CIS text): Network Security: Allow PKU2U authentication requests to this computer to use online identities =; HKLM\System\CurrentControlSet\Control\Lsa\pku2u\AllowOnlineID
+
+#### Profile Applicability
+
+- Level 1 - Domain Controller
+
+- Level 1 - Member Server
+
+#### Description
+
+Windows 7 and Windows Server 2008 R2 introduce an extension to the Negotiate authentication package, Spnego.dll. In previous versions of Windows, Negotiate decides whether to use Kerberos or NTLM for authentication. The extension SSP for Negotiate, Negoexts, which is treated as an authentication protocol by Windows, supports Microsoft SSPs including PKU2U. You can also develop or add other SSPs. When computers are configured to accept authentication requests by using online IDs, Negoexts.dll calls the PKU2U SSP on the computer that is used to log on. The PKU2U SSP obtains a local certificate and exchanges the policy between the peer computers. When validated on the peer computer, the certificate within the metadata is sent to the logon peer for validation and associates the user's certificate to a security token and the logon process completes. This policy will be turned off by default on domain joined machines. This would disallow the online identities to be able to authenticate to the domain joined machine in Windows 7. Configure this setting in a manner that is consistent with the security and operational requirements of your organization.
+
+#### Rationale
+
+The PKU2U protocol is a peer-to-peer authentication protocol, in most managed networks authentication should be managed centrally.
+
+#### Impact
+
+Disabling this setting will disallow the online identities to be able to authenticate to the domain joined machine in Windows 7.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Lsa\pku2u\AllowOnlineID
+```
+
+#### Remediation
+
+Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
+
+#### Default Value
+
+Not defined
+
+#### References
+
+1. CCE-25299-9
+
+<a id="rec-1-1-3-12-2"></a>
+
+### 1.1.3.12.2 Configure 'Network Security: Configure encryption types allowed for Kerberos' (Not Scored)
+
+*PDF pages 215-217*
+
+> **Derived for automation** (not CIS text): Network Security: Configure encryption types allowed for Kerberos =; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\ Parameters\SupportedEncryptionTypes
+
+#### Profile Applicability
+
+Level 1 - Domain Controller Level 1 - Member Server
+
+#### Description
+
+This policy setting allows you to set the encryption types that Kerberos is allowed to use. This policy is supported on at least Windows 7 or Windows Server 2008 R2. Configure this setting in a manner that is consistent with the security and operational requirements of your organization.
+
+#### Rationale
+
+The strength of each encryption algorithm varies from one to the next, choosing stronger algorithms will reduce the risk of compromise however doing so may cause issues when the computer attempts to authenticate with systems that do not support them.
+
+#### Impact
+
+If not selected, the encryption type will not be allowed. This setting may affect compatibility with client computers or services and applications. Multiple selections are permitted.
+
+#### Audit
+
+Navigate to the UI Path articulated in the Remediation section and confirm it is set as prescribed. This group policy setting is backed by the following registry location:
+
+```
+HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\ Parameters\SupportedEncryptionTypes
+```
+
+#### Remediation
+
+Configure the following Group Policy setting in a manner that is consistent with the security and operational requirements of your organization:
+
+#### Default Value
+
+Not defined
+
+#### References
+
+1. CCE-24147-1 Level 1 -
+
 <a id="rec-1-1-3-12-3"></a>
 
 ### 1.1.3.12.3 Configure 'Network security: Force logoff when logon hours expire' (Not Scored)
 
 *PDF pages 217-218*
+
+> **Derived for automation** (not CIS text): Network security: Force logoff when logon hours expire =
 
 #### Profile Applicability
 
@@ -47,6 +653,8 @@ Disabled
 ### 1.1.3.12.4 Configure 'Network Security: Restrict NTLM: Add remote server exceptions for NTLM authentication' (Not Scored)
 
 *PDF pages 218-220*
+
+> **Derived for automation** (not CIS text): Network Security: Restrict NTLM: Add remote server exceptions for NTLM authentication =; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0\ClientAllowedNTLMServer s
 
 #### Profile Applicability
 
@@ -92,6 +700,8 @@ Not defined
 
 *PDF pages 220-221*
 
+> **Derived for automation** (not CIS text): Network Security: Restrict NTLM: Add server exceptions in this domain =; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters\DCAllowedNTLM Servers
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -135,6 +745,8 @@ Not defined
 ### 1.1.3.12.6 Configure 'Network Security: Restrict NTLM: Audit Incoming NTLM Traffic' (Not Scored)
 
 *PDF pages 221-222*
+
+> **Derived for automation** (not CIS text): Network Security: Restrict NTLM: Audit Incoming NTLM Traffic =; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0\AuditReceivingNTLMTraff ic
 
 #### Profile Applicability
 
@@ -180,6 +792,8 @@ Not defined
 
 *PDF pages 222-224*
 
+> **Derived for automation** (not CIS text): Network Security: Restrict NTLM: Audit NTLM authentication in this domain =; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters\AuditNTLMInDo main
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -223,6 +837,8 @@ Not defined
 ### 1.1.3.12.8 Configure 'Network Security: Restrict NTLM: Incoming NTLM traffic' (Not Scored)
 
 *PDF pages 224-225*
+
+> **Derived for automation** (not CIS text): Network Security: Restrict NTLM: Incoming NTLM traffic =; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0\RestrictReceivingNTLMTr affic
 
 #### Profile Applicability
 
@@ -268,6 +884,8 @@ Not defined
 
 *PDF pages 225-226*
 
+> **Derived for automation** (not CIS text): Network Security: Restrict NTLM: NTLM authentication in this domain =; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters\RestrictNTLMI nDomain
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -312,6 +930,8 @@ Not defined
 
 *PDF pages 226-228*
 
+> **Derived for automation** (not CIS text): Network Security: Restrict NTLM: Outgoing NTLM traffic to remote servers =; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0\RestrictSendingNTLMTraf fic
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -355,6 +975,8 @@ Not defined
 ### 1.1.3.12.11 Set 'Network security: Allow Local System to use computer identity for NTLM' to 'Enabled' (Scored)
 
 *PDF pages 228-229*
+
+> **Derived for automation** (not CIS text): Network security: Allow Local System to use computer identity for NTLM = Enabled; HKLM\System\CurrentControlSet\Control\Lsa\UseMachineId
 
 #### Profile Applicability
 
@@ -401,6 +1023,8 @@ Not defined
 ### 1.1.3.12.12 Set 'Network security: Allow LocalSystem NULL session fallback' to 'Disabled' (Scored)
 
 *PDF pages 229-230*
+
+> **Derived for automation** (not CIS text): Network security: Allow LocalSystem NULL session fallback = Disabled; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0\allownullsessionfallbac k
 
 #### Profile Applicability
 
@@ -450,6 +1074,8 @@ Not defined
 
 *PDF pages 230-231*
 
+> **Derived for automation** (not CIS text): Network security: Do not store LAN Manager hash value on next password change = Enabled; HKLM\System\CurrentControlSet\Control\Lsa\NoLMHash
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -497,6 +1123,8 @@ Enabled
 ### 1.1.3.12.14 Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (Scored)
 
 *PDF pages 231-234*
+
+> **Derived for automation** (not CIS text): Network security: LAN Manager authentication level = Send NTLMv2 response only. Refuse LM & NTLM; HKLM\System\CurrentControlSet\Control\Lsa\LmCompatibilityLevel
 
 #### Profile Applicability
 
@@ -546,6 +1174,8 @@ Send NTLMv2 response only
 
 *PDF pages 234-235*
 
+> **Derived for automation** (not CIS text): Network security: LDAP client signing requirements = Negotiate signing; HKLM\System\CurrentControlSet\Services\LDAP\LDAPClientIntegrity
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -593,6 +1223,8 @@ Negotiate signing
 ### 1.1.3.12.16 Set 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' to 'Require NTLMv2 session security,Require 128-bit encryption' (Scored)
 
 *PDF pages 235-237*
+
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) clients = Require NTLMv2 session security,Require 128-bit encryption; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0\NTLMMinClientSec
 
 #### Profile Applicability
 
@@ -642,6 +1274,8 @@ No minimum
 ### 1.1.3.12.17 Set 'Network security: Minimum session security for NTLM SSP based (including secure RPC) servers' to 'Require NTLMv2 session security,Require 128-bit encryption' (Scored)
 
 *PDF pages 237-238*
+
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) servers = Require NTLMv2 session security,Require 128-bit encryption; HKLM\System\CurrentControlSet\Control\Lsa\MSV1_0\NTLMMinServerSec
 
 #### Profile Applicability
 
@@ -696,6 +1330,8 @@ No minimum
 
 *PDF pages 239-240*
 
+> **Derived for automation** (not CIS text): Recovery console: Allow automatic administrative logon = Disabled; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Setup\RecoveryConsole\securitylevel
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -743,6 +1379,8 @@ Disabled
 ### 1.1.3.13.2 Set 'Recovery console: Allow floppy copy and access to all drives and all folders' to 'Disabled' (Scored)
 
 *PDF pages 240-241*
+
+> **Derived for automation** (not CIS text): Recovery console: Allow floppy copy and access to all drives and all folders = Disabled; HKLM\Software\Microsoft\Windows NT\CurrentVersion\Setup\RecoveryConsole\setcommand
 
 #### Profile Applicability
 
@@ -794,6 +1432,8 @@ Disabled
 
 *PDF pages 241-242*
 
+> **Derived for automation** (not CIS text): Shutdown: Allow system to be shut down without having to log on = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\ShutdownW ithoutLogon
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -841,6 +1481,8 @@ Disabled
 ### 1.1.3.14.2 Set 'Shutdown: Clear virtual memory pagefile' to 'Disabled' (Scored)
 
 *PDF pages 242-243*
+
+> **Derived for automation** (not CIS text): Shutdown: Clear virtual memory pagefile = Disabled; HKLM\System\CurrentControlSet\Control\Session Manager\Memory Management\ClearPageFileAtShutdown
 
 #### Profile Applicability
 
@@ -892,6 +1534,8 @@ Disabled
 
 *PDF pages 243-245*
 
+> **Derived for automation** (not CIS text): System cryptography: Force strong key protection for user keys stored on the computer =; HKLM\Software\Policies\Microsoft\Cryptography\ForceKeyProtection
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -935,6 +1579,8 @@ Disabled
 ### 1.1.3.15.2 Set 'System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing' to 'Enabled' (Scored)
 
 *PDF pages 245-247*
+
+> **Derived for automation** (not CIS text): System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing = Enabled; HKLM\System\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy\Enabled; HKLM\System\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy, with Windows Vista and later versions of Windows it is stored at HKLM\System\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy\Enabled. This means that you must use Windows XP or Windows Server 2003 to edit group policies and security templates which will be applied to computers running Windows XP or Windows Server 2003. However, when editing group policies or security templates which will be applied to computers running Windows Vista or Windows Server 2008 you must use Windows Vista or Windows Server 2008. The recommended state for this setting is:Enabled
 
 #### Profile Applicability
 
@@ -987,6 +1633,8 @@ Disabled
 
 *PDF pages 247-248*
 
+> **Derived for automation** (not CIS text): System objects: Require case insensitivity for nonWindows subsystems = Enabled; HKLM\System\CurrentControlSet\Control\Session Manager\Kernel\ObCaseInsensitive
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1034,6 +1682,8 @@ Enabled
 ### 1.1.3.16.2 Set 'System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)' to 'Enabled' (Scored)
 
 *PDF pages 248-249*
+
+> **Derived for automation** (not CIS text): System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links) = Enabled; HKLM\System\CurrentControlSet\Control\Session Manager\ProtectionMode
 
 #### Profile Applicability
 
@@ -1085,6 +1735,8 @@ Enabled
 
 *PDF pages 249-251*
 
+> **Derived for automation** (not CIS text): System settings: Optional subsystems =; HKLM\System\CurrentControlSet\Control\Session
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1129,6 +1781,8 @@ Posix
 ### 1.1.3.17.2 Set 'System settings: Use Certificate Rules on Windows Executables for Software Restriction Policies' to 'Enabled' (Scored)
 
 *PDF pages 251-252*
+
+> **Derived for automation** (not CIS text): System settings: Use Certificate Rules on Windows Executables for Software Restriction Policies = Enabled; HKLM\Software\Policies\Microsoft\Windows\Safer\CodeIdentifiers\Authentic odeEnabled
 
 #### Profile Applicability
 
@@ -1180,6 +1834,8 @@ Disabled
 
 *PDF pages 252-253*
 
+> **Derived for automation** (not CIS text): User Account Control: Admin Approval Mode for the Built-in Administrator account = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\FilterAdm inistratorToken
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1227,6 +1883,8 @@ Disabled
 ### 1.1.3.18.2 Set 'User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop' to 'Disabled' (Scored)
 
 *PDF pages 253-255*
+
+> **Derived for automation** (not CIS text): User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableUIA DesktopToggle
 
 #### Profile Applicability
 
@@ -1278,6 +1936,8 @@ Disabled
 
 *PDF pages 255-256*
 
+> **Derived for automation** (not CIS text): User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode = Prompt for consent for non-Windows binaries; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPr omptBehaviorAdmin
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1328,6 +1988,8 @@ Prompt for consent for non-Windows binaries
 
 *PDF pages 256-258*
 
+> **Derived for automation** (not CIS text): User Account Control: Behavior of the elevation prompt for standard users = Prompt for credentials; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPr omptBehaviorUser
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1375,6 +2037,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\Securit
 ### 1.1.3.18.5 Set 'User Account Control: Detect application installations and prompt for elevation' to 'Enabled' (Scored)
 
 *PDF pages 258-259*
+
+> **Derived for automation** (not CIS text): User Account Control: Detect application installations and prompt for elevation = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\EnableIns tallerDetection
 
 #### Profile Applicability
 
@@ -1425,6 +2089,8 @@ Enabled
 
 *PDF pages 259-260*
 
+> **Derived for automation** (not CIS text): User Account Control: Only elevate executables that are signed and validated = Disabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\ValidateA dminCodeSignatures
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1472,6 +2138,8 @@ Disabled
 ### 1.1.3.18.7 Set 'User Account Control: Only elevate UIAccess applications that are installed in secure locations' to 'Enabled' (Scored)
 
 *PDF pages 261-262*
+
+> **Derived for automation** (not CIS text): User Account Control: Only elevate UIAccess applications that are installed in secure locations = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\EnableSec ureUIAPaths
 
 #### Profile Applicability
 
@@ -1521,6 +2189,8 @@ Enabled
 
 *PDF pages 262-263*
 
+> **Derived for automation** (not CIS text): User Account Control: Run all administrators in Admin Approval Mode = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1568,6 +2238,8 @@ Enabled
 ### 1.1.3.18.9 Set 'User Account Control: Switch to the secure desktop when prompting for elevation' to 'Enabled' (Scored)
 
 *PDF pages 263-264*
+
+> **Derived for automation** (not CIS text): User Account Control: Switch to the secure desktop when prompting for elevation = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\PromptOnS ecureDesktop
 
 #### Profile Applicability
 
@@ -1617,6 +2289,8 @@ Enabled
 ### 1.1.3.18.10 Set 'User Account Control: Virtualize file and registry write failures to per-user locations' to 'Enabled' (Scored)
 
 *PDF pages 264-265*
+
+> **Derived for automation** (not CIS text): User Account Control: Virtualize file and registry write failures to per-user locations = Enabled; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\EnableVir tualization; HKLM\Software. The options are: - Enabled: (Default) Application write failures are redirected at run time to defined user locations for both the file system and registry. - Disabled: Applications that write data to protected locations fail. The recommended state for this setting is:Enabled
 
 #### Profile Applicability
 
@@ -1668,6 +2342,8 @@ Enabled
 
 *PDF pages 266-267*
 
+> **Derived for automation** (not CIS text): Deny log on through Remote Desktop Services =
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1708,6 +2384,8 @@ No one
 
 *PDF pages 267-268*
 
+> **Derived for automation** (not CIS text): Log on as a service =
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1747,6 +2425,8 @@ No one
 ### 1.1.4.3 Set 'Access Credential Manager as a trusted caller' to 'No One' (Scored)
 
 *PDF pages 268-269*
+
+> **Derived for automation** (not CIS text): Access Credential Manager as a trusted caller = No One
 
 #### Profile Applicability
 
@@ -1791,6 +2471,8 @@ No one
 ### 1.1.4.4 Configure 'Access this computer from the network' (Scored)
 
 *PDF pages 269-270*
+
+> **Derived for automation** (not CIS text): Access this computer from the network = Administrators, Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS
 
 #### Profile Applicability
 
@@ -1842,6 +2524,8 @@ Everyone, Administrators, Users, Backup Operators
 
 *PDF pages 270-271*
 
+> **Derived for automation** (not CIS text): Act as part of the operating system = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1885,6 +2569,8 @@ No one
 ### 1.1.4.6 Set 'Add workstations to domain' to 'Administrators' (Scored)
 
 *PDF pages 271-273*
+
+> **Derived for automation** (not CIS text): Add workstations to domain = Administrators
 
 #### Profile Applicability
 
@@ -1932,6 +2618,8 @@ Not defined (Authenticated Users for domain controllers)
 
 *PDF pages 273-274*
 
+> **Derived for automation** (not CIS text): Adjust memory quotas for a process = Administrators, Local Service, Network Service
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1975,6 +2663,8 @@ LOCAL SERVICE, NETWORK SERVICE, Administrators
 ### 1.1.4.8 Set 'Allow log on locally' to 'Administrators' (Scored)
 
 *PDF pages 274-275*
+
+> **Derived for automation** (not CIS text): Allow log on locally = Administrators
 
 #### Profile Applicability
 
@@ -2020,6 +2710,8 @@ Administrators, Users, Backup Operators
 
 *PDF pages 275-276*
 
+> **Derived for automation** (not CIS text): Allow log on through Remote Desktop Services = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2064,6 +2756,8 @@ Administrators, Remote Desktop Users
 
 *PDF pages 277-278*
 
+> **Derived for automation** (not CIS text): Back up files and directories = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2107,6 +2801,8 @@ Administrators, Backup Operators
 ### 1.1.4.11 Configure 'Bypass traverse checking' (Scored)
 
 *PDF pages 278-279*
+
+> **Derived for automation** (not CIS text): Bypass traverse checking = Administrators, Authenticated Users, Local Service, Network Service
 
 #### Profile Applicability
 
@@ -2156,6 +2852,8 @@ Everyone, Administrators, Users, Backup Operators, Local Service, Network Servic
 
 *PDF pages 279-281*
 
+> **Derived for automation** (not CIS text): Change the system time = LOCAL SERVICE, Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2199,6 +2897,8 @@ LOCAL SERVICE, Administrators
 ### 1.1.4.13 Set 'Change the time zone' to 'LOCAL SERVICE, Administrators' (Scored)
 
 *PDF pages 281-282*
+
+> **Derived for automation** (not CIS text): Change the time zone = LOCAL SERVICE, Administrators
 
 #### Profile Applicability
 
@@ -2244,6 +2944,8 @@ LOCAL SERVICE, Administrators
 
 *PDF pages 282-282*
 
+> **Derived for automation** (not CIS text): Create a pagefile = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2285,6 +2987,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.15 Set 'Create a token object' to 'No One' (Scored)
 
 *PDF pages 283-284*
+
+> **Derived for automation** (not CIS text): Create a token object = No One
 
 #### Profile Applicability
 
@@ -2330,6 +3034,8 @@ No one
 
 *PDF pages 284-285*
 
+> **Derived for automation** (not CIS text): Create global objects = Administrators, SERVICE, LOCAL SERVICE, NETWORK SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2373,6 +3079,8 @@ Administrators, SERVICE, Local Service, Network Service
 ### 1.1.4.17 Set 'Create permanent shared objects' to 'No One' (Scored)
 
 *PDF pages 285-286*
+
+> **Derived for automation** (not CIS text): Create permanent shared objects = No One
 
 #### Profile Applicability
 
@@ -2418,6 +3126,8 @@ No one
 
 *PDF pages 286-287*
 
+> **Derived for automation** (not CIS text): Create symbolic links = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2460,6 +3170,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 
 *PDF pages 287-288*
 
+> **Derived for automation** (not CIS text): Debug programs = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2501,6 +3213,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.20 Set 'Deny access to this computer from the network' to 'Guests' (Scored)
 
 *PDF pages 288-289*
+
+> **Derived for automation** (not CIS text): Deny access to this computer from the network = Guests
 
 #### Profile Applicability
 
@@ -2546,6 +3260,8 @@ Guests
 
 *PDF pages 289-291*
 
+> **Derived for automation** (not CIS text): Deny log on as a batch job = Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2589,6 +3305,8 @@ No one
 ### 1.1.4.22 Set 'Deny log on as a service' to 'No One' (Scored)
 
 *PDF pages 291-292*
+
+> **Derived for automation** (not CIS text): Deny log on as a service = No One
 
 #### Profile Applicability
 
@@ -2634,6 +3352,8 @@ No one
 
 *PDF pages 292-293*
 
+> **Derived for automation** (not CIS text): Deny log on locally = Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2677,6 +3397,8 @@ Guests
 ### 1.1.4.24 Configure 'Enable computer and user accounts to be trusted for delegation' (Scored)
 
 *PDF pages 293-294*
+
+> **Derived for automation** (not CIS text): Enable computer and user accounts to be trusted for delegation = Administrators
 
 #### Profile Applicability
 
@@ -2726,6 +3448,8 @@ No one
 
 *PDF pages 294-295*
 
+> **Derived for automation** (not CIS text): Force shutdown from a remote system = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2767,6 +3491,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.26 Set 'Generate security audits' to 'Local Service, Network Service' (Scored)
 
 *PDF pages 295-296*
+
+> **Derived for automation** (not CIS text): Generate security audits = Local Service, Network Service
 
 #### Profile Applicability
 
@@ -2812,6 +3538,8 @@ Local Service, Network Service
 
 *PDF pages 296-297*
 
+> **Derived for automation** (not CIS text): Impersonate a client after authentication = Administrators, SERVICE, Local Service, Network Service
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2855,6 +3583,8 @@ Administrators, SERVICE, Local Service, Network Service
 ### 1.1.4.28 Set 'Increase a process working set' to 'Administrators, Local Service' (Scored)
 
 *PDF pages 297-299*
+
+> **Derived for automation** (not CIS text): Increase a process working set = Administrators, Local Service
 
 #### Profile Applicability
 
@@ -2900,6 +3630,8 @@ Users
 
 *PDF pages 299-300*
 
+> **Derived for automation** (not CIS text): Increase scheduling priority = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2943,6 +3675,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.30 Set 'Load and unload device drivers' to 'Administrators' (Scored)
 
 *PDF pages 300-301*
+
+> **Derived for automation** (not CIS text): Load and unload device drivers = Administrators
 
 #### Profile Applicability
 
@@ -2988,6 +3722,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 
 *PDF pages 301-302*
 
+> **Derived for automation** (not CIS text): Lock pages in memory = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3031,6 +3767,8 @@ No one
 ### 1.1.4.32 Set 'Log on as a batch job' to 'Administrators' (Scored)
 
 *PDF pages 302-303*
+
+> **Derived for automation** (not CIS text): Log on as a batch job = Administrators
 
 #### Profile Applicability
 
@@ -3076,6 +3814,8 @@ Administrators, Backup Operators, Performance Log Users
 
 *PDF pages 303-304*
 
+> **Derived for automation** (not CIS text): Manage auditing and security log = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3117,6 +3857,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.34 Set 'Modify an object label' to 'No One' (Scored)
 
 *PDF pages 304-305*
+
+> **Derived for automation** (not CIS text): Modify an object label = No One
 
 #### Profile Applicability
 
@@ -3162,6 +3904,8 @@ None
 
 *PDF pages 305-306*
 
+> **Derived for automation** (not CIS text): Modify firmware environment values = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3203,6 +3947,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.36 Set 'Perform volume maintenance tasks' to 'Administrators' (Scored)
 
 *PDF pages 306-307*
+
+> **Derived for automation** (not CIS text): Perform volume maintenance tasks = Administrators
 
 #### Profile Applicability
 
@@ -3246,6 +3992,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 
 *PDF pages 307-308*
 
+> **Derived for automation** (not CIS text): Profile single process = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3287,6 +4035,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.38 Set 'Profile system performance' to 'Administrators,NT SERVICE\WdiServiceHost' (Scored)
 
 *PDF pages 308-309*
+
+> **Derived for automation** (not CIS text): Profile system performance = Administrators,NT SERVICE\WdiServiceHost
 
 #### Profile Applicability
 
@@ -3332,6 +4082,8 @@ Administrators,NT SERVICE\WdiServiceHost
 
 *PDF pages 310-311*
 
+> **Derived for automation** (not CIS text): Remove computer from docking station = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3375,6 +4127,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.4.40 Set 'Replace a process level token' to 'Local Service, Network Service' (Scored)
 
 *PDF pages 311-312*
+
+> **Derived for automation** (not CIS text): Replace a process level token = Local Service, Network Service
 
 #### Profile Applicability
 
@@ -3420,6 +4174,8 @@ LOCAL SERVICE, NETWORK SERVICE
 
 *PDF pages 312-313*
 
+> **Derived for automation** (not CIS text): Restore files and directories = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3463,6 +4219,8 @@ Administrators, Backup Operators
 ### 1.1.4.42 Set 'Shut down the system' to 'Administrators' (Scored)
 
 *PDF pages 313-314*
+
+> **Derived for automation** (not CIS text): Shut down the system = Administrators
 
 #### Profile Applicability
 
@@ -3508,6 +4266,8 @@ Administrators, Backup Operators
 
 *PDF pages 314-315*
 
+> **Derived for automation** (not CIS text): Synchronize directory service data = No One
+
 #### Profile Applicability
 
 Level 1 - Domain Controller
@@ -3549,6 +4309,8 @@ Not defined
 ### 1.1.4.44 Set 'Take ownership of files or other objects' to 'Administrators' (Scored)
 
 *PDF pages 315-316*
+
+> **Derived for automation** (not CIS text): Take ownership of files or other objects = Administrators
 
 #### Profile Applicability
 
@@ -3595,6 +4357,8 @@ Computer Configuration\Windows Settings\Security Settings\Local Policies\User Ri
 ### 1.1.5.1.1 Set 'Inbound connections' to 'Enabled:Block (default)' (Scored)
 
 *PDF pages 316-317*
+
+> **Derived for automation** (not CIS text): Inbound connections = Enabled:Block (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DefaultIn boundAction
 
 #### Profile Applicability
 
@@ -3646,6 +4410,8 @@ Block
 
 *PDF pages 317-318*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Allow unicast response = No; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DisableUn icastResponsesToMulticastBroadcast
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3693,6 +4459,8 @@ Yes
 ### 1.1.5.1.3 Set 'Windows Firewall: Public: Apply local connection security rules' to 'Yes' (Scored)
 
 *PDF pages 319-320*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Apply local connection security rules = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\AllowLoca lIPsecPolicyMerge
 
 #### Profile Applicability
 
@@ -3742,6 +4510,8 @@ Yes
 
 *PDF pages 320-321*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Apply local firewall rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\AllowLoca lPolicyMerge
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3789,6 +4559,8 @@ Yes
 ### 1.1.5.1.5 Set 'Windows Firewall: Public: Display a notification' to 'Yes' (Scored)
 
 *PDF pages 321-322*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Display a notification = Yes; HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DisableNo tifications
 
 #### Profile Applicability
 
@@ -3838,6 +4610,8 @@ Yes
 
 *PDF pages 322-323*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Firewall state = On (recommended); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\EnableFir ewall
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3885,6 +4659,8 @@ On
 ### 1.1.5.1.7 Set 'Windows Firewall: Public: Outbound connections' to 'Allow (default)' (Scored)
 
 *PDF pages 323-324*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Outbound connections = Allow (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PublicProfile\DefaultOu tboundAction
 
 #### Profile Applicability
 
@@ -3936,6 +4712,8 @@ Allow
 
 *PDF pages 324-325*
 
+> **Derived for automation** (not CIS text): Inbound connections = Enabled:Block (default)
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3981,6 +4759,8 @@ Block
 ### 1.1.5.2.2 Set 'Windows Firewall: Private: Allow unicast response' to 'No' (Scored)
 
 *PDF pages 325-326*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Allow unicast response = No; HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\DisableU nicastResponsesToMulticastBroadcast
 
 #### Profile Applicability
 
@@ -4030,6 +4810,8 @@ Yes
 
 *PDF pages 326-327*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Apply local connection security rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\AllowLoc alIPsecPolicyMerge
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4077,6 +4859,8 @@ Yes
 ### 1.1.5.2.4 Set 'Windows Firewall: Private: Apply local firewall rules' to 'Yes (default)' (Scored)
 
 *PDF pages 328-329*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Apply local firewall rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\AllowLoc alPolicyMerge
 
 #### Profile Applicability
 
@@ -4126,6 +4910,8 @@ Yes
 
 *PDF pages 329-330*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Display a notification = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\DisableN otifications
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4174,6 +4960,8 @@ Yes
 
 *PDF pages 330-331*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Firewall state = On (recommended); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\EnableFi rewall
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4221,6 +5009,8 @@ On
 ### 1.1.5.2.7 Set 'Windows Firewall: Private: Outbound connections' to 'Allow (default)' (Scored)
 
 *PDF pages 331-332*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Outbound connections = Allow (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\PrivateProfile\DefaultO utboundAction
 
 #### Profile Applicability
 
@@ -4272,6 +5062,8 @@ Allow
 
 *PDF pages 332-333*
 
+> **Derived for automation** (not CIS text): Inbound connections = Enabled:Block (default)
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4317,6 +5109,8 @@ Block
 ### 1.1.5.3.2 Set 'Windows Firewall: Domain: Allow unicast response' to 'No' (Scored)
 
 *PDF pages 333-334*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Allow unicast response = No; HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\DisableUn icastResponsesToMulticastBroadcast
 
 #### Profile Applicability
 
@@ -4366,6 +5160,8 @@ Yes
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Apply local connection security rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\AllowLoca lIPsecPolicyMerge
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4413,6 +5209,8 @@ Yes
 ### 1.1.5.3.4 Set 'Windows Firewall: Domain: Apply local firewall rules' to 'Yes (default)' (Scored)
 
 *PDF pages 335-336*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Apply local firewall rules = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\AllowLoca lPolicyMerge
 
 #### Profile Applicability
 
@@ -4462,6 +5260,8 @@ Yes
 
 *PDF pages 336-338*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Display a notification = Yes (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\DisableNo tifications
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4510,6 +5310,8 @@ Yes
 
 *PDF pages 338-339*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Firewall state = On (recommended); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\EnableFir ewall
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4557,6 +5359,8 @@ On
 ### 1.1.5.3.7 Set 'Windows Firewall: Domain: Outbound connections' to 'Allow (default)' (Scored)
 
 *PDF pages 339-340*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Outbound connections = Allow (default); HKLM\Software\Policies\Microsoft\WindowsFirewall\DomainProfile\DefaultOu tboundAction
 
 #### Profile Applicability
 
@@ -4612,6 +5416,8 @@ Allow
 
 *PDF pages 340-341*
 
+> **Derived for automation** (not CIS text): Turn off Autoplay on: = Enabled:All drives; HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\NoDrive TypeAutoRun
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4666,6 +5472,8 @@ Not configured
 
 *PDF pages 341-343*
 
+> **Derived for automation** (not CIS text): Security: Maximum Log Size (KB) = Enabled:196608 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\MaxSize
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4715,6 +5523,8 @@ Then set the `Maximum Log Size (KB)` option to `196608 or greater`.
 ### 1.2.1.2.2 Set 'System: Maximum Log Size (KB)' to 'Enabled:32768 or greater' (Scored)
 
 *PDF pages 343-344*
+
+> **Derived for automation** (not CIS text): System: Maximum Log Size (KB) = Enabled:32768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\System\MaxSize
 
 #### Profile Applicability
 
@@ -4771,6 +5581,8 @@ Then set the `Maximum Log Size (KB)` option to `32768 or greater`.
 
 *PDF pages 344-346*
 
+> **Derived for automation** (not CIS text): Application: Maximum Log Size (KB) = Enabled:32768 or greater; HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\MaxSize
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4826,6 +5638,8 @@ Then set the `Maximum Log Size (KB)` option to `32768 or greater`.
 
 *PDF pages 346-347*
 
+> **Derived for automation** (not CIS text): Security: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\Retention
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4878,6 +5692,8 @@ Disabled
 
 *PDF pages 347-348*
 
+> **Derived for automation** (not CIS text): System: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\System\Retention
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4927,6 +5743,8 @@ Disabled
 ### 1.2.1.2.6 Set 'Application: Control Event Log behavior when the log file reaches its maximum size' to 'Disabled' (Scored)
 
 *PDF pages 349-350*
+
+> **Derived for automation** (not CIS text): Application: Control Event Log behavior when the log file reaches its maximum size = Disabled; HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\Retention
 
 #### Profile Applicability
 
@@ -4982,6 +5800,8 @@ Disabled
 
 *PDF pages 350-351*
 
+> **Derived for automation** (not CIS text): Encryption Level =; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\MinEncryptionLevel
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5027,6 +5847,8 @@ Not configured
 ### 1.2.1.4.1 Set 'Always install with elevated privileges' to 'Disabled' (Scored)
 
 *PDF pages 351-352*
+
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKLM\Software\Policies\Microsoft\Windows\Installer\AlwaysInstallElevated
 
 #### Profile Applicability
 

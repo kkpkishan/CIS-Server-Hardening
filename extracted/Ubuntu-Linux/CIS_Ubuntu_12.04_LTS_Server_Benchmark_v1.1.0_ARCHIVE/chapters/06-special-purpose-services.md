@@ -163,6 +163,8 @@ Remove or comment out start lines in `/etc/init/isc-dhcp-server.conf` and `/etc/
 
 *PDF pages 45-46*
 
+> **Derived for automation** (not CIS text): packages query: ntp; packages install: ntp
+
 #### Profile Applicability
 
 Level 1
@@ -233,6 +235,8 @@ server <ntp-server>
 ### 6.6 Ensure LDAP is not enabled (Not Scored)
 
 *PDF pages 46-47*
+
+> **Derived for automation** (not CIS text): packages query: slapd; packages remove: slapd
 
 #### Profile Applicability
 
@@ -642,6 +646,8 @@ RSYNC_ENABLE=false
 ### 6.17 Ensure Biosdevname is not enabled (Scored)
 
 *PDF pages 53-54*
+
+> **Derived for automation** (not CIS text): packages query: biosdevname; packages remove: biosdevname
 
 #### Profile Applicability
 

@@ -16,6 +16,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 
 *PDF pages 190-191*
 
+> **Derived for automation** (not CIS text): packages query: chrony; packages install: chrony
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -128,6 +130,8 @@ On systems where host based time synchronization is available consult your docum
 
 *PDF pages 194-194*
 
+> **Derived for automation** (not CIS text): systemctl try-reload-or-restart: chronyd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -194,6 +198,8 @@ The following commands can be used to stop and mask the service and socket:
 ### 2.2.1 Ensure autofs services are not in use
 
 *PDF pages 196-198*
+
+> **Derived for automation** (not CIS text): packages query: autofs; packages remove: autofs; systemctl is-enabled: autofs.service; systemctl is-active: autofs.service; systemctl stop: autofs.service; systemctl mask: autofs.service
 
 #### Profile Applicability
 
@@ -294,6 +300,8 @@ This control should align with the tolerance of the use of portable drives and o
 
 *PDF pages 199-201*
 
+> **Derived for automation** (not CIS text): packages query: avahi; packages remove: avahi; systemctl is-enabled: avahi-daemon.socket avahi-daemon.service; systemctl is-active: avahi-daemon.socket avahi-daemon.service; systemctl stop: avahi-daemon.socket avahi-daemon.service; systemctl mask: avahi-daemon.socket avahi-daemon.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -384,6 +392,8 @@ Run the following commands to stop and mask the `avahi-daemon.socket` and `avahi
 ### 2.2.3 Ensure dhcp server services are not in use
 
 *PDF pages 202-204*
+
+> **Derived for automation** (not CIS text): packages query: dhcp; packages remove: dhcp; systemctl is-enabled: dhcpd.service dhcpd6.service; systemctl is-active: dhcpd.service dhcpd6.service; systemctl stop: dhcpd.service dhcpd6.service; systemctl mask: dhcpd.service dhcpd6.service
 
 #### Profile Applicability
 
@@ -478,6 +488,8 @@ Run the following commands to stop and mask `dhcpd.service` and `dhcpd6.service`
 
 *PDF pages 205-206*
 
+> **Derived for automation** (not CIS text): packages query: bind; packages remove: bind; systemctl is-enabled: named.service; systemctl is-active: named.service; systemctl stop: named.service; systemctl mask: named.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -568,6 +580,8 @@ Run the following commands to stop and mask `named.service`:
 ### 2.2.5 Ensure dnsmasq services are not in use
 
 *PDF pages 207-209*
+
+> **Derived for automation** (not CIS text): packages query: dnsmasq; packages remove: dnsmasq; systemctl is-enabled: dnsmasq.service; systemctl is-active: dnsmasq.service; systemctl stop: dnsmasq.service; systemctl mask: dnsmasq.service
 
 #### Profile Applicability
 
@@ -660,6 +674,8 @@ Run the following commands to stop and mask the `dnsmasq.service`:
 
 *PDF pages 210-212*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba; systemctl is-enabled: smb.service; systemctl is-active: smb.service; systemctl stop: smb.service; systemctl mask: smb.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -750,6 +766,8 @@ Run the following commands to stop and mask the `smb.service`:
 ### 2.2.7 Ensure ftp server services are not in use
 
 *PDF pages 213-215*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd; systemctl is-enabled: vsftpd.service; systemctl is-active: vsftpd.service; systemctl stop: vsftpd.service; systemctl mask: vsftpd.service
 
 #### Profile Applicability
 
@@ -843,6 +861,8 @@ Run the following commands to stop and mask the `vsftpd.service`:
 ### 2.2.8 Ensure message access server services are not in use
 
 *PDF pages 216-218*
+
+> **Derived for automation** (not CIS text): packages query: dovecot cyrus-imapd; packages remove: dovecot cyrus-imapd; systemctl is-enabled: dovecot.socket dovecot.service cyrus-imapd.service; systemctl is-active: dovecot.socket dovecot.service cyrus-imapd.service; systemctl stop: dovecot.socket dovecot.service cyrus-imapd.service; systemctl mask: dovecot.socket dovecot.service cyrus-imapd.service
 
 #### Profile Applicability
 
@@ -938,6 +958,8 @@ Run the following commands to stop and mask `dovecot.socket`, `dovecot.service`,
 
 *PDF pages 219-221*
 
+> **Derived for automation** (not CIS text): packages query: nfs-utils; packages remove: nfs-utils; systemctl is-enabled: nfs-server.service; systemctl is-active: nfs-server.service; systemctl stop: nfs-server.service; systemctl mask: nfs-server.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1031,6 +1053,8 @@ Many of the libvirt packages used by Enterprise Linux virtualization are depende
 
 *PDF pages 222-224*
 
+> **Derived for automation** (not CIS text): packages query: ypserv; packages remove: ypserv; systemctl is-enabled: ypserv.service; systemctl is-active: ypserv.service; systemctl stop: ypserv.service; systemctl mask: ypserv.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1121,6 +1145,8 @@ Run the following commands to stop and mask `ypserv.service`:
 ### 2.2.11 Ensure print server services are not in use
 
 *PDF pages 225-227*
+
+> **Derived for automation** (not CIS text): packages query: cups; packages remove: cups; systemctl is-enabled: cups.socket cups.service; systemctl is-active: cups.socket cups.service; systemctl stop: cups.socket cups.service; systemctl mask: cups.socket cups.service
 
 #### Profile Applicability
 
@@ -1217,6 +1243,8 @@ Run the following commands to stop and mask the `cups.socket` and `cups.service`
 
 *PDF pages 228-230*
 
+> **Derived for automation** (not CIS text): packages query: rpcbind; packages remove: rpcbind; systemctl is-enabled: rpcbind.socket rpcbind.service; systemctl is-active: rpcbind.socket rpcbind.service; systemctl stop: rpcbind.socket rpcbind.service; systemctl mask: rpcbind.socket rpcbind.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1310,6 +1338,8 @@ Run the following commands to stop and mask the `rpcbind.socket` and `rpcbind.se
 
 *PDF pages 231-233*
 
+> **Derived for automation** (not CIS text): packages query: rsync; packages remove: rsync; systemctl is-enabled: rsyncd.socket rsyncd.service; systemctl is-active: rsyncd.socket rsyncd.service; systemctl stop: rsyncd.socket rsyncd.service; systemctl mask: rsyncd.socket rsyncd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1402,6 +1432,8 @@ Run the following commands to stop and mask the `rsyncd.socket` and `rsyncd.serv
 ### 2.2.14 Ensure snmp services are not in use
 
 *PDF pages 234-236*
+
+> **Derived for automation** (not CIS text): packages query: net-snmp; packages remove: net-snmp; systemctl is-enabled: snmpd.service; systemctl is-active: snmpd.service; systemctl stop: snmpd.service; systemctl mask: snmpd.service
 
 #### Profile Applicability
 
@@ -1502,6 +1534,8 @@ Run the following commands to stop and mask the `snmpd.service`:
 
 *PDF pages 237-239*
 
+> **Derived for automation** (not CIS text): packages remove: telnet-server; systemctl is-enabled: telnet.socket; systemctl is-active: telnet.socket; systemctl stop: telnet.socket; systemctl mask: telnet.socket
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1593,6 +1627,8 @@ Run the following commands to stop and mask `telnet.socket`:
 ### 2.2.16 Ensure tftp server services are not in use
 
 *PDF pages 240-242*
+
+> **Derived for automation** (not CIS text): packages query: tftp-server; packages remove: tftp-server; systemctl is-enabled: tftp.socket tftp.service; systemctl is-active: tftp.socket tftp.service; systemctl stop: tftp.socket tftp.service; systemctl mask: tftp.socket tftp.service
 
 #### Profile Applicability
 
@@ -1689,6 +1725,8 @@ Run the following commands to stop and mask `tftp.socket` and `tftp.service`:
 
 *PDF pages 243-245*
 
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid; systemctl is-enabled: squid.service; systemctl is-active: squid.service; systemctl stop: squid.service; systemctl mask: squid.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1783,6 +1821,8 @@ Several HTTP proxy servers exist. These and other services should be checked.
 ### 2.2.18 Ensure web server services are not in use
 
 *PDF pages 246-248*
+
+> **Derived for automation** (not CIS text): packages query: httpd nginx; packages remove: httpd nginx; systemctl is-enabled: httpd.socket httpd.service nginx.service; systemctl is-active: httpd.socket httpd.service nginx.service; systemctl stop: httpd.socket httpd.service nginx.service; systemctl mask: httpd.socket httpd.service nginx.service
 
 #### Profile Applicability
 
@@ -1880,6 +1920,8 @@ Run the following commands to stop and mask `httpd.socket`, `httpd.service`, and
 
 *PDF pages 249-251*
 
+> **Derived for automation** (not CIS text): packages query: xinetd; packages remove: xinetd; systemctl is-enabled: xinetd.service; systemctl is-active: xinetd.service; systemctl stop: xinetd.service; systemctl mask: xinetd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1971,6 +2013,8 @@ Run the following commands to stop and mask the `xinetd.service`:
 
 *PDF pages 252-253*
 
+> **Derived for automation** (not CIS text): packages query: xorg-x11-server-common; packages remove: xorg-x11-server-common
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2027,6 +2071,8 @@ Run the following command to remove the X Windows Server packages:
 ### 2.2.21 Ensure mail transfer agents are configured for local-only mode
 
 *PDF pages 254-255*
+
+> **Derived for automation** (not CIS text): systemctl restart: postfix
 
 #### Profile Applicability
 
@@ -2170,6 +2216,8 @@ A number of insecure services exist. While disabling the servers prevents a loca
 
 *PDF pages 259-260*
 
+> **Derived for automation** (not CIS text): packages query: ftp; packages remove: ftp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2216,6 +2264,8 @@ Run the following command to remove `ftp`:
 ### 2.3.2 Ensure ldap client is not installed
 
 *PDF pages 261-262*
+
+> **Derived for automation** (not CIS text): packages query: openldap-clients; packages remove: openldap-clients
 
 #### Profile Applicability
 
@@ -2268,6 +2318,8 @@ Run the following command to remove the `openldap-clients` package:
 
 *PDF pages 263-264*
 
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2319,6 +2371,8 @@ Run the following command to remove the ypbind package:
 
 *PDF pages 265-266*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2369,6 +2423,8 @@ Run the following command to remove the `telnet` package:
 ### 2.3.5 Ensure tftp client is not installed
 
 *PDF pages 267-267*
+
+> **Derived for automation** (not CIS text): packages query: tftp; packages remove: tftp
 
 #### Profile Applicability
 

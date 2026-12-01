@@ -88,6 +88,8 @@ Correct any discrepancies found and rerun the audit until output is clean or ris
 
 *PDF pages 468-468*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -132,6 +134,8 @@ Run the following command to set permissions on `/etc/passwd`:
 ### 6.1.3 Ensure permissions on /etc/passwd- are configured (Automated)
 
 *PDF pages 469-469*
+
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root group=root; /etc/passwd- mode=u-x,go-wx
 
 #### Profile Applicability
 
@@ -179,6 +183,8 @@ Run the following command to set permissions on `/etc/passwd-` :
 
 *PDF pages 470-470*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -225,6 +231,8 @@ Run the following command to set permissions on `/etc/group` :
 
 *PDF pages 471-471*
 
+> **Derived for automation** (not CIS text): /etc/group- owner=root group=root; /etc/group- mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -270,6 +278,8 @@ Run the following command to set permissions on `/etc/group-` :
 ### 6.1.6 Ensure permissions on /etc/shadow are configured (Automated)
 
 *PDF pages 472-473*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow owner=root group=shadow; /etc/shadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -322,6 +332,8 @@ Run the following command to remove excess permissions form `/etc/shadow`:
 
 *PDF pages 474-475*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=root; /etc/shadow- owner=root group=shadow; /etc/shadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -373,6 +385,8 @@ Run the following command to remove excess permissions form `/etc/shadow-`:
 
 *PDF pages 476-477*
 
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=root; /etc/gshadow owner=root group=shadow; /etc/gshadow mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -423,6 +437,8 @@ Run the following command to remove excess permissions form `/etc/gshadow`:
 ### 6.1.9 Ensure permissions on /etc/gshadow- are configured (Automated)
 
 *PDF pages 478-479*
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=root; /etc/gshadow- owner=root group=shadow; /etc/gshadow- mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 

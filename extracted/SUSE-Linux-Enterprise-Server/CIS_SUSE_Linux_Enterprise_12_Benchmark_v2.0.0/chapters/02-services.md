@@ -334,6 +334,8 @@ Run the following command to disable telnet:
 
 *PDF pages 101-101*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: tftp.socket; systemctl disable: tftp.socket
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -413,6 +415,8 @@ Run the following command to disable `rsync`:
 
 *PDF pages 103-103*
 
+> **Derived for automation** (not CIS text): systemctl disable: xinetd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -457,6 +461,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 ### 2.2.1.1 Ensure time synchronization is in use (Not Scored)
 
 *PDF pages 104-104*
+
+> **Derived for automation** (not CIS text): packages query: ntp chrony; packages install: ntp chrony
 
 #### Profile Applicability
 
@@ -663,6 +669,8 @@ Run the following command to remove the X Windows System packages:
 
 *PDF pages 109-109*
 
+> **Derived for automation** (not CIS text): systemctl disable: avahi-daemon
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -699,6 +707,8 @@ Run the following command to disable `avahi-daemon`:
 ### 2.2.4 Ensure CUPS is not enabled (Scored)
 
 *PDF pages 110-110*
+
+> **Derived for automation** (not CIS text): systemctl disable: cups
 
 #### Profile Applicability
 
@@ -745,6 +755,8 @@ Run the following command to disable `cups`:
 
 *PDF pages 111-111*
 
+> **Derived for automation** (not CIS text): systemctl disable: dhcpd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -786,6 +798,8 @@ Run the following command to disable `dhcpd`:
 
 *PDF pages 112-112*
 
+> **Derived for automation** (not CIS text): systemctl disable: slapd
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -826,6 +840,8 @@ Run the following command to disable `slapd`:
 ### 2.2.7 Ensure NFS and RPC are not enabled (Scored)
 
 *PDF pages 113-113*
+
+> **Derived for automation** (not CIS text): systemctl disable: nfs rpcbind
 
 #### Profile Applicability
 
@@ -872,6 +888,8 @@ Run the following commands to disable `nfs` and `rpcbind`:
 
 *PDF pages 114-114*
 
+> **Derived for automation** (not CIS text): systemctl disable: named
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -908,6 +926,8 @@ Run the following command to disable `named`:
 ### 2.2.9 Ensure FTP Server is not enabled (Scored)
 
 *PDF pages 115-115*
+
+> **Derived for automation** (not CIS text): systemctl disable: vsftpd
 
 #### Profile Applicability
 
@@ -950,6 +970,8 @@ Additional FTP servers also exist and should be audited.
 
 *PDF pages 116-116*
 
+> **Derived for automation** (not CIS text): systemctl disable: apache2
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -990,6 +1012,8 @@ Several httpd servers exist and can use other service names.  `apache`, `apache2
 ### 2.2.11 Ensure IMAP and POP3 server is not enabled (Scored)
 
 *PDF pages 117-117*
+
+> **Derived for automation** (not CIS text): systemctl disable: dovecot
 
 #### Profile Applicability
 
@@ -1032,6 +1056,8 @@ Several IMAP/POP3 servers exist and can use other service names.   `cyrus-imap` 
 
 *PDF pages 118-118*
 
+> **Derived for automation** (not CIS text): systemctl disable: smb
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1068,6 +1094,8 @@ Run the following command to disable `smb`:
 ### 2.2.13 Ensure HTTP Proxy Server is not enabled (Scored)
 
 *PDF pages 119-119*
+
+> **Derived for automation** (not CIS text): systemctl disable: squid
 
 #### Profile Applicability
 
@@ -1109,6 +1137,8 @@ Several HTTP proxy servers exist.  These and other services should be checked.
 ### 2.2.14 Ensure SNMP Server is not enabled (Scored)
 
 *PDF pages 120-120*
+
+> **Derived for automation** (not CIS text): systemctl disable: snmpd
 
 #### Profile Applicability
 
@@ -1194,6 +1224,8 @@ This recommendation is designed around the postfix mail server, depending on you
 
 *PDF pages 123-123*
 
+> **Derived for automation** (not CIS text): systemctl disable: ypserv
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1230,6 +1262,8 @@ Run the following command to disable `ypserv`:
 ### 2.2.17 Ensure tftp server is not enabled (Scored)
 
 *PDF pages 124-124*
+
+> **Derived for automation** (not CIS text): systemctl disable: tftp.socket
 
 #### Profile Applicability
 
@@ -1274,6 +1308,8 @@ A number of insecure services exist.  While disabling the servers prevents a loc
 
 *PDF pages 125-126*
 
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1314,6 +1350,8 @@ Run the following command to uninstall `ypbind`:
 ### 2.3.2 Ensure rsh client is not installed (Scored)
 
 *PDF pages 127-127*
+
+> **Derived for automation** (not CIS text): packages query: rsh; packages remove: rsh
 
 #### Profile Applicability
 
@@ -1356,6 +1394,8 @@ Run the following command to uninstall `rsh`:
 
 *PDF pages 128-128*
 
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1397,6 +1437,8 @@ Run the following command to uninstall `talk`:
 
 *PDF pages 129-129*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -1437,6 +1479,8 @@ Run the following command to uninstall `telnet`:
 ### 2.3.5 Ensure LDAP client is not installed (Scored)
 
 *PDF pages 130-130*
+
+> **Derived for automation** (not CIS text): packages query: openldap2-client; packages remove: openldap2-client
 
 #### Profile Applicability
 

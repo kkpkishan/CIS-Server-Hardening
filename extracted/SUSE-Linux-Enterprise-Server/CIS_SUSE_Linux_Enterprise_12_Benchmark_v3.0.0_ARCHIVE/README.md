@@ -8,7 +8,10 @@ Source PDF: `CIS_SUSE_Linux_Enterprise_12_Benchmark_v3.0.0_ARCHIVE.pdf` · relea
 | Automated / Manual | 195 / 19 |
 | Level 1 / Level 2 | 176 / 38 |
 | Word coverage | 56,784 / 56,784 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 3 warnings; see `validation.json`) |
+| Validation | **PASS_WITH_WARNINGS** (0 errors, 2 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 1 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

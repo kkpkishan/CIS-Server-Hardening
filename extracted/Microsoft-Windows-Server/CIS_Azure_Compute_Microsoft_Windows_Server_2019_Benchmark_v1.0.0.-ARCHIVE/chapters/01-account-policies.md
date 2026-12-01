@@ -16,6 +16,8 @@ This section contains recommendations for password policy.
 
 *PDF pages 26-27*
 
+> **Derived for automation** (not CIS text): Enforce password history = 24 or more password(s)
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -74,6 +76,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.2 (L1) Ensure 'Maximum password age' is set to '365 or fewer days, but not 0' (Automated)
 
 *PDF pages 28-29*
+
+> **Derived for automation** (not CIS text): Maximum password age = 365 or fewer days, but not 0
 
 #### Profile Applicability
 
@@ -134,6 +138,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 
 *PDF pages 30-31*
 
+> **Derived for automation** (not CIS text): Minimum password age = 1 or more day(s)
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -188,6 +194,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.4 (L1) Ensure 'Minimum password length' is set to '14 or more character(s)' (Automated)
 
 *PDF pages 32-34*
+
+> **Derived for automation** (not CIS text): Minimum password length = 14 or more character(s)
 
 #### Profile Applicability
 
@@ -247,6 +255,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Account Polic
 ### 1.1.5 (L1) Ensure 'Password must meet complexity requirements' is set to 'Enabled' (Automated)
 
 *PDF pages 35-37*
+
+> **Derived for automation** (not CIS text): Password must meet complexity requirements = Enabled
 
 #### Profile Applicability
 
@@ -316,6 +326,8 @@ Enabled on domain members. Disabled on stand-alone servers.
 ### 1.1.6 (L1) Ensure 'Store passwords using reversible encryption' is set to 'Disabled' (Automated)
 
 *PDF pages 38-39*
+
+> **Derived for automation** (not CIS text): Store passwords using reversible encryption = Disabled
 
 #### Profile Applicability
 

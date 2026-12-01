@@ -16,6 +16,8 @@ The following network parameters are intended for use if the system is to act as
 
 *PDF pages 117-117*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -57,6 +59,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.1.2 Ensure packet redirect sending is disabled (Scored)
 
 *PDF pages 118-118*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -108,6 +112,8 @@ The following network parameters are intended for use on both host only and rout
 
 *PDF pages 119-120*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -152,6 +158,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.2 Ensure ICMP redirects are not accepted (Scored)
 
 *PDF pages 121-121*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -199,6 +207,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 122-122*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -244,6 +254,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.4 Ensure suspicious packets are logged (Scored)
 
 *PDF pages 123-123*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -291,6 +303,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 124-124*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -333,6 +347,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 125-125*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -373,6 +389,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.7 Ensure Reverse Path Filtering is enabled (Scored)
 
 *PDF pages 126-126*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -420,6 +438,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 127-127*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -466,6 +486,8 @@ IPv6 is a networking protocol that supersedes IPv4. It has more routable address
 
 *PDF pages 128-128*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
   Level 1
@@ -511,6 +533,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.2 Ensure IPv6 redirects are not accepted (Scored)
 
 *PDF pages 129-129*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_redirect=0 net.ipv6.conf.default.accept_redirect=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -596,6 +620,8 @@ options ipv6 disable=1
 ### 3.4.1 Ensure TCP Wrappers is installed (Scored)
 
 *PDF pages 131-131*
+
+> **Derived for automation** (not CIS text): packages query: tcp_wrappers tcp_wrappers-libs; packages install: tcp_wrappers
 
 #### Profile Applicability
 
@@ -728,6 +754,8 @@ Contents of the `/etc/hosts.deny` file may include additional options depending 
 
 *PDF pages 134-134*
 
+> **Derived for automation** (not CIS text): /etc/hosts.allow owner=root group=root; /etc/hosts.allow mode=644
+
 #### Profile Applicability
 
   Level 1
@@ -763,6 +791,8 @@ Run the following commands to set permissions on `/etc/hosts.allow`:
 ### 3.4.5 Ensure permissions on /etc/hosts.deny are configured (Scored)
 
 *PDF pages 135-135*
+
+> **Derived for automation** (not CIS text): /etc/hosts.deny owner=root group=root; /etc/hosts.deny mode=644
 
 #### Profile Applicability
 
@@ -806,6 +836,8 @@ The Linux kernel modules support several network protocols that are not commonly
 
 *PDF pages 136-136*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp
+
 #### Profile Applicability
 
   Level 1
@@ -842,6 +874,8 @@ install dccp /bin/true
 ### 3.5.2 Ensure SCTP is disabled (Not Scored)
 
 *PDF pages 137-137*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -880,6 +914,8 @@ install sctp /bin/true
 
 *PDF pages 138-138*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
   Level 1
@@ -916,6 +952,8 @@ install rds /bin/true
 ### 3.5.4 Ensure TIPC is disabled (Not Scored)
 
 *PDF pages 139-139*
+
+> **Derived for automation** (not CIS text): kernel modules: tipc
 
 #### Profile Applicability
 
@@ -987,6 +1025,8 @@ iptables -A INPUT -p tcp --dport 22 -m state --state NEW -j ACCEPT
 ### 3.6.1 Ensure iptables is installed (Scored)
 
 *PDF pages 140-141*
+
+> **Derived for automation** (not CIS text): packages query: iptables; packages install: iptables
 
 #### Profile Applicability
 

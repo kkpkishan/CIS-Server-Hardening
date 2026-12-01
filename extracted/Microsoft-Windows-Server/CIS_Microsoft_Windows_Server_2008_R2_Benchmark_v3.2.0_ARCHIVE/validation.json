@@ -3,8 +3,204 @@
  "errors": [],
  "warnings": [
   "In the PDF body but missing from its Summary Table (CIS omission; extracted in full): ['18.9.77.14']",
-  "In the Summary Table but with no page in the PDF body (CIS omission, nothing to extract): ['19.5.1.1', '19.7.7.1', '19.7.7.2', '19.7.7.3', '19.7.7.4']",
+  "In the Summary Table but with no page in the PDF body (CIS omission, nothing to extract; see summary_table_only): ['19.5.1.1', '19.7.7.1', '19.7.7.2', '19.7.7.3', '19.7.7.4']",
   "Sections in Summary Table not found as headings: ['18.9.80.1', '18.9.99.1', '18.9.99.2', '19.5.1']"
+ ],
+ "summary_table_renumbered": [],
+ "body_only": [
+  "18.9.77.14"
+ ],
+ "summary_table_only": [
+  {
+   "id": "19.5.1.1",
+   "title": "(L1) Ensure 'Turn off toast notifications on the lock screen' is set to 'Enabled' (Scored)",
+   "same_title_in": [
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v2.4.0_ARCHIVE",
+     "19.5.1.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v3.0.0_ARCHIVE",
+     "19.5.1.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.0",
+     "19.5.1.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.1_ARCHIVE",
+     "19.5.1.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.3.0_ARCHIVE",
+     "19.5.1.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.4.0_ARCHIVE",
+     "19.5.1.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.5.0_ARCHIVE",
+     "19.5.1.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.6.0_ARCHIVE",
+     "19.5.1.1"
+    ]
+   ]
+  },
+  {
+   "id": "19.7.7.1",
+   "title": "(L1) Ensure 'Configure Windows spotlight on lock screen' is set to Disabled' (Scored)",
+   "same_title_in": [
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_Benchmark_v4.0.0",
+     "19.7.8.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_STIG_Benchmark_v3.0.0",
+     "19.7.8.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Benchmark_v5.0.1",
+     "19.7.8.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_STIG_Benchmark_v3.0.0",
+     "19.7.8.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0",
+     "19.7.8.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.0",
+     "19.7.8.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Benchmark_v5.1.0",
+     "19.7.8.1"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v1.0.0-ARCHIVE",
+     "19.7.7.1"
+    ]
+   ]
+  },
+  {
+   "id": "19.7.7.2",
+   "title": "(L1) Ensure 'Do not suggest third-party content in Windows spotlight' is set to 'Enabled' (Scored)",
+   "same_title_in": [
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_Benchmark_v4.0.0",
+     "19.7.8.2"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_STIG_Benchmark_v3.0.0",
+     "19.7.8.2"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Benchmark_v5.0.1",
+     "19.7.8.2"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_STIG_Benchmark_v3.0.0",
+     "19.7.8.2"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0",
+     "19.7.8.2"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.0",
+     "19.7.8.2"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Benchmark_v5.1.0",
+     "19.7.8.2"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v1.0.0-ARCHIVE",
+     "19.7.7.2"
+    ]
+   ]
+  },
+  {
+   "id": "19.7.7.3",
+   "title": "(L2) Ensure 'Do not use diagnostic data for tailored experiences' is set to 'Enabled' (Scored)",
+   "same_title_in": [
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_Benchmark_v4.0.0",
+     "19.7.8.3"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_STIG_Benchmark_v3.0.0",
+     "19.7.8.3"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Benchmark_v5.0.1",
+     "19.7.8.3"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_STIG_Benchmark_v3.0.0",
+     "19.7.8.3"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0",
+     "19.7.8.3"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.0",
+     "19.7.8.3"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Benchmark_v5.1.0",
+     "19.7.8.3"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v1.0.0-ARCHIVE",
+     "19.7.7.3"
+    ]
+   ]
+  },
+  {
+   "id": "19.7.7.4",
+   "title": "(L2) Ensure 'Turn off all Windows spotlight features' is set to 'Enabled' (Scored)",
+   "same_title_in": [
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_Benchmark_v4.0.0",
+     "19.7.8.4"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_STIG_Benchmark_v3.0.0",
+     "19.7.8.4"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Benchmark_v5.0.1",
+     "19.7.8.4"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_STIG_Benchmark_v3.0.0",
+     "19.7.8.4"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0",
+     "19.7.8.4"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.0",
+     "19.7.8.4"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Benchmark_v5.1.0",
+     "19.7.8.4"
+    ],
+    [
+     "Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v1.0.0-ARCHIVE",
+     "19.7.7.4"
+    ]
+   ]
+  }
  ],
  "title_mismatches": [],
  "summary_table_count": 331,
@@ -26,6 +222,7 @@
  "shell_syntax": {
   "checked": 0,
   "passed": 0,
+  "corrected": [],
   "failed_with_placeholders": [],
   "failed": []
  },
@@ -50,7 +247,19 @@
   "code_blocks": {
    "other": 563,
    "command": 1
-  }
+  },
+  "derived": {
+   "admx_template": 142,
+   "applies_only": 45,
+   "gpo_path": 324,
+   "gpo_value": 294,
+   "profile_tag": 327,
+   "recommended_state": 321,
+   "registry": 231,
+   "setting": 326,
+   "value": 295
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 133135,

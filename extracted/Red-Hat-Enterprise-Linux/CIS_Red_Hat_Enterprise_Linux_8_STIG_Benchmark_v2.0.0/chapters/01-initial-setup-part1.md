@@ -34,6 +34,8 @@ Using `/bin/false` as the command in disabling a particular module serves two pu
 
 *PDF pages 32-36*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs; STIG RHEL-08-040025
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -206,6 +208,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 37-41*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -359,6 +363,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.3 Ensure hfs kernel module is not available (Automated)
 
 *PDF pages 42-46*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -514,6 +520,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 47-51*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -668,6 +676,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 52-56*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -821,6 +831,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.6 Ensure overlayfs kernel module is not available (Automated)
 
 *PDF pages 57-61*
+
+> **Derived for automation** (not CIS text): kernel modules: overlayfs
 
 #### Profile Applicability
 
@@ -985,6 +997,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.7 Ensure squashfs kernel module is not available (Automated)
 
 *PDF pages 62-66*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -1154,6 +1168,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 67-71*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1313,6 +1329,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.9 Ensure usb-storage kernel module is not available (Automated)
 
 *PDF pages 72-76*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage; STIG RHEL-08-040080
 
 #### Profile Applicability
 
@@ -1491,6 +1509,8 @@ T1052, T1052.001, T1091, T1091.000, T1200, T1200.000 TA0001, TA0010 M1034
 ### 1.1.1.10 Ensure unused filesystems kernel modules are not available (Manual)
 
 *PDF pages 77-82*
+
+> **Derived for automation** (not CIS text): kernel modules: gfs2
 
 #### Profile Applicability
 
@@ -1697,6 +1717,8 @@ Example Script
 
 *PDF pages 83-84*
 
+> **Derived for automation** (not CIS text): kernel modules: firewire-core; STIG RHEL-08-040026
+
 #### Profile Applicability
 
 - STIG
@@ -1772,6 +1794,8 @@ Severity: CAT III
 ### 1.1.1.12 Ensure a camera is not installed (Automated)
 
 *PDF pages 85-87*
+
+> **Derived for automation** (not CIS text): kernel modules: uvcvideo; STIG RHEL-08-040020
 
 #### Profile Applicability
 
@@ -1879,6 +1903,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 ### 1.1.2.1.1 Ensure /tmp is a separate partition (Automated)
 
 *PDF pages 90-93*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount; mount /tmp: separate partition; STIG RHEL-08-010543
 
 #### Profile Applicability
 
@@ -2019,6 +2045,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 94-95*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev; STIG RHEL-08-040123
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2098,6 +2126,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 96-97*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid; STIG RHEL-08-040124
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2174,6 +2204,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 98-99*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec; STIG RHEL-08-040125
 
 #### Profile Applicability
 
@@ -2262,6 +2294,8 @@ The `/dev/shm` directory is a world-writable directory that can function as shar
 
 *PDF pages 101-102*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: separate partition
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2334,6 +2368,8 @@ T1499, T1499.001 TA0005 M1022
 ### 1.1.2.2.2 Ensure nodev option set on /dev/shm partition (Automated)
 
 *PDF pages 103-104*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev; STIG RHEL-08-040120
 
 #### Profile Applicability
 
@@ -2416,6 +2452,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 105-106*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid; STIG RHEL-08-040121
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2496,6 +2534,8 @@ T1548, T1548.001 TA0005 M1038
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 107-108*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec; STIG RHEL-08-040122
 
 #### Profile Applicability
 
@@ -2588,6 +2628,8 @@ for user in $(awk -F ':' '{print $1}' /etc/passwd); do echo "${user} - $(sudo ge
 
 *PDF pages 110-112*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2653,6 +2695,8 @@ T1499, T1499.001 TA0005 M1038
 
 *PDF pages 113-114*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2716,6 +2760,8 @@ T1200, T1200.000 TA0005 M1038
 
 *PDF pages 115-116*
 
+> **Derived for automation** (not CIS text): mount /home: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2778,6 +2824,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.3.4 Ensure a separate file system/partition has been created for non-privileged local interactive user home directories (Automated)
 
 *PDF pages 117-118*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010800
 
 #### Profile Applicability
 
@@ -2848,6 +2896,8 @@ Severity: CAT II
 
 *PDF pages 119-120*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010570
+
 #### Profile Applicability
 
 - STIG
@@ -2915,6 +2965,8 @@ Severity: CAT II
 ### 1.1.2.3.6 Ensure file systems that contain user home directories are mounted with the "noexec" option (Automated)
 
 *PDF pages 121-122*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010590
 
 #### Profile Applicability
 
@@ -2987,6 +3039,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 ### 1.1.2.4.1 Ensure separate partition exists for /var (Automated)
 
 *PDF pages 124-126*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition; STIG RHEL-08-010540
 
 #### Profile Applicability
 
@@ -3069,6 +3123,8 @@ T1499, T1499.001 TA0006 M1022
 
 *PDF pages 127-128*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3131,6 +3187,8 @@ T1200, T1200.000 TA0005 M1022
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 129-130*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -3198,6 +3256,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 ### 1.1.2.5.1 Ensure separate partition exists for /var/tmp (Automated)
 
 *PDF pages 132-133*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition; STIG RHEL-08-010544
 
 #### Profile Applicability
 
@@ -3275,6 +3335,8 @@ T1499, T1499.001 TA0005 M1022
 ### 1.1.2.5.2 Ensure nodev option set on /var/tmp partition (Automated)
 
 *PDF pages 134-135*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev; STIG RHEL-08-040132
 
 #### Profile Applicability
 
@@ -3355,6 +3417,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 136-137*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid; STIG RHEL-08-040133
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3433,6 +3497,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 138-139*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec; STIG RHEL-08-040134
 
 #### Profile Applicability
 
@@ -3517,6 +3583,8 @@ The `/var/log` directory is used by system services to store log data.
 
 *PDF pages 141-142*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition; STIG RHEL-08-010541
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3595,6 +3663,8 @@ T1499, T1499.001 TA0005 M1022
 ### 1.1.2.6.2 Ensure nodev option set on /var/log partition (Automated)
 
 *PDF pages 143-144*
+
+> **Derived for automation** (not CIS text): mount /var/log: nodev; STIG RHEL-08-040126
 
 #### Profile Applicability
 
@@ -3675,6 +3745,8 @@ T1200, T1200.000 TA0005 M1038
 
 *PDF pages 145-146*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid; STIG RHEL-08-040127
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3753,6 +3825,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 147-148*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec; STIG RHEL-08-040128
 
 #### Profile Applicability
 
@@ -3837,6 +3911,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 
 *PDF pages 150-152*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition; STIG RHEL-08-010542
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3915,6 +3991,8 @@ T1499, T1499.001 TA0005 M1022
 ### 1.1.2.7.2 Ensure nodev option set on /var/log/audit partition (Automated)
 
 *PDF pages 153-154*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev; STIG RHEL-08-040129
 
 #### Profile Applicability
 
@@ -3995,6 +4073,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 155-156*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid; STIG RHEL-08-040130
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4073,6 +4153,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 157-158*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec; STIG RHEL-08-040131
 
 #### Profile Applicability
 
@@ -4155,6 +4237,8 @@ T1204, T1204.002 TA0005 M1022
 
 *PDF pages 160-161*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010571
+
 #### Profile Applicability
 
 - STIG
@@ -4217,6 +4301,8 @@ Severity: CAT II
 
 *PDF pages 163-164*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010572
+
 #### Profile Applicability
 
 - STIG
@@ -4278,6 +4364,8 @@ Severity: CAT II
 
 *PDF pages 166-167*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010640
+
 #### Profile Applicability
 
 - STIG
@@ -4337,6 +4425,8 @@ Severity: CAT II
 
 *PDF pages 168-169*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010650
+
 #### Profile Applicability
 
 - STIG
@@ -4395,6 +4485,8 @@ Severity: CAT II
 ### 1.1.2.10.3 Ensure file systems being imported via NFS are mounted with the "noexec" option (Automated)
 
 *PDF pages 170-171*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010630
 
 #### Profile Applicability
 
@@ -4456,6 +4548,8 @@ Severity: CAT II
 ### 1.1.2.11.1 Ensure nodev option set on removable media partitions (Manual)
 
 *PDF pages 173-174*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010600
 
 #### Profile Applicability
 
@@ -4520,6 +4614,8 @@ Severity: CAT II
 
 *PDF pages 175-176*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010620
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4583,6 +4679,8 @@ Severity: CAT II
 
 *PDF pages 177-178*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010610
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4645,6 +4743,8 @@ Severity: CAT II
 ### 1.1.2.12 Ensure all non-root local partitions are mounted with the "nodev" option (Automated)
 
 *PDF pages 179-180*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010580
 
 #### Profile Applicability
 
@@ -4714,6 +4814,8 @@ Linux Unified Key Setup (LUKS) is the standard for Linux hard disk encryption.
 ### 1.1.3.1 Ensure all information at rest is encrypted (Manual)
 
 *PDF pages 182-184*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010030
 
 #### Profile Applicability
 
@@ -4917,6 +5019,8 @@ T1195, T1195.001, T1195.002 TA0001 M1051
 ### 1.2.1.2 Ensure gpgcheck is globally activated (Automated)
 
 *PDF pages 190-192*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010370
 
 #### Profile Applicability
 
@@ -5140,6 +5244,8 @@ T1195, T1195.001 TA0001 M1051
 
 *PDF pages 197-198*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010371
+
 #### Profile Applicability
 
 - STIG
@@ -5206,6 +5312,8 @@ Severity: CAT I
 ### 1.2.1.6 Ensure cryptographic verification of vendor software packages (Manual)
 
 *PDF pages 199-200*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010019
 
 #### Profile Applicability
 
@@ -5293,6 +5401,8 @@ Severity: CAT II
 
 *PDF pages 202-203*
 
+> **Derived for automation** (not CIS text): packages update: dnf
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5367,6 +5477,8 @@ T1211, T1211.000 TA0004, TA0008 M1051
 ### 1.2.2.2 Ensure vendor packaged system security patches and updates are installed (Manual)
 
 *PDF pages 204-206*
+
+> **Derived for automation** (not CIS text): packages update: dnf; STIG RHEL-08-010010
 
 #### Profile Applicability
 
@@ -5462,6 +5574,8 @@ T1211, T1211.000 TA0004, TA0008 M1051
 
 *PDF pages 207-207*
 
+> **Derived for automation** (not CIS text): packages update: dnf; STIG RHEL-08-010000
+
 #### Profile Applicability
 
 - STIG
@@ -5525,6 +5639,8 @@ SEVERITY: CAT I
 ### 1.2.2.4 Ensure the operating system removes all software components after updated versions have been installed (Automated)
 
 *PDF pages 208-209*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010440
 
 #### Profile Applicability
 
@@ -5626,6 +5742,8 @@ This section provides guidance for the configuration of the `targeted` policy.
 ### 1.3.1.1 Ensure SELinux is installed (Automated)
 
 *PDF pages 213-214*
+
+> **Derived for automation** (not CIS text): packages query: libselinux; packages install: libselinux
 
 #### Profile Applicability
 
@@ -5918,6 +6036,8 @@ T1068, T1068.000, T1565, T1565.001, T1565.003 TA0003 M1026
 
 *PDF pages 223-225*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010170
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6144,6 +6264,8 @@ T1068, T1068.000, T1565, T1565.001, T1565.003 TA0004 M1022
 
 *PDF pages 229-230*
 
+> **Derived for automation** (not CIS text): packages query: mcstrans; packages remove: mcstrans
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6198,6 +6320,8 @@ T1543, T1543.002 TA0005
 ### 1.3.1.8 Ensure the operating system has the policycoreutils package installed (Automated)
 
 *PDF pages 231-232*
+
+> **Derived for automation** (not CIS text): packages install: policycoreutils; STIG RHEL-08-010171
 
 #### Profile Applicability
 
@@ -6264,6 +6388,8 @@ Severity: CAT III
 
 *PDF pages 233-234*
 
+> **Derived for automation** (not CIS text): packages query: setroubleshoot; packages remove: setroubleshoot
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6316,6 +6442,8 @@ T1543, T1543.002 TA0005
 ### 1.3.1.10 Ensure SELinux prevents nonprivileged users from executing privileged functions (Manual)
 
 *PDF pages 235-237*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-040400
 
 #### Profile Applicability
 
@@ -6429,6 +6557,8 @@ Severity: CAT II
 
 *PDF pages 238-240*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010450
+
 #### Profile Applicability
 
 - STIG
@@ -6536,6 +6666,8 @@ The recommendations in this section focus on securing the bootloader and setting
 
 *PDF pages 243-245*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010140
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6637,6 +6769,8 @@ T1542, T1542.000 TA0003 M1046
 ### 1.4.2 Ensure access to bootloader config is configured (Automated)
 
 *PDF pages 246-249*
+
+> **Derived for automation** (not CIS text): /boot/grub2/grub.cfg owner=root group=root; /boot/grub2/grub.cfg mode=u-x,go-rwx; /boot/grub2/grubenv owner=root group=root
 
 #### Profile Applicability
 
@@ -6760,6 +6894,8 @@ T1542, T1542.000 TA0005, TA0007 M1022
 
 *PDF pages 250-251*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010151
+
 #### Profile Applicability
 
 - STIG
@@ -6835,6 +6971,8 @@ T1078, T1078.001, T1078.002, T1078.003, T1078.004, T1110, T1110.004 TA0006 M1027
 
 *PDF pages 252-253*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010152
+
 #### Profile Applicability
 
 - STIG
@@ -6897,6 +7035,8 @@ Severity: CAT II
 ### 1.4.5 Ensure a unique name is set as the superusers account (BIOS) (Automated)
 
 *PDF pages 254-255*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010149
 
 #### Profile Applicability
 
@@ -6971,6 +7111,8 @@ Severity: CAT II
 
 *PDF pages 256-257*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010141
+
 #### Profile Applicability
 
 - STIG
@@ -7044,6 +7186,8 @@ Severity: CAT II
 
 *PDF pages 258-259*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040172
+
 #### Profile Applicability
 
 - STIG
@@ -7112,6 +7256,8 @@ Severity: CAT I
 ### 1.4.8 Ensure GRUB 2 is configured to enable page poisoning to mitigate use-after-free vulnerabilities (Automated)
 
 *PDF pages 260-261*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010421
 
 #### Profile Applicability
 
@@ -7194,6 +7340,8 @@ Severity: CAT II
 
 *PDF pages 262-264*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010423
+
 #### Profile Applicability
 
 - STIG
@@ -7274,6 +7422,8 @@ Severity: CAT II
 ### 1.4.10 Ensure GRUB 2 is configured to disable vsyscalls (Automated)
 
 *PDF pages 265-266*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010422
 
 #### Profile Applicability
 

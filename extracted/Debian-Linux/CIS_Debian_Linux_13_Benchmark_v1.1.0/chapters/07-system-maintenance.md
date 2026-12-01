@@ -16,6 +16,8 @@ This section provides guidance on securing aspects of system files and directori
 
 *PDF pages 982-983*
 
+> **Derived for automation** (not CIS text): /etc/passwd mode=u-x,go-wx; /etc/passwd owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -71,6 +73,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.2 Ensure access to /etc/passwd- is configured (Automated)
 
 *PDF pages 984-985*
+
+> **Derived for automation** (not CIS text): /etc/passwd- mode=u-x,go-wx; /etc/passwd- owner=root group=root
 
 #### Profile Applicability
 
@@ -128,6 +132,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: { 0/ root)
 
 *PDF pages 986-987*
 
+> **Derived for automation** (not CIS text): /etc/group mode=u-x,go-wx; /etc/group owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -184,6 +190,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 
 *PDF pages 988-989*
 
+> **Derived for automation** (not CIS text): /etc/group- mode=u-x,go-wx; /etc/group- owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -239,6 +247,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.5 Ensure access to /etc/shadow is configured (Automated)
 
 *PDF pages 990-991*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=shadow; /etc/shadow owner=root group=root; /etc/shadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -307,6 +317,8 @@ Access: (0640/-rw-r-----) Uid: ( 0/ root) Gid: ( 42/ shadow)
 
 *PDF pages 992-993*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=shadow; /etc/shadow- owner=root group=root; /etc/shadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -373,6 +385,8 @@ Access: (0640/-rw-r-----) Uid: ( 0/ root) Gid: ( 42/ shadow)
 ### 7.1.7 Ensure access to /etc/gshadow is configured (Automated)
 
 *PDF pages 994-995*
+
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=shadow; /etc/gshadow owner=root group=root; /etc/gshadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -449,6 +463,8 @@ Access: (0640/-rw-r-----) Uid: ( 0/ root) Gid: ( 42/ shadow)
 
 *PDF pages 996-997*
 
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=shadow; /etc/gshadow- owner=root group=root; /etc/gshadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -518,6 +534,8 @@ Access: (0640/-rw-r-----) Uid: ( 0/ root) Gid: ( 42/ shadow)
 
 *PDF pages 998-999*
 
+> **Derived for automation** (not CIS text): /etc/shells mode=u-x,go-wx; /etc/shells owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -573,6 +591,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 7.1.10 Ensure access to /etc/security/opasswd is configured (Automated)
 
 *PDF pages 1000-1001*
+
+> **Derived for automation** (not CIS text): /etc/security/opasswd mode=u-x,go-rwx; /etc/security/opasswd owner=root group=root; /etc/security/opasswd.old mode=u-x,go-rwx
 
 #### Profile Applicability
 
@@ -638,6 +658,8 @@ Run the following commands to remove excess permissions, set owner, and set grou
 ### 7.1.11 Ensure world writable files and directories are secured (Automated)
 
 *PDF pages 1002-1005*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010411
 
 #### Profile Applicability
 
@@ -1018,6 +1040,8 @@ Each program acquires the necessary locks before conversion. `pwconv` and `grpco
 
 *PDF pages 1016-1017*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010121
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1198,6 +1222,8 @@ Change the primary group of any users with shadow as their primary group.
 ### 7.2.5 Ensure no duplicate UIDs exist (Automated)
 
 *PDF pages 1022-1023*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-020240
 
 #### Profile Applicability
 

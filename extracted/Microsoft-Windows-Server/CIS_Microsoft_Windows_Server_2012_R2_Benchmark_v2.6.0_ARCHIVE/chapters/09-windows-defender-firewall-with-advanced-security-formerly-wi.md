@@ -18,6 +18,8 @@ This section contains recommendations for the Domain Profile of the Windows Fire
 
 *PDF pages 298-299*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Firewall state = On (recommended); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:EnableFirewall
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -70,6 +72,8 @@ On (recommended). (The Windows Firewall with Advanced Security will be active in
 ### 9.1.2 (L1) Ensure 'Windows Firewall: Domain: Inbound connections' is set to 'Block (default)' (Automated)
 
 *PDF pages 300-301*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Inbound connections = Block (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:DefaultInboundAction
 
 #### Profile Applicability
 
@@ -125,6 +129,8 @@ Block (default). (The Windows Firewall with Advanced Security will block all inb
 
 *PDF pages 302-303*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Outbound connections = Allow (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:DefaultOutboundAction
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -178,6 +184,8 @@ Allow (default). (The Windows Firewall with Advanced Security will allow all out
 ### 9.1.4 (L1) Ensure 'Windows Firewall: Domain: Settings: Display a notification' is set to 'No' (Automated)
 
 *PDF pages 304-305*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Settings: Display a notification = No; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile:DisableNotifications
 
 #### Profile Applicability
 
@@ -234,6 +242,8 @@ Yes. (Windows Firewall with Advanced Security will display a notification when a
 ### 9.1.5 (L1) Ensure 'Windows Firewall: Domain: Logging: Name' is set to '%SystemRoot%\System32\logfiles\firewall\domainfw.log' (Automated)
 
 *PDF pages 306-307*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Name = %SystemRoot%\System32\logfiles\firewall\domainfw.log; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging:LogFilePath
 
 #### Profile Applicability
 
@@ -292,6 +302,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Firew
 
 *PDF pages 308-309*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging:LogFileSize
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -347,6 +359,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Firew
 
 *PDF pages 310-311*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Log dropped packets = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging:LogDroppedPackets
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -401,6 +415,8 @@ No (default). (Information about dropped packets will not be recorded in the fir
 ### 9.1.8 (L1) Ensure 'Windows Firewall: Domain: Logging: Log successful connections' is set to 'Yes' (Automated)
 
 *PDF pages 312-313*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Domain: Logging: Log successful connections = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\DomainProfile\Logging:LogSuccessfulConnections
 
 #### Profile Applicability
 
@@ -461,6 +477,8 @@ This section contains recommendations for the Private Profile of the Windows Fir
 
 *PDF pages 315-316*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Firewall state = On (recommended); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile:EnableFirewall
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -513,6 +531,8 @@ On (recommended). (The Windows Firewall with Advanced Security will be active in
 ### 9.2.2 (L1) Ensure 'Windows Firewall: Private: Inbound connections' is set to 'Block (default)' (Automated)
 
 *PDF pages 317-318*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Inbound connections = Block (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile:DefaultInboundAction
 
 #### Profile Applicability
 
@@ -567,6 +587,8 @@ Block (default). (The Windows Firewall with Advanced Security will block all inb
 ### 9.2.3 (L1) Ensure 'Windows Firewall: Private: Outbound connections' is set to 'Allow (default)' (Automated)
 
 *PDF pages 319-320*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Outbound connections = Allow (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile:DefaultOutboundAction
 
 #### Profile Applicability
 
@@ -624,6 +646,8 @@ Allow (default). (The Windows Firewall with Advanced Security will allow all out
 
 *PDF pages 321-322*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Settings: Display a notification = No; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile:DisableNotifications
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -679,6 +703,8 @@ Yes. (Windows Firewall with Advanced Security will display a notification when a
 ### 9.2.5 (L1) Ensure 'Windows Firewall: Private: Logging: Name' is set to '%SystemRoot%\System32\logfiles\firewall\privatefw.log' (Automated)
 
 *PDF pages 323-324*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Name = %SystemRoot%\System32\logfiles\firewall\privatefw.log; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogFilePath
 
 #### Profile Applicability
 
@@ -737,6 +763,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Firew
 
 *PDF pages 325-326*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogFileSize
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -792,6 +820,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Firew
 
 *PDF pages 327-328*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Log dropped packets = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogDroppedPackets
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -846,6 +876,8 @@ No (default). (Information about dropped packets will not be recorded in the fir
 ### 9.2.8 (L1) Ensure 'Windows Firewall: Private: Logging: Log successful connections' is set to 'Yes' (Automated)
 
 *PDF pages 329-330*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Log successful connections = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogSuccessfulConnections
 
 #### Profile Applicability
 
@@ -906,6 +938,8 @@ This section contains recommendations for the Public Profile of the Windows Fire
 
 *PDF pages 332-333*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Firewall state = On (recommended); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:EnableFirewall
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -963,6 +997,8 @@ On (recommended). (The Windows Firewall with Advanced Security will be active in
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Inbound connections = Block (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:DefaultInboundAction
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1016,6 +1052,8 @@ Block (default). (The Windows Firewall with Advanced Security will block all inb
 ### 9.3.3 (L1) Ensure 'Windows Firewall: Public: Outbound connections' is set to 'Allow (default)' (Automated)
 
 *PDF pages 336-337*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Outbound connections = Allow (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:DefaultOutboundAction
 
 #### Profile Applicability
 
@@ -1073,6 +1111,8 @@ Allow (default). (The Windows Firewall with Advanced Security will allow all out
 
 *PDF pages 338-339*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Settings: Display a notification = No; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:DisableNotifications
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1126,6 +1166,8 @@ Yes. (Windows Firewall with Advanced Security will display a notification when a
 ### 9.3.5 (L1) Ensure 'Windows Firewall: Public: Settings: Apply local firewall rules' is set to 'No' (Automated)
 
 *PDF pages 340-341*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Settings: Apply local firewall rules = No; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:AllowLocalPolicyMerge
 
 #### Profile Applicability
 
@@ -1183,6 +1225,8 @@ Yes (default). (Firewall rules created by administrators will be applied.)
 
 *PDF pages 342-343*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Settings: Apply local connection security rules = No; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:AllowLocalIPsecPolicyMerge
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1236,6 +1280,8 @@ Yes (default). (Local connection security rules created by administrators will b
 ### 9.3.7 (L1) Ensure 'Windows Firewall: Public: Logging: Name' is set to '%SystemRoot%\System32\logfiles\firewall\publicfw.log' (Automated)
 
 *PDF pages 344-345*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Name = %SystemRoot%\System32\logfiles\firewall\publicfw.log; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogFilePath
 
 #### Profile Applicability
 
@@ -1294,6 +1340,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Firew
 
 *PDF pages 346-347*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogFileSize
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1349,6 +1397,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Firew
 
 *PDF pages 348-349*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Log dropped packets = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogDroppedPackets
+
 #### Profile Applicability
 
   Level 1 - Domain Controller
@@ -1403,6 +1453,8 @@ No (default). (Information about dropped packets will not be recorded in the fir
 ### 9.3.10 (L1) Ensure 'Windows Firewall: Public: Logging: Log successful connections' is set to 'Yes' (Automated)
 
 *PDF pages 350-351*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Log successful connections = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogSuccessfulConnections
 
 #### Profile Applicability
 

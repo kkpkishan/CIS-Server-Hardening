@@ -61,6 +61,8 @@ The Linux kernel modules support several network protocols that are not commonly
 
 *PDF pages 287-290*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -275,6 +277,8 @@ T1011, T1011.000, T1595, T1595.001, T1595.002 TA0010 M1028
 
 *PDF pages 294-297*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -386,6 +390,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 ### 3.1.4 Ensure SCTP is disabled (Automated)
 
 *PDF pages 298-301*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -499,6 +505,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 
 *PDF pages 302-305*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -610,6 +618,8 @@ T1068, T1068.000, T1210, T1210.000 TA0008 M1042
 ### 3.1.6 Ensure TIPC is disabled (Automated)
 
 *PDF pages 306-309*
+
+> **Derived for automation** (not CIS text): kernel modules: tipc
 
 #### Profile Applicability
 
@@ -737,6 +747,8 @@ If the administrator wants to disable a configuration file supplied by the vendo
 
 *PDF pages 311-314*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -764,7 +776,10 @@ net.ipv4.conf.all.send_redirects = 0
 - 
 
 ```
-      net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -910,6 +925,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 
 *PDF pages 315-320*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0 net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -951,7 +968,10 @@ net.ipv4.ip_forward = 0
 - 
 
 ```
-      net.ipv6.conf.all.forwarding = 0
+net.ipv6.conf.all.forwarding = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1023,7 +1043,10 @@ net.ipv4.ip_forward = 0
 - 
 
 ```
-      net.ipv6.conf.all.forwarding = 0
+net.ipv6.conf.all.forwarding = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1152,6 +1175,8 @@ If the administrator wants to disable a configuration file supplied by the vendo
 
 *PDF pages 322-327*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0 net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1217,7 +1242,10 @@ net.ipv6.conf.all.accept_source_route = 0
 - 
 
 ```
-      net.ipv6.conf.default.accept_source_route = 0
+net.ipv6.conf.default.accept_source_route = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1301,7 +1329,10 @@ net.ipv6.conf.all.accept_source_route = 0
 - 
 
 ```
-      net.ipv6.conf.default.accept_source_route = 0
+net.ipv6.conf.default.accept_source_route = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1420,6 +1451,8 @@ T1590, T1590.005 TA0007
 
 *PDF pages 328-333*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1487,7 +1520,10 @@ net.ipv6.conf.all.accept_redirects = 0
 - 
 
 ```
-      net.ipv6.conf.default.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1571,7 +1607,10 @@ net.ipv6.conf.all.accept_redirects = 0
 - 
 
 ```
-      net.ipv6.conf.default.accept_redirects = 0
+net.ipv6.conf.default.accept_redirects = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1690,6 +1729,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 
 *PDF pages 334-337*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.secure_redirects=0 net.ipv4.conf.all.secure_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1733,7 +1774,10 @@ net.ipv4.conf.default.secure_redirects = 0
 - 
 
 ```
-      net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.all.secure_redirects = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1785,7 +1829,10 @@ net.ipv4.conf.default.secure_redirects = 0
 - 
 
 ```
-      net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.all.secure_redirects = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -1875,6 +1922,8 @@ T1557, T1557.000 TA0006, TA0009 M1030, M1042
 ### 3.3.4 Ensure suspicious packets are logged (Automated)
 
 *PDF pages 338-341*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1
 
 #### Profile Applicability
 
@@ -2061,6 +2110,8 @@ T1562, T1562.006 TA0005
 
 *PDF pages 342-345*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2211,6 +2262,8 @@ T1498, T1498.001 TA0040 M1037
 
 *PDF pages 346-349*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2360,6 +2413,8 @@ T1562, T1562.006 TA0040 M1053
 ### 3.3.7 Ensure Reverse Path Filtering is enabled (Automated)
 
 *PDF pages 350-353*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1
 
 #### Profile Applicability
 
@@ -2555,6 +2610,8 @@ T1498, T1498.001 TA0006, TA0040 M1030, M1042
 
 *PDF pages 354-357*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2705,6 +2762,8 @@ T1499, T1499.001 TA0040 M1037
 
 *PDF pages 358-363*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2748,7 +2807,10 @@ net.ipv6.conf.all.accept_ra = 0
 - 
 
 ```
-      net.ipv6.conf.default.accept_ra = 0
+net.ipv6.conf.default.accept_ra = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -2820,7 +2882,10 @@ net.ipv6.conf.all.accept_ra = 0
 - 
 
 ```
-      net.ipv6.conf.default.accept_ra = 0
+net.ipv6.conf.default.accept_ra = 0
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -2977,6 +3042,8 @@ Notes:
 
 *PDF pages 366-367*
 
+> **Derived for automation** (not CIS text): packages query: ufw
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3033,6 +3100,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 368-369*
 
+> **Derived for automation** (not CIS text): packages remove: iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3084,6 +3153,8 @@ T1562, T1562.004 TA0005
 ### 3.5.1.3 Ensure ufw service is enabled (Automated)
 
 *PDF pages 370-372*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: ufw.service; systemctl is-active: ufw; systemctl unmask: ufw.service; systemctl enable --now: ufw.service
 
 #### Profile Applicability
 
@@ -3532,6 +3603,8 @@ include "/etc/nftables.rules"
 
 *PDF pages 384-385*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages install: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3591,6 +3664,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 3.5.2.2 Ensure ufw is uninstalled or disabled with nftables (Automated)
 
 *PDF pages 386-387*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw
 
 #### Profile Applicability
 
@@ -4111,6 +4186,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 400-401*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables; systemctl enable: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4296,6 +4373,8 @@ Note: Using more than one method to configure and maintain a Host Based Firewall
 
 *PDF pages 408-409*
 
+> **Derived for automation** (not CIS text): packages install: iptables iptables-persistent
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4349,6 +4428,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 410-411*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4400,6 +4481,8 @@ T1562, T1562.004 TA0011
 ### 3.5.3.1.3 Ensure ufw is uninstalled or disabled with iptables (Automated)
 
 *PDF pages 412-413*
+
+> **Derived for automation** (not CIS text): packages query: ufw; packages remove: ufw; systemctl is-enabled: ufw; systemctl stop: ufw; systemctl mask: ufw
 
 #### Profile Applicability
 
@@ -4816,6 +4899,8 @@ ip6tables -A INPUT -p tcp --dport 22 -m state --state NEW -j ACCEPT
 
 *PDF pages 425-427*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4891,6 +4976,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 ### 3.5.3.3.2 Ensure ip6tables loopback traffic is configured (Automated)
 
 *PDF pages 428-430*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -4975,6 +5062,8 @@ T1562, T1562.004 TA0011 M1031, M1037
 
 *PDF pages 431-433*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5050,6 +5139,8 @@ TA0011 M1031, M1037
 ### 3.5.3.3.4 Ensure ip6tables firewall rules exist for all open ports (Automated)
 
 *PDF pages 434-436*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 

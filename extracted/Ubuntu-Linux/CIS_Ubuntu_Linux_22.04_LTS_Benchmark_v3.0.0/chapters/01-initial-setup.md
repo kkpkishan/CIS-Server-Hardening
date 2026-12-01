@@ -20,6 +20,8 @@ Several uncommon filesystem types are supported under Linux. Removing support fo
 
 *PDF pages 24-26*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs; STIG RHEL-08-040025
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -148,6 +150,8 @@ Create a file ending in `.conf` with `blacklist cramfs` in the `/etc/modprobe.d/
 
 *PDF pages 27-29*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -266,6 +270,8 @@ Create a file ending in `.conf` with `blacklist freevxfs` in the `/etc/modprobe.
 
 *PDF pages 30-32*
 
+> **Derived for automation** (not CIS text): kernel modules: hfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -381,6 +387,8 @@ printf '%s\n' "" "blacklist hfs" >> /etc/modprobe.d/60-hfs.conf
 ### 1.1.1.4 Ensure hfsplus kernel module is not available (Automated)
 
 *PDF pages 33-35*
+
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
 
 #### Profile Applicability
 
@@ -498,6 +506,8 @@ Create a file ending in `.conf` with `blacklist hfsplus` in the `/etc/modprobe.d
 
 *PDF pages 36-38*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -613,6 +623,8 @@ Create a file ending in `.conf` with `blacklist jffs2` in the `/etc/modprobe.d/`
 ### 1.1.1.6 Ensure overlay kernel module is not available (Automated)
 
 *PDF pages 39-41*
+
+> **Derived for automation** (not CIS text): kernel modules: overlay overlayfs
 
 #### Profile Applicability
 
@@ -742,6 +754,8 @@ Create a file ending in `.conf` with `blacklist overlay` in the `/etc/modprobe.d
 
 *PDF pages 42-44*
 
+> **Derived for automation** (not CIS text): kernel modules: squashfs; STIG ALMA-09-030160
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -864,6 +878,8 @@ Create a file ending in `.conf` with `blacklist squashfs` in the `/etc/modprobe.
 
 *PDF pages 45-47*
 
+> **Derived for automation** (not CIS text): kernel modules: udf; STIG ALMA-09-030380
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -985,6 +1001,8 @@ Create a file ending in `.conf` with `blacklist udf` in the `/etc/modprobe.d/` d
 ### 1.1.1.9 Ensure usb-storage kernel module is not available (Automated)
 
 *PDF pages 48-51*
+
+> **Derived for automation** (not CIS text): kernel modules: usb_storage usb-storage; STIG RHEL-08-040080
 
 #### Profile Applicability
 
@@ -1127,6 +1145,8 @@ An alternative solution to disabling the usb-storage module may be found in USBG
 ### 1.1.1.10 Ensure unused filesystems kernel modules are not available (Manual)
 
 *PDF pages 52-58*
+
+> **Derived for automation** (not CIS text): kernel modules: gfs2
 
 #### Profile Applicability
 
@@ -1366,6 +1386,8 @@ variables
 
 *PDF pages 59-61*
 
+> **Derived for automation** (not CIS text): kernel modules: firewire_core firewire-core firewire; STIG RHEL-08-040026
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1516,6 +1538,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 
 *PDF pages 64-66*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount; STIG RHEL-08-010543
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1629,6 +1653,8 @@ These parameters accept a suffix k, m or g and can be changed on remount. The si
 
 *PDF pages 67-68*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev; STIG RHEL-08-040123
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1696,6 +1722,8 @@ See the fstab(5) manual page for more information.
 
 *PDF pages 69-70*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid; STIG RHEL-08-040124
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1762,6 +1790,8 @@ See the fstab(5) manual page for more information.
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 71-72*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec; STIG RHEL-08-040125
 
 #### Profile Applicability
 
@@ -1901,6 +1931,8 @@ tmpfs
 
 *PDF pages 76-77*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev; STIG RHEL-08-040120
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1970,6 +2002,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 
 *PDF pages 78-79*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid; STIG RHEL-08-040121
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2038,6 +2072,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 80-81*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec; STIG RHEL-08-040122
 
 #### Profile Applicability
 
@@ -2118,6 +2154,8 @@ Please note that home directories can be mounted anywhere and are not necessaril
 
 *PDF pages 83-84*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2172,6 +2210,8 @@ When modifying `/home` it is advisable to bring the system to emergency mode (so
 ### 1.1.2.3.2 Ensure nodev option set on /home partition (Automated)
 
 *PDF pages 85-86*
+
+> **Derived for automation** (not CIS text): mount /home: nodev
 
 #### Profile Applicability
 
@@ -2229,6 +2269,8 @@ Run the following command to remount `/home` with the configured options:
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition (Automated)
 
 *PDF pages 87-88*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -2291,6 +2333,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 
 *PDF pages 90-91*
 
+> **Derived for automation** (not CIS text): mount /var: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2350,6 +2394,8 @@ When modifying `/var` it is advisable to bring the system to emergency mode (so 
 
 *PDF pages 92-93*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2406,6 +2452,8 @@ Run the following command to remount `/var` with the configured options:
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 94-95*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -2468,6 +2516,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 
 *PDF pages 97-98*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2528,6 +2578,8 @@ When modifying `/var/tmp` it is advisable to bring the system to emergency mode 
 ### 1.1.2.5.2 Ensure nodev option set on /var/tmp partition (Automated)
 
 *PDF pages 99-100*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
 
 #### Profile Applicability
 
@@ -2592,6 +2644,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 
 *PDF pages 101-102*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid; STIG RHEL-08-040133
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2654,6 +2708,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 103-104*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -2722,6 +2778,8 @@ The `/var/log` directory is used by system services to store log data.
 
 *PDF pages 106-107*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2782,6 +2840,8 @@ When modifying `/var/log` it is advisable to bring the system to emergency mode 
 ### 1.1.2.6.2 Ensure nodev option set on /var/log partition (Automated)
 
 *PDF pages 108-109*
+
+> **Derived for automation** (not CIS text): mount /var/log: nodev
 
 #### Profile Applicability
 
@@ -2846,6 +2906,8 @@ Run the following command to remount `/var/log` with the configured options:
 
 *PDF pages 110-111*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2908,6 +2970,8 @@ Run the following command to remount `/var/log` with the configured options:
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 112-113*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -2976,6 +3040,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 
 *PDF pages 115-116*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3036,6 +3102,8 @@ When modifying `/var/log/audit` it is advisable to bring the system to emergency
 ### 1.1.2.7.2 Ensure nodev option set on /var/log/audit partition (Automated)
 
 *PDF pages 117-118*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev; STIG RHEL-08-040129
 
 #### Profile Applicability
 
@@ -3100,6 +3168,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 
 *PDF pages 119-120*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid; STIG RHEL-08-040130
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3162,6 +3232,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 121-122*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec; STIG RHEL-08-040131
 
 #### Profile Applicability
 
@@ -3356,6 +3428,8 @@ Configure your package manager repositories according to site policy.
 
 *PDF pages 131-132*
 
+> **Derived for automation** (not CIS text): packages update: apt
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3443,6 +3517,8 @@ AppArmor provides a Mandatory Access Control (MAC) system that greatly augments 
 ### 1.3.1.1 Ensure the apparmor packages are installed (Automated)
 
 *PDF pages 135-136*
+
+> **Derived for automation** (not CIS text): packages query: apparmor apparmor-utils; packages install: apparmor apparmor-utils
 
 #### Profile Applicability
 
@@ -3796,6 +3872,8 @@ Changes to `/etc/grub.d/10_linux` may be overwritten during updates to the `grub
 
 *PDF pages 147-148*
 
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg owner=root group=root; /boot/grub/grub.cfg mode=u-x,go-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3855,6 +3933,8 @@ This recommendation is designed around the grub bootloader, if LILO or another b
 ### 1.5.1 Ensure randomize_va_space is configured (Automated)
 
 *PDF pages 150-154*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2`\|2; STIG RHEL-08-010430
 
 #### Profile Applicability
 
@@ -3992,6 +4072,8 @@ kernel.randomize_va_space = 2
 ### 1.5.2 Ensure ptrace_scope is configured (Automated)
 
 *PDF pages 155-159*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1; STIG RHEL-08-040282
 
 #### Profile Applicability
 
@@ -4140,6 +4222,8 @@ Ptrace is very rarely used by regular applications and is mostly used by debugge
 
 *PDF pages 160-163*
 
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4263,6 +4347,8 @@ fs.suid_dumpable = 0
 
 *PDF pages 164-165*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010673
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4348,6 +4434,8 @@ None
 
 *PDF pages 166-166*
 
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4402,6 +4490,8 @@ Uninstall `prelink` using the appropriate package manager or manual installation
 ### 1.5.6 Ensure Automatic Error Reporting is configured (Automated)
 
 *PDF pages 167-168*
+
+> **Derived for automation** (not CIS text): packages query: apport; packages remove: apport; systemctl is-active: apport.service; systemctl stop: apport.service; systemctl mask: apport.service
 
 #### Profile Applicability
 
@@ -4871,6 +4961,8 @@ Configuring a single user and multiple system databases allows for layering of p
 
 *PDF pages 184-185*
 
+> **Derived for automation** (not CIS text): packages query: gdm3; packages remove: gdm3
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5209,7 +5301,8 @@ Example key file:
 # Specify the dconf path
 [org/gnome/desktop/screensaver]
 
-# Number of seconds after the screen is blank before locking the screen lock-delay=uint32 0
+# Number of seconds after the screen is blank before locking the screen
+lock-delay=uint32 0
 
 # Ensure screen locks after inactivity
 lock-enabled=true
@@ -5656,7 +5749,8 @@ Edit all files returned by the audit and remove or comment out the `Enable=true`
 # See /usr/share/gdm/gdm.schemas for a list of available options.
 
 [daemon]
-# Uncomment the line below to force the login screen to use Xorg #WaylandEnable=false
+# Uncomment the line below to force the login screen to use Xorg
+#WaylandEnable=false
 
 #  Enabling automatic login
 #  AutomaticLoginEnable = true

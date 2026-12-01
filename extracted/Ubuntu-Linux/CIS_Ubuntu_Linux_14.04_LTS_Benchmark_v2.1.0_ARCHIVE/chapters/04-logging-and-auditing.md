@@ -274,6 +274,8 @@ This recommendation is designed around the grub bootloader, if LILO or another b
 
 *PDF pages 202-203*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -358,6 +360,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 204-205*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -418,6 +422,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.6 Ensure events that modify the system's network environment are collected (Scored)
 
 *PDF pages 206-208*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -505,6 +511,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 209-210*
 
+> **Derived for automation** (not CIS text): 4 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -581,6 +589,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 211-212*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -639,6 +649,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.9 Ensure session initiation information is collected (Scored)
 
 *PDF pages 213-214*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -712,6 +724,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.10 Ensure discretionary access control permission modification events are collected (Scored)
 
 *PDF pages 215-217*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -798,6 +812,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.11 Ensure unsuccessful unauthorized file access attempts are collected (Scored)
 
 *PDF pages 218-219*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -931,6 +947,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 222-223*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1007,6 +1025,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 224-225*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1077,6 +1097,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 226-227*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1131,6 +1153,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.16 Ensure system administrator actions (sudolog) are collected (Scored)
 
 *PDF pages 228-229*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1187,6 +1211,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.17 Ensure kernel module loading and unloading is collected (Scored)
 
 *PDF pages 230-231*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -1271,6 +1297,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.18 Ensure the audit configuration is immutable (Scored)
 
 *PDF pages 232-233*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1885,6 +1913,8 @@ On non designated log hosts edit the `/etc/syslog-ng/syslog-ng.conf` file and re
 
 *PDF pages 253-254*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog syslog-ng; packages install: rsyslog syslog-ng
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1928,6 +1958,8 @@ Install rsyslog or `syslog-ng` using one of the following commands:
 ### 4.2.4 Ensure permissions on all logfiles are configured (Scored)
 
 *PDF pages 255-255*
+
+> **Derived for automation** (not CIS text): /var/log/* mode=g-wx,o-rwx
 
 #### Profile Applicability
 

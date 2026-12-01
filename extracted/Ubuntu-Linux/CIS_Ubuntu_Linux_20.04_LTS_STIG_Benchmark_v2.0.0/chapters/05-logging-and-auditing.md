@@ -76,6 +76,8 @@ systemd-journald
 
 *PDF pages 774-775*
 
+> **Derived for automation** (not CIS text): packages query: systemd-journal-remote; packages install: systemd-journal-remote
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -131,6 +133,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 5.1.1.1.2 Ensure systemd-journal-remote is configured (Manual)
 
 *PDF pages 776-777*
+
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journal-upload
 
 #### Profile Applicability
 
@@ -200,6 +204,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 
 *PDF pages 778-779*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-upload.service; systemctl enable --now: systemd-journal-upload.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -259,6 +265,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 5.1.1.1.4 Ensure journald is not configured to receive logs from a remote client (Automated)
 
 *PDF pages 780-781*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-remote.socket; systemctl disable --now: systemd-journal-remote.socket
 
 #### Profile Applicability
 
@@ -328,6 +336,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 
 *PDF pages 782-783*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journald.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -383,6 +393,8 @@ T1070, T1070.002, T1562, T1562.001 TA0005
 ### 5.1.1.3 Ensure journald is configured to compress large log files (Automated)
 
 *PDF pages 784-785*
+
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journald
 
 #### Profile Applicability
 
@@ -458,6 +470,8 @@ T1562, T1562.002 TA0040 M1053
 
 *PDF pages 786-787*
 
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journald
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -530,6 +544,8 @@ T1070, T1070.002, T1562, T1562.006 TA0005 M1022
 
 *PDF pages 788-789*
 
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journald
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -551,6 +567,14 @@ Data from `journald` should be kept in the confines of the service and not forwa
 ```
 # grep -Psi  '^\h*ForwardToSyslog\h*=\h*yes\b` /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*
 ```
+
+<details><summary>Corrected copy (not CIS text): a backtick closes a single-quoted pattern in the PDF; replaced by a quote</summary>
+
+```
+# grep -Psi  '^\h*ForwardToSyslog\h*=\h*yes\b' /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*
+```
+
+</details>
 
 Verify that there is no output.
 
@@ -712,6 +736,8 @@ The `rsyslog` software package may be used instead of the default `journald` log
 
 *PDF pages 795-796*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog; STIG UBTU-20-010432
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -774,6 +800,8 @@ Severity: CAT II
 
 *PDF pages 797-798*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl enable --now: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -833,6 +861,8 @@ T1070, T1070.002, T1562, T1562.001 TA0005 M1028
 ### 5.1.2.3 Ensure journald is configured to send logs to rsyslog (Manual)
 
 *PDF pages 799-801*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -907,6 +937,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 5.1.2.4 Ensure rsyslog default file permissions are configured (Automated)
 
 *PDF pages 802-804*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -986,6 +1018,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1028
 
 *PDF pages 805-807*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1056,6 +1090,8 @@ T1070, T1070.002 TA0005 M1028
 ### 5.1.2.6 Ensure rsyslog is configured to send logs to a remote log host (Manual)
 
 *PDF pages 808-809*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -1145,6 +1181,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 
 *PDF pages 810-811*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog.service; STIG UBTU-20-010403
+
 #### Profile Applicability
 
 - STIG
@@ -1217,6 +1255,8 @@ Severity: CAT II
 ### 5.1.2.8 Ensure rsyslog is not configured to receive logs from a remote client (Automated)
 
 *PDF pages 812-814*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -1308,6 +1348,8 @@ Logfiles may contain sensitive information. Access needs to be configured to all
 
 *PDF pages 816-817*
 
+> **Derived for automation** (not CIS text): /var/log owner=root; STIG UBTU-20-010418
+
 #### Profile Applicability
 
 - STIG
@@ -1371,6 +1413,8 @@ Severity: CAT II
 ### 5.1.3.2 Ensure /var/log is group-owned by syslog (Automated)
 
 *PDF pages 818-819*
+
+> **Derived for automation** (not CIS text): /var/log group=syslog; STIG UBTU-20-010417
 
 #### Profile Applicability
 
@@ -1436,6 +1480,8 @@ Severity: CAT II
 
 *PDF pages 820-821*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010419
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1498,6 +1544,8 @@ Severity: CAT II
 ### 5.1.3.4 Ensure all logfiles have appropriate access configured (Automated)
 
 *PDF pages 822-827*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010416
 
 #### Profile Applicability
 
@@ -1764,6 +1812,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1028
 
 *PDF pages 828-829*
 
+> **Derived for automation** (not CIS text): /var/log/syslog owner=syslog; STIG UBTU-20-010421
+
 #### Profile Applicability
 
 - STIG
@@ -1828,6 +1878,8 @@ Severity: CAT II
 
 *PDF pages 830-831*
 
+> **Derived for automation** (not CIS text): /var/log/syslog group=adm; STIG UBTU-20-010420
+
 #### Profile Applicability
 
 - STIG
@@ -1891,6 +1943,8 @@ Severity: CAT II
 ### 5.1.3.7 Ensure /var/log/syslog is 0640 or more restrictive (Automated)
 
 *PDF pages 832-833*
+
+> **Derived for automation** (not CIS text): /var/log/syslog mode=0640; STIG UBTU-20-010422
 
 #### Profile Applicability
 
@@ -2024,6 +2078,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 837-838*
 
+> **Derived for automation** (not CIS text): packages query: auditd; packages install: auditd
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2078,6 +2134,8 @@ T1562, T1562.001 TA0005 M1028
 ### 5.2.1.2 Ensure auditd service is enabled and active (Automated)
 
 *PDF pages 839-840*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl enable --now: auditd
 
 #### Profile Applicability
 
@@ -2490,6 +2548,8 @@ T1562, T1562.006 TA0005 M1028
 
 *PDF pages 853-854*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010300
+
 #### Profile Applicability
 
 - STIG
@@ -2550,6 +2610,8 @@ Severity: CAT III
 ### 5.2.2.5 Ensure shut down by default upon audit failure (Automated)
 
 *PDF pages 855-856*
+
+> **Derived for automation** (not CIS text): systemctl restart: auditd.service; STIG UBTU-20-010118
 
 #### Profile Applicability
 
@@ -2624,6 +2686,8 @@ Severity: CAT II
 
 *PDF pages 857-858*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010217
+
 #### Profile Applicability
 
 - STIG
@@ -2693,6 +2757,8 @@ Severity: CAT III
 
 *PDF pages 859-860*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010215
+
 #### Profile Applicability
 
 - STIG
@@ -2723,6 +2789,16 @@ Check the size of the partition that audit records are written to (with the exam
 /dev/sda2 24G 10.4G 13.6G 43% /var/log/audit
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+# df -h /var/log/audit/
+
+/dev/sda2 24G 10.4G 13.6G 43% /var/log/audit
+```
+
+</details>
+
 If the audit records are not written to a partition made specifically for audit records ("/var/log/audit" is a separate partition), determine the amount of space being used by other files in the partition with the following command:
 
 ```
@@ -2730,6 +2806,16 @@ If the audit records are not written to a partition made specifically for audit 
 
 1.8G /var/log/audit
 ```
+
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+# du -sh [audit_partition]
+
+1.8G /var/log/audit
+```
+
+</details>
 
 **Note:** The partition size needed to capture a week's worth of audit records is based on the activity level of the system and the total storage capacity available. In normal circumstances, 10.0 GB of storage space for audit records will be sufficient. If the audit record partition is not allocated for sufficient storage capacity, this is a finding.
 
@@ -2771,6 +2857,8 @@ Severity: CAT III
 ### 5.2.2.8 Ensure audit event multiplexor is configured to off-load audit logs onto a different system or storage media from the system being audited (Automated)
 
 *PDF pages 861-862*
+
+> **Derived for automation** (not CIS text): packages query: audispd-plugins; packages install: audispd-plugins; systemctl restart: auditd.service; STIG UBTU-20-010216
 
 #### Profile Applicability
 
@@ -2887,6 +2975,8 @@ Audit rules can be set:
 
 *PDF pages 864-866*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2994,6 +3084,8 @@ T1562, T1562.006 TA0004 M1047
 ### 5.2.3.2 Ensure actions as another user are always logged (Automated)
 
 *PDF pages 867-870*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-20-010211
 
 #### Profile Applicability
 
@@ -3135,6 +3227,8 @@ T1562, T1562.006 TA0004 M1047
 
 *PDF pages 871-874*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010244
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3266,6 +3360,8 @@ T1562, T1562.006 TA0004 M1047
 ### 5.2.3.4 Ensure events that modify date and time information are collected (Automated)
 
 *PDF pages 875-878*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -3429,6 +3525,8 @@ T1562, T1562.006 TA0005 M1047
 ### 5.2.3.5 Ensure events that modify the system's network environment are collected (Automated)
 
 *PDF pages 879-882*
+
+> **Derived for automation** (not CIS text): 8 audit rules
 
 #### Profile Applicability
 
@@ -3739,6 +3837,8 @@ T1562, T1562.006 TA0002 M1026, M1047
 
 *PDF pages 887-890*
 
+> **Derived for automation** (not CIS text): 12 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3904,6 +4004,8 @@ T1562, T1562.006 TA0007 M1047
 
 *PDF pages 891-893*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4040,6 +4142,8 @@ T1562, T1562.006 TA0004 M1047
 ### 5.2.3.9 Ensure discretionary access control permission modification events are collected (Automated)
 
 *PDF pages 894-898*
+
+> **Derived for automation** (not CIS text): 18 audit rules; STIG UBTU-20-010142
 
 #### Profile Applicability
 
@@ -4292,6 +4396,8 @@ T1562, T1562.006 TA0005 M1022, M1047
 
 *PDF pages 899-902*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4433,6 +4539,8 @@ T1562, T1562.006 TA0010 M1034
 ### 5.2.3.11 Ensure session initiation information is collected (Automated)
 
 *PDF pages 903-906*
+
+> **Derived for automation** (not CIS text): 3 audit rules; STIG UBTU-20-010277
 
 #### Profile Applicability
 
@@ -4584,6 +4692,8 @@ T1562, T1562.006 TA0001 M1047
 
 *PDF pages 907-909*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4705,6 +4815,8 @@ T1562, T1562.006 TA0001 M1047
 ### 5.2.3.13 Ensure file deletion events by users are collected (Automated)
 
 *PDF pages 910-913*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -4853,6 +4965,8 @@ T1562, T1562.006 TA0005 M1047
 
 *PDF pages 914-917*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4964,6 +5078,8 @@ T1562, T1562.006 TA0004 M1022
 ### 5.2.3.15 Ensure successful and unsuccessful attempts to use the chcon command are recorded (Automated)
 
 *PDF pages 918-921*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -5101,6 +5217,8 @@ T1562, T1562.006 TA0005 M1022
 
 *PDF pages 922-925*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5235,6 +5353,8 @@ T1562, T1562.006 TA0005 M1022
 ### 5.2.3.17 Ensure successful and unsuccessful attempts to use the chacl command are recorded (Automated)
 
 *PDF pages 926-929*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -5374,6 +5494,8 @@ T1562, T1562.006 TA0005 M1022
 
 *PDF pages 930-933*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5509,6 +5631,8 @@ T1562, T1562.006 TA0005 M1022
 ### 5.2.3.19 Ensure kernel module loading unloading and modification is collected (Automated)
 
 *PDF pages 934-939*
+
+> **Derived for automation** (not CIS text): 6 audit rules; STIG UBTU-20-010179
 
 #### Profile Applicability
 
@@ -5717,6 +5841,8 @@ T1562, T1562.006 TA0004 M1047
 
 *PDF pages 940-941*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010136
+
 #### Profile Applicability
 
 - STIG
@@ -5785,6 +5911,8 @@ Severity: CAT II
 ### 5.2.3.21 Ensure successful and unsuccessful uses of the chfn command are collected (Automated)
 
 *PDF pages 942-943*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010137
 
 #### Profile Applicability
 
@@ -5855,6 +5983,8 @@ Severity: CAT II
 
 *PDF pages 944-945*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010140
+
 #### Profile Applicability
 
 - STIG
@@ -5924,6 +6054,8 @@ Severity: CAT II
 
 *PDF pages 946-947*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010141
+
 #### Profile Applicability
 
 - STIG
@@ -5992,6 +6124,8 @@ Severity: CAT II
 ### 5.2.3.24 Ensure successful and unsuccessful attempts to use the fdisk command are recorded (Automated)
 
 *PDF pages 948-949*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010298
 
 #### Profile Applicability
 
@@ -6063,6 +6197,8 @@ Severity: CAT II
 
 *PDF pages 950-951*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010161
+
 #### Profile Applicability
 
 - STIG
@@ -6132,6 +6268,8 @@ Severity: CAT II
 
 *PDF pages 952-953*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010178
+
 #### Profile Applicability
 
 - STIG
@@ -6200,6 +6338,8 @@ Severity: CAT II
 ### 5.2.3.27 Ensure successful and unsuccessful attempts to use the sudoedit command are recorded (Automated)
 
 *PDF pages 954-955*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010162
 
 #### Profile Applicability
 
@@ -6271,6 +6411,8 @@ Severity: CAT II
 
 *PDF pages 956-957*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010177
+
 #### Profile Applicability
 
 - STIG
@@ -6339,6 +6481,8 @@ Severity: CAT II
 ### 5.2.3.29 Ensure successful and unsuccessful attempts to use the chsh command are recorded (Automated)
 
 *PDF pages 958-959*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010163
 
 #### Profile Applicability
 
@@ -6409,6 +6553,8 @@ Severity: CAT II
 
 *PDF pages 960-961*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010175
+
 #### Profile Applicability
 
 - STIG
@@ -6477,6 +6623,8 @@ Severity: CAT II
 ### 5.2.3.31 Ensure successful and unsuccessful attempts to use the newgrp command are recorded (Automated)
 
 *PDF pages 962-963*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010164
 
 #### Profile Applicability
 
@@ -6547,6 +6695,8 @@ Severity: CAT II
 
 *PDF pages 964-965*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010174
+
 #### Profile Applicability
 
 - STIG
@@ -6615,6 +6765,8 @@ Severity: CAT II
 ### 5.2.3.33 Ensure successful and unsuccessful attempts to use the unix_update command are recorded (Automated)
 
 *PDF pages 966-967*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010173
 
 #### Profile Applicability
 
@@ -6685,6 +6837,8 @@ Severity: CAT II
 
 *PDF pages 968-969*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010166
+
 #### Profile Applicability
 
 - STIG
@@ -6753,6 +6907,8 @@ Severity: CAT II
 ### 5.2.3.35 Ensure successful and unsuccessful attempts to use the passwd command are recorded (Automated)
 
 *PDF pages 970-971*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-20-010172
 
 #### Profile Applicability
 
@@ -6889,6 +7045,8 @@ If the auditing configuration is locked (`-e 2`), then `augenrules` will not war
 ### 5.2.3.37 Ensure the audit configuration is immutable (Automated)
 
 *PDF pages 974-976*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -7082,6 +7240,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 
 *PDF pages 982-983*
 
+> **Derived for automation** (not CIS text): /var/log/audit/* mode=0600; STIG UBTU-20-010122
+
 #### Profile Applicability
 
 - STIG
@@ -7163,6 +7323,8 @@ Severity: CAT II
 
 *PDF pages 984-985*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010123
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7235,6 +7397,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1022, M1047
 ### 5.2.4.5 Ensure only authorized groups own audit log files (Automated)
 
 *PDF pages 986-988*
+
+> **Derived for automation** (not CIS text): systemctl restart: auditd; STIG UBTU-20-010124
 
 #### Profile Applicability
 
@@ -7332,6 +7496,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 
 *PDF pages 989-990*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010133
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7402,6 +7568,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 ### 5.2.4.7 Ensure only authorized users own audit configuration files (Automated)
 
 *PDF pages 991-992*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010134
 
 #### Profile Applicability
 
@@ -7478,6 +7646,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 
 *PDF pages 993-994*
 
+> **Derived for automation** (not CIS text): STIG UBTU-20-010135
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7552,6 +7722,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 ### 5.2.4.9 Ensure audit tools are 755 or more restrictive (Automated)
 
 *PDF pages 995-997*
+
+> **Derived for automation** (not CIS text): /sbin/auditctl mode=go-w; /sbin/aureport mode=go-w; /sbin/ausearch mode=go-w
 
 #### Profile Applicability
 
@@ -7633,6 +7805,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 ### 5.2.4.10 Ensure only authorized users own audit tools (Automated)
 
 *PDF pages 998-1000*
+
+> **Derived for automation** (not CIS text): /sbin/auditctl owner=root; /sbin/aureport owner=root; /sbin/ausearch owner=root
 
 #### Profile Applicability
 
@@ -7716,6 +7890,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1047
 ### 5.2.4.11 Ensure only authorized groups own audit tools (Automated)
 
 *PDF pages 1001-1003*
+
+> **Derived for automation** (not CIS text): /sbin/auditctl mode=go-w; /sbin/aureport mode=go-w; /sbin/ausearch mode=go-w; STIG UBTU-20-010201
 
 #### Profile Applicability
 
@@ -7825,6 +8001,8 @@ AIDE is a file integrity checking tool, similar in nature to Tripwire. While it 
 
 *PDF pages 1005-1006*
 
+> **Derived for automation** (not CIS text): packages query: aide aide-common; packages install: aide aide-common
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -7900,6 +8078,8 @@ T1036, T1036.002, T1036.003, T1036.004, T1036.005, T1565, T1565.001
 ### 5.3.2 Ensure aide script to check file integrity is the default (Manual)
 
 *PDF pages 1007-1008*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010074
 
 #### Profile Applicability
 
@@ -7989,6 +8169,8 @@ Severity: CAT II
 ### 5.3.3 Ensure filesystem integrity is regularly checked (Automated)
 
 *PDF pages 1009-1011*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: aidecheck.service aidecheck.timer; systemctl status: aidecheck.timer; systemctl enable: aidecheck.service; systemctl enable --now: aidecheck.timer; /etc/systemd/system/aidecheck.* owner=root group=root; /etc/systemd/system/aidecheck.* mode=0644
 
 #### Profile Applicability
 
@@ -8109,6 +8291,8 @@ T1036, T1036.002, T1036.003, T1036.004, T1036.005, T1565, T1565.001 TA0040 M1022
 ### 5.3.4 Ensure System Administrator are notified of changes to the baseline configuration or anomalies (Automated)
 
 *PDF pages 1012-1013*
+
+> **Derived for automation** (not CIS text): STIG UBTU-20-010437
 
 #### Profile Applicability
 

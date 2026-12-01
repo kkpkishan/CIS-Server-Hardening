@@ -28,6 +28,8 @@ If `cron` and `at` are not installed, this section can be skipped.
 
 *PDF pages 670-671*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; systemctl is-enabled: crond; systemctl status: crond; systemctl enable --now: crond
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -82,6 +84,8 @@ OR Run the following command to remove `cron`:
 
 *PDF pages 672-673*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/crontab owner=root group=root; /etc/crontab mode=u-x,og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -134,6 +138,8 @@ OR Run the following command to remove `cron`:
 ### 5.1.3 Ensure permissions on /etc/cron.hourly are configured (Automated)
 
 *PDF pages 674-675*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -188,6 +194,8 @@ OR Run the following command to remove `cron`
 
 *PDF pages 676-677*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -240,6 +248,8 @@ OR Run the following command to remove `cron`:
 ### 5.1.5 Ensure permissions on /etc/cron.weekly are configured (Automated)
 
 *PDF pages 678-679*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -294,6 +304,8 @@ OR Run the following command to remove `cron`:
 
 *PDF pages 680-681*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -347,6 +359,8 @@ OR Run the following command to remove `cron`:
 
 *PDF pages 682-683*
 
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -399,6 +413,8 @@ OR Run the following command to remove `cron`:
 ### 5.1.8 Ensure cron is restricted to authorized users (Automated)
 
 *PDF pages 684-686*
+
+> **Derived for automation** (not CIS text): packages remove: cronie; /etc/cron.allow owner=root group=root; /etc/cron.allow mode=u-x,og-rwx; STIG RHEL-07-021110
 
 #### Profile Applicability
 
@@ -504,6 +520,8 @@ Severity: CAT II
 
 *PDF pages 687-688*
 
+> **Derived for automation** (not CIS text): packages remove: at; /etc/at.allow owner=root group=root; /etc/at.allow mode=u-x,og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -584,6 +602,8 @@ sudo supports a plugin architecture for security policies and input/output loggi
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 690-691*
+
+> **Derived for automation** (not CIS text): packages query: sudo; packages install: sudo
 
 #### Profile Applicability
 
@@ -752,6 +772,8 @@ Defaults  logfile="/var/log/sudo.log"
 
 *PDF pages 696-698*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010340
+
 #### Profile Applicability
 
 - STIG
@@ -828,6 +850,8 @@ Severity: CAT I
 ### 5.2.5 Ensure users must re-authenticate for privilege escalation (Automated)
 
 *PDF pages 699-701*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010350
 
 #### Profile Applicability
 
@@ -906,6 +930,8 @@ Severity: CAT II
 
 *PDF pages 702-703*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010341
+
 #### Profile Applicability
 
 - STIG
@@ -976,6 +1002,8 @@ Severity: CAT II
 ### 5.2.7 Ensure sudo authentication timeout is configured (Automated)
 
 *PDF pages 704-705*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010343
 
 #### Profile Applicability
 
@@ -1053,6 +1081,8 @@ Severity: CAT II
 ### 5.2.8 Ensure users password required for privilege escalation when using sudo (Automated)
 
 *PDF pages 706-707*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010342
 
 #### Profile Applicability
 
@@ -1139,6 +1169,8 @@ SSH is a secure, encrypted replacement for common login services such as `telnet
 
 *PDF pages 709-710*
 
+> **Derived for automation** (not CIS text): packages install: openssh-server; STIG RHEL-07-040300
+
 #### Profile Applicability
 
 - STIG
@@ -1219,6 +1251,8 @@ Severity: CAT II
 ### 5.3.2 Ensure SSH is running (Automated)
 
 *PDF pages 711-712*
+
+> **Derived for automation** (not CIS text): systemctl enable --now: sshd.service; STIG RHEL-07-040310
 
 #### Profile Applicability
 
@@ -1304,6 +1338,8 @@ Severity: CAT II
 
 *PDF pages 713-714*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1354,6 +1390,8 @@ Access: (0600/-rw-------) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 5.3.4 Ensure permissions on SSH private host key files are configured (Automated)
 
 *PDF pages 715-717*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040420
 
 #### Profile Applicability
 
@@ -1457,6 +1495,8 @@ Severity: CAT II
 
 *PDF pages 718-720*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040410
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1551,6 +1591,8 @@ Severity: CAT II
 ### 5.3.6 Ensure SSH access is limited (Automated)
 
 *PDF pages 721-723*
+
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
 
 #### Profile Applicability
 
@@ -1712,6 +1754,8 @@ LogLevel INFO
 
 *PDF pages 726-727*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040710
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -1860,6 +1904,8 @@ MaxAuthTries 6
 
 *PDF pages 730-731*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040350
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1942,6 +1988,8 @@ Severity: CAT II
 ### 5.3.11 Ensure SSH HostbasedAuthentication is disabled (Automated)
 
 *PDF pages 732-733*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010470
 
 #### Profile Applicability
 
@@ -2026,6 +2074,8 @@ Severity: CAT II
 
 *PDF pages 734-735*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040370
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2107,6 +2157,8 @@ Severity: CAT II
 
 *PDF pages 736-737*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010300
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2180,6 +2232,8 @@ Severity: CAT I
 ### 5.3.14 Ensure SSH PermitUserEnvironment is disabled (Automated)
 
 *PDF pages 738-739*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010460
 
 #### Profile Applicability
 
@@ -2398,6 +2452,8 @@ aes128-ctr
 
 *PDF pages 744-746*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040110
+
 #### Profile Applicability
 
 - STIG
@@ -2494,6 +2550,8 @@ Severity: CAT II
 ### 5.3.17 Ensure only strong MAC algorithms are used (Automated)
 
 *PDF pages 747-750*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040400
 
 #### Profile Applicability
 
@@ -2728,6 +2786,8 @@ diffie-hellman-group14-sha256
 ### 5.3.19 Ensure SSH Idle Timeout Interval is configured (Automated)
 
 *PDF pages 754-756*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040320
 
 #### Profile Applicability
 
@@ -3220,6 +3280,8 @@ MaxSessions 10
 
 *PDF pages 770-771*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040330
+
 #### Profile Applicability
 
 - STIG
@@ -3291,6 +3353,8 @@ Severity: CAT II
 ### 5.3.27 Ensure Printlastlog is enabled (Automated)
 
 *PDF pages 772-773*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040360
 
 #### Profile Applicability
 
@@ -3365,6 +3429,8 @@ Severity: CAT II
 
 *PDF pages 774-775*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040380
+
 #### Profile Applicability
 
 - STIG
@@ -3430,6 +3496,8 @@ Severity: CAT II
 ### 5.3.29 Ensure SSH Protocol is set to 2 (Automated)
 
 *PDF pages 776-777*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040390
 
 #### Profile Applicability
 
@@ -3519,6 +3587,8 @@ Severity: CAT I
 ### 5.3.30 Ensure SSH does not permit GSSAPI (Automated)
 
 *PDF pages 778-780*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040430
 
 #### Profile Applicability
 
@@ -3615,6 +3685,8 @@ Severity: CAT II
 
 *PDF pages 781-783*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040440
+
 #### Profile Applicability
 
 - STIG
@@ -3710,6 +3782,8 @@ Severity: CAT II
 
 *PDF pages 784-785*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040450
+
 #### Profile Applicability
 
 - STIG
@@ -3775,6 +3849,8 @@ Severity: CAT II
 ### 5.3.33 Ensure SSH uses privilege separation (Automated)
 
 *PDF pages 786-787*
+
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040460
 
 #### Profile Applicability
 
@@ -3850,6 +3926,8 @@ Severity: CAT II
 
 *PDF pages 788-789*
 
+> **Derived for automation** (not CIS text): systemctl restart: sshd.service; STIG RHEL-07-040470
+
 #### Profile Applicability
 
 - STIG
@@ -3915,6 +3993,8 @@ Severity: CAT II
 ### 5.3.35 Ensure SSH X11UseLocalhost is enabled (Automated)
 
 *PDF pages 790-791*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040711
 
 #### Profile Applicability
 
@@ -3983,6 +4063,8 @@ Severity: CAT II
 
 *PDF pages 792-793*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040540
+
 #### Profile Applicability
 
 - STIG
@@ -4040,6 +4122,8 @@ Severity: CAT I
 ### 5.3.37 Ensure no "shosts.equiv" files exist on the system (Manual)
 
 *PDF pages 794-795*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040550
 
 #### Profile Applicability
 
@@ -4102,6 +4186,8 @@ PAM (Pluggable Authentication Modules) is a service that implements modular auth
 ### 5.4.1 Ensure password creation requirements are configured (Automated)
 
 *PDF pages 797-800*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010119
 
 #### Profile Applicability
 
@@ -4441,6 +4527,8 @@ account     required     pam_permit.so
 
 *PDF pages 806-807*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010200
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4604,6 +4692,8 @@ o
 
 *PDF pages 810-811*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010118
+
 #### Profile Applicability
 
 - STIG
@@ -4661,6 +4751,8 @@ Severity: CAT II
 
 *PDF pages 812-813*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010290
+
 #### Profile Applicability
 
 - STIG
@@ -4711,6 +4803,8 @@ Severity: CAT I
 ### 5.4.7 Ensure minimum and maximum requirements are set for password changes (Automated)
 
 *PDF pages 814-817*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010160
 
 #### Profile Applicability
 
@@ -4833,6 +4927,8 @@ Severity: CAT II
 
 *PDF pages 818-819*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040530
+
 #### Profile Applicability
 
 - STIG
@@ -4899,6 +4995,8 @@ Severity: CAT III
 ### 5.4.9 Ensure multifactor authentication for access to privileged accounts (Automated)
 
 *PDF pages 820-822*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-041002
 
 #### Profile Applicability
 
@@ -4978,6 +5076,8 @@ Severity: CAT II
 ### 5.4.10 Ensure certificate status checking for PKI authentication (Automated)
 
 *PDF pages 823-825*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-041003
 
 #### Profile Applicability
 
@@ -5062,6 +5162,8 @@ Severity: CAT II
 
 *PDF pages 826-827*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010270
+
 #### Profile Applicability
 
 - STIG
@@ -5120,6 +5222,8 @@ Severity: CAT II
 ### 5.4.12 Ensure accounts lock for a minimum of 15 minutes after three unsuccessful logon attempts within a 15-minute timeframe (Automated)
 
 *PDF pages 828-831*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010320
 
 #### Profile Applicability
 
@@ -5220,6 +5324,8 @@ Severity: CAT II
 ### 5.4.13 Ensure lockout for unsuccessful root logon attempts (Automated)
 
 *PDF pages 832-834*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010330
 
 #### Profile Applicability
 
@@ -5377,6 +5483,8 @@ Modify user parameters for all users with a password set to match:
 ### 5.5.1.2 Ensure minimum days between password changes is configured (Automated)
 
 *PDF pages 839-840*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010230
 
 #### Profile Applicability
 
@@ -5615,6 +5723,8 @@ Investigate any users with a password change date in the future and correct them
 
 *PDF pages 846-847*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010210
+
 #### Profile Applicability
 
 - STIG
@@ -5671,6 +5781,8 @@ Severity: CAT II
 ### 5.5.1.7 Ensure password expiration is 60 Day maximum for new users (Automated)
 
 *PDF pages 848-849*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010250
 
 #### Profile Applicability
 
@@ -5729,6 +5841,8 @@ Severity: CAT II
 
 *PDF pages 850-851*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010260
+
 #### Profile Applicability
 
 - STIG
@@ -5783,6 +5897,8 @@ Severity: CAT II
 ### 5.5.1.9 Ensure inactive password lock is 0 days (Automated)
 
 *PDF pages 852-853*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010310
 
 #### Profile Applicability
 
@@ -5842,6 +5958,8 @@ Severity: CAT II
 ### 5.5.1.10 Ensure delay between logon prompts on failure (Automated)
 
 *PDF pages 854-855*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010430
 
 #### Profile Applicability
 
@@ -6021,6 +6139,8 @@ Run the following command to set the `root` user default group to GID `0` :
 ### 5.5.4 Ensure default user shell timeout is configured (Automated)
 
 *PDF pages 860-862*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040160
 
 #### Profile Applicability
 
@@ -6343,6 +6463,8 @@ UMASK 022
 
 *PDF pages 868-869*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010220
+
 #### Profile Applicability
 
 - STIG
@@ -6399,6 +6521,8 @@ Severity: CAT II
 ### 5.5.7 Ensure multi-factor authentication is enable for users (Automated)
 
 *PDF pages 870-872*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010500
 
 #### Profile Applicability
 
@@ -6494,6 +6618,8 @@ Severity: CAT II
 
 *PDF pages 873-874*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020240
+
 #### Profile Applicability
 
 - STIG
@@ -6559,6 +6685,8 @@ Severity: CAT II
 ### 5.5.9 Ensure local interactive user accounts umask is 077 (Automated)
 
 *PDF pages 875-877*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-021040
 
 #### Profile Applicability
 
@@ -6646,6 +6774,8 @@ Severity: CAT II
 ### 5.5.10 Ensure upon user creation a home directory is assigned. (Automated)
 
 *PDF pages 878-879*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020610
 
 #### Profile Applicability
 

@@ -34,6 +34,8 @@ Using `/bin/false` as the command in disabling a particular module serves two pu
 
 *PDF pages 22-26*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -226,6 +228,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 27-31*
 
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -416,6 +420,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.3 Ensure hfs kernel module is not available (Automated)
 
 *PDF pages 32-36*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -609,6 +615,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 37-41*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -801,6 +809,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 42-46*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -992,6 +1002,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.6 Ensure squashfs kernel module is not available (Automated)
 
 *PDF pages 47-51*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -1199,6 +1211,8 @@ T1005, T1005.000 TA0005 M1050
 
 *PDF pages 52-56*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1396,6 +1410,8 @@ T1005, T1005.000 TA0005 M1050
 ### 1.1.1.8 Ensure usb-storage kernel module is not available (Automated)
 
 *PDF pages 57-61*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage
 
 #### Profile Applicability
 
@@ -1641,6 +1657,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 
 *PDF pages 64-67*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount; mount /tmp: separate partition
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1766,6 +1784,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 68-69*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1829,6 +1849,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 70-71*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1891,6 +1913,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 72-73*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec
 
 #### Profile Applicability
 
@@ -1962,6 +1986,8 @@ The `/dev/shm` directory is a world-writable directory that can function as shar
 ### 1.1.2.2.1 Ensure /dev/shm is a separate partition (Automated)
 
 *PDF pages 75-76*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: separate partition
 
 #### Profile Applicability
 
@@ -2036,6 +2062,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 77-78*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2103,6 +2131,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 79-80*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2169,6 +2199,8 @@ T1548, T1548.001 TA0005 M1038
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition (Automated)
 
 *PDF pages 81-82*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -2245,6 +2277,8 @@ for user in $(awk -F ':' '{print $1}' /etc/passwd); do echo "${user} - $(sudo ge
 
 *PDF pages 84-85*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2310,6 +2344,8 @@ T1499, T1499.001 TA0005 M1038
 
 *PDF pages 86-87*
 
+> **Derived for automation** (not CIS text): mount /home: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2372,6 +2408,8 @@ T1200, T1200.000 TA0005 M1038
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition (Automated)
 
 *PDF pages 88-89*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -2440,6 +2478,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 
 *PDF pages 91-93*
 
+> **Derived for automation** (not CIS text): mount /var: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2507,6 +2547,8 @@ T1499, T1499.001 TA0006 M1022
 
 *PDF pages 94-95*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2569,6 +2611,8 @@ T1200, T1200.000 TA0005 M1022
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition (Automated)
 
 *PDF pages 96-97*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -2637,6 +2681,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 
 *PDF pages 99-100*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2699,6 +2745,8 @@ T1499, T1499.001 TA0005 M1022
 ### 1.1.2.5.2 Ensure nodev option set on /var/tmp partition (Automated)
 
 *PDF pages 101-102*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
 
 #### Profile Applicability
 
@@ -2763,6 +2811,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 103-104*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2825,6 +2875,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition (Automated)
 
 *PDF pages 105-106*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -2893,6 +2945,8 @@ The `/var/log` directory is used by system services to store log data.
 
 *PDF pages 108-109*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2958,6 +3012,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 110-111*
 
+> **Derived for automation** (not CIS text): mount /var/log: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3021,6 +3077,8 @@ T1200, T1200.000 TA0005 M1038
 
 *PDF pages 112-113*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3083,6 +3141,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition (Automated)
 
 *PDF pages 114-115*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -3151,6 +3211,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 
 *PDF pages 117-118*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3216,6 +3278,8 @@ T1499, T1499.001 TA0005 M1022
 
 *PDF pages 119-120*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3279,6 +3343,8 @@ T1200, T1200.000 TA0005 M1022
 
 *PDF pages 121-122*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3341,6 +3407,8 @@ T1548, T1548.001 TA0005 M1022
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition (Automated)
 
 *PDF pages 123-124*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec
 
 #### Profile Applicability
 
@@ -3525,6 +3593,8 @@ T1195, T1195.001, T1195.002 TA0001 M1051
 
 *PDF pages 132-134*
 
+> **Derived for automation** (not CIS text): packages update: apt
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3610,6 +3680,8 @@ AppArmor provides a Mandatory Access Control (MAC) system that greatly augments 
 ### 1.3.1.1 Ensure AppArmor is installed (Automated)
 
 *PDF pages 137-138*
+
+> **Derived for automation** (not CIS text): packages query: apparmor apparmor-utils; packages install: apparmor apparmor-utils
 
 #### Profile Applicability
 
@@ -4012,6 +4084,8 @@ T1542, T1542.000 TA0003 M1046
 
 *PDF pages 149-150*
 
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg owner=root group=root; /boot/grub/grub.cfg mode=u-x,go-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4079,6 +4153,8 @@ T1542, T1542.000 TA0005, TA0007 M1022
 ### 1.5.1 Ensure address space layout randomization is enabled (Automated)
 
 *PDF pages 152-155*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
 
 #### Profile Applicability
 
@@ -4217,6 +4293,8 @@ T1068, T1068.000 TA0002 M1050
 ### 1.5.2 Ensure ptrace_scope is restricted (Automated)
 
 *PDF pages 156-159*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1
 
 #### Profile Applicability
 
@@ -4357,6 +4435,8 @@ T1055, T1055.008 TA0005 M1040
 ### 1.5.3 Ensure core dumps are restricted (Automated)
 
 *PDF pages 160-162*
+
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -4514,6 +4594,8 @@ T1005, T1005.000 TA0007 M1057
 
 *PDF pages 163-164*
 
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4574,6 +4656,8 @@ T1055, T1055.009, T1065, T1065.001 TA0002 M1050
 ### 1.5.5 Ensure Automatic Error Reporting is not enabled (Automated)
 
 *PDF pages 165-166*
+
+> **Derived for automation** (not CIS text): packages query: apport; packages remove: apport; systemctl is-active: apport.service; systemctl stop: apport.service; systemctl mask: apport.service
 
 #### Profile Applicability
 
@@ -5011,6 +5095,8 @@ The GNOME Display Manager (GDM) is a program that manages graphical display serv
 
 *PDF pages 181-182*
 
+> **Derived for automation** (not CIS text): packages query: gdm3; packages remove: gdm3
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5424,7 +5510,8 @@ Example key file:
 # Specify the dconf path
 [org/gnome/desktop/screensaver]
 
-# Number of seconds after the screen is blank before locking the screen lock-delay=uint32 0
+# Number of seconds after the screen is blank before locking the screen
+lock-delay=uint32 0
 ```
 
 **Note:** You must include the uint32 along with the integer key values as shown.
@@ -5835,7 +5922,10 @@ automount=false
 - 
 
 ```
-      automount-open=false
+automount-open=false
+```
+
+```
 #!/usr/bin/env bash
 
 {
@@ -6257,7 +6347,8 @@ Edit all files returned by the audit and remove or commend out the `Enable=true`
 # See /usr/share/gdm/gdm.schemas for a list of available options.
 
 [daemon]
-# Uncomment the line below to force the login screen to use Xorg #WaylandEnable=false
+# Uncomment the line below to force the login screen to use Xorg
+#WaylandEnable=false
 
 # Enabling automatic login
 #  AutomaticLoginEnable = true

@@ -49,6 +49,8 @@ Run the following command to enable `cron`:
 
 *PDF pages 262-262*
 
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -93,6 +95,8 @@ Run the following commands to set ownership and permissions on `/etc/crontab`:
 ### 5.1.3 Ensure permissions on /etc/cron.hourly are configured (Automated)
 
 *PDF pages 263-264*
+
+> **Derived for automation** (not CIS text): /etc/cron.hourly owner=root group=root; /etc/cron.hourly mode=og-rwx
 
 #### Profile Applicability
 
@@ -139,6 +143,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.hourly
 
 *PDF pages 265-266*
 
+> **Derived for automation** (not CIS text): /etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -183,6 +189,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.daily`
 ### 5.1.5 Ensure permissions on /etc/cron.weekly are configured (Automated)
 
 *PDF pages 267-268*
+
+> **Derived for automation** (not CIS text): /etc/cron.weekly owner=root group=root; /etc/cron.weekly mode=og-rwx
 
 #### Profile Applicability
 
@@ -229,6 +237,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.weekly
 
 *PDF pages 269-270*
 
+> **Derived for automation** (not CIS text): /etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -274,6 +284,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.monthl
 
 *PDF pages 271-272*
 
+> **Derived for automation** (not CIS text): /etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -318,6 +330,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.d`:
 ### 5.1.8 Ensure at/cron is restricted to authorized users (Automated)
 
 *PDF pages 273-274*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=og-rwx; /etc/at.allow mode=og-rwx; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -399,6 +413,8 @@ SSH is a secure, encrypted replacement for common login services such as `telnet
 ### 5.2.1 Ensure permissions on /etc/ssh/sshd_config are configured (Automated)
 
 *PDF pages 276-276*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=og-rwx
 
 #### Profile Applicability
 

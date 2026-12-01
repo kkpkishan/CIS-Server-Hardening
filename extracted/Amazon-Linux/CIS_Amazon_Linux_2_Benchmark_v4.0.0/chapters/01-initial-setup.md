@@ -32,6 +32,8 @@ Using `/bin/false` as the command in disabling a particular module serves two pu
 
 *PDF pages 18-20*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs; STIG RHEL-08-040025
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -164,6 +166,8 @@ Example:
 
 *PDF pages 21-23*
 
+> **Derived for automation** (not CIS text): kernel modules: hfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -286,6 +290,8 @@ Example:
 
 *PDF pages 24-26*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -407,6 +413,8 @@ Example:
 ### 1.1.1.4 Ensure overlay kernel module is not available
 
 *PDF pages 27-30*
+
+> **Derived for automation** (not CIS text): kernel modules: overlay overlayfs
 
 #### Profile Applicability
 
@@ -540,6 +548,8 @@ Example:
 
 *PDF pages 31-33*
 
+> **Derived for automation** (not CIS text): kernel modules: squashfs; STIG ALMA-09-030160
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -670,6 +680,8 @@ Example:
 
 *PDF pages 34-36*
 
+> **Derived for automation** (not CIS text): kernel modules: udf; STIG ALMA-09-030380
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -799,6 +811,8 @@ Example:
 ### 1.1.1.7 Ensure unused filesystems kernel modules are not available
 
 *PDF pages 37-43*
+
+> **Derived for automation** (not CIS text): kernel modules: gfs2
 
 #### Profile Applicability
 
@@ -1071,6 +1085,8 @@ The `/tmp` directory is a world-writable directory used to store data used by th
 
 *PDF pages 46-49*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: tmp.mount; systemctl unmask: tmp.mount; STIG RHEL-08-010543
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1204,6 +1220,8 @@ These parameters accept a suffix k, m or g and can be changed on remount. The si
 
 *PDF pages 50-51*
 
+> **Derived for automation** (not CIS text): mount /tmp: nodev; STIG RHEL-08-040123
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1277,6 +1295,8 @@ See the fstab(5) manual page for more information.
 
 *PDF pages 52-53*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid; STIG RHEL-08-040124
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1349,6 +1369,8 @@ See the fstab(5) manual page for more information.
 ### 1.1.2.1.4 Ensure noexec option set on /tmp partition
 
 *PDF pages 54-55*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec; STIG RHEL-08-040125
 
 #### Profile Applicability
 
@@ -1496,6 +1518,8 @@ tmpfs
 
 *PDF pages 59-60*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev; STIG RHEL-08-040120
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1567,6 +1591,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 
 *PDF pages 61-62*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid; STIG RHEL-08-040121
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1637,6 +1663,8 @@ Some distributions mount `/dev/shm` through other means and require `/dev/shm` t
 ### 1.1.2.2.4 Ensure noexec option set on /dev/shm partition
 
 *PDF pages 63-64*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec; STIG RHEL-08-040122
 
 #### Profile Applicability
 
@@ -1723,6 +1751,8 @@ The following script can be run to find user's home directories:
 
 *PDF pages 66-67*
 
+> **Derived for automation** (not CIS text): mount /home: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1781,6 +1811,8 @@ When modifying `/home` it is advisable to bring the system to emergency mode (so
 ### 1.1.2.3.2 Ensure nodev option set on /home partition
 
 *PDF pages 68-69*
+
+> **Derived for automation** (not CIS text): mount /home: nodev
 
 #### Profile Applicability
 
@@ -1844,6 +1876,8 @@ Run the following command to remount `/home` with the configured options:
 ### 1.1.2.3.3 Ensure nosuid option set on /home partition
 
 *PDF pages 70-71*
+
+> **Derived for automation** (not CIS text): mount /home: nosuid
 
 #### Profile Applicability
 
@@ -1912,6 +1946,8 @@ The `/var` directory is used by daemons and other system services to temporarily
 
 *PDF pages 73-74*
 
+> **Derived for automation** (not CIS text): mount /var: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1979,6 +2015,8 @@ When modifying `/var` it is advisable to bring the system to emergency mode (so 
 
 *PDF pages 75-76*
 
+> **Derived for automation** (not CIS text): mount /var: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2041,6 +2079,8 @@ Run the following command to remount `/var` with the configured options:
 ### 1.1.2.4.3 Ensure nosuid option set on /var partition
 
 *PDF pages 77-78*
+
+> **Derived for automation** (not CIS text): mount /var: nosuid
 
 #### Profile Applicability
 
@@ -2109,6 +2149,8 @@ The `/var/tmp` directory is a world-writable directory used for temporary storag
 
 *PDF pages 80-81*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2173,6 +2215,8 @@ When modifying `/var/tmp` it is advisable to bring the system to emergency mode 
 ### 1.1.2.5.2 Ensure nodev option set on /var/tmp partition
 
 *PDF pages 82-83*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: nodev
 
 #### Profile Applicability
 
@@ -2243,6 +2287,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 
 *PDF pages 84-85*
 
+> **Derived for automation** (not CIS text): mount /var/tmp: nosuid; STIG RHEL-08-040133
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2311,6 +2357,8 @@ Run the following command to remount `/var/tmp` with the configured options:
 ### 1.1.2.5.4 Ensure noexec option set on /var/tmp partition
 
 *PDF pages 86-87*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: noexec
 
 #### Profile Applicability
 
@@ -2385,6 +2433,8 @@ The `/var/log` directory is used by system services to store log data.
 
 *PDF pages 89-90*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2449,6 +2499,8 @@ When modifying `/var/log` it is advisable to bring the system to emergency mode 
 ### 1.1.2.6.2 Ensure nodev option set on /var/log partition
 
 *PDF pages 91-92*
+
+> **Derived for automation** (not CIS text): mount /var/log: nodev
 
 #### Profile Applicability
 
@@ -2519,6 +2571,8 @@ Run the following command to remount `/var/log` with the configured options:
 
 *PDF pages 93-94*
 
+> **Derived for automation** (not CIS text): mount /var/log: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2587,6 +2641,8 @@ Run the following command to remount `/var/log` with the configured options:
 ### 1.1.2.6.4 Ensure noexec option set on /var/log partition
 
 *PDF pages 95-96*
+
+> **Derived for automation** (not CIS text): mount /var/log: noexec
 
 #### Profile Applicability
 
@@ -2661,6 +2717,8 @@ The auditing daemon, `auditd`, stores log data in the `/var/log/audit` directory
 
 *PDF pages 98-99*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2725,6 +2783,8 @@ When modifying `/var/log/audit` it is advisable to bring the system to emergency
 ### 1.1.2.7.2 Ensure nodev option set on /var/log/audit partition
 
 *PDF pages 100-101*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: nodev; STIG RHEL-08-040129
 
 #### Profile Applicability
 
@@ -2795,6 +2855,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 
 *PDF pages 102-103*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: nosuid; STIG RHEL-08-040130
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2863,6 +2925,8 @@ Run the following command to remount `/var/log/audit` with the configured option
 ### 1.1.2.7.4 Ensure noexec option set on /var/log/audit partition
 
 *PDF pages 104-105*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: noexec; STIG RHEL-08-040131
 
 #### Profile Applicability
 
@@ -3256,6 +3320,8 @@ For further information about Fedora repositories see: https://docs.fedoraprojec
 
 *PDF pages 117-118*
 
+> **Derived for automation** (not CIS text): packages update: yum
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3415,6 +3481,8 @@ This section provides guidance for the configuration of the `targeted` policy.
 ### 1.4.1.1 Ensure SELinux is installed
 
 *PDF pages 125-125*
+
+> **Derived for automation** (not CIS text): packages query: libselinux; packages install: libselinux
 
 #### Profile Applicability
 
@@ -3719,6 +3787,8 @@ Run one of the following commands to set SELinux's running mode:
 
 *PDF pages 134-136*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010170
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3949,6 +4019,8 @@ Occasionally certain daemons such as backup or centralized management software m
 
 *PDF pages 140-141*
 
+> **Derived for automation** (not CIS text): packages query: mcstrans; packages remove: mcstrans
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4019,6 +4091,8 @@ This section includes Recommendations covering kernel parameters.
 ### 1.5.1 Ensure core file size is configured
 
 *PDF pages 143-144*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010673
 
 #### Profile Applicability
 
@@ -4108,6 +4182,8 @@ None
 ### 1.5.2 Ensure fs.protected_hardlinks is configured
 
 *PDF pages 145-148*
+
+> **Derived for automation** (not CIS text): sysctl fs.protected_hardlinks=1; STIG RHEL-08-010374
 
 #### Profile Applicability
 
@@ -4257,6 +4333,8 @@ fs.protected_hardlinks = 1
 
 *PDF pages 149-152*
 
+> **Derived for automation** (not CIS text): sysctl fs.protected_symlinks=1; STIG RHEL-08-010374
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4405,6 +4483,8 @@ fs.protected_symlinks = 1
 
 *PDF pages 153-155*
 
+> **Derived for automation** (not CIS text): sysctl fs.suid_dumpable=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4544,6 +4624,8 @@ fs.suid_dumpable = 0
 ### 1.5.5 Ensure kernel.dmesg_restrict is configured
 
 *PDF pages 156-159*
+
+> **Derived for automation** (not CIS text): sysctl kernel.dmesg_restrict=1; STIG RHEL-08-010375
 
 #### Profile Applicability
 
@@ -4700,6 +4782,8 @@ kernel.dmesg_restrict = 0
 ### 1.5.6 Ensure kernel.kptr_restrict is configured
 
 *PDF pages 160-163*
+
+> **Derived for automation** (not CIS text): sysctl kernel.kptr_restrict=2\|{N}; STIG RHEL-08-040283
 
 #### Profile Applicability
 
@@ -4860,6 +4944,8 @@ kernel.kptr_restrict = 1
 ### 1.5.7 Ensure kernel.yama.ptrace_scope is configured
 
 *PDF pages 164-168*
+
+> **Derived for automation** (not CIS text): sysctl kernel.yama.ptrace_scope=1\|{N}; STIG RHEL-08-040282
 
 #### Profile Applicability
 
@@ -5041,6 +5127,8 @@ Ptrace is very rarely used by regular applications and is mostly used by debugge
 
 *PDF pages 169-172*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2; STIG RHEL-08-010430
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5191,6 +5279,8 @@ kernel.randomize_va_space = 2
 
 *PDF pages 173-174*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-010675
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5261,6 +5351,8 @@ ProcessSizeMax=2G
 ### 1.5.10 Ensure systemd-coredump Storage is configured
 
 *PDF pages 175-176*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-010674
 
 #### Profile Applicability
 

@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "Code blocks containing typographic quotes/dashes: ['6.2.1.4:audit']"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 328,
  "missing_fields": {},
@@ -22,8 +22,18 @@
   "lines_rec_body": 25959
  },
  "shell_syntax": {
-  "checked": 892,
+  "checked": 893,
   "passed": 872,
+  "corrected": [
+   {
+    "id": "6.2.1.4",
+    "field": "audit",
+    "page": 773,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "1.6.1",
@@ -148,6 +158,9 @@
   ],
   "failed": []
  },
+ "info": [
+  "1 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 328,
   "sections": 66,
@@ -167,12 +180,30 @@
   "with_additional_information": 91,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "script": 198,
-   "expected_output": 290,
-   "command": 891,
+   "script": 199,
+   "command": 925,
+   "expected_output": 256,
    "file_content": 157,
    "other": 20
-  }
+  },
+  "derived": {
+   "audit_rules": 34,
+   "file_content_blocks": 134,
+   "file_permissions": 25,
+   "kernel_modules": 17,
+   "mount": 24,
+   "nist_800_53": 298,
+   "packages": 35,
+   "paths": 297,
+   "placeholders": 52,
+   "script_variables": 88,
+   "services": 48,
+   "sshd": 18,
+   "stat_expected": 14,
+   "stig": 145,
+   "sysctl": 34
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 167321,

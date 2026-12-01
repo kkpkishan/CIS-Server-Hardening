@@ -9,6 +9,9 @@ Source PDF: `CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0.-A
 | Level 1 / Level 2 | 243 / 0 |
 | Word coverage | 94,058 / 94,058 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

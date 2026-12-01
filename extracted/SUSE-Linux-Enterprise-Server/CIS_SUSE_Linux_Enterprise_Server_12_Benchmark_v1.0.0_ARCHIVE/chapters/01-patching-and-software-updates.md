@@ -10,6 +10,8 @@
 
 *PDF pages 9-9*
 
+> **Derived for automation** (not CIS text): packages update: zypper
+
 #### Profile Applicability
 
   Level 1

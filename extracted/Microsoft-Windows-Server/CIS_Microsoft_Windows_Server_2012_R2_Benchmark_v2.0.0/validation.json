@@ -2,6 +2,8 @@
  "status": "PASS",
  "errors": [],
  "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 301,
  "missing_fields": {},
@@ -22,6 +24,7 @@
  "shell_syntax": {
   "checked": 0,
   "passed": 0,
+  "corrected": [],
   "failed_with_placeholders": [],
   "failed": []
  },
@@ -45,7 +48,17 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "other": 532
-  }
+  },
+  "derived": {
+   "gpo_path": 299,
+   "gpo_value": 256,
+   "profile_tag": 301,
+   "recommended_state": 296,
+   "registry": 221,
+   "setting": 300,
+   "value": 281
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 86239,

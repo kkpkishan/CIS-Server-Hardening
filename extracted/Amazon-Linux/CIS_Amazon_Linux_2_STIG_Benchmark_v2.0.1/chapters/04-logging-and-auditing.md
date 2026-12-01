@@ -42,6 +42,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 475-476*
 
+> **Derived for automation** (not CIS text): packages query: audit audit-libs; packages install: audit audit-libs
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -88,6 +90,8 @@ Run the following command to install auditd
 ### 4.1.1.2 Ensure auditd service is enabled and running (Automated)
 
 *PDF pages 477-478*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl is-active: auditd.service; systemctl enable --now: auditd; STIG RHEL-07-030000
 
 #### Profile Applicability
 
@@ -338,6 +342,8 @@ max_log_file_action = keep_logs
 
 *PDF pages 486-487*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-030320
+
 #### Profile Applicability
 
 - STIG
@@ -400,6 +406,8 @@ Severity: CAT II
 ### 4.1.2.4 Ensure system notification is sent out when volume is 75% full (Manual)
 
 *PDF pages 488-491*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-030330
 
 #### Profile Applicability
 
@@ -500,6 +508,8 @@ Severity: CAT II
 
 *PDF pages 492-493*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-030340
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -580,6 +590,8 @@ Severity: CAT II
 ### 4.1.2.6 Ensure audit system action is defined for sending errors (Automated)
 
 *PDF pages 494-495*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-030321
 
 #### Profile Applicability
 
@@ -711,6 +723,8 @@ GFCU
 
 *PDF pages 498-499*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-030300
+
 #### Profile Applicability
 
 - STIG
@@ -776,6 +790,8 @@ Severity: CAT II
 
 *PDF pages 500-501*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-030310
+
 #### Profile Applicability
 
 - STIG
@@ -839,6 +855,8 @@ Severity: CAT II
 ### 4.1.2.10 Ensure the auditing processing failures are handled. (Automated)
 
 *PDF pages 502-505*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-07-030010
 
 #### Profile Applicability
 
@@ -940,6 +958,8 @@ Severity: CAT II
 
 *PDF pages 506-507*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-030201
+
 #### Profile Applicability
 
 - STIG
@@ -1019,6 +1039,8 @@ Severity: CAT II
 
 *PDF pages 508-509*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-030210
+
 #### Profile Applicability
 
 - STIG
@@ -1091,6 +1113,8 @@ Severity: CAT II
 ### 4.1.2.13 Ensure off-loaded audit logs are labeled. (Automated)
 
 *PDF pages 510-511*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-030211
 
 #### Profile Applicability
 
@@ -1182,6 +1206,8 @@ Audit rules can be set:
 ### 4.1.3.1 Ensure events that modify date and time information are collected (Automated)
 
 *PDF pages 513-515*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -1277,6 +1303,8 @@ Example: `vi /etc/audit/rules.d/50-time_change.rules` Add the following lines:
 ### 4.1.3.2 Ensure system administrator command executions (sudo) are collected (Automated)
 
 *PDF pages 516-518*
+
+> **Derived for automation** (not CIS text): 7 audit rules
 
 #### Profile Applicability
 
@@ -1382,6 +1410,8 @@ For 64 bit systems Edit or create a file in the `/etc/audit/rules.d/` directory 
 
 *PDF pages 519-521*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1457,6 +1487,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 
 *PDF pages 522-523*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1514,6 +1546,8 @@ Edit or create a file in the `/etc/audit/rules.d/` directory ending in `.rules` 
 ### 4.1.3.5 Ensure events that modify the system's network environment are collected (Automated)
 
 *PDF pages 524-526*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -1610,6 +1644,8 @@ Example: `vi /etc/audit/rules.d/50-system_local.rules` Add the following lines:
 ### 4.1.3.6 Ensure successful file system mounts are collected (Automated)
 
 *PDF pages 527-529*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -1732,6 +1768,8 @@ File system mounts do not have to come from external media and this action still
 ### 4.1.3.7 Ensure kernel module loading and unloading is collected (Automated)
 
 *PDF pages 530-533*
+
+> **Derived for automation** (not CIS text): 7 audit rules; STIG RHEL-07-030820
 
 #### Profile Applicability
 
@@ -1886,6 +1924,8 @@ Severity: CAT II
 
 *PDF pages 534-536*
 
+> **Derived for automation** (not CIS text): 3 audit rules; STIG RHEL-07-030700
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1996,6 +2036,8 @@ Severity: CAT II
 ### 4.1.3.9 Ensure file deletion events by users are collected (Automated)
 
 *PDF pages 537-540*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-07-030880
 
 #### Profile Applicability
 
@@ -2156,6 +2198,8 @@ Severity: CAT II
 
 *PDF pages 541-543*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-030690
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2270,6 +2314,8 @@ Severity: CAT II
 ### 4.1.3.11 Ensure unsuccessful unauthorized file access attempts are collected (Automated)
 
 *PDF pages 544-547*
+
+> **Derived for automation** (not CIS text): 8 audit rules; STIG RHEL-07-030500
 
 #### Profile Applicability
 
@@ -2448,6 +2494,8 @@ Severity: CAT II
 ### 4.1.3.12 Ensure discretionary access control permission modification events are collected (Automated)
 
 *PDF pages 548-552*
+
+> **Derived for automation** (not CIS text): 12 audit rules; STIG RHEL-07-030370
 
 #### Profile Applicability
 
@@ -2678,6 +2726,8 @@ Severity: CAT II
 
 *PDF pages 553-555*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-07-030610
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2778,6 +2828,8 @@ Severity: CAT II
 ### 4.1.3.14 Ensure events that modify user/group information are collected (Automated)
 
 *PDF pages 556-558*
+
+> **Derived for automation** (not CIS text): 5 audit rules; STIG RHEL-07-030870
 
 #### Profile Applicability
 
@@ -2918,6 +2970,8 @@ Severity: CAT II
 
 *PDF pages 559-561*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030630
+
 #### Profile Applicability
 
 - STIG
@@ -3004,6 +3058,8 @@ Severity: CAT II
 ### 4.1.3.16 Ensure auditing of the unix_chkpwd command (Automated)
 
 *PDF pages 562-564*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030640
 
 #### Profile Applicability
 
@@ -3092,6 +3148,8 @@ Severity: CAT I
 
 *PDF pages 565-567*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030650
+
 #### Profile Applicability
 
 - STIG
@@ -3179,6 +3237,8 @@ Severity: CAT II
 
 *PDF pages 568-570*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030660
+
 #### Profile Applicability
 
 - STIG
@@ -3265,6 +3325,8 @@ Severity: CAT II
 ### 4.1.3.19 Ensure audit all uses of the chsh command. (Automated)
 
 *PDF pages 571-573*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030720
 
 #### Profile Applicability
 
@@ -3361,6 +3423,8 @@ Severity: CAT II
 
 *PDF pages 574-576*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030750
+
 #### Profile Applicability
 
 - STIG
@@ -3439,6 +3503,8 @@ Severity: CAT II
 ### 4.1.3.21 Ensure audit of postdrop command (Automated)
 
 *PDF pages 577-579*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030760
 
 #### Profile Applicability
 
@@ -3519,6 +3585,8 @@ Severity: CAT II
 
 *PDF pages 580-582*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030770
+
 #### Profile Applicability
 
 - STIG
@@ -3597,6 +3665,8 @@ Severity: CAT II
 ### 4.1.3.23 Ensure audit ssh-keysign command. (Automated)
 
 *PDF pages 583-585*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030780
 
 #### Profile Applicability
 
@@ -3685,6 +3755,8 @@ Severity: CAT II
 
 *PDF pages 586-588*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030800
+
 #### Profile Applicability
 
 - STIG
@@ -3772,6 +3844,8 @@ Severity: CAT II
 
 *PDF pages 589-590*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030840
+
 #### Profile Applicability
 
 - STIG
@@ -3846,6 +3920,8 @@ Severity: CAT II
 ### 4.1.3.26 Ensure audit of the rmdir syscall (Automated)
 
 *PDF pages 591-593*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-07-030900
 
 #### Profile Applicability
 
@@ -3927,6 +4003,8 @@ Severity: CAT II
 
 *PDF pages 594-596*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-07-030910
+
 #### Profile Applicability
 
 - STIG
@@ -4006,6 +4084,8 @@ Severity: CAT II
 ### 4.1.3.28 Ensure audit unlinkat syscall (Automated)
 
 *PDF pages 597-599*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-07-030920
 
 #### Profile Applicability
 
@@ -4087,6 +4167,8 @@ Severity: CAT II
 
 *PDF pages 600-601*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030810
+
 #### Profile Applicability
 
 - STIG
@@ -4159,6 +4241,8 @@ Severity: CAT II
 ### 4.1.3.30 Ensure audit of the finit_module syscall (Automated)
 
 *PDF pages 602-604*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-07-030821
 
 #### Profile Applicability
 
@@ -4238,6 +4322,8 @@ Severity: CAT II
 
 *PDF pages 605-607*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-07-030819
+
 #### Profile Applicability
 
 - STIG
@@ -4316,6 +4402,8 @@ Severity: CAT II
 
 *PDF pages 608-609*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-07-030360
+
 #### Profile Applicability
 
 - STIG
@@ -4391,6 +4479,8 @@ Severity: CAT II
 ### 4.1.3.33 Ensure audit of semanage command (Automated)
 
 *PDF pages 610-612*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030560
 
 #### Profile Applicability
 
@@ -4470,6 +4560,8 @@ Severity: CAT II
 ### 4.1.3.34 Ensure audit of the setsebool command. (Automated)
 
 *PDF pages 613-615*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030570
 
 #### Profile Applicability
 
@@ -4551,6 +4643,8 @@ Severity: CAT II
 
 *PDF pages 616-618*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030580
+
 #### Profile Applicability
 
 - STIG
@@ -4629,6 +4723,8 @@ Severity: CAT II
 ### 4.1.3.36 Ensure audit of the userhelper command (Automated)
 
 *PDF pages 619-621*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030670
 
 #### Profile Applicability
 
@@ -4717,6 +4813,8 @@ Severity: CAT II
 
 *PDF pages 622-624*
 
+> **Derived for automation** (not CIS text): 3 audit rules; STIG RHEL-07-030740
+
 #### Profile Applicability
 
 - STIG
@@ -4799,6 +4897,8 @@ Severity: CAT II
 ### 4.1.3.38 Ensure audit of the su command (Automated)
 
 *PDF pages 625-627*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030680
 
 #### Profile Applicability
 
@@ -4895,6 +4995,8 @@ Severity: CAT II
 
 *PDF pages 628-630*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030590
+
 #### Profile Applicability
 
 - STIG
@@ -4973,6 +5075,8 @@ Severity: CAT II
 ### 4.1.3.40 Ensure audit all uses of the newgrp command (Automated)
 
 *PDF pages 631-633*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-07-030710
 
 #### Profile Applicability
 
@@ -5069,6 +5173,8 @@ Severity: CAT II
 
 *PDF pages 634-635*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -5120,6 +5226,8 @@ Without the capability to restrict which roles and individuals can select which 
 ### 4.1.4.1 Ensure Audit logs are owned by root and mode 0600 or less permissive (Automated)
 
 *PDF pages 637-639*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-910055
 
 #### Profile Applicability
 
@@ -5241,6 +5349,8 @@ Notes:
 
 *PDF pages 642-643*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5294,6 +5404,8 @@ Run the following command to install rsyslog:
 ### 4.2.1.2 Ensure rsyslog Service is enabled and running (Automated)
 
 *PDF pages 644-645*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl status: rsyslog; systemctl enable --now: rsyslog
 
 #### Profile Applicability
 
@@ -5408,6 +5520,8 @@ $FileCreateMode 0640
 
 *PDF pages 648-650*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog; STIG RHEL-07-021100
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5493,6 +5607,8 @@ Severity: CAT II
 ### 4.2.1.5 Ensure rsyslog is configured to send logs to a remote log host (Automated)
 
 *PDF pages 651-653*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog; STIG RHEL-07-031000
 
 #### Profile Applicability
 
@@ -5608,6 +5724,8 @@ Severity: CAT II
 ### 4.2.1.6 Ensure remote rsyslog messages are only accepted on designated log hosts. (Manual)
 
 *PDF pages 654-656*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog; STIG RHEL-07-031010
 
 #### Profile Applicability
 

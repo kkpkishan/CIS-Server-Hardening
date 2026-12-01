@@ -24,6 +24,8 @@ This Group Policy section is provided by the Group Policy template ControlPanelD
 
 *PDF pages 460-461*
 
+> **Derived for automation** (not CIS text): Prevent enabling lock screen camera = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization:NoLockScreenCamera
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -74,6 +76,8 @@ Disabled. (Users can enable invocation of an available camera on the lock screen
 ### 18.1.1.2 (L1) Ensure 'Prevent enabling lock screen slide show' is set to 'Enabled' (Automated)
 
 *PDF pages 462-463*
+
+> **Derived for automation** (not CIS text): Prevent enabling lock screen slide show = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization:NoLockScreenSlideshow
 
 #### Profile Applicability
 
@@ -138,6 +142,8 @@ This Group Policy section is provided by the Group Policy template AdmPwd.admx/a
 
 *PDF pages 465-467*
 
+> **Derived for automation** (not CIS text): HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\GPExtensions\{D76B9641-3288-4f75-942D-087DE603E3EA}:DllName
+
 #### Profile Applicability
 
 ****  Level 1 - Member Server
@@ -194,6 +200,8 @@ Not Installed.
 ### 18.2.2 (L1) Ensure 'Do not allow password expiration time longer than required by policy' is set to 'Enabled' (MS only) (Automated)
 
 *PDF pages 468-470*
+
+> **Derived for automation** (not CIS text): Do not allow password expiration time longer than required by policy = Enabled; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PwdExpirationProtectionEnabled
 
 #### Profile Applicability
 
@@ -253,6 +261,8 @@ Disabled. (Password expiration time may be longer than required by the "Password
 ### 18.2.3 (L1) Ensure 'Enable Local Admin Password Management' is set to 'Enabled' (MS only) (Automated)
 
 *PDF pages 471-473*
+
+> **Derived for automation** (not CIS text): Enable Local Admin Password Management = Enabled; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:AdmPwdEnabled
 
 #### Profile Applicability
 
@@ -315,6 +325,8 @@ Disabled. (Local Administrator password is NOT managed.)
 
 *PDF pages 474-476*
 
+> **Derived for automation** (not CIS text): Password Settings: Password Complexity = Enabled: Large letters + small letters + numbers + special characters; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PasswordComplexity
+
 #### Profile Applicability
 
 ****  Level 1 - Member Server
@@ -372,6 +384,8 @@ Large letters + small letters + numbers + special characters.
 
 *PDF pages 477-478*
 
+> **Derived for automation** (not CIS text): Password Settings: Password Length = Enabled: 15 or more; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PasswordLength
+
 #### Profile Applicability
 
 ****  Level 1 - Member Server
@@ -428,6 +442,8 @@ Computer Configuration\Policies\Administrative Templates\LAPS\Password Settings
 ### 18.2.6 (L1) Ensure 'Password Settings: Password Age (Days)' is set to 'Enabled: 30 or fewer' (MS only) (Automated)
 
 *PDF pages 479-480*
+
+> **Derived for automation** (not CIS text): Password Settings: Password Age (Days) = Enabled: 30 or fewer; HKLM\SOFTWARE\Policies\Microsoft Services\AdmPwd:PasswordAgeDays
 
 #### Profile Applicability
 
@@ -492,6 +508,8 @@ This Group Policy section is provided by the Group Policy template SecGuide.admx
 
 *PDF pages 481-483*
 
+> **Derived for automation** (not CIS text): Apply UAC restrictions to local accounts on network logons = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:LocalAccountTokenFilterPolicy
+
 #### Profile Applicability
 
 ****  Level 1 - Member Server
@@ -548,6 +566,8 @@ Enabled. (UAC token-filtering is applied to local accounts on network logons. Me
 ### 18.3.2 (L1) Ensure 'Configure SMB v1 client driver' is set to 'Enabled: Disable driver (recommended)' (Automated)
 
 *PDF pages 484-485*
+
+> **Derived for automation** (not CIS text): Configure SMB v1 client driver = Enabled: Disable driver (recommended); HKLM\SYSTEM\CurrentControlSet\Services\mrxsmb10:Start
 
 #### Profile Applicability
 
@@ -615,6 +635,8 @@ Windows Server 2016 R1709 and newer: Enabled: Disable driver.
 
 *PDF pages 487-488*
 
+> **Derived for automation** (not CIS text): Configure SMB v1 server = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters:SMB1
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -677,6 +699,8 @@ Windows Server 2016 R1709 and newer: Disabled.
 
 *PDF pages 489-490*
 
+> **Derived for automation** (not CIS text): Enable Structured Exception Handling Overwrite Protection (SEHOP) = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel:DisableExceptionChainValidation
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -727,6 +751,8 @@ Disabled for 32-bit processes.
 ### 18.3.5 (L1) Ensure 'NetBT NodeType configuration' is set to 'Enabled: P-node (recommended)' (Automated)
 
 *PDF pages 491-493*
+
+> **Derived for automation** (not CIS text): NetBT NodeType configuration = Enabled: P-node (recommended); HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Parameters:NodeType
 
 #### Profile Applicability
 
@@ -786,6 +812,8 @@ H-node (hybrid - point-to-point first, then broadcast) if a WINS server is confi
 ### 18.3.6 (L1) Ensure 'WDigest Authentication' is set to 'Disabled' (Automated)
 
 *PDF pages 494-495*
+
+> **Derived for automation** (not CIS text): WDigest Authentication = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest:UseLogonCredential
 
 #### Profile Applicability
 
@@ -850,6 +878,8 @@ This Group Policy section is provided by the Group Policy template MSS-legacy.ad
 
 *PDF pages 496-497*
 
+> **Derived for automation** (not CIS text): MSS: (AutoAdminLogon) Enable Automatic Logon (not recommended) = Disabled; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:AutoAdminLogon
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -903,6 +933,8 @@ Disabled.
 
 *PDF pages 498-499*
 
+> **Derived for automation** (not CIS text): MSS: (DisableIPSourceRouting IPv6) IP source routing protection level (protects against packet spoofing) = Enabled: Highest protection, source routing is completely disabled; HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters:DisableIPSourceRouting
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -953,6 +985,8 @@ No additional protection, source routed packets are allowed.
 ### 18.4.3 (L1) Ensure 'MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing)' is set to 'Enabled: Highest protection, source routing is completely disabled' (Automated)
 
 *PDF pages 500-501*
+
+> **Derived for automation** (not CIS text): MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing) = Enabled: Highest protection, source routing is completely disabled; HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters:DisableIPSourceRouting
 
 #### Profile Applicability
 
@@ -1005,6 +1039,8 @@ Medium, source routed packets ignored when IP forwarding is enabled.
 
 *PDF pages 502-503*
 
+> **Derived for automation** (not CIS text): MSS: (EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters:EnableICMPRedirect
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -1056,6 +1092,8 @@ Enabled. (ICMP redirects can override OSPF-generated routes.)
 
 *PDF pages 504-505*
 
+> **Derived for automation** (not CIS text): MSS: (KeepAliveTime) How often keep-alive packets are sent in milliseconds = Enabled: 300,000 or 5 minutes (recommended); HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters:KeepAliveTime
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -1106,6 +1144,8 @@ Computer Configuration\Policies\Administrative Templates\MSS (Legacy)\MSS: (Keep
 ### 18.4.6 (L1) Ensure 'MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers' is set to 'Enabled' (Automated)
 
 *PDF pages 506-507*
+
+> **Derived for automation** (not CIS text): MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Parameters:NoNameReleaseOnDemand
 
 #### Profile Applicability
 
@@ -1162,6 +1202,8 @@ Enabled.
 
 *PDF pages 508-509*
 
+> **Derived for automation** (not CIS text): MSS: (PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses (could lead to DoS) = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters:PerformRouterDiscovery
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -1212,6 +1254,8 @@ Enable only if DHCP sends the Perform Router Discovery option.
 ### 18.4.8 (L1) Ensure 'MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended)' is set to 'Enabled' (Automated)
 
 *PDF pages 510-511*
+
+> **Derived for automation** (not CIS text): MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended) = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager:SafeDllSearchMode
 
 #### Profile Applicability
 
@@ -1272,6 +1316,8 @@ Enabled.
 
 *PDF pages 512-513*
 
+> **Derived for automation** (not CIS text): MSS: (ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires (0 recommended) = Enabled: 5 or fewer seconds; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ScreenSaverGracePeriod
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -1322,6 +1368,8 @@ Computer Configuration\Policies\Administrative Templates\MSS (Legacy)\MSS: (Scre
 ### 18.4.10 (L2) Ensure 'MSS: (TcpMaxDataRetransmissions IPv6) How many times unacknowledged data is retransmitted' is set to 'Enabled: 3' (Automated)
 
 *PDF pages 514-515*
+
+> **Derived for automation** (not CIS text): MSS: (TcpMaxDataRetransmissions IPv6) How many times unacknowledged data is retransmitted = Enabled: 3; HKLM\SYSTEM\CurrentControlSet\Services\TCPIP6\Parameters:TcpMaxDataRetransmissions
 
 #### Profile Applicability
 
@@ -1374,6 +1422,8 @@ Computer Configuration\Policies\Administrative Templates\MSS (Legacy)\MSS:(TcpMa
 
 *PDF pages 516-517*
 
+> **Derived for automation** (not CIS text): MSS: (TcpMaxDataRetransmissions) How many times unacknowledged data is retransmitted = Enabled: 3; HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters:TcpMaxDataRetransmissions
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -1424,6 +1474,8 @@ Computer Configuration\Policies\Administrative Templates\MSS (Legacy)\MSS:(TcpMa
 ### 18.4.12 (L1) Ensure 'MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning' is set to 'Enabled: 90% or less' (Automated)
 
 *PDF pages 518-519*
+
+> **Derived for automation** (not CIS text): MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning = Enabled: 90% or less; HKLM\SYSTEM\CurrentControlSet\Services\Eventlog\Security:WarningLevel
 
 #### Profile Applicability
 
@@ -1509,6 +1561,8 @@ This Group Policy section is provided by the Group Policy template DnsClient.adm
 
 *PDF pages 521-522*
 
+> **Derived for automation** (not CIS text): Turn off multicast name resolution = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\DNSClient:EnableMulticast
+
 #### Profile Applicability
 
 ****  Level 1 - Member Server
@@ -1592,6 +1646,8 @@ This Group Policy section is provided by the Group Policy template LinkLayerTopo
 
 *PDF pages 524-525*
 
+> **Derived for automation** (not CIS text): Turn on Mapper I/O (LLTDIO) driver = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\LLTD:AllowLLTDIOOnDomain HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LLTD:AllowLLTDIOOnPublicNet HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LLTD:EnableLLTDIO HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LLTD:ProhibitLLTDIOOnPrivateNet
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -1644,6 +1700,8 @@ Disabled. (The Mapper I/O (LLTDIO) network protocol driver is turned off.)
 ### 18.5.9.2 (L2) Ensure 'Turn on Responder (RSPNDR) driver' is set to 'Disabled' (Automated)
 
 *PDF pages 526-527*
+
+> **Derived for automation** (not CIS text): Turn on Responder (RSPNDR) driver = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\LLTD:AllowRspndrOnDomain HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LLTD:AllowRspndrOnPublicNet HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LLTD:EnableRspndr HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\LLTD:ProhibitRspndrOnPrivateNet
 
 #### Profile Applicability
 
@@ -1709,6 +1767,8 @@ This Group Policy section is provided by the Group Policy template P2P-pnrp.admx
 ### 18.5.10.2 (L2) Ensure 'Turn off Microsoft Peer-to-Peer Networking Services' is set to 'Enabled' (Automated)
 
 *PDF pages 528-529*
+
+> **Derived for automation** (not CIS text): Turn off Microsoft Peer-to-Peer Networking Services = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Peernet:Disabled
 
 #### Profile Applicability
 
@@ -1777,6 +1837,8 @@ This Group Policy section is provided by the Group Policy template WindowsFirewa
 
 *PDF pages 530-532*
 
+> **Derived for automation** (not CIS text): Prohibit installation and configuration of Network Bridge on your DNS domain network = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections:NC_AllowNetBridge_NLA
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -1829,6 +1891,8 @@ Disabled. (Users are able create and modify the configuration of Network Bridges
 ### 18.5.11.3 (L1) Ensure 'Require domain users to elevate when setting a network's location' is set to 'Enabled' (Automated)
 
 *PDF pages 533-534*
+
+> **Derived for automation** (not CIS text): Require domain users to elevate when setting a network's location = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Network Connections:NC_StdDomainUserSetLocation
 
 #### Profile Applicability
 
@@ -1898,6 +1962,8 @@ This Group Policy section is provided by the Group Policy template NetworkProvid
 ### 18.5.14.1 (L1) Ensure 'Hardened UNC Paths' is set to 'Enabled, with "Require Mutual Authentication" and "Require Integrity" set for all NETLOGON and SYSVOL shares' (Automated)
 
 *PDF pages 536-538*
+
+> **Derived for automation** (not CIS text): Hardened UNC Paths = Enabled, with "Require Mutual Authentication" and "Require Integrity" set for all NETLOGON and SYSVOL shares; HKLM\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths:\\\NETLOGON HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths:\\\SYSVOL
 
 #### Profile Applicability
 
@@ -2004,6 +2070,8 @@ This Group Policy section is provided by the Group Policy template tcpip.admx/ad
 
 *PDF pages 541-542*
 
+> **Derived for automation** (not CIS text): DisabledComponents = 0xff (255); HKLM\SYSTEM\CurrentControlSet\Services\TCPIP6\Parameters:DisabledComponents
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -2065,6 +2133,8 @@ This Group Policy section is provided by the Group Policy template WindowsConnec
 
 *PDF pages 543-545*
 
+> **Derived for automation** (not CIS text): Configuration of wireless settings using Windows Connect Now = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars:EnableRegistrars HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars:DisableUPnPRegistrar HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars:DisableInBand802DOT11Registrar HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars:DisableFlashConfigRegistrar HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WCN\Registrars:DisableWPDRegistrar
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -2116,6 +2186,8 @@ WCN operations are enabled and allowed over all media.
 ### 18.5.20.2 (L2) Ensure 'Prohibit access of the Windows Connect Now wizards' is set to 'Enabled' (Automated)
 
 *PDF pages 546-547*
+
+> **Derived for automation** (not CIS text): Prohibit access of the Windows Connect Now wizards = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WCN\UI:DisableWcnUi
 
 #### Profile Applicability
 
@@ -2174,6 +2246,8 @@ This Group Policy section is provided by the Group Policy template WCM.admx/adml
 
 *PDF pages 548-549*
 
+> **Derived for automation** (not CIS text): Minimize the number of simultaneous connections to the Internet or a Windows Domain = Enabled: 1 = Minimize simultaneous connections; HKLM\SOFTWARE\Policies\Microsoft\Windows\WcmSvc\GroupPolicy:fMinimizeConnections
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -2224,6 +2298,8 @@ Enabled: 1 = Minimize simultaneous connections. (Any new automatic internet conn
 ### 18.5.21.2 (L2) Ensure 'Prohibit connection to non-domain networks when connected to domain authenticated network' is set to 'Enabled' (MS only) (Automated)
 
 *PDF pages 550-551*
+
+> **Derived for automation** (not CIS text): Prohibit connection to non-domain networks when connected to domain authenticated network = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WcmSvc\GroupPolicy:fBlockNonDomain
 
 #### Profile Applicability
 
@@ -2283,6 +2359,8 @@ This Group Policy section is provided by the Group Policy template Printing.admx
 ### 18.6.1 (L1) Ensure 'Allow Print Spooler to accept client connections' is set to 'Disabled' (Automated)
 
 *PDF pages 552-554*
+
+> **Derived for automation** (not CIS text): Allow Print Spooler to accept client connections = Disabled; HKLM\Software\Policies\Microsoft\Windows NT\Printers:RegisterSpoolerRemoteRpcEndPoint
 
 #### Profile Applicability
 
@@ -2344,6 +2422,8 @@ Enabled. (The Print Spooler will always accept client connections.)
 ### 18.6.2 (L1) Ensure 'Point and Print Restrictions: When installing drivers for a new connection' is set to 'Enabled: Show warning and elevation prompt' (Automated)
 
 *PDF pages 555-557*
+
+> **Derived for automation** (not CIS text): Point and Print Restrictions: When installing drivers for a new connection = Enabled: Show warning and elevation prompt; HKLM\Software\Policies\Microsoft\Windows NT\Printers\PointAndPrint:NoWarningNoElevationOnInstall
 
 #### Profile Applicability
 
@@ -2413,6 +2493,8 @@ Enabled. (Windows computers will show a warning and a security elevation prompt 
 ### 18.6.3 (L1) Ensure 'Point and Print Restrictions: When updating drivers for an existing connection' is set to 'Enabled: Show warning and elevation prompt' (Automated)
 
 *PDF pages 558-560*
+
+> **Derived for automation** (not CIS text): Point and Print Restrictions: When updating drivers for an existing connection = Enabled: Show warning and elevation prompt; HKLM\Software\Policies\Microsoft\Windows NT\Printers\PointAndPrint:UpdatePromptSettings
 
 #### Profile Applicability
 
@@ -2495,6 +2577,8 @@ This Group Policy section is provided by the Group Policy template WPN.admx/adml
 
 *PDF pages 561-562*
 
+> **Derived for automation** (not CIS text): Turn off notifications network usage = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications:NoCloudApplicationNotification
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -2570,6 +2654,8 @@ This Group Policy section is provided by the Group Policy template AuditSettings
 
 *PDF pages 564-565*
 
+> **Derived for automation** (not CIS text): Include command line in process creation events = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit:ProcessCreationIncludeCmdLine_Enabled
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -2628,6 +2714,8 @@ This Group Policy section is provided by the Group Policy template CredSsp.admx/
 ### 18.8.4.1 (L1) Ensure 'Encryption Oracle Remediation' is set to 'Enabled: Force Updated Clients' (Automated)
 
 *PDF pages 566-568*
+
+> **Derived for automation** (not CIS text): Encryption Oracle Remediation = Enabled: Force Updated Clients; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\CredSSP\Parameters:AllowEncryptionOracle
 
 #### Profile Applicability
 
@@ -2742,6 +2830,8 @@ This Group Policy section is provided by the Group Policy template EarlyLaunchAM
 
 *PDF pages 571-573*
 
+> **Derived for automation** (not CIS text): Boot-Start Driver Initialization Policy = Enabled: Good, unknown and bad but critical; HKLM\SYSTEM\CurrentControlSet\Policies\EarlyLaunch:DriverLoadPolicy
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -2849,6 +2939,8 @@ This Group Policy section is provided by the Group Policy template GroupPolicyPr
 
 *PDF pages 576-577*
 
+> **Derived for automation** (not CIS text): Configure registry policy processing: Do not apply during periodic background processing = Enabled: FALSE; HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}:NoBackgroundPolicy
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -2900,6 +2992,8 @@ Disabled. (Group policies are not reapplied until the next logon or restart.)
 
 *PDF pages 578-579*
 
+> **Derived for automation** (not CIS text): Configure registry policy processing: Process even if the Group Policy objects have not changed = Enabled: TRUE; HKLM\SOFTWARE\Policies\Microsoft\Windows\Group Policy\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}:NoGPOListChanges
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -2950,6 +3044,8 @@ Disabled. (Group policies are not reapplied if they have not been changed.)
 ### 18.8.21.4 (L1) Ensure 'Turn off background refresh of Group Policy' is set to 'Disabled' (Automated)
 
 *PDF pages 580-581*
+
+> **Derived for automation** (not CIS text): Turn off background refresh of Group Policy = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DisableBkGndGroupPolicy
 
 #### Profile Applicability
 
@@ -3014,6 +3110,8 @@ This Group Policy section is provided by the Group Policy template Windows.admx/
 
 *PDF pages 582-583*
 
+> **Derived for automation** (not CIS text): Turn off downloading of print drivers over HTTP = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers:DisableWebPnPDownload
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -3066,6 +3164,8 @@ Disabled. (Users can download print drivers over HTTP.)
 ### 18.8.22.1.2 (L2) Ensure 'Turn off handwriting personalization data sharing' is set to 'Enabled' (Automated)
 
 *PDF pages 584-585*
+
+> **Derived for automation** (not CIS text): Turn off handwriting personalization data sharing = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\TabletPC:PreventHandwritingDataSharing
 
 #### Profile Applicability
 
@@ -3120,6 +3220,8 @@ Tablet PC users can choose whether or not they want to share their writing sampl
 
 *PDF pages 586-587*
 
+> **Derived for automation** (not CIS text): Turn off handwriting recognition error reporting = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\HandwritingErrorReports:PreventHandwritingErrorReports
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -3173,6 +3275,8 @@ Disabled. (Tablet PC users can report handwriting recognition errors to Microsof
 
 *PDF pages 588-590*
 
+> **Derived for automation** (not CIS text): Turn off Internet Connection Wizard if URL connection is referring to Microsoft.com = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Internet Connection Wizard:ExitOnMSICW
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -3221,6 +3325,8 @@ Disabled. (Users can connect to Microsoft to download a list of ISPs for their a
 ### 18.8.22.1.5 (L1) Ensure 'Turn off Internet download for Web publishing and online ordering wizards' is set to 'Enabled' (Automated)
 
 *PDF pages 591-593*
+
+> **Derived for automation** (not CIS text): Turn off Internet download for Web publishing and online ordering wizards = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoWebServices
 
 #### Profile Applicability
 
@@ -3272,6 +3378,8 @@ Disabled. (A list of providers is downloaded when the user uses the web publishi
 ### 18.8.22.1.6 (L2) Ensure 'Turn off printing over HTTP' is set to 'Enabled' (Automated)
 
 *PDF pages 594-595*
+
+> **Derived for automation** (not CIS text): Turn off printing over HTTP = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Printers:DisableHTTPPrinting
 
 #### Profile Applicability
 
@@ -3328,6 +3436,8 @@ Disabled. (Users can choose to print to Internet printers over HTTP.)
 
 *PDF pages 596-597*
 
+> **Derived for automation** (not CIS text): Turn off Registration if URL connection is referring to Microsoft.com = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Registration Wizard Control:NoRegistration
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -3378,6 +3488,8 @@ Disabled. (Users can connect to Microsoft.com to complete the online Windows Reg
 ### 18.8.22.1.8 (L2) Ensure 'Turn off Search Companion content file updates' is set to 'Enabled' (Automated)
 
 *PDF pages 598-599*
+
+> **Derived for automation** (not CIS text): Turn off Search Companion content file updates = Enabled; HKLM\SOFTWARE\Policies\Microsoft\SearchCompanion:DisableContentFileUpdates
 
 #### Profile Applicability
 
@@ -3432,6 +3544,8 @@ Disabled. (Search Companion downloads content updates unless the user is using C
 
 *PDF pages 600-601*
 
+> **Derived for automation** (not CIS text): Turn off the "Order Prints" picture task = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoOnlinePrintsWizard
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -3485,6 +3599,8 @@ Disabled. (The "Order Prints Online" task is displayed in Picture Tasks in File 
 
 *PDF pages 602-603*
 
+> **Derived for automation** (not CIS text): Turn off the "Publish to Web" task for files and folders = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoPublishingWizard
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -3535,6 +3651,8 @@ Disabled. (The "Publish to Web" task is shown in File and Folder tasks in Window
 ### 18.8.22.1.11 (L2) Ensure 'Turn off the Windows Messenger Customer Experience Improvement Program' is set to 'Enabled' (Automated)
 
 *PDF pages 604-605*
+
+> **Derived for automation** (not CIS text): Turn off the Windows Messenger Customer Experience Improvement Program = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Messenger\Client:CEIP
 
 #### Profile Applicability
 
@@ -3587,6 +3705,8 @@ Users have the choice to opt-in and allow information to be collected.
 
 *PDF pages 606-607*
 
+> **Derived for automation** (not CIS text): Turn off Windows Customer Experience Improvement Program = Enabled; HKLM\SOFTWARE\Policies\Microsoft\SQMClient\Windows:CEIPEnable
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -3637,6 +3757,8 @@ The Administrator can use the Problem Reports and Solutions component in Control
 ### 18.8.22.1.13 (L2) Ensure 'Turn off Windows Error Reporting' is set to 'Enabled' (Automated)
 
 *PDF pages 608-609*
+
+> **Derived for automation** (not CIS text): Turn off Windows Error Reporting = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Error Reporting:Disabled HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\PCHealth\ErrorReporting:DoReport
 
 #### Profile Applicability
 
@@ -3721,6 +3843,8 @@ This Group Policy section is provided by the Group Policy template Globalization
 
 *PDF pages 611-612*
 
+> **Derived for automation** (not CIS text): Disallow copying of user input methods to the system account for sign-in = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Control Panel\International:BlockUserInputMethodsForSignIn
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -3778,6 +3902,8 @@ This Group Policy section is provided by the Group Policy template Logon.admx/ad
 
 *PDF pages 613-614*
 
+> **Derived for automation** (not CIS text): Do not display network selection UI = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\System:DontDisplayNetworkSelectionUI
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -3828,6 +3954,8 @@ Disabled. (Any user can disconnect the PC from the network or can connect the PC
 ### 18.8.28.2 (L1) Ensure 'Do not enumerate connected users on domain- joined computers' is set to 'Enabled' (Automated)
 
 *PDF pages 615-616*
+
+> **Derived for automation** (not CIS text): Do not enumerate connected users on domain- joined computers = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\System:DontEnumerateConnectedUsers
 
 #### Profile Applicability
 
@@ -3880,6 +4008,8 @@ Disabled. (Connected users will be enumerated on domain-joined computers.)
 
 *PDF pages 617-618*
 
+> **Derived for automation** (not CIS text): Enumerate local users on domain-joined computers = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\System:EnumerateLocalUsers
+
 #### Profile Applicability
 
 ****  Level 1 - Member Server
@@ -3928,6 +4058,8 @@ Disabled. (The Logon UI will not enumerate local users on domain-joined computer
 ### 18.8.28.4 (L1) Ensure 'Turn off app notifications on the lock screen' is set to 'Enabled' (Automated)
 
 *PDF pages 619-620*
+
+> **Derived for automation** (not CIS text): Turn off app notifications on the lock screen = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\System:DisableLockScreenAppNotifications
 
 #### Profile Applicability
 
@@ -3979,6 +4111,8 @@ Disabled. (Users can choose which apps display notifications on the lock screen.
 ### 18.8.28.5 (L1) Ensure 'Turn off picture password sign-in' is set to 'Enabled' (Automated)
 
 *PDF pages 621-622*
+
+> **Derived for automation** (not CIS text): Turn off picture password sign-in = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\System:BlockDomainPicturePassword
 
 #### Profile Applicability
 
@@ -4032,6 +4166,8 @@ Disabled. (Users can set up and use a picture password.)
 ### 18.8.28.6 (L1) Ensure 'Turn on convenience PIN sign-in' is set to 'Disabled' (Automated)
 
 *PDF pages 623-624*
+
+> **Derived for automation** (not CIS text): Turn on convenience PIN sign-in = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\System:AllowDomainPINLogon
 
 #### Profile Applicability
 
@@ -4160,6 +4296,8 @@ This Group Policy section is provided by the Group Policy template Power.admx/ad
 
 *PDF pages 628-629*
 
+> **Derived for automation** (not CIS text): Require a password when a computer wakes (on battery) = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51:DCSettingIndex
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -4210,6 +4348,8 @@ Enabled. (The user is prompted for a password when the system resumes from sleep
 ### 18.8.34.6.2 (L1) Ensure 'Require a password when a computer wakes (plugged in)' is set to 'Enabled' (Automated)
 
 *PDF pages 630-631*
+
+> **Derived for automation** (not CIS text): Require a password when a computer wakes (plugged in) = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Power\PowerSettings\0e796bdb-100d-47d6-a2d5-f7d2daa51f51:ACSettingIndex
 
 #### Profile Applicability
 
@@ -4274,6 +4414,8 @@ This Group Policy section is provided by the Group Policy template RemoteAssista
 
 *PDF pages 633-634*
 
+> **Derived for automation** (not CIS text): Configure Offer Remote Assistance = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fAllowUnsolicited
+
 #### Profile Applicability
 
 ****  Level 1 - Domain Controller
@@ -4326,6 +4468,8 @@ Disabled. (Users on this computer cannot get help from their corporate technical
 ### 18.8.36.2 (L1) Ensure 'Configure Solicited Remote Assistance' is set to 'Disabled' (Automated)
 
 *PDF pages 635-636*
+
+> **Derived for automation** (not CIS text): Configure Solicited Remote Assistance = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services:fAllowToGetHelp
 
 #### Profile Applicability
 
@@ -4384,6 +4528,8 @@ This Group Policy section is provided by the Group Policy template RPC.admx/adml
 
 *PDF pages 637-638*
 
+> **Derived for automation** (not CIS text): Enable RPC Endpoint Mapper Client Authentication = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Rpc:EnableAuthEpResolution
+
 #### Profile Applicability
 
 ****  Level 1 - Member Server
@@ -4434,6 +4580,8 @@ Disabled. (RPC clients will not authenticate to the Endpoint Mapper Service, but
 ### 18.8.37.2 (L2) Ensure 'Restrict Unauthenticated RPC clients' is set to 'Enabled: Authenticated' (MS only) (Automated)
 
 *PDF pages 639-641*
+
+> **Derived for automation** (not CIS text): Restrict Unauthenticated RPC clients = Enabled: Authenticated; HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Rpc:RestrictRemoteClients
 
 #### Profile Applicability
 
@@ -4586,6 +4734,8 @@ This Group Policy section is provided by the Group Policy template MSDT.admx/adm
 
 *PDF pages 646-647*
 
+> **Derived for automation** (not CIS text): Microsoft Support Diagnostic Tool: Turn on MSDT interactive communication with support provider = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\ScriptedDiagnosticsProvider\Policy:DisableQueryRemoteServer
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -4673,6 +4823,8 @@ This Group Policy section is provided by the Group Policy template PerformancePe
 
 *PDF pages 650-651*
 
+> **Derived for automation** (not CIS text): Enable/Disable PerfTrack = Disabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\WDI\{9c5a40da-b965-4fc3-8781-88dd50a6299d}:ScenarioExecutionEnabled
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -4735,6 +4887,8 @@ This Group Policy section is provided by the Group Policy template UserProfiles.
 ### 18.8.49.1 (L2) Ensure 'Turn off the advertising ID' is set to 'Enabled' (Automated)
 
 *PDF pages 653-654*
+
+> **Derived for automation** (not CIS text): Turn off the advertising ID = Enabled; HKLM\SOFTWARE\Policies\Microsoft\Windows\AdvertisingInfo:DisabledByGroupPolicy
 
 #### Profile Applicability
 
@@ -4811,6 +4965,8 @@ This Group Policy section is provided by the Group Policy template W32Time.admx/
 
 *PDF pages 656-657*
 
+> **Derived for automation** (not CIS text): Enable Windows NTP Client = Enabled; HKLM\SOFTWARE\Policies\Microsoft\W32Time\TimeProviders\NtpClient:Enabled
+
 #### Profile Applicability
 
 ****  Level 2 - Domain Controller
@@ -4861,6 +5017,8 @@ Disabled. (The local computer clock does not synchronize time with NTP servers.)
 ### 18.8.52.1.2 (L2) Ensure 'Enable Windows NTP Server' is set to 'Disabled' (MS only) (Automated)
 
 *PDF pages 658-659*
+
+> **Derived for automation** (not CIS text): Enable Windows NTP Server = Disabled; HKLM\SOFTWARE\Policies\Microsoft\W32Time\TimeProviders\NtpServer:Enabled
 
 #### Profile Applicability
 

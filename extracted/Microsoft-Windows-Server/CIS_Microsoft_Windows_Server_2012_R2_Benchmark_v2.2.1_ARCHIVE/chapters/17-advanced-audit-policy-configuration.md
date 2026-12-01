@@ -16,6 +16,8 @@ This section contains recommendations for configuring the Account Logon audit po
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): Audit Credential Validation = Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -80,6 +82,8 @@ This section contains recommendations for configuring the Account Management aud
 
 *PDF pages 336-337*
 
+> **Derived for automation** (not CIS text): Audit Application Group Management = Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -136,6 +140,8 @@ No Auditing.
 
 *PDF pages 338-339*
 
+> **Derived for automation** (not CIS text): Audit Computer Account Management = Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -191,6 +197,8 @@ Success.
 ### 17.2.3 (L1) Ensure 'Audit Distribution Group Management' is set to 'Success and Failure' (DC only) (Scored)
 
 *PDF pages 340-341*
+
+> **Derived for automation** (not CIS text): Audit Distribution Group Management = Success and Failure
 
 #### Profile Applicability
 
@@ -270,6 +278,8 @@ No Auditing.
 
 *PDF pages 342-343*
 
+> **Derived for automation** (not CIS text): Audit Other Account Management Events = Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -323,6 +333,8 @@ No Auditing.
 ### 17.2.5 (L1) Ensure 'Audit Security Group Management' is set to 'Success and Failure' (Scored)
 
 *PDF pages 344-345*
+
+> **Derived for automation** (not CIS text): Audit Security Group Management = Success and Failure
 
 #### Profile Applicability
 
@@ -405,6 +417,8 @@ Success.
 ### 17.2.6 (L1) Ensure 'Audit User Account Management' is set to 'Success and Failure' (Scored)
 
 *PDF pages 346-347*
+
+> **Derived for automation** (not CIS text): Audit User Account Management = Success and Failure
 
 #### Profile Applicability
 
@@ -492,6 +506,8 @@ This section contains recommendations for configuring the Detailed Tracking audi
 
 *PDF pages 348-349*
 
+> **Derived for automation** (not CIS text): Audit Process Creation = Success
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -548,6 +564,8 @@ This section contains recommendations for configuring the Directory Services Acc
 
 *PDF pages 350-351*
 
+> **Derived for automation** (not CIS text): Audit Directory Service Access = Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -597,6 +615,8 @@ Success.
 ### 17.4.2 (L1) Ensure 'Audit Directory Service Changes' is set to 'Success and Failure' (DC only) (Scored)
 
 *PDF pages 352-353*
+
+> **Derived for automation** (not CIS text): Audit Directory Service Changes = Success and Failure
 
 #### Profile Applicability
 
@@ -658,6 +678,8 @@ This section contains recommendations for configuring the Logon/Logoff audit pol
 
 *PDF pages 354-355*
 
+> **Derived for automation** (not CIS text): Audit Account Lockout = Success
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -709,6 +731,8 @@ Success.
 ### 17.5.2 (L1) Ensure 'Audit Logoff' is set to 'Success' (Scored)
 
 *PDF pages 356-357*
+
+> **Derived for automation** (not CIS text): Audit Logoff = Success
 
 #### Profile Applicability
 
@@ -763,6 +787,8 @@ Success.
 ### 17.5.3 (L1) Ensure 'Audit Logon' is set to 'Success and Failure' (Scored)
 
 *PDF pages 358-359*
+
+> **Derived for automation** (not CIS text): Audit Logon = Success and Failure
 
 #### Profile Applicability
 
@@ -821,6 +847,8 @@ Success and Failure.
 ### 17.5.4 (L1) Ensure 'Audit Other Logon/Logoff Events' is set to 'Success and Failure' (Scored)
 
 *PDF pages 360-361*
+
+> **Derived for automation** (not CIS text): Audit Other Logon/Logoff Events = Success and Failure
 
 #### Profile Applicability
 
@@ -892,6 +920,8 @@ No Auditing.
 
 *PDF pages 362-363*
 
+> **Derived for automation** (not CIS text): Audit Special Logon = Success
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -948,6 +978,8 @@ This section contains recommendations for configuring the Object Access audit po
 
 *PDF pages 364-365*
 
+> **Derived for automation** (not CIS text): Audit Removable Storage = Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1003,6 +1035,8 @@ This section contains recommendations for configuring the Policy Change audit po
 ### 17.7.1 (L1) Ensure 'Audit Audit Policy Change' is set to 'Success and Failure' (Scored)
 
 *PDF pages 366-367*
+
+> **Derived for automation** (not CIS text): Audit Audit Policy Change = Success and Failure
 
 #### Profile Applicability
 
@@ -1071,6 +1105,8 @@ Success.
 ### 17.7.2 (L1) Ensure 'Audit Authentication Policy Change' is set to 'Success' (Scored)
 
 *PDF pages 368-369*
+
+> **Derived for automation** (not CIS text): Audit Authentication Policy Change = Success
 
 #### Profile Applicability
 
@@ -1148,6 +1184,8 @@ This section contains recommendations for configuring the Privilege Use audit po
 
 *PDF pages 370-371*
 
+> **Derived for automation** (not CIS text): Audit Sensitive Privilege Use = Success and Failure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1207,6 +1245,8 @@ This section contains recommendations for configuring the System audit policy.
 ### 17.9.1 (L1) Ensure 'Audit IPsec Driver' is set to 'Success and Failure' (Scored)
 
 *PDF pages 372-374*
+
+> **Derived for automation** (not CIS text): Audit IPsec Driver = Success and Failure
 
 #### Profile Applicability
 
@@ -1279,6 +1319,8 @@ No Auditing.
 ### 17.9.2 (L1) Ensure 'Audit Other System Events' is set to 'Success and Failure' (Scored)
 
 *PDF pages 375-376*
+
+> **Derived for automation** (not CIS text): Audit Other System Events = Success and Failure
 
 #### Profile Applicability
 
@@ -1356,6 +1398,8 @@ Success and Failure.
 
 *PDF pages 377-378*
 
+> **Derived for automation** (not CIS text): Audit Security State Change = Success
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1409,6 +1453,8 @@ Success.
 ### 17.9.4 (L1) Ensure 'Audit Security System Extension' is set to 'Success and Failure' (Scored)
 
 *PDF pages 379-380*
+
+> **Derived for automation** (not CIS text): Audit Security System Extension = Success and Failure
 
 #### Profile Applicability
 
@@ -1469,6 +1515,8 @@ No Auditing.
 ### 17.9.5 (L1) Ensure 'Audit System Integrity' is set to 'Success and Failure' (Scored)
 
 *PDF pages 381-382*
+
+> **Derived for automation** (not CIS text): Audit System Integrity = Success and Failure
 
 #### Profile Applicability
 

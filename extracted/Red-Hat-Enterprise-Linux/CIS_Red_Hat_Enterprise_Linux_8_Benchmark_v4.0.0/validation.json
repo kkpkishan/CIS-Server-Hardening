@@ -2,19 +2,15 @@
  "status": "PASS_WITH_WARNINGS",
  "errors": [],
  "warnings": [
-  "Sections the PDF itself does not have (CIS omission): {'2.1.18': ['audit'], '3.3.1.4': ['audit']}"
+  "2.1.18: 'Audit:' heading missing in the PDF: the audit procedure printed at the end of Impact (page 340) was moved to Audit",
+  "3.3.1.4: 'Audit:' heading missing in the PDF: the audit procedure printed at the end of Impact (page 456) was moved to Audit"
  ],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 322,
  "missing_fields": {},
- "sections_absent_in_pdf": {
-  "2.1.18": [
-   "audit"
-  ],
-  "3.3.1.4": [
-   "audit"
-  ]
- },
+ "sections_absent_in_pdf": {},
  "empty_fields": {},
  "cis_controls_crosscheck": {},
  "cis_controls_inconsistent": {},
@@ -29,8 +25,9 @@
   "lines_rec_body": 25687
  },
  "shell_syntax": {
-  "checked": 786,
-  "passed": 764,
+  "checked": 818,
+  "passed": 796,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "1.6.1",
@@ -178,7 +175,7 @@
   "with_description": 322,
   "with_rationale": 322,
   "with_impact": 77,
-  "with_audit": 320,
+  "with_audit": 322,
   "with_remediation": 322,
   "with_default_value": 110,
   "with_references": 297,
@@ -186,12 +183,30 @@
   "with_additional_information": 77,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "script": 199,
-   "expected_output": 266,
-   "command": 823,
-   "file_content": 169,
+   "script": 230,
+   "command": 840,
+   "expected_output": 235,
+   "file_content": 159,
    "other": 20
-  }
+  },
+  "derived": {
+   "audit_rules": 19,
+   "file_content_blocks": 136,
+   "file_permissions": 27,
+   "kernel_modules": 17,
+   "mount": 24,
+   "nist_800_53": 290,
+   "packages": 40,
+   "paths": 289,
+   "placeholders": 54,
+   "script_variables": 89,
+   "services": 49,
+   "sshd": 19,
+   "stat_expected": 15,
+   "stig": 129,
+   "sysctl": 34
+  },
+  "repaired": 2
  },
  "text_coverage": {
   "pdf_words": 161041,

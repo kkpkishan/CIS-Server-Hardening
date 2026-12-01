@@ -36,6 +36,8 @@ Command to re-load the SSH daemon configuration:
 
 *PDF pages 502-504*
 
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config mode=u-x,og-rwx; /etc/ssh/sshd_config owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -411,6 +413,8 @@ T1557, T1557.000 TA0003, TA0006 M1022
 
 *PDF pages 513-515*
 
+> **Derived for automation** (not CIS text): sshd allowusers=<userlist> allowgroups=<grouplist> denyusers=<userlist> denygroups=<grouplist>
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -511,6 +515,8 @@ T1021, T1021.004 TA0008 M1018
 
 *PDF pages 516-517*
 
+> **Derived for automation** (not CIS text): sshd banner=/etc/issue.net
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -576,6 +582,8 @@ TA0001, TA0007 M1035
 ### 5.1.6 Ensure sshd Ciphers are configured (Automated)
 
 *PDF pages 518-520*
+
+> **Derived for automation** (not CIS text): sshd ciphers=-3des-cbc,aes128-cbc,aes192-cbc,aes256-cbc,chacha20-poly1305@openssh.com
 
 #### Profile Applicability
 
@@ -673,6 +681,8 @@ T1040, T1040.000, T1557 TA0006 M1041
 
 *PDF pages 521-523*
 
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=15 clientalivecountmax=3
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -761,6 +771,8 @@ T1078, T1078.001, T1078.002, T1078.003 TA0001 M1026
 
 *PDF pages 524-526*
 
+> **Derived for automation** (not CIS text): sshd disableforwarding=yes
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -836,6 +848,8 @@ T1210, T1210.000 TA0008 M1042
 
 *PDF pages 527-528*
 
+> **Derived for automation** (not CIS text): sshd gssapiauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Workstation
@@ -909,6 +923,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 
 *PDF pages 529-530*
 
+> **Derived for automation** (not CIS text): sshd hostbasedauthentication=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -974,6 +990,8 @@ T1078, T1078.001, T1078.003 TA0001 M1042
 ### 5.1.11 Ensure sshd IgnoreRhosts is enabled (Automated)
 
 *PDF pages 531-532*
+
+> **Derived for automation** (not CIS text): sshd ignorerhosts=yes
 
 #### Profile Applicability
 
@@ -1047,6 +1065,8 @@ T1078, T1078.001, T1078.003 TA0001 M1027
 ### 5.1.12 Ensure sshd KexAlgorithms is configured (Automated)
 
 *PDF pages 533-535*
+
+> **Derived for automation** (not CIS text): sshd kexalgorithms=-diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
 
 #### Profile Applicability
 
@@ -1211,6 +1231,8 @@ T1110, T1110.001, T1110.003, T1110.004 TA0006 M1036
 
 *PDF pages 538-539*
 
+> **Derived for automation** (not CIS text): sshd loglevel=VERBOSE\|INFO
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1288,6 +1310,8 @@ T1562, T1562.006 TA0005
 ### 5.1.15 Ensure sshd MACs are configured (Automated)
 
 *PDF pages 540-542*
+
+> **Derived for automation** (not CIS text): sshd macs=-hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-sha1-96,umac-64@openssh.com,hmac-md5-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com
 
 #### Profile Applicability
 
@@ -1381,6 +1405,8 @@ T1040, T1040.000, T1557, T1557.000 TA0006 M1041
 
 *PDF pages 543-544*
 
+> **Derived for automation** (not CIS text): sshd maxauthtries=4
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1451,6 +1477,8 @@ T1110, T1110.001, T1110.003 TA0006 M1036
 ### 5.1.17 Ensure sshd MaxSessions is configured (Automated)
 
 *PDF pages 545-546*
+
+> **Derived for automation** (not CIS text): sshd maxsessions=10
 
 #### Profile Applicability
 
@@ -1524,6 +1552,8 @@ T1499, T1499.002 TA0040
 
 *PDF pages 547-548*
 
+> **Derived for automation** (not CIS text): sshd maxstartups=10:30:60
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1579,6 +1609,8 @@ T1499, T1499.002 TA0040
 ### 5.1.19 Ensure sshd PermitEmptyPasswords is disabled (Automated)
 
 *PDF pages 549-550*
+
+> **Derived for automation** (not CIS text): sshd permitemptypasswords=no
 
 #### Profile Applicability
 
@@ -1651,6 +1683,8 @@ T1021 TA0008 M1042
 
 *PDF pages 551-552*
 
+> **Derived for automation** (not CIS text): sshd permitrootlogin=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1722,6 +1756,8 @@ T1021 TA0008 M1042
 
 *PDF pages 553-554*
 
+> **Derived for automation** (not CIS text): sshd permituserenvironment=no
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1779,6 +1815,8 @@ T1021 TA0008 M1042
 ### 5.1.22 Ensure sshd UsePAM is enabled (Automated)
 
 *PDF pages 555-556*
+
+> **Derived for automation** (not CIS text): sshd usepam=yes
 
 #### Profile Applicability
 
@@ -1862,6 +1900,8 @@ pkexec documentation
 ### 5.2.1 Ensure sudo is installed (Automated)
 
 *PDF pages 558-559*
+
+> **Derived for automation** (not CIS text): packages query: sudo sudo-ldap; packages install: sudo
 
 #### Profile Applicability
 
@@ -2362,6 +2402,8 @@ Updated versions of PAM include additional functionality
 
 *PDF pages 575-575*
 
+> **Derived for automation** (not CIS text): packages query: libpam-runtime; packages update: apt
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2405,6 +2447,8 @@ Version: 1.4.0-9
 
 *PDF pages 576-576*
 
+> **Derived for automation** (not CIS text): packages query: libpam-modules; packages update: apt
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2447,6 +2491,8 @@ Version: 1.4.0-9
 ### 5.3.1.3 Ensure libpam-pwquality is installed (Automated)
 
 *PDF pages 577-577*
+
+> **Derived for automation** (not CIS text): packages query: libpam-pwquality; packages install: libpam-pwquality
 
 #### Profile Applicability
 

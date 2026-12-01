@@ -3,8 +3,7 @@
  "errors": [],
  "warnings": [
   "Formatting repaired: {'inline_field_heading_split': 7}",
-  "No Summary Table in this PDF: completeness checked against its Table of Contents",
-  "Images on pages [55, 57, 58, 60, 120, 121, 138, 140, 141, 165, 215, 216, 217, 218, 219, 228, 229, 269, 271, 302, 314]: their content is not text and is not extracted"
+  "No Summary Table in this PDF: completeness checked against its Table of Contents"
  ],
  "toc_crosscheck": {
   "listed_in_toc": 245,
@@ -30,9 +29,11 @@
   "lines_field_heading": 1944,
   "lines_rec_body": 8326
  },
+ "decorative_images_ignored": 23,
  "shell_syntax": {
   "checked": 0,
   "passed": 0,
+  "corrected": [],
   "failed_with_placeholders": [],
   "failed": []
  },
@@ -56,7 +57,15 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "other": 335
-  }
+  },
+  "derived": {
+   "gpo_path": 203,
+   "recommended_state": 203,
+   "registry": 130,
+   "setting": 245,
+   "value": 199
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 85049,

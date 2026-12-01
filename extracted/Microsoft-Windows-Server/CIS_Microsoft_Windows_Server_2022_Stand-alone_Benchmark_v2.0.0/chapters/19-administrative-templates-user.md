@@ -80,6 +80,8 @@ This Group Policy section is provided by the Group Policy template `WPN.admx/adm
 
 *PDF pages 834-835*
 
+> **Derived for automation** (not CIS text): Turn off toast notifications on the lock screen = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications:NoToastApplicationNotificationOnLockScreen; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -185,6 +187,8 @@ This Group Policy section is provided by the Group Policy template `Windows.admx
 
 *PDF pages 838-839*
 
+> **Derived for automation** (not CIS text): Turn off Help Experience Improvement Program = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Assistance\Client\1.0:NoImplicitFeedback; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -286,6 +290,8 @@ This Group Policy section is provided by the Group Policy template `AttachmentMa
 
 *PDF pages 842-843*
 
+> **Derived for automation** (not CIS text): Do not preserve zone information in file attachments = Disabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments:SaveZoneInformation; REG_DWORD 2
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -344,6 +350,8 @@ Disabled. (Windows marks file attachments with their zone information.)
 ### 19.7.5.2 Ensure 'Notify antivirus programs when opening attachments' is set to 'Enabled' (Automated)
 
 *PDF pages 844-845*
+
+> **Derived for automation** (not CIS text): Notify antivirus programs when opening attachments = Enabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Attachments:ScanWithAntiVirus; REG_DWORD 3
 
 #### Profile Applicability
 
@@ -422,6 +430,8 @@ This Group Policy section is provided by the Group Policy template `CloudContent
 
 *PDF pages 847-848*
 
+> **Derived for automation** (not CIS text): Configure Windows spotlight on lock screen = Disabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:ConfigureWindowsSpotlight; REG_DWORD 2
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -481,6 +491,8 @@ Enabled. (Windows Spotlight is set as the lock screen provider.)
 
 *PDF pages 849-850*
 
+> **Derived for automation** (not CIS text): Do not suggest third-party content in Windows spotlight = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:DisableThirdPartySuggestions; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -538,6 +550,8 @@ Disabled. (Apps and content from third-party software publishers will be suggest
 
 *PDF pages 851-852*
 
+> **Derived for automation** (not CIS text): Do not use diagnostic data for tailored experiences = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:DisableTailoredExperiencesWithDiagnosticData; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -594,6 +608,8 @@ Disabled. (Microsoft will use diagnostic data to provide personalized recommenda
 ### 19.7.8.4 Ensure 'Turn off all Windows spotlight features' is set to 'Enabled' (Automated)
 
 *PDF pages 853-854*
+
+> **Derived for automation** (not CIS text): Turn off all Windows spotlight features = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\Windows\CloudContent:DisableWindowsSpotlightFeatures; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -653,6 +669,8 @@ Disabled. (Windows Spotlight features are allowed.)
 ### 19.7.8.5 Ensure 'Turn off Spotlight collection on Desktop' is set to 'Enabled' (Automated)
 
 *PDF pages 855-856*
+
+> **Derived for automation** (not CIS text): Turn off Spotlight collection on Desktop = Enabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\CloudContent:DisableSpotlightCollectionOnDesktop
 
 #### Profile Applicability
 
@@ -822,6 +840,8 @@ This Group Policy section is provided by the Group Policy template `Sharing.admx
 ### 19.7.26.1 Ensure 'Prevent users from sharing files within their profile.' is set to 'Enabled' (Automated)
 
 *PDF pages 861-862*
+
+> **Derived for automation** (not CIS text): Prevent users from sharing files within their profile. = Enabled; HKU\[USER SID]\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoInplaceSharing; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -1015,6 +1035,8 @@ This Group Policy section is provided by the Group Policy template `WindowsMedia
 ### 19.7.46.2.1 Ensure 'Prevent Codec Download' is set to 'Enabled' (Automated)
 
 *PDF pages 868-869*
+
+> **Derived for automation** (not CIS text): Prevent Codec Download = Enabled; HKU\[USER SID]\Software\Policies\Microsoft\WindowsMediaPlayer:PreventCodecDownload; REG_DWORD 1
 
 #### Profile Applicability
 

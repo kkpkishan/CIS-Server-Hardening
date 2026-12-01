@@ -28,6 +28,8 @@ Note: This should not be considered a comprehensive list of filesystems. You may
 
 *PDF pages 22-23*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -83,6 +85,8 @@ Run the following command to unload the `cramfs` module:
 ### 1.1.1.2 Ensure mounting of freevxfs filesystems is disabled (Automated)
 
 *PDF pages 24-25*
+
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
 
 #### Profile Applicability
 
@@ -140,6 +144,8 @@ rmmod freevxfs
 
 *PDF pages 26-27*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -195,6 +201,8 @@ Run the following command to unload the `jffs2` module:
 ### 1.1.1.4 Ensure mounting of hfs filesystems is disabled (Automated)
 
 *PDF pages 28-29*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -252,6 +260,8 @@ Run the following command to unload the `hfs` module:
 
 *PDF pages 30-31*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -308,6 +318,8 @@ Run the following command to unload the `hfsplus` module:
 
 *PDF pages 32-33*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -363,6 +375,8 @@ Run the following command to unload the `udf` module:
 ### 1.1.2 Ensure /tmp is configured (Automated)
 
 *PDF pages 34-36*
+
+> **Derived for automation** (not CIS text): systemctl enable --now: tmp.mount
 
 #### Profile Applicability
 
@@ -497,6 +511,8 @@ tmp.mount
 
 *PDF pages 37-38*
 
+> **Derived for automation** (not CIS text): systemctl restart: tmp.mount; mount /tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -558,6 +574,8 @@ Run the following command to restart `tmp.mount`
 
 *PDF pages 39-40*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -612,6 +630,8 @@ Run the following command to remount `/tmp` :
 ### 1.1.5 Ensure noexec option set on /tmp partition (Automated)
 
 *PDF pages 41-42*
+
+> **Derived for automation** (not CIS text): mount /tmp: noexec
 
 #### Profile Applicability
 
@@ -732,6 +752,8 @@ Example:
 
 *PDF pages 45-45*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -773,6 +795,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 ### 1.1.8 Ensure nosuid option set on /dev/shm partition (Automated)
 
 *PDF pages 46-46*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
 
 #### Profile Applicability
 
@@ -816,6 +840,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 47-47*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -857,6 +883,8 @@ Edit the `/etc/fstab` file and add `noexec` to the fourth field (mounting option
 ### 1.1.10 Ensure separate partition exists for /var (Automated)
 
 *PDF pages 48-49*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -910,6 +938,8 @@ When modifying `/var` it is advisable to bring the system to emergency mode (so 
 ### 1.1.11 Ensure separate partition exists for /var/tmp (Automated)
 
 *PDF pages 50-51*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
 
 #### Profile Applicability
 
@@ -1082,6 +1112,8 @@ Edit the `/etc/fstab` file and add `noexec` to the fourth field (mounting option
 
 *PDF pages 55-56*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1135,6 +1167,8 @@ When modifying `/var/log` it is advisable to bring the system to emergency mode 
 
 *PDF pages 57-58*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1187,6 +1221,8 @@ When modifying `/var/log/audit` it is advisable to bring the system to emergency
 ### 1.1.17 Ensure separate partition exists for /home (Automated)
 
 *PDF pages 59-60*
+
+> **Derived for automation** (not CIS text): mount /home: separate partition
 
 #### Profile Applicability
 
@@ -1441,6 +1477,8 @@ Run the following command to set the sticky bit on all world writable directorie
 
 *PDF pages 66-67*
 
+> **Derived for automation** (not CIS text): packages query: autofs; packages remove: autofs; systemctl is-enabled: autofs; systemctl disable --now: autofs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1509,6 +1547,8 @@ OR Run the following command to remove `autofs`
 ### 1.1.24 Disable USB Storage (Automated)
 
 *PDF pages 68-69*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage
 
 #### Profile Applicability
 
@@ -1657,6 +1697,8 @@ AIDE is a file integrity checking tool, similar in nature to Tripwire. While it 
 
 *PDF pages 74-75*
 
+> **Derived for automation** (not CIS text): packages query: aide aide-common; packages install: aide aide-common
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1715,6 +1757,8 @@ The prelinking feature can interfere with AIDE because it alters binaries to spe
 ### 1.3.2 Ensure filesystem integrity is regularly checked (Automated)
 
 *PDF pages 76-78*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: aidecheck.service aidecheck.timer; systemctl status: aidecheck.timer; systemctl enable: aidecheck.service; systemctl enable --now: aidecheck.timer; /etc/systemd/system/aidecheck.* owner=root group=root; /etc/systemd/system/aidecheck.* mode=0644
 
 #### Profile Applicability
 
@@ -1994,6 +2038,8 @@ Replace `/boot/grub/grub.cfg` with the appropriate grub configuration file for y
 
 *PDF pages 84-85*
 
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg owner=root group=root; /boot/grub/grub.cfg mode=u-wx,go-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2141,6 +2187,8 @@ On 32 bit systems install a kernel with PAE support, no installation is required
 
 *PDF pages 90-92*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2227,6 +2275,8 @@ If the administrator wants to disable a configuration file supplied by the vendo
 
 *PDF pages 93-94*
 
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2276,6 +2326,8 @@ Uninstall `prelink` using the appropriate package manager or manual installation
 ### 1.5.4 Ensure core dumps are restricted (Automated)
 
 *PDF pages 95-96*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: coredump.service; sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -2385,6 +2437,8 @@ AppArmor provides a Mandatory Access Control (MAC) system that greatly augments 
 ### 1.6.1.1 Ensure AppArmor is installed (Automated)
 
 *PDF pages 99-99*
+
+> **Derived for automation** (not CIS text): packages query: apparmor; packages install: apparmor
 
 #### Profile Applicability
 
@@ -2782,6 +2836,8 @@ Edit the `/etc/issue.net` file with the appropriate contents according to your s
 
 *PDF pages 113-114*
 
+> **Derived for automation** (not CIS text): /etc/motd owner=root group=root; /etc/motd mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2843,6 +2899,8 @@ If Message of the day is not needing, this file can be removed.
 
 *PDF pages 115-115*
 
+> **Derived for automation** (not CIS text): /etc/issue owner=root group=root; /etc/issue mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2891,6 +2949,8 @@ Access: (0644/-rw-r--r--) Uid: ( 0/ root) Gid: ( 0/ root)
 ### 1.7.6 Ensure permissions on /etc/issue.net are configured (Automated)
 
 *PDF pages 116-116*
+
+> **Derived for automation** (not CIS text): /etc/issue.net owner=root group=root; /etc/issue.net mode=u-x,go-wx
 
 #### Profile Applicability
 
@@ -2946,6 +3006,8 @@ The GNOME Display Manager (GDM) is a program that manages graphical display serv
 ### 1.8.1 Ensure GNOME Display Manager is removed (Manual)
 
 *PDF pages 118-118*
+
+> **Derived for automation** (not CIS text): packages query: gdm3; packages remove: gdm3
 
 #### Profile Applicability
 
@@ -3166,6 +3228,8 @@ false (This is denoted by no Enabled= entry in the file `/etc/gdm3/custom.conf` 
 ### 1.9 Ensure updates, patches, and additional security software are installed (Manual)
 
 *PDF pages 125-126*
+
+> **Derived for automation** (not CIS text): packages update: apt
 
 #### Profile Applicability
 

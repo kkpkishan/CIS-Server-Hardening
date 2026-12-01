@@ -16,6 +16,8 @@ The following network parameters determine if the system is to act as a host onl
 
 *PDF pages 54-55*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 Level 1
@@ -57,6 +59,8 @@ Modify active kernel parameters to match:
 ### 7.1.2 Disable Send Packet Redirects (Scored)
 
 *PDF pages 55-56*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects= net.ipv4.conf.default.send_redirects=
 
 #### Profile Applicability
 
@@ -108,6 +112,8 @@ The following network parameters determine if the system is to act as a router. 
 
 *PDF pages 56-57*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route= net.ipv4.conf.default.accept_source_route=
+
 #### Profile Applicability
 
 Level 1
@@ -153,6 +159,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 57-58*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 Level 1
@@ -196,6 +204,8 @@ Modify active kernel parameters to match:
 ### 7.2.3 Disable Secure ICMP Redirect Acceptance (Scored)
 
 *PDF pages 58-58*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -243,6 +253,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 59-59*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1
+
 #### Profile Applicability
 
 Level 1
@@ -286,6 +298,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 59-60*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1
+
 #### Profile Applicability
 
 Level 1
@@ -327,6 +341,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 60-61*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 Level 1
@@ -367,6 +383,8 @@ Modify active kernel parameters to match:
 ### 7.2.7 Enable RFC-recommended Source Route Validation (Scored)
 
 *PDF pages 61-62*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1
 
 #### Profile Applicability
 
@@ -410,6 +428,8 @@ Modify active kernel parameters to match:
 ### 7.2.8 Enable TCP SYN Cookies (Scored)
 
 *PDF pages 62-63*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -457,6 +477,8 @@ IPv6 is a networking protocol that supersedes IPv4. It has more routable address
 
 *PDF pages 63-64*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 Level 1
@@ -500,6 +522,8 @@ Modify active kernel parameters to match:
 ### 7.3.2 Disable IPv6 Redirect Acceptance (Not Scored)
 
 *PDF pages 64-64*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -546,6 +570,8 @@ Modify active kernel parameters to match:
 
 *PDF pages 64-65*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=1
+
 #### Profile Applicability
 
 Level 1
@@ -590,6 +616,8 @@ Run the following command or reboot to apply the changes:
 ### 7.4.1 Install TCP Wrappers (Scored)
 
 *PDF pages 65-66*
+
+> **Derived for automation** (not CIS text): packages query: tcpd; packages install: tcpd
 
 #### Profile Applicability
 
@@ -672,6 +700,8 @@ where each <net>/<mask> combination  (for example, "192.168.1.0/255.255.255.0") 
 
 *PDF pages 67-67*
 
+> **Derived for automation** (not CIS text): /etc/hosts.allow mode=644
+
 #### Profile Applicability
 
 Level 1
@@ -743,6 +773,8 @@ Create `/etc/hosts.deny`:
 ### 7.4.5 Verify Permissions on /etc/hosts.deny (Scored)
 
 *PDF pages 68-68*
+
+> **Derived for automation** (not CIS text): /etc/hosts.deny mode=644
 
 #### Profile Applicability
 

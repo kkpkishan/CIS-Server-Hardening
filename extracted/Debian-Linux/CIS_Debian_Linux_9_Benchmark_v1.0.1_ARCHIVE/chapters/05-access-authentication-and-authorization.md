@@ -12,6 +12,8 @@
 
 *PDF pages 295-295*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: cron; systemctl enable: cron
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -57,6 +59,8 @@ Run the following command to enable `cron`:
 
 *PDF pages 296-296*
 
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -100,6 +104,8 @@ Run the following commands to set ownership and permissions on `/etc/crontab`:
 ### 5.1.3 Ensure permissions on /etc/cron.hourly are configured (Scored)
 
 *PDF pages 297-297*
+
+> **Derived for automation** (not CIS text): /etc/cron.hourly owner=root group=root; /etc/cron.hourly mode=og-rwx
 
 #### Profile Applicability
 
@@ -145,6 +151,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.hourly
 
 *PDF pages 298-298*
 
+> **Derived for automation** (not CIS text): /etc/cron.daily owner=root group=root; /etc/cron.daily mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -188,6 +196,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.daily`
 ### 5.1.5 Ensure permissions on /etc/cron.weekly are configured (Scored)
 
 *PDF pages 299-299*
+
+> **Derived for automation** (not CIS text): /etc/cron.weekly owner=root group=root; /etc/cron.weekly mode=og-rwx
 
 #### Profile Applicability
 
@@ -233,6 +243,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.weekly
 
 *PDF pages 300-300*
 
+> **Derived for automation** (not CIS text): /etc/cron.monthly owner=root group=root; /etc/cron.monthly mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -277,6 +289,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.monthl
 
 *PDF pages 301-302*
 
+> **Derived for automation** (not CIS text): /etc/cron.d owner=root group=root; /etc/cron.d mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -320,6 +334,8 @@ Run the following commands to set ownership and permissions on `/etc/cron.d` :
 ### 5.1.8 Ensure at/cron is restricted to authorized users (Scored)
 
 *PDF pages 303-304*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=og-rwx; /etc/at.allow mode=og-rwx; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -393,6 +409,8 @@ SSH is a secure, encrypted replacement for common login services such as `telnet
 ### 5.2.1 Ensure permissions on /etc/ssh/sshd_config are configured (Scored)
 
 *PDF pages 306-306*
+
+> **Derived for automation** (not CIS text): /etc/ssh/sshd_config owner=root group=root; /etc/ssh/sshd_config mode=og-rwx
 
 #### Profile Applicability
 
@@ -619,6 +637,8 @@ This command not longer exists in newer versions of SSH. This check is still bei
 ### 5.2.5 Ensure SSH LogLevel is appropriate (Scored)
 
 *PDF pages 312-313*
+
+> **Derived for automation** (not CIS text): sshd loglevel=INFO\|VERBOSE
 
 #### Profile Applicability
 
@@ -1019,6 +1039,8 @@ PermitUserEnvironment no
 
 *PDF pages 321-323*
 
+> **Derived for automation** (not CIS text): sshd ciphers=chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1184,6 +1206,8 @@ chacha20-poly1305@openssh.com
 
 *PDF pages 324-327*
 
+> **Derived for automation** (not CIS text): sshd macs=hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1336,6 +1360,8 @@ umac-128-etm@openssh.com
 
 *PDF pages 328-330*
 
+> **Derived for automation** (not CIS text): sshd kexalgorithms=curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1435,6 +1461,8 @@ ecdh-sha2-nistp521
 ### 5.2.16 Ensure SSH Idle Timeout Interval is configured (Scored)
 
 *PDF pages 331-332*
+
+> **Derived for automation** (not CIS text): sshd clientaliveinterval=300 clientalivecountmax=0
 
 #### Profile Applicability
 

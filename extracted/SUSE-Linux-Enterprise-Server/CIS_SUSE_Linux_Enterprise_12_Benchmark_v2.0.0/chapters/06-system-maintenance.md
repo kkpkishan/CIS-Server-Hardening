@@ -92,6 +92,8 @@ Some of the recommendations of this benchmark alter the state of files audited b
 
 *PDF pages 261-261*
 
+> **Derived for automation** (not CIS text): /etc/passwd owner=root group=root; /etc/passwd mode=644
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -129,6 +131,8 @@ Run the following command to set permissions on `/etc/passwd`:
 ### 6.1.3 Ensure permissions on /etc/shadow are configured (Scored)
 
 *PDF pages 262-262*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow mode=000
 
 #### Profile Applicability
 
@@ -168,6 +172,8 @@ Run the following commands to set permissions on `/etc/shadow`:
 
 *PDF pages 263-263*
 
+> **Derived for automation** (not CIS text): /etc/group owner=root group=root; /etc/group mode=644
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -205,6 +211,8 @@ Run the following command to set permissions on `/etc/group`:
 ### 6.1.5 Ensure permissions on /etc/passwd- are configured (Scored)
 
 *PDF pages 264-264*
+
+> **Derived for automation** (not CIS text): /etc/passwd- owner=root group=root; /etc/passwd- mode=600
 
 #### Profile Applicability
 
@@ -244,6 +252,8 @@ Run the following command to set permissions on `/etc/passwd-`:
 
 *PDF pages 265-265*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=root; /etc/shadow- mode=600
+
 #### Profile Applicability
 
   Level 1 - Server
@@ -281,6 +291,8 @@ Run the following command to set permissions on `/etc/shadow-`:
 ### 6.1.7 Ensure permissions on /etc/group- are configured (Scored)
 
 *PDF pages 266-266*
+
+> **Derived for automation** (not CIS text): /etc/group- owner=root group=root; /etc/group- mode=600
 
 #### Profile Applicability
 

@@ -252,6 +252,8 @@ This recommendation is designed around the grub bootloader, if LILO or another b
 
 *PDF pages 188-189*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2
@@ -334,6 +336,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 190-191*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
 - Level 2
@@ -392,6 +396,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.6 Ensure events that modify the system's network environment are collected (Scored)
 
 *PDF pages 192-194*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -479,6 +485,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 195-196*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2
@@ -521,6 +529,8 @@ Add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.8 Ensure login and logout events are collected (Scored)
 
 *PDF pages 197-198*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -566,6 +576,8 @@ Add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.9 Ensure session initiation information is collected (Scored)
 
 *PDF pages 199-200*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -637,6 +649,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.10 Ensure discretionary access control permission modification events are collected (Scored)
 
 *PDF pages 201-203*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -721,6 +735,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.11 Ensure unsuccessful unauthorized file access attempts are collected (Scored)
 
 *PDF pages 204-205*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -850,6 +866,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 208-209*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2
@@ -924,6 +942,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 210-211*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2
@@ -992,6 +1012,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 
 *PDF pages 212-213*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2
@@ -1044,6 +1066,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.16 Ensure system administrator actions (sudolog) are collected (Scored)
 
 *PDF pages 214-215*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1098,6 +1122,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.17 Ensure kernel module loading and unloading is collected (Scored)
 
 *PDF pages 216-217*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -1180,6 +1206,8 @@ Reloading the auditd config to set active settings may require a system reboot.
 ### 4.1.18 Ensure the audit configuration is immutable (Scored)
 
 *PDF pages 218-219*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1767,6 +1795,8 @@ On non designated log hosts edit the `/etc/syslog-ng/syslog-ng.conf` file and re
 ### 4.2.3 Ensure rsyslog or syslog-ng is installed (Scored)
 
 *PDF pages 239-240*
+
+> **Derived for automation** (not CIS text): packages query: rsyslog syslog-ng; packages install: rsyslog syslog-ng
 
 #### Profile Applicability
 

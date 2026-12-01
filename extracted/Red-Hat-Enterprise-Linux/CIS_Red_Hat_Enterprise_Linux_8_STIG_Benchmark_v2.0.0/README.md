@@ -8,7 +8,10 @@ Source PDF: `CIS_Red_Hat_Enterprise_Linux_8_STIG_Benchmark_v2.0.0.pdf` · releas
 | Automated / Manual | 501 / 55 |
 | Level 1 / Level 2 | 231 / 69 |
 | Word coverage | 253,459 / 253,459 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 3 warnings; see `validation.json`) |
+| Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 3 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 
@@ -346,65 +349,65 @@ The following configuration profiles are defined by this Benchmark:
 | [5.2.9](chapters/05-access-control-part1.md#rec-5-2-9) | Ensure sudo timestamp_timeout is configured | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
 | [5.2.10](chapters/05-access-control-part1.md#rec-5-2-10) | Ensure access to the su command is restricted | Automated | Level 1 - Server, Level 1 - Workstation |
 | [5.2.11](chapters/05-access-control-part1.md#rec-5-2-11) | Ensure pam_succeed_if does not exist in /etc/pam.d/sudo | Automated | STIG |
-| [5.3.1.1](chapters/05-access-control-part1.md#rec-5-3-1-1) | Ensure latest version of pam is installed | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.1.2](chapters/05-access-control-part1.md#rec-5-3-1-2) | Ensure latest version of authselect is installed | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.2.1](chapters/05-access-control-part1.md#rec-5-3-2-1) | Ensure active authselect profile includes pam modules | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.2.2](chapters/05-access-control-part1.md#rec-5-3-2-2) | Ensure pam_faillock module is enabled | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
-| [5.3.2.3](chapters/05-access-control-part1.md#rec-5-3-2-3) | Ensure pam_pwquality module is enabled | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
-| [5.3.2.4](chapters/05-access-control-part1.md#rec-5-3-2-4) | Ensure pam_pwhistory module is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.2.5](chapters/05-access-control-part1.md#rec-5-3-2-5) | Ensure pam_unix module is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.1.1](chapters/05-access-control-part1.md#rec-5-3-3-1-1) | Ensure password failed attempts lockout is configured | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.1.2](chapters/05-access-control-part1.md#rec-5-3-3-1-2) | Ensure password unlock time is configured | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.1.3](chapters/05-access-control-part1.md#rec-5-3-3-1-3) | Ensure password failed attempts lockout includes root account | Automated | Level 2 - Server, Level 2 - Workstation |
-| [5.3.3.1.4](chapters/05-access-control-part1.md#rec-5-3-3-1-4) | Ensure deny is configured on the pam_faillock module | Automated | STIG |
-| [5.3.3.1.5](chapters/05-access-control-part1.md#rec-5-3-3-1-5) | Ensure deny is configured in /etc/security/faillock.conf | Automated | STIG |
-| [5.3.3.1.6](chapters/05-access-control-part1.md#rec-5-3-3-1-6) | Ensure fail_interval is configured on the pam_faillock module | Automated | STIG |
-| [5.3.3.1.7](chapters/05-access-control-part1.md#rec-5-3-3-1-7) | Ensure fail_interval is configured in /etc/security/faillock.conf | Automated | STIG |
-| [5.3.3.1.8](chapters/05-access-control-part1.md#rec-5-3-3-1-8) | Ensure unlock_time is configured on the pam_faillock module | Automated | STIG |
-| [5.3.3.1.9](chapters/05-access-control-part1.md#rec-5-3-3-1-9) | Ensure unlock_time is configured in /etc/security/faillock.conf | Automated | STIG |
-| [5.3.3.1.10](chapters/05-access-control-part1.md#rec-5-3-3-1-10) | Ensure dir is configured on the pam_faillock module | Automated | STIG |
-| [5.3.3.1.11](chapters/05-access-control-part1.md#rec-5-3-3-1-11) | Ensure dir is configured in /etc/security/faillock.conf | Automated | STIG |
-| [5.3.3.1.12](chapters/05-access-control-part1.md#rec-5-3-3-1-12) | Ensure silent is set on the pam_faillock module | Automated | STIG |
-| [5.3.3.1.13](chapters/05-access-control-part1.md#rec-5-3-3-1-13) | Ensure silent is set in /etc/security/faillock.conf | Automated | STIG |
-| [5.3.3.1.14](chapters/05-access-control-part1.md#rec-5-3-3-1-14) | Ensure audit is set on the pam_faillock module | Automated | STIG |
-| [5.3.3.1.15](chapters/05-access-control-part1.md#rec-5-3-3-1-15) | Ensure audit is set in /etc/security/faillock.conf | Automated | STIG |
-| [5.3.3.1.16](chapters/05-access-control-part1.md#rec-5-3-3-1-16) | Ensure even_deny_root is set on the pam_faillock module | Automated | STIG |
-| [5.3.3.1.17](chapters/05-access-control-part1.md#rec-5-3-3-1-17) | Ensure even_deny_root is set in /etc/security/faillock.conf | Automated | STIG |
-| [5.3.3.1.18](chapters/05-access-control-part1.md#rec-5-3-3-1-18) | Ensure the use of a non-default faillock tally directory while SELinux enforces a targeted policy | Manual | STIG |
-| [5.3.3.1.19](chapters/05-access-control-part1.md#rec-5-3-3-1-19) | Ensure the use of a non-default faillock tally directory on the pam_faillock module while SELinux enforces a targeted policy | Manual | STIG |
-| [5.3.3.2.1](chapters/05-access-control-part1.md#rec-5-3-3-2-1) | Ensure password number of changed characters is configured | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.2.2](chapters/05-access-control-part1.md#rec-5-3-3-2-2) | Ensure password length is configured | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.2.3](chapters/05-access-control-part1.md#rec-5-3-3-2-3) | Ensure password complexity is configured | Manual | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.2.4](chapters/05-access-control-part1.md#rec-5-3-3-2-4) | Ensure password same consecutive characters is configured | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
-| [5.3.3.2.5](chapters/05-access-control-part1.md#rec-5-3-3-2-5) | Ensure password maximum sequential characters is configured | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.2.6](chapters/05-access-control-part1.md#rec-5-3-3-2-6) | Ensure password dictionary check is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.2.7](chapters/05-access-control-part1.md#rec-5-3-3-2-7) | Ensure password quality is enforced for the root user | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.2.8](chapters/05-access-control-part1.md#rec-5-3-3-2-8) | Ensure the operating system enforces a minimum 15- character password length | Automated | STIG |
-| [5.3.3.2.9](chapters/05-access-control-part1.md#rec-5-3-3-2-9) | Ensure ucredit is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.2.10](chapters/05-access-control-part1.md#rec-5-3-3-2-10) | Ensure lcredit is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.2.11](chapters/05-access-control-part1.md#rec-5-3-3-2-11) | Ensure dcredit is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.2.12](chapters/05-access-control-part1.md#rec-5-3-3-2-12) | Ensure ocredit is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.2.13](chapters/05-access-control-part1.md#rec-5-3-3-2-13) | Ensure maxclassrepeat is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.2.14](chapters/05-access-control-part1.md#rec-5-3-3-2-14) | Ensure minclass is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.2.15](chapters/05-access-control-part1.md#rec-5-3-3-2-15) | Ensure difok is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.2.16](chapters/05-access-control-part1.md#rec-5-3-3-2-16) | Ensure dictcheck is configured | Automated | STIG |
-| [5.3.3.2.17](chapters/05-access-control-part1.md#rec-5-3-3-2-17) | Ensure retry is configured on the pam_pwquality module in /etc/pam.d/system-auth | Automated | STIG |
-| [5.3.3.2.18](chapters/05-access-control-part1.md#rec-5-3-3-2-18) | Ensure retry is configured on the pam_pwquality module in /etc/pam.d/password-auth | Automated | STIG |
-| [5.3.3.2.19](chapters/05-access-control-part1.md#rec-5-3-3-2-19) | Ensure retry is configured in /etc/security/pwquality.conf | Automated | STIG |
-| [5.3.3.3.1](chapters/05-access-control-part1.md#rec-5-3-3-3-1) | Ensure password history remember is configured | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.3.2](chapters/05-access-control-part1.md#rec-5-3-3-3-2) | Ensure password history is enforced for the root user | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.3.3](chapters/05-access-control-part1.md#rec-5-3-3-3-3) | Ensure pam_pwhistory includes use_authtok | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.3.4](chapters/05-access-control-part1.md#rec-5-3-3-3-4) | Ensure remember is configured on the pam_pwhistory module in /etc/pam.d/password-auth | Automated | STIG |
-| [5.3.3.3.5](chapters/05-access-control-part1.md#rec-5-3-3-3-5) | Ensure remember is configured on the pam_pwhistory module in /etc/pam.d/system-auth | Automated | STIG |
-| [5.3.3.4.1](chapters/05-access-control-part1.md#rec-5-3-3-4-1) | Ensure pam_unix does not include nullok | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
-| [5.3.3.4.2](chapters/05-access-control-part1.md#rec-5-3-3-4-2) | Ensure pam_unix does not include remember | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.4.3](chapters/05-access-control-part1.md#rec-5-3-3-4-3) | Ensure pam_unix includes a strong password hashing algorithm | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.4.4](chapters/05-access-control-part1.md#rec-5-3-3-4-4) | Ensure pam_unix includes use_authtok | Automated | Level 1 - Server, Level 1 - Workstation |
-| [5.3.3.4.5](chapters/05-access-control-part1.md#rec-5-3-3-4-5) | Ensure pam_unix includes a FIPS 140-2 approved hashing algorithm | Automated | STIG |
-| [5.3.3.5.1](chapters/05-access-control-part1.md#rec-5-3-3-5-1) | Ensure the date and time of the last successful account logon upon logon is displayed | Automated | STIG |
-| [5.3.3.6.1](chapters/05-access-control-part1.md#rec-5-3-3-6-1) | Ensure the operating system uses multifactor authentication for local access to accounts | Automated | STIG |
-| [5.3.3.6.2](chapters/05-access-control-part1.md#rec-5-3-3-6-2) | Ensure SSSD prohibits the use of cached authentications after one day | Automated | STIG |
-| [5.3.3.6.3](chapters/05-access-control-part1.md#rec-5-3-3-6-3) | Ensure the certificate of the user or group is mapped to the corresponding user or group in the "sssd.conf" file | Manual | STIG |
+| [5.3.1.1](chapters/05-access-control-part2.md#rec-5-3-1-1) | Ensure latest version of pam is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.1.2](chapters/05-access-control-part2.md#rec-5-3-1-2) | Ensure latest version of authselect is installed | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.2.1](chapters/05-access-control-part2.md#rec-5-3-2-1) | Ensure active authselect profile includes pam modules | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.2.2](chapters/05-access-control-part2.md#rec-5-3-2-2) | Ensure pam_faillock module is enabled | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
+| [5.3.2.3](chapters/05-access-control-part2.md#rec-5-3-2-3) | Ensure pam_pwquality module is enabled | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
+| [5.3.2.4](chapters/05-access-control-part2.md#rec-5-3-2-4) | Ensure pam_pwhistory module is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.2.5](chapters/05-access-control-part2.md#rec-5-3-2-5) | Ensure pam_unix module is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.1.1](chapters/05-access-control-part2.md#rec-5-3-3-1-1) | Ensure password failed attempts lockout is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.1.2](chapters/05-access-control-part2.md#rec-5-3-3-1-2) | Ensure password unlock time is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.1.3](chapters/05-access-control-part2.md#rec-5-3-3-1-3) | Ensure password failed attempts lockout includes root account | Automated | Level 2 - Server, Level 2 - Workstation |
+| [5.3.3.1.4](chapters/05-access-control-part2.md#rec-5-3-3-1-4) | Ensure deny is configured on the pam_faillock module | Automated | STIG |
+| [5.3.3.1.5](chapters/05-access-control-part2.md#rec-5-3-3-1-5) | Ensure deny is configured in /etc/security/faillock.conf | Automated | STIG |
+| [5.3.3.1.6](chapters/05-access-control-part2.md#rec-5-3-3-1-6) | Ensure fail_interval is configured on the pam_faillock module | Automated | STIG |
+| [5.3.3.1.7](chapters/05-access-control-part2.md#rec-5-3-3-1-7) | Ensure fail_interval is configured in /etc/security/faillock.conf | Automated | STIG |
+| [5.3.3.1.8](chapters/05-access-control-part2.md#rec-5-3-3-1-8) | Ensure unlock_time is configured on the pam_faillock module | Automated | STIG |
+| [5.3.3.1.9](chapters/05-access-control-part2.md#rec-5-3-3-1-9) | Ensure unlock_time is configured in /etc/security/faillock.conf | Automated | STIG |
+| [5.3.3.1.10](chapters/05-access-control-part2.md#rec-5-3-3-1-10) | Ensure dir is configured on the pam_faillock module | Automated | STIG |
+| [5.3.3.1.11](chapters/05-access-control-part2.md#rec-5-3-3-1-11) | Ensure dir is configured in /etc/security/faillock.conf | Automated | STIG |
+| [5.3.3.1.12](chapters/05-access-control-part2.md#rec-5-3-3-1-12) | Ensure silent is set on the pam_faillock module | Automated | STIG |
+| [5.3.3.1.13](chapters/05-access-control-part2.md#rec-5-3-3-1-13) | Ensure silent is set in /etc/security/faillock.conf | Automated | STIG |
+| [5.3.3.1.14](chapters/05-access-control-part2.md#rec-5-3-3-1-14) | Ensure audit is set on the pam_faillock module | Automated | STIG |
+| [5.3.3.1.15](chapters/05-access-control-part2.md#rec-5-3-3-1-15) | Ensure audit is set in /etc/security/faillock.conf | Automated | STIG |
+| [5.3.3.1.16](chapters/05-access-control-part2.md#rec-5-3-3-1-16) | Ensure even_deny_root is set on the pam_faillock module | Automated | STIG |
+| [5.3.3.1.17](chapters/05-access-control-part2.md#rec-5-3-3-1-17) | Ensure even_deny_root is set in /etc/security/faillock.conf | Automated | STIG |
+| [5.3.3.1.18](chapters/05-access-control-part2.md#rec-5-3-3-1-18) | Ensure the use of a non-default faillock tally directory while SELinux enforces a targeted policy | Manual | STIG |
+| [5.3.3.1.19](chapters/05-access-control-part2.md#rec-5-3-3-1-19) | Ensure the use of a non-default faillock tally directory on the pam_faillock module while SELinux enforces a targeted policy | Manual | STIG |
+| [5.3.3.2.1](chapters/05-access-control-part2.md#rec-5-3-3-2-1) | Ensure password number of changed characters is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.2.2](chapters/05-access-control-part2.md#rec-5-3-3-2-2) | Ensure password length is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.2.3](chapters/05-access-control-part2.md#rec-5-3-3-2-3) | Ensure password complexity is configured | Manual | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.2.4](chapters/05-access-control-part2.md#rec-5-3-3-2-4) | Ensure password same consecutive characters is configured | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
+| [5.3.3.2.5](chapters/05-access-control-part2.md#rec-5-3-3-2-5) | Ensure password maximum sequential characters is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.2.6](chapters/05-access-control-part2.md#rec-5-3-3-2-6) | Ensure password dictionary check is enabled | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.2.7](chapters/05-access-control-part2.md#rec-5-3-3-2-7) | Ensure password quality is enforced for the root user | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.2.8](chapters/05-access-control-part2.md#rec-5-3-3-2-8) | Ensure the operating system enforces a minimum 15- character password length | Automated | STIG |
+| [5.3.3.2.9](chapters/05-access-control-part2.md#rec-5-3-3-2-9) | Ensure ucredit is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.2.10](chapters/05-access-control-part2.md#rec-5-3-3-2-10) | Ensure lcredit is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.2.11](chapters/05-access-control-part2.md#rec-5-3-3-2-11) | Ensure dcredit is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.2.12](chapters/05-access-control-part2.md#rec-5-3-3-2-12) | Ensure ocredit is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.2.13](chapters/05-access-control-part2.md#rec-5-3-3-2-13) | Ensure maxclassrepeat is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.2.14](chapters/05-access-control-part2.md#rec-5-3-3-2-14) | Ensure minclass is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.2.15](chapters/05-access-control-part2.md#rec-5-3-3-2-15) | Ensure difok is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.2.16](chapters/05-access-control-part2.md#rec-5-3-3-2-16) | Ensure dictcheck is configured | Automated | STIG |
+| [5.3.3.2.17](chapters/05-access-control-part2.md#rec-5-3-3-2-17) | Ensure retry is configured on the pam_pwquality module in /etc/pam.d/system-auth | Automated | STIG |
+| [5.3.3.2.18](chapters/05-access-control-part2.md#rec-5-3-3-2-18) | Ensure retry is configured on the pam_pwquality module in /etc/pam.d/password-auth | Automated | STIG |
+| [5.3.3.2.19](chapters/05-access-control-part2.md#rec-5-3-3-2-19) | Ensure retry is configured in /etc/security/pwquality.conf | Automated | STIG |
+| [5.3.3.3.1](chapters/05-access-control-part2.md#rec-5-3-3-3-1) | Ensure password history remember is configured | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.3.2](chapters/05-access-control-part2.md#rec-5-3-3-3-2) | Ensure password history is enforced for the root user | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.3.3](chapters/05-access-control-part2.md#rec-5-3-3-3-3) | Ensure pam_pwhistory includes use_authtok | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.3.4](chapters/05-access-control-part2.md#rec-5-3-3-3-4) | Ensure remember is configured on the pam_pwhistory module in /etc/pam.d/password-auth | Automated | STIG |
+| [5.3.3.3.5](chapters/05-access-control-part2.md#rec-5-3-3-3-5) | Ensure remember is configured on the pam_pwhistory module in /etc/pam.d/system-auth | Automated | STIG |
+| [5.3.3.4.1](chapters/05-access-control-part2.md#rec-5-3-3-4-1) | Ensure pam_unix does not include nullok | Automated | Level 1 - Server, Level 1 - Workstation, STIG |
+| [5.3.3.4.2](chapters/05-access-control-part2.md#rec-5-3-3-4-2) | Ensure pam_unix does not include remember | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.4.3](chapters/05-access-control-part2.md#rec-5-3-3-4-3) | Ensure pam_unix includes a strong password hashing algorithm | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.4.4](chapters/05-access-control-part2.md#rec-5-3-3-4-4) | Ensure pam_unix includes use_authtok | Automated | Level 1 - Server, Level 1 - Workstation |
+| [5.3.3.4.5](chapters/05-access-control-part2.md#rec-5-3-3-4-5) | Ensure pam_unix includes a FIPS 140-2 approved hashing algorithm | Automated | STIG |
+| [5.3.3.5.1](chapters/05-access-control-part2.md#rec-5-3-3-5-1) | Ensure the date and time of the last successful account logon upon logon is displayed | Automated | STIG |
+| [5.3.3.6.1](chapters/05-access-control-part2.md#rec-5-3-3-6-1) | Ensure the operating system uses multifactor authentication for local access to accounts | Automated | STIG |
+| [5.3.3.6.2](chapters/05-access-control-part2.md#rec-5-3-3-6-2) | Ensure SSSD prohibits the use of cached authentications after one day | Automated | STIG |
+| [5.3.3.6.3](chapters/05-access-control-part2.md#rec-5-3-3-6-3) | Ensure the certificate of the user or group is mapped to the corresponding user or group in the "sssd.conf" file | Manual | STIG |
 | [5.4.1.1](chapters/05-access-control-part2.md#rec-5-4-1-1) | Ensure password expiration is configured | Automated | Level 1 - Server, Level 1 - Workstation |
 | [5.4.1.2](chapters/05-access-control-part2.md#rec-5-4-1-2) | Ensure minimum password days is configured | Automated | Level 2 - Server, Level 2 - Workstation, STIG |
 | [5.4.1.3](chapters/05-access-control-part2.md#rec-5-4-1-3) | Ensure password expiration warning days is configured | Automated | Level 1 - Server, Level 1 - Workstation |

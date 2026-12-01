@@ -8,7 +8,10 @@ Source PDF: `CIS_Ubuntu_Linux_16.04_LTS_Benchmark_v2.0.0_ARCHIVE.pdf` · release
 | Automated / Manual | 219 / 24 |
 | Level 1 / Level 2 | 202 / 41 |
 | Word coverage | 64,570 / 64,570 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

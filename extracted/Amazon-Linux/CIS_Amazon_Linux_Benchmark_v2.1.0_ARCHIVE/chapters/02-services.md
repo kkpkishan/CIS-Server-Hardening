@@ -501,6 +501,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 
 *PDF pages 105-106*
 
+> **Derived for automation** (not CIS text): packages query: ntp chrony; packages install: ntp chrony
+
 #### Profile Applicability
 
 - Level 1
@@ -1348,6 +1350,8 @@ A number of insecure services exist. While disabling the servers prevents a loca
 
 *PDF pages 128-129*
 
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
+
 #### Profile Applicability
 
 - Level 1
@@ -1391,6 +1395,8 @@ Run the following command to uninstall `ypbind` :
 ### 2.3.2 Ensure rsh client is not installed (Scored)
 
 *PDF pages 130-131*
+
+> **Derived for automation** (not CIS text): packages query: rsh; packages remove: rsh
 
 #### Profile Applicability
 
@@ -1436,6 +1442,8 @@ Run the following command and verify `rsh` is not installed:
 
 *PDF pages 132-132*
 
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
+
 #### Profile Applicability
 
 - Level 1
@@ -1480,6 +1488,8 @@ Many insecure service clients are used as troubleshooting tools and in testing e
 
 *PDF pages 133-133*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
 - Level 1
@@ -1523,6 +1533,8 @@ Run the following command to uninstall `telnet` :
 ### 2.3.5 Ensure LDAP client is not installed (Scored)
 
 *PDF pages 134-134*
+
+> **Derived for automation** (not CIS text): packages query: openldap-clients; packages remove: openldap-clients
 
 #### Profile Applicability
 

@@ -20,6 +20,8 @@ This section contains recommendations for user rights assignments.
 
 *PDF pages 53-54*
 
+> **Derived for automation** (not CIS text): Access Credential Manager as a trusted caller = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -68,6 +70,8 @@ No one.
 
 *PDF pages 55-56*
 
+> **Derived for automation** (not CIS text): Access this computer from the network = Administrators, Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -113,6 +117,8 @@ Administrators, Authenticated Users, Enterprise Domain Controllers, Everyone, Pr
 ### 2.2.3 (L1) Ensure 'Access this computer from the network' is set to 'Administrators, Authenticated Users' (MS only) (Automated)
 
 *PDF pages 57-58*
+
+> **Derived for automation** (not CIS text): Access this computer from the network = Administrators, Authenticated Users
 
 #### Profile Applicability
 
@@ -160,6 +166,8 @@ Administrators, Backup Operators, Users, Everyone.
 
 *PDF pages 59-59*
 
+> **Derived for automation** (not CIS text): Act as part of the operating system = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -203,6 +211,8 @@ No one.
 ### 2.2.5 (L1) Ensure 'Add workstations to domain' is set to 'Administrators' (DC only) (Automated)
 
 *PDF pages 60-61*
+
+> **Derived for automation** (not CIS text): Add workstations to domain = Administrators
 
 #### Profile Applicability
 
@@ -252,6 +262,8 @@ Authenticated Users. (All domain users have the ability to add up to 10 computer
 
 *PDF pages 62-63*
 
+> **Derived for automation** (not CIS text): Adjust memory quotas for a process = Administrators, LOCAL SERVICE, NETWORK SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -298,6 +310,8 @@ Administrators, LOCAL SERVICE, NETWORK SERVICE.
 
 *PDF pages 64-65*
 
+> **Derived for automation** (not CIS text): Allow log on locally = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -343,6 +357,8 @@ On Domain Controllers: Account Operators, Administrators, Backup Operators, Prin
 ### 2.2.8 (L1) Ensure 'Allow log on through Remote Desktop Services' is set to 'Administrators' (DC only) (Automated)
 
 *PDF pages 66-67*
+
+> **Derived for automation** (not CIS text): Allow log on through Remote Desktop Services = Administrators
 
 #### Profile Applicability
 
@@ -398,6 +414,8 @@ Administrators.
 
 *PDF pages 68-69*
 
+> **Derived for automation** (not CIS text): Allow log on through Remote Desktop Services = Administrators, Remote Desktop Users
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -452,6 +470,8 @@ Administrators, Remote Desktop Users.
 
 *PDF pages 70-71*
 
+> **Derived for automation** (not CIS text): Back up files and directories = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -497,6 +517,8 @@ On Domain Controllers: Administrators, Backup Operators, Server Operators.
 ### 2.2.11 (L1) Ensure 'Change the system time' is set to 'Administrators, LOCAL SERVICE' (Automated)
 
 *PDF pages 72-74*
+
+> **Derived for automation** (not CIS text): Change the system time = Administrators, LOCAL SERVICE
 
 #### Profile Applicability
 
@@ -556,6 +578,8 @@ On Domain Controllers: Administrators, Server Operators, LOCAL SERVICE.
 
 *PDF pages 75-75*
 
+> **Derived for automation** (not CIS text): Change the time zone = Administrators, LOCAL SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -598,6 +622,8 @@ Administrators, LOCAL SERVICE.
 
 *PDF pages 76-76*
 
+> **Derived for automation** (not CIS text): Create a pagefile = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -639,6 +665,8 @@ Administrators.
 ### 2.2.14 (L1) Ensure 'Create a token object' is set to 'No One' (Automated)
 
 *PDF pages 77-77*
+
+> **Derived for automation** (not CIS text): Create a token object = No One
 
 #### Profile Applicability
 
@@ -686,6 +714,8 @@ No one.
 
 *PDF pages 78-79*
 
+> **Derived for automation** (not CIS text): Create global objects = Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -732,6 +762,8 @@ Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE.
 
 *PDF pages 80-80*
 
+> **Derived for automation** (not CIS text): Create permanent shared objects = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -773,6 +805,8 @@ No one.
 ### 2.2.17 (L1) Ensure 'Create symbolic links' is set to 'Administrators' (DC only) (Automated)
 
 *PDF pages 81-82*
+
+> **Derived for automation** (not CIS text): Create symbolic links = Administrators
 
 #### Profile Applicability
 
@@ -816,6 +850,8 @@ Administrators.
 
 *PDF pages 83-84*
 
+> **Derived for automation** (not CIS text): Create symbolic links = Administrators, NT VIRTUAL MACHINE\Virtual Machines
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -857,6 +893,8 @@ Administrators.
 ### 2.2.19 (L1) Ensure 'Debug programs' is set to 'Administrators' (Automated)
 
 *PDF pages 85-86*
+
+> **Derived for automation** (not CIS text): Debug programs = Administrators
 
 #### Profile Applicability
 
@@ -912,6 +950,8 @@ Administrators.
 
 *PDF pages 87-88*
 
+> **Derived for automation** (not CIS text): Deny access to this computer from the network' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -957,6 +997,8 @@ Guest.
 ### 2.2.21 (L1) Ensure 'Deny access to this computer from the network' to include 'Guests, Local account and member of Administrators group' (MS only) (Automated)
 
 *PDF pages 89-90*
+
+> **Derived for automation** (not CIS text): Deny access to this computer from the network' to include 'Guests, Local account and member of Administrators group = to include: Guests, Local account and member of Administrators group
 
 #### Profile Applicability
 
@@ -1004,6 +1046,8 @@ No one.
 
 *PDF pages 91-92*
 
+> **Derived for automation** (not CIS text): Deny log on as a batch job' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1050,6 +1094,8 @@ No one.
 
 *PDF pages 93-93*
 
+> **Derived for automation** (not CIS text): Deny log on as a service' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1094,6 +1140,8 @@ No one.
 
 *PDF pages 94-94*
 
+> **Derived for automation** (not CIS text): Deny log on locally' to include 'Guests = to include: Guests
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1137,6 +1185,8 @@ No one.
 ### 2.2.25 (L1) Ensure 'Deny log on through Remote Desktop Services' to include 'Guests' (DC only) (Automated)
 
 *PDF pages 95-96*
+
+> **Derived for automation** (not CIS text): Deny log on through Remote Desktop Services' to include 'Guests = to include: Guests
 
 #### Profile Applicability
 
@@ -1184,6 +1234,8 @@ No one.
 
 *PDF pages 97-98*
 
+> **Derived for automation** (not CIS text): Deny log on through Remote Desktop Services = Guests, Local account
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1229,6 +1281,8 @@ No one.
 ### 2.2.27 (L1) Ensure 'Enable computer and user accounts to be trusted for delegation' is set to 'Administrators' (DC only) (Automated)
 
 *PDF pages 99-100*
+
+> **Derived for automation** (not CIS text): Enable computer and user accounts to be trusted for delegation = Administrators
 
 #### Profile Applicability
 
@@ -1278,6 +1332,8 @@ Administrators.
 
 *PDF pages 101-102*
 
+> **Derived for automation** (not CIS text): Enable computer and user accounts to be trusted for delegation = No One
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1325,6 +1381,8 @@ No one.
 ### 2.2.29 (L1) Ensure 'Force shutdown from a remote system' is set to 'Administrators' (Automated)
 
 *PDF pages 103-104*
+
+> **Derived for automation** (not CIS text): Force shutdown from a remote system = Administrators
 
 #### Profile Applicability
 
@@ -1375,6 +1433,8 @@ On Domain Controllers: Administrators, Server Operators.
 ### 2.2.30 (L1) Ensure 'Generate security audits' is set to 'LOCAL SERVICE, NETWORK SERVICE' (Automated)
 
 *PDF pages 105-106*
+
+> **Derived for automation** (not CIS text): Generate security audits = LOCAL SERVICE, NETWORK SERVICE
 
 #### Profile Applicability
 
@@ -1430,6 +1490,8 @@ LOCAL SERVICE, NETWORK SERVICE.
 ### 2.2.31 (L1) Ensure 'Impersonate a client after authentication' is set to 'Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' (DC only) (Automated)
 
 *PDF pages 107-108*
+
+> **Derived for automation** (not CIS text): Impersonate a client after authentication = Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE
 
 #### Profile Applicability
 
@@ -1487,6 +1549,8 @@ Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE.
 
 *PDF pages 109-110*
 
+> **Derived for automation** (not CIS text): Impersonate a client after authentication = Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE' and (when the Web Server (IIS) Role with Web Services Role Service is installed) 'IIS_IUSRS
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1543,6 +1607,8 @@ Administrators, LOCAL SERVICE, NETWORK SERVICE, SERVICE.
 
 *PDF pages 111-111*
 
+> **Derived for automation** (not CIS text): Increase scheduling priority = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1586,6 +1652,8 @@ On Windows Server 2019 or newer: Administrators, Window Manager\Window Manager G
 ### 2.2.34 (L1) Ensure 'Load and unload device drivers' is set to 'Administrators' (Automated)
 
 *PDF pages 112-113*
+
+> **Derived for automation** (not CIS text): Load and unload device drivers = Administrators
 
 #### Profile Applicability
 
@@ -1633,6 +1701,8 @@ On Domain Controllers: Administrators, Print Operators.
 
 *PDF pages 114-114*
 
+> **Derived for automation** (not CIS text): Lock pages in memory = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1677,6 +1747,8 @@ No one.
 
 *PDF pages 115-115*
 
+> **Derived for automation** (not CIS text): Log on as a batch job = Administrators
+
 #### Profile Applicability
 
 - Level 2 - Domain Controller
@@ -1716,6 +1788,8 @@ Administrators, Backup Operators.
 ### 2.2.37 (L1) Ensure 'Manage auditing and security log' is set to 'Administrators' and (when Exchange is running in the environment) 'Exchange Servers' (DC only) (Automated)
 
 *PDF pages 116-116*
+
+> **Derived for automation** (not CIS text): Manage auditing and security log = Administrators' and (when Exchange is running in the environment) 'Exchange Servers
 
 #### Profile Applicability
 
@@ -1761,6 +1835,8 @@ Administrators.
 
 *PDF pages 117-117*
 
+> **Derived for automation** (not CIS text): Manage auditing and security log = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -1805,6 +1881,8 @@ Administrators.
 
 *PDF pages 118-118*
 
+> **Derived for automation** (not CIS text): Modify an object label = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1846,6 +1924,8 @@ No one.
 ### 2.2.40 (L1) Ensure 'Modify firmware environment values' is set to 'Administrators' (Automated)
 
 *PDF pages 119-119*
+
+> **Derived for automation** (not CIS text): Modify firmware environment values = Administrators
 
 #### Profile Applicability
 
@@ -1891,6 +1971,8 @@ Administrators.
 
 *PDF pages 120-120*
 
+> **Derived for automation** (not CIS text): Perform volume maintenance tasks = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1935,6 +2017,8 @@ Administrators.
 
 *PDF pages 121-121*
 
+> **Derived for automation** (not CIS text): Profile single process = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -1976,6 +2060,8 @@ Administrators.
 ### 2.2.43 (L1) Ensure 'Profile system performance' is set to 'Administrators, NT SERVICE\WdiServiceHost' (Automated)
 
 *PDF pages 122-122*
+
+> **Derived for automation** (not CIS text): Profile system performance = Administrators, NT SERVICE\WdiServiceHost
 
 #### Profile Applicability
 
@@ -2020,6 +2106,8 @@ Windows Server 2008 R2 and newer: Administrators, NT SERVICE\WdiServiceHost.
 ### 2.2.44 (L1) Ensure 'Replace a process level token' is set to 'LOCAL SERVICE, NETWORK SERVICE' (Automated)
 
 *PDF pages 123-124*
+
+> **Derived for automation** (not CIS text): Replace a process level token = LOCAL SERVICE, NETWORK SERVICE
 
 #### Profile Applicability
 
@@ -2069,6 +2157,8 @@ LOCAL SERVICE, NETWORK SERVICE.
 
 *PDF pages 125-126*
 
+> **Derived for automation** (not CIS text): Restore files and directories = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2117,6 +2207,8 @@ On Domain Controllers: Administrators, Backup Operators, Server Operators.
 
 *PDF pages 127-128*
 
+> **Derived for automation** (not CIS text): Shut down the system = Administrators
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2163,6 +2255,8 @@ On Domain Controllers: Administrators, Backup Operators, Server Operators, Print
 
 *PDF pages 129-129*
 
+> **Derived for automation** (not CIS text): Synchronize directory service data = No One
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2202,6 +2296,8 @@ No one.
 ### 2.2.48 (L1) Ensure 'Take ownership of files or other objects' is set to 'Administrators' (Automated)
 
 *PDF pages 130-131*
+
+> **Derived for automation** (not CIS text): Take ownership of files or other objects = Administrators
 
 #### Profile Applicability
 
@@ -2261,6 +2357,8 @@ This section contains recommendations related to default accounts.
 
 *PDF pages 133-134*
 
+> **Derived for automation** (not CIS text): Accounts: Administrator account status = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2310,6 +2408,8 @@ Disabled.
 
 *PDF pages 135-136*
 
+> **Derived for automation** (not CIS text): Accounts: Guest account status = Disabled
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -2358,6 +2458,8 @@ Disabled.
 ### 2.3.1.3 (L1) Ensure 'Accounts: Limit local account use of blank passwords to console logon only' is set to 'Enabled' (Automated)
 
 *PDF pages 137-138*
+
+> **Derived for automation** (not CIS text): Accounts: Limit local account use of blank passwords to console logon only = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:LimitBlankPasswordUse
 
 #### Profile Applicability
 
@@ -2412,6 +2514,8 @@ Enabled.
 
 *PDF pages 139-140*
 
+> **Derived for automation** (not CIS text): Accounts: Rename administrator account =
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2459,6 +2563,8 @@ Administrator.
 ### 2.3.1.5 (L1) Configure 'Accounts: Rename guest account' (Automated)
 
 *PDF pages 141-142*
+
+> **Derived for automation** (not CIS text): Accounts: Rename guest account =
 
 #### Profile Applicability
 
@@ -2509,6 +2615,8 @@ This section contains recommendations related to auditing controls.
 ### 2.3.2.1 (L1) Ensure 'Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings' is set to 'Enabled' (Automated)
 
 *PDF pages 144-145*
+
+> **Derived for automation** (not CIS text): Audit: Force audit policy subcategory settings (Windows Vista or later) to override audit policy category settings = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:SCENoApplyLegacyAuditPolicy
 
 #### Profile Applicability
 
@@ -2571,6 +2679,8 @@ Enabled. (Advanced Audit Policy Configuration settings will be used for auditing
 ### 2.3.2.2 (L1) Ensure 'Audit: Shut down system immediately if unable to log security audits' is set to 'Disabled' (Automated)
 
 *PDF pages 146-147*
+
+> **Derived for automation** (not CIS text): Audit: Shut down system immediately if unable to log security audits = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:CrashOnAuditFail
 
 #### Profile Applicability
 
@@ -2635,6 +2745,8 @@ This section contains recommendations related to managing devices.
 
 *PDF pages 149-150*
 
+> **Derived for automation** (not CIS text): Devices: Allowed to format and eject removable media = Administrators; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:AllocateDASD
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2686,6 +2798,8 @@ Administrators. (Only Administrators will be able to format and eject removable 
 ### 2.3.4.2 (L1) Ensure 'Devices: Prevent users from installing printer drivers' is set to 'Enabled' (Automated)
 
 *PDF pages 151-152*
+
+> **Derived for automation** (not CIS text): Devices: Prevent users from installing printer drivers = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Print\Providers\LanMan Print Services\Servers:AddPrinterDrivers
 
 #### Profile Applicability
 
@@ -2739,6 +2853,8 @@ This section contains recommendations related to Domain Controllers.
 
 *PDF pages 154-155*
 
+> **Derived for automation** (not CIS text): Domain controller: Allow server operators to schedule tasks = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:SubmitControl
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2784,6 +2900,8 @@ Disabled. (Server Operators are not allowed to submit jobs by means of the AT sc
 ### 2.3.5.2 (L1) Ensure 'Domain controller: Allow vulnerable Netlogon secure channel connections' is set to 'Not Configured' (DC Only) (Automated)
 
 *PDF pages 156-157*
+
+> **Derived for automation** (not CIS text): Domain controller: Allow vulnerable Netlogon secure channel connections = Not Configured; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:VulnerableChannelAllowList
 
 #### Profile Applicability
 
@@ -2845,6 +2963,8 @@ Not Configured. (No machines or trust accounts are explicitly exempt from secure
 
 *PDF pages 158-159*
 
+> **Derived for automation** (not CIS text): Domain controller: LDAP server signing requirements = Require signing; HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters:LDAPServerIntegrity
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2903,6 +3023,8 @@ None. (Data signing is not required in order to bind with the server. If the cli
 
 *PDF pages 160-161*
 
+> **Derived for automation** (not CIS text): Domain controller: Refuse machine account password changes = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RefusePasswordChange
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -2959,6 +3081,8 @@ This section contains recommendations related to domain membership.
 ### 2.3.6.1 (L1) Ensure 'Domain member: Digitally encrypt or sign secure channel data (always)' is set to 'Enabled' (Automated)
 
 *PDF pages 163-165*
+
+> **Derived for automation** (not CIS text): Domain member: Digitally encrypt or sign secure channel data (always) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RequireSignOrSeal
 
 #### Profile Applicability
 
@@ -3023,6 +3147,8 @@ Enabled. (All secure channel data must be signed or encrypted.)
 
 *PDF pages 166-167*
 
+> **Derived for automation** (not CIS text): Domain member: Digitally encrypt secure channel data (when possible) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:SealSecureChannel
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3078,6 +3204,8 @@ Enabled. (The domain member will request encryption of all secure channel traffi
 
 *PDF pages 168-169*
 
+> **Derived for automation** (not CIS text): Domain member: Digitally sign secure channel data (when possible) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:SignSecureChannel
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3126,6 +3254,8 @@ Enabled. (The domain member will request digital signing of all secure channel t
 
 *PDF pages 170-171*
 
+> **Derived for automation** (not CIS text): Domain member: Disable machine account password changes = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:DisablePasswordChange
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3173,6 +3303,8 @@ Disabled. (The domain member can change its computer account password as specifi
 ### 2.3.6.5 (L1) Ensure 'Domain member: Maximum machine account password age' is set to '30 or fewer days, but not 0' (Automated)
 
 *PDF pages 172-173*
+
+> **Derived for automation** (not CIS text): Domain member: Maximum machine account password age = 30 or fewer days, but not 0; HKLM\System\CurrentControlSet\Services\Netlogon\Parameters:MaximumPasswordAge
 
 #### Profile Applicability
 
@@ -3223,6 +3355,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Local Policie
 ### 2.3.6.6 (L1) Ensure 'Domain member: Require strong (Windows 2000 or later) session key' is set to 'Enabled' (Automated)
 
 *PDF pages 174-175*
+
+> **Derived for automation** (not CIS text): Domain member: Require strong (Windows 2000 or later) session key = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters:RequireStrongKey
 
 #### Profile Applicability
 
@@ -3276,6 +3410,8 @@ This section contains recommendations related to interactive logons.
 
 *PDF pages 177-178*
 
+> **Derived for automation** (not CIS text): Interactive logon: Do not display last user name = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DontDisplayLastUserName
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3323,6 +3459,8 @@ Disabled. (The name of the last user to log on is displayed in the Windows logon
 ### 2.3.7.2 (L1) Ensure 'Interactive logon: Do not require CTRL+ALT+DEL' is set to 'Disabled' (Automated)
 
 *PDF pages 179-180*
+
+> **Derived for automation** (not CIS text): Interactive logon: Do not require CTRL+ALT+DEL = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:DisableCAD
 
 #### Profile Applicability
 
@@ -3374,6 +3512,8 @@ On Windows Server 2012 (non-R2) or newer: Enabled.
 
 *PDF pages 181-182*
 
+> **Derived for automation** (not CIS text): Interactive logon: Message text for users attempting to log on =; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeText
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3422,6 +3562,8 @@ No message.
 
 *PDF pages 183-183*
 
+> **Derived for automation** (not CIS text): Interactive logon: Message title for users attempting to log on =; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:LegalNoticeCaption
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3465,6 +3607,8 @@ No message.
 ### 2.3.7.5 (L2) Ensure 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)' is set to '4 or fewer logon(s)' (MS only) (Automated)
 
 *PDF pages 184-185*
+
+> **Derived for automation** (not CIS text): Interactive logon: Number of previous logons to cache (in case domain controller is not available) = 4 or fewer logon(s); HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:CachedLogonsCount
 
 #### Profile Applicability
 
@@ -3514,6 +3658,8 @@ On Windows Server 2008 R2 or newer: 10 logons.
 
 *PDF pages 186-187*
 
+> **Derived for automation** (not CIS text): Interactive logon: Prompt user to change password before expiration = between 5 and 14 days; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:PasswordExpiryWarning
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3559,6 +3705,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Local Policie
 ### 2.3.7.7 (L1) Ensure 'Interactive logon: Require Domain Controller Authentication to unlock workstation' is set to 'Enabled' (MS only) (Automated)
 
 *PDF pages 188-189*
+
+> **Derived for automation** (not CIS text): Interactive logon: Require Domain Controller Authentication to unlock workstation = Enabled; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ForceUnlockLogon
 
 #### Profile Applicability
 
@@ -3615,6 +3763,8 @@ Disabled. (Logon information confirmation with a Domain Controller is not requir
 ### 2.3.7.8 (L1) Ensure 'Interactive logon: Smart card removal behavior' is set to 'Lock Workstation' or higher (Automated)
 
 *PDF pages 190-191*
+
+> **Derived for automation** (not CIS text): Interactive logon: Smart card removal behavior = Lock Workstation; HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon:ScRemoveOption
 
 #### Profile Applicability
 
@@ -3680,6 +3830,8 @@ This section contains recommendations related to configuring the Microsoft netwo
 
 *PDF pages 193-194*
 
+> **Derived for automation** (not CIS text): Microsoft network client: Digitally sign communications (always) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:RequireSecuritySignature
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3736,6 +3888,8 @@ Disabled. (SMB packet signing is negotiated between the client and server.)
 
 *PDF pages 195-196*
 
+> **Derived for automation** (not CIS text): Microsoft network client: Digitally sign communications (if server agrees) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:EnableSecuritySignature
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3791,6 +3945,8 @@ Enabled. (The Microsoft network client will ask the server to perform SMB packet
 ### 2.3.8.3 (L1) Ensure 'Microsoft network client: Send unencrypted password to third-party SMB servers' is set to 'Disabled' (Automated)
 
 *PDF pages 197-198*
+
+> **Derived for automation** (not CIS text): Microsoft network client: Send unencrypted password to third-party SMB servers = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters:EnablePlainTextPassword
 
 #### Profile Applicability
 
@@ -3853,6 +4009,8 @@ This section contains recommendations related to configuring the Microsoft netwo
 
 *PDF pages 200-201*
 
+> **Derived for automation** (not CIS text): Microsoft network server: Amount of idle time required before suspending session = 15 or fewer minute(s); HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:AutoDisconnect
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3909,6 +4067,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Local Policie
 
 *PDF pages 202-204*
 
+> **Derived for automation** (not CIS text): Microsoft network server: Digitally sign communications (always) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:RequireSecuritySignature
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -3964,6 +4124,8 @@ On Domain Controllers: Enabled. (The Microsoft network server will not communica
 ### 2.3.9.3 (L1) Ensure 'Microsoft network server: Digitally sign communications (if client agrees)' is set to 'Enabled' (Automated)
 
 *PDF pages 205-207*
+
+> **Derived for automation** (not CIS text): Microsoft network server: Digitally sign communications (if client agrees) = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:EnableSecuritySignature
 
 #### Profile Applicability
 
@@ -4023,6 +4185,8 @@ On Domain Controllers: Enabled. (The Microsoft network server will negotiate SMB
 
 *PDF pages 208-209*
 
+> **Derived for automation** (not CIS text): Microsoft network server: Disconnect clients when logon hours expire = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:enableforcedlogoff
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4077,6 +4241,8 @@ Enabled. (Client sessions with the SMB service are forcibly disconnected when th
 ### 2.3.9.5 (L1) Ensure 'Microsoft network server: Server SPN target name validation level' is set to 'Accept if provided by client' or higher (MS only) (Automated)
 
 *PDF pages 210-211*
+
+> **Derived for automation** (not CIS text): Microsoft network server: Server SPN target name validation level = Accept if provided by client; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:SMBServerNameHardeningLevel
 
 #### Profile Applicability
 
@@ -4134,6 +4300,8 @@ This section contains recommendations related to network access.
 
 *PDF pages 213-213*
 
+> **Derived for automation** (not CIS text): Network access: Allow anonymous SID/Name translation = Disabled; HKLM\System\CurrentControlSet\Control\Lsa:TurnOffAnonymousBlock
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4179,6 +4347,8 @@ Disabled. (An anonymous user cannot request the SID attribute for another user.)
 ### 2.3.10.2 (L1) Ensure 'Network access: Do not allow anonymous enumeration of SAM accounts' is set to 'Enabled' (MS only) (Automated)
 
 *PDF pages 214-215*
+
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymousSAM
 
 #### Profile Applicability
 
@@ -4226,6 +4396,8 @@ Enabled. (Do not allow anonymous enumeration of SAM accounts. This option replac
 
 *PDF pages 216-217*
 
+> **Derived for automation** (not CIS text): Network access: Do not allow anonymous enumeration of SAM accounts and shares = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:RestrictAnonymous
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4271,6 +4443,8 @@ Disabled. (Allow anonymous enumeration of SAM accounts and shares. No additional
 ### 2.3.10.4 (L2) Ensure 'Network access: Do not allow storage of passwords and credentials for network authentication' is set to 'Enabled' (Automated)
 
 *PDF pages 218-219*
+
+> **Derived for automation** (not CIS text): Network access: Do not allow storage of passwords and credentials for network authentication = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:DisableDomainCreds
 
 #### Profile Applicability
 
@@ -4320,6 +4494,8 @@ Disabled. (Credential Manager will store passwords and credentials on the comput
 
 *PDF pages 220-220*
 
+> **Derived for automation** (not CIS text): Network access: Let Everyone permissions apply to anonymous users = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:EveryoneIncludesAnonymous
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4365,6 +4541,8 @@ Disabled. (Anonymous users can only access those resources for which the built-i
 ### 2.3.10.6 (L1) Configure 'Network access: Named Pipes that can be accessed anonymously' (DC only) (Automated)
 
 *PDF pages 221-222*
+
+> **Derived for automation** (not CIS text): Network access: Named Pipes that can be accessed anonymously = LSARPC, NETLOGON, SAMR and (when the legacy Computer Browser service is enabled) BROWSER; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionPipes
 
 #### Profile Applicability
 
@@ -4412,6 +4590,8 @@ None.
 
 *PDF pages 223-224*
 
+> **Derived for automation** (not CIS text): Network access: Named Pipes that can be accessed anonymously = <blank> (i.e; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionPipes
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4457,6 +4637,8 @@ None.
 ### 2.3.10.8 (L1) Configure 'Network access: Remotely accessible registry paths' is configured (Automated)
 
 *PDF pages 225-226*
+
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths = is configured; HKLM\SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedExactPaths:Machine
 
 #### Profile Applicability
 
@@ -4517,6 +4699,8 @@ System\CurrentControlSet\Control\ProductOptions System\CurrentControlSet\Control
 ### 2.3.10.9 (L1) Configure 'Network access: Remotely accessible registry paths and sub-paths' is configured (Automated)
 
 *PDF pages 227-229*
+
+> **Derived for automation** (not CIS text): Network access: Remotely accessible registry paths and sub-paths = is configured; HKLM\SYSTEM\CurrentControlSet\Control\SecurePipeServers\Winreg\AllowedPaths:Machine
 
 #### Profile Applicability
 
@@ -4601,6 +4785,8 @@ System\CurrentControlSet\Control\Print\Printers System\CurrentControlSet\Service
 
 *PDF pages 230-231*
 
+> **Derived for automation** (not CIS text): Network access: Restrict anonymous access to Named Pipes and Shares = Enabled; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:RestrictNullSessAccess; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4673,6 +4859,8 @@ Enabled. (Anonymous access is restricted to shares and pipes listed in the `Netw
 
 *PDF pages 232-233*
 
+> **Derived for automation** (not CIS text): Network access: Restrict clients allowed to make remote calls to SAM = Administrators: Remote Access: Allow; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:restrictremotesam
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -4720,6 +4908,8 @@ Administrators: Remote Access: Allow.
 ### 2.3.10.12 (L1) Ensure 'Network access: Shares that can be accessed anonymously' is set to 'None' (Automated)
 
 *PDF pages 234-235*
+
+> **Derived for automation** (not CIS text): Network access: Shares that can be accessed anonymously = None; HKLM\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters:NullSessionShares
 
 #### Profile Applicability
 
@@ -4773,6 +4963,8 @@ None. (Only authenticated users will have access to all shared resources on the 
 ### 2.3.10.13 (L1) Ensure 'Network access: Sharing and security model for local accounts' is set to 'Classic - local users authenticate as themselves' (Automated)
 
 *PDF pages 236-237*
+
+> **Derived for automation** (not CIS text): Network access: Sharing and security model for local accounts = Classic - local users authenticate as themselves; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:ForceGuest
 
 #### Profile Applicability
 
@@ -4828,6 +5020,8 @@ This section contains recommendations related to network security.
 
 *PDF pages 239-240*
 
+> **Derived for automation** (not CIS text): Network security: Allow Local System to use computer identity for NTLM = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:UseMachineId
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -4873,6 +5067,8 @@ Disabled. (Services running as Local System that use Negotiate when reverting to
 ### 2.3.11.2 (L1) Ensure 'Network security: Allow LocalSystem NULL session fallback' is set to 'Disabled' (Automated)
 
 *PDF pages 241-241*
+
+> **Derived for automation** (not CIS text): Network security: Allow LocalSystem NULL session fallback = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:AllowNullSessionFallback
 
 #### Profile Applicability
 
@@ -4921,6 +5117,8 @@ On Windows Server 2008 R2 and newer: Disabled. (NTLM will not be permitted to fa
 ### 2.3.11.3 (L1) Ensure 'Network Security: Allow PKU2U authentication requests to this computer to use online identities' is set to 'Disabled' (Automated)
 
 *PDF pages 242-243*
+
+> **Derived for automation** (not CIS text): Network Security: Allow PKU2U authentication requests to this computer to use online identities = Disabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\pku2u:AllowOnlineID
 
 #### Profile Applicability
 
@@ -4973,6 +5171,8 @@ Disabled. (Online identities will not to be allowed to authenticate to a domain-
 ### 2.3.11.4 (L1) Ensure 'Network security: Configure encryption types allowed for Kerberos' is set to 'AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types' (Automated)
 
 *PDF pages 244-246*
+
+> **Derived for automation** (not CIS text): Network security: Configure encryption types allowed for Kerberos = AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters:SupportedEncryptionTypes
 
 #### Profile Applicability
 
@@ -5040,6 +5240,8 @@ RC4_HMAC_MD5, AES128_HMAC_SHA1, AES256_HMAC_SHA1, Future encryption types.
 
 *PDF pages 247-248*
 
+> **Derived for automation** (not CIS text): Network security: Do not store LAN Manager hash value on next password change = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:NoLMHash
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5095,6 +5297,8 @@ Enabled. (LAN Manager hash values are not stored when passwords are changed.)
 
 *PDF pages 249-250*
 
+> **Derived for automation** (not CIS text): Network security: Force logoff when logon hours expire = Enabled
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5143,6 +5347,8 @@ Enabled. (When a user's logon time expires, client sessions with the SMB server 
 ### 2.3.11.7 (L1) Ensure 'Network security: LAN Manager authentication level' is set to 'Send NTLMv2 response only. Refuse LM & NTLM' (Automated)
 
 *PDF pages 251-253*
+
+> **Derived for automation** (not CIS text): Network security: LAN Manager authentication level = Send NTLMv2 response only. Refuse LM & NTLM; HKLM\SYSTEM\CurrentControlSet\Control\Lsa:LmCompatibilityLevel
 
 #### Profile Applicability
 
@@ -5211,6 +5417,8 @@ Send NTLMv2 response only. (Clients use NTLMv2 authentication only and use NTLMv
 
 *PDF pages 254-255*
 
+> **Derived for automation** (not CIS text): Network security: LDAP client signing requirements = Negotiate signing; HKLM\SYSTEM\CurrentControlSet\Services\LDAP:LDAPClientIntegrity
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5265,6 +5473,8 @@ Negotiate signing. (If Transport Layer Security/Secure Sockets Layer (TLS/SSL) h
 ### 2.3.11.9 (L1) Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
 
 *PDF pages 256-257*
+
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) clients = Require NTLMv2 session security, Require 128-bit encryption; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinClientSec
 
 #### Profile Applicability
 
@@ -5322,6 +5532,8 @@ On Windows Server 2008 R2 and newer: Require 128-bit encryption. (NTLM connectio
 ### 2.3.11.10 (L1) Ensure 'Network security: Minimum session security for NTLM SSP based (including secure RPC) servers' is set to 'Require NTLMv2 session security, Require 128-bit encryption' (Automated)
 
 *PDF pages 258-259*
+
+> **Derived for automation** (not CIS text): Network security: Minimum session security for NTLM SSP based (including secure RPC) servers = Require NTLMv2 session security, Require 128-bit encryption; HKLM\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0:NTLMMinServerSec
 
 #### Profile Applicability
 
@@ -5388,6 +5600,8 @@ This section contains recommendations related to the Windows shutdown functional
 
 *PDF pages 261-262*
 
+> **Derived for automation** (not CIS text): Shutdown: Allow system to be shut down without having to log on = Disabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ShutdownWithoutLogon
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5444,6 +5658,8 @@ This section contains recommendations related to system objects.
 
 *PDF pages 264-265*
 
+> **Derived for automation** (not CIS text): System objects: Require case insensitivity for non-Windows subsystems = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Kernel:ObCaseInsensitive
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5489,6 +5705,8 @@ Enabled. (All subsystems will be forced to observe case insensitivity. This conf
 ### 2.3.15.2 (L1) Ensure 'System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)' is set to 'Enabled' (Automated)
 
 *PDF pages 266-267*
+
+> **Derived for automation** (not CIS text): System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links) = Enabled; HKLM\SYSTEM\CurrentControlSet\Control\Session Manager:ProtectionMode
 
 #### Profile Applicability
 
@@ -5540,6 +5758,8 @@ This section contains recommendations related to system settings.
 
 *PDF pages 269-269*
 
+> **Derived for automation** (not CIS text): System settings: Optional subsystems = Defined: (blank); HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\SubSystems:Optional
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5589,6 +5809,8 @@ This section contains recommendations related to User Account Control.
 ### 2.3.17.1 (L1) Ensure 'User Account Control: Admin Approval Mode for the Built-in Administrator account' is set to 'Enabled' (Automated)
 
 *PDF pages 271-272*
+
+> **Derived for automation** (not CIS text): User Account Control: Admin Approval Mode for the Built-in Administrator account = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:FilterAdministratorToken
 
 #### Profile Applicability
 
@@ -5648,6 +5870,8 @@ Disabled. (The built-in Administrator account runs all applications with full ad
 
 *PDF pages 273-274*
 
+> **Derived for automation** (not CIS text): User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode = Prompt for consent on the secure desktop; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ConsentPromptBehaviorAdmin
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5693,6 +5917,8 @@ Prompt for consent for non-Windows binaries. (When an operation for a non-Micros
 ### 2.3.17.3 (L1) Ensure 'User Account Control: Behavior of the elevation prompt for standard users' is set to 'Automatically deny elevation requests' (Automated)
 
 *PDF pages 275-276*
+
+> **Derived for automation** (not CIS text): User Account Control: Behavior of the elevation prompt for standard users = Automatically deny elevation requests; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:ConsentPromptBehaviorUser
 
 #### Profile Applicability
 
@@ -5746,6 +5972,8 @@ Prompt for credentials. (When an operation requires elevation of privilege, the 
 
 *PDF pages 277-278*
 
+> **Derived for automation** (not CIS text): User Account Control: Detect application installations and prompt for elevation = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableInstallerDetection
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5791,6 +6019,8 @@ Disabled. (Default for enterprise. Application installation packages are not det
 ### 2.3.17.5 (L1) Ensure 'User Account Control: Only elevate UIAccess applications that are installed in secure locations' is set to 'Enabled' (Automated)
 
 *PDF pages 279-280*
+
+> **Derived for automation** (not CIS text): User Account Control: Only elevate UIAccess applications that are installed in secure locations = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableSecureUIAPaths
 
 #### Profile Applicability
 
@@ -5860,6 +6090,8 @@ Enabled. (If an application resides in a secure location in the file system, it 
 
 *PDF pages 281-282*
 
+> **Derived for automation** (not CIS text): User Account Control: Run all administrators in Admin Approval Mode = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableLUA
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5908,6 +6140,8 @@ Enabled. (Admin Approval Mode is enabled. This policy must be enabled and relate
 
 *PDF pages 283-283*
 
+> **Derived for automation** (not CIS text): User Account Control: Switch to the secure desktop when prompting for elevation = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:PromptOnSecureDesktop
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -5953,6 +6187,8 @@ Enabled. (All elevation requests go to the secure desktop regardless of prompt b
 ### 2.3.17.8 (L1) Ensure 'User Account Control: Virtualize file and registry write failures to per-user locations' is set to 'Enabled' (Automated)
 
 *PDF pages 284-285*
+
+> **Derived for automation** (not CIS text): User Account Control: Virtualize file and registry write failures to per-user locations = Enabled; HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System:EnableVirtualization; HKLM\SOFTWARE
 
 #### Profile Applicability
 

@@ -8,7 +8,10 @@ Source PDF: `CIS_SUSE_Linux_Enterprise_15_Benchmark_v3.0.0.pdf` · released 10-2
 | Automated / Manual | 306 / 19 |
 | Level 1 / Level 2 | 240 / 85 |
 | Word coverage | 141,174 / 141,174 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 2 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

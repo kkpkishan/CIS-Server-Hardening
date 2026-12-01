@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "1 shell blocks fail `bash -n` (no <placeholder> in them): ['5.1.1.5'] - check these against the PDF"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 282,
  "missing_fields": {},
@@ -24,6 +24,16 @@
  "shell_syntax": {
   "checked": 504,
   "passed": 490,
+  "corrected": [
+   {
+    "id": "5.1.1.5",
+    "field": "audit",
+    "page": 631,
+    "reasons": [
+     "a backtick closes a single-quoted pattern in the PDF; replaced by a quote"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "2.4",
@@ -104,15 +114,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
    }
   ],
-  "failed": [
-   {
-    "id": "5.1.1.5",
-    "field": "audit",
-    "page": 631,
-    "error": "/bin/bash: line 1: unexpected EOF while looking for matching `''"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "1 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 282,
   "sections": 57,
@@ -133,11 +139,30 @@
   "with_mitre_attack_mappings": 281,
   "code_blocks": {
    "script": 95,
-   "expected_output": 140,
+   "command": 588,
+   "expected_output": 105,
    "file_content": 132,
-   "command": 553,
    "other": 34
-  }
+  },
+  "derived": {
+   "audit_rules": 19,
+   "file_content_blocks": 110,
+   "file_permissions": 22,
+   "kernel_modules": 12,
+   "mitre": 281,
+   "mount": 25,
+   "nist_800_53": 280,
+   "packages": 54,
+   "paths": 250,
+   "placeholders": 34,
+   "script_variables": 47,
+   "services": 38,
+   "sshd": 18,
+   "stat_expected": 14,
+   "stig": 1,
+   "sysctl": 14
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 125910,

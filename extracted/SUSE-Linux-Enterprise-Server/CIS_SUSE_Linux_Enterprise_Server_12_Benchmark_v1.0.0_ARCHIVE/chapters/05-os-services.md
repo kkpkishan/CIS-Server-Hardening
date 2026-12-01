@@ -18,6 +18,8 @@ The items in this section are intended to ensure that legacy services are not ac
 
 *PDF pages 37-38*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: ypserv; systemctl disable: ypserv
+
 #### Profile Applicability
 
   Level 1
@@ -51,6 +53,8 @@ Ensure result is not enabled.
 ### 5.1.2 Ensure NIS Client is not installed (Scored)
 
 *PDF pages 38-38*
+
+> **Derived for automation** (not CIS text): packages query: ypbind; packages remove: ypbind
 
 #### Profile Applicability
 
@@ -122,6 +126,8 @@ Disable the `rsh` server:
 
 *PDF pages 39-40*
 
+> **Derived for automation** (not CIS text): packages query: rsh; packages remove: rsh
+
 #### Profile Applicability
 
   Level 1
@@ -191,6 +197,8 @@ Disable talk server:
 ### 5.1.6 Ensure talk client is not installed (Scored)
 
 *PDF pages 40-41*
+
+> **Derived for automation** (not CIS text): packages query: talk; packages remove: talk
 
 #### Profile Applicability
 

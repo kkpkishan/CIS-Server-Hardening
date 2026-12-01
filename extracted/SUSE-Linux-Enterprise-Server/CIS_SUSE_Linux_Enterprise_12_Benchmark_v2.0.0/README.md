@@ -9,6 +9,9 @@ Source PDF: `CIS_SUSE_Linux_Enterprise_12_Benchmark_v2.0.0.pdf` · released 12-0
 | Level 1 / Level 2 | 181 / 40 |
 | Word coverage | 38,637 / 38,637 words of the PDF |
 | Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 0 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

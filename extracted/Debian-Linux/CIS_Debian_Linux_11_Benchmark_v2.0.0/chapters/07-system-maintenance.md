@@ -16,6 +16,8 @@ This section provides guidance on securing aspects of system files and directori
 
 *PDF pages 879-880*
 
+> **Derived for automation** (not CIS text): /etc/passwd mode=u-x,go-wx; /etc/passwd owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -75,6 +77,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.2 Ensure permissions on /etc/passwd- are configured (Automated)
 
 *PDF pages 881-882*
+
+> **Derived for automation** (not CIS text): /etc/passwd- mode=u-x,go-wx; /etc/passwd- owner=root group=root
 
 #### Profile Applicability
 
@@ -136,6 +140,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 883-884*
 
+> **Derived for automation** (not CIS text): /etc/group mode=u-x,go-wx; /etc/group owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -196,6 +202,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 885-886*
 
+> **Derived for automation** (not CIS text): /etc/group- mode=u-x,go-wx; /etc/group- owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -255,6 +263,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.5 Ensure permissions on /etc/shadow are configured (Automated)
 
 *PDF pages 887-888*
+
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=shadow; /etc/shadow owner=root group=root; /etc/shadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -327,6 +337,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 889-890*
 
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=shadow; /etc/shadow- owner=root group=root; /etc/shadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -397,6 +409,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.7 Ensure permissions on /etc/gshadow are configured (Automated)
 
 *PDF pages 891-892*
+
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=shadow; /etc/gshadow owner=root group=root; /etc/gshadow mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 
@@ -469,6 +483,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 893-894*
 
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=shadow; /etc/gshadow- owner=root group=root; /etc/gshadow- mode=u-x,g-wx,o-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -540,6 +556,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 
 *PDF pages 895-896*
 
+> **Derived for automation** (not CIS text): /etc/shells mode=u-x,go-wx; /etc/shells owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -599,6 +617,8 @@ T1003, T1003.008, T1222, T1222.002 TA0005 M1022
 ### 7.1.10 Ensure permissions on /etc/security/opasswd are configured (Automated)
 
 *PDF pages 897-898*
+
+> **Derived for automation** (not CIS text): /etc/security/opasswd mode=u-x,go-rwx; /etc/security/opasswd owner=root group=root; /etc/security/opasswd.old mode=u-x,go-rwx
 
 #### Profile Applicability
 

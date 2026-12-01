@@ -1,10 +1,11 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "5 titles differ from the Summary Table (see title_mismatches)"
- ],
- "title_mismatches": [
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
+ "title_mismatches": [],
+ "title_differences_cosmetic": [
   {
    "id": "1.1.1.2.1.27",
    "summary_table": "Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM &amp; NTLM' (Automated)",
@@ -53,6 +54,7 @@
  "shell_syntax": {
   "checked": 0,
   "passed": 0,
+  "corrected": [],
   "failed_with_placeholders": [],
   "failed": []
  },
@@ -76,7 +78,14 @@
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
    "other": 363
-  }
+  },
+  "derived": {
+   "gpo_path": 211,
+   "registry": 143,
+   "setting": 220,
+   "value": 120
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 67906,

@@ -3,9 +3,7 @@
  "errors": [],
  "warnings": [
   "Formatting repaired: {'inline_field_heading_split': 1}",
-  "No Summary Table in this PDF: completeness checked against its Table of Contents",
-  "Code blocks containing typographic quotes/dashes: ['1.12:audit', '1.4.4:remediation', '3.1.1:remediation', '5.3.5:audit']",
-  "1 shell blocks fail `bash -n` (no <placeholder> in them): ['6.2.18'] - check these against the PDF"
+  "No Summary Table in this PDF: completeness checked against its Table of Contents"
  ],
  "toc_crosscheck": {
   "listed_in_toc": 379,
@@ -30,7 +28,41 @@
  },
  "shell_syntax": {
   "checked": 483,
-  "passed": 444,
+  "passed": 441,
+  "corrected": [
+   {
+    "id": "1.4.4",
+    "field": "remediation",
+    "page": 129,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "1.12",
+    "field": "audit",
+    "page": 251,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "3.1.1",
+    "field": "remediation",
+    "page": 341,
+    "reasons": [
+     "typographic quotes/dashes from the word processor replaced by ASCII"
+    ]
+   },
+   {
+    "id": "6.2.18",
+    "field": "remediation",
+    "page": 958,
+    "reasons": [
+     "the PDF writes the argument as prose (\"user's username\"); shown as a <username> placeholder"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "1.1.26",
@@ -261,15 +293,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `newline'"
    }
   ],
-  "failed": [
-   {
-    "id": "6.2.18",
-    "field": "remediation",
-    "page": 958,
-    "error": "/bin/bash: line 1: unexpected EOF while looking for matching `''"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "4 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 380,
   "sections": 47,
@@ -289,12 +317,29 @@
   "with_additional_information": 223,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "expected_output": 181,
+   "expected_output": 155,
    "file_content": 271,
-   "command": 706,
+   "command": 732,
    "script": 45,
    "other": 12
-  }
+  },
+  "derived": {
+   "audit_rules": 41,
+   "file_content_blocks": 195,
+   "file_permissions": 29,
+   "kernel_modules": 6,
+   "mount": 11,
+   "nist_800_53": 184,
+   "packages": 57,
+   "paths": 301,
+   "placeholders": 70,
+   "services": 45,
+   "sshd": 1,
+   "stat_expected": 22,
+   "stig": 208,
+   "sysctl": 21
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 137822,

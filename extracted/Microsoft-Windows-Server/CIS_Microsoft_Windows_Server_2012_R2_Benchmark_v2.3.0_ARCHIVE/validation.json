@@ -4,6 +4,8 @@
  "warnings": [
   "This PDF does not state the CIS Controls version of its mappings; version is null"
  ],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 329,
  "missing_fields": {},
@@ -24,6 +26,7 @@
  "shell_syntax": {
   "checked": 0,
   "passed": 0,
+  "corrected": [],
   "failed_with_placeholders": [],
   "failed": []
  },
@@ -48,7 +51,19 @@
   "code_blocks": {
    "other": 581,
    "command": 1
-  }
+  },
+  "derived": {
+   "admx_template": 155,
+   "applies_only": 27,
+   "gpo_path": 325,
+   "gpo_value": 303,
+   "profile_tag": 329,
+   "recommended_state": 323,
+   "registry": 246,
+   "setting": 328,
+   "value": 310
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 115274,

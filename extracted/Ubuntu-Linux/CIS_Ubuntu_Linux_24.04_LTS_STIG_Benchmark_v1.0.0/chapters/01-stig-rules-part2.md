@@ -2,11 +2,275 @@
 
 [Back to index](../README.md)
 
+<a id="rec-1-129"></a>
+
+### 1.129 UBTU-24-700310 (Automated)
+
+*PDF pages 309-310*
+
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=; STIG UBTU-24-700310
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+The operating system must implement address space layout randomization to protect its memory from unauthorized code execution.
+
+```
+GROUP ID: V-270772
+RULE ID: SV-270772r1066805
+```
+
+#### Rationale
+
+Some adversaries launch attacks with the intent of executing code in nonexecutable regions of memory or in prohibited memory locations. Security safeguards employed to protect memory include, for example, data execution prevention and address space layout randomization. Data execution prevention safeguards can either be hardware-enforced or software-enforced with hardware providing the greater strength of mechanism.
+
+Examples of attacks are buffer overflow attacks.
+
+#### Audit
+
+Verify the operating system implements address space layout randomization (ASLR) by using the following command:
+
+```
+$ sysctl kernel.randomize_va_space
+
+kernel.randomize_va_space = 2
+```
+
+If no output is returned, verify the kernel parameter "randomize_va_space" is set to "2" by using the following command:
+
+```
+$ cat /proc/sys/kernel/randomize_va_space
+
+2
+```
+
+If "kernel.randomize_va_space" is not set to "2", this is a finding. Verify that a saved value of the "kernel.randomize_va_space" variable is not defined:
+
+```
+$ sudo grep -R "^kernel.randomize_va_space=[^2]" /etc/sysctl.conf /etc/sysctl.d
+```
+
+If this returns a result, this is a finding.
+
+#### Remediation
+
+Remove the "kernel.randomize_va_space" entry found in the "/etc/sysctl.conf" file or any file located in the "/etc/sysctl.d/" directory. After the line has been removed, the kernel settings from all system configuration files must be reloaded before any of the changes will take effect. Run the following command to reload all of the kernel system configuration files:
+
+```
+$ sudo sysctl --system
+```
+
+#### References
+
+1. CIS Recommendation "Ensure address space layout randomization is enabled"
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 10.5 Enable Anti-Exploitation Features<br>Enable anti-exploitation features on enterprise assets and software, where possible, such as Microsoft® Data Execution Prevention (DEP), Windows® Defender Exploit Guard (WDEG), or Apple® System Integrity Protection (SIP) and Gatekeeper™. |  | ● | ● |
+| v7 | 8.3 Enable Operating System Anti-Exploitation Features/ Deploy Anti-Exploit Technologies<br>Enable anti-exploitation features such as Data Execution Prevention (DEP) or Address Space Layout Randomization (ASLR) that are available in an operating system or deploy appropriate toolkits that can be configured to apply protection to a broader set of applications and executables. |  | ● | ● |
+
+#### Additional Information
+
+CCI-002824 Implement organization-defined controls to protect its memory from unauthorized code execution.
+
+- NIST SP 800-53 Revision 4 :: SI-16
+
+- NIST SP 800-53 Revision 5 :: SI-16
+
+<a id="rec-1-130"></a>
+
+### 1.130 UBTU-24-700320 (Automated)
+
+*PDF pages 311-311*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-700320
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+The operating system must be configured so that the Advance Package Tool (APT) removes all software components after updated versions have been installed.
+
+```
+GROUP ID: V-270773
+RULE ID: SV-270773r1066808
+```
+
+#### Rationale
+
+Previous versions of software components that are not removed from the information system after updates have been installed may be exploited by adversaries. Some information technology products may remove older versions of software automatically from the information system.
+
+#### Audit
+
+Verify APT is configured to remove all software components after updated versions have been installed by using the following command:
+
+```
+$ grep -i remove-unused /etc/apt/apt.conf.d/50unattended-upgrades
+
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true"; Unattended-Upgrade::Remove-Unused-Dependencies "true";
+```
+
+If "Unattended-Upgrade::Remove-Unused-Kernel-Packages" and "Unattended-Upgrade::Remove-Unused-Dependencies" are not set to "true", are commented out, or are missing, this is a finding.
+
+#### Remediation
+
+Configure APT to remove all software components after updated versions have been installed. Add or modify the following lines in the "/etc/apt/apt.conf.d/50unattended-upgrades" file:
+
+```
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true"; Unattended-Upgrade::Remove-Unused-Dependencies "true";
+```
+
+#### Additional Information
+
+CCI-002617 Remove previous versions of organization-defined software components after updated versions have been installed.
+
+- NIST SP 800-53 Revision 4 :: SI-2 (6)
+
+- NIST SP 800-53 Revision 5 :: SI-2 (6)
+
+<a id="rec-1-131"></a>
+
+### 1.131 UBTU-24-700400 (Manual)
+
+*PDF pages 312-312*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-700400
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+Ubuntu 24.04 LTS must be a vendor-supported release.
+
+```
+GROUP ID: V-270774
+RULE ID: SV-270774r1066811
+```
+
+#### Rationale
+
+An operating system release is considered "supported" if the vendor continues to provide security patches for the product. With an unsupported release, it will not be possible to resolve security issues discovered in the system software.
+
+#### Audit
+
+Verify the version of Ubuntu 24.04 LTS is vendor supported with the following command:
+
+```
+$ grep DISTRIB_DESCRIPTION /etc/lsb-release
+
+DISTRIB_DESCRIPTION="Ubuntu 24.04.1 LTS"
+```
+
+If the installed version of Ubuntu 24.04 LTS is not supported, this is a finding.
+
+#### Remediation
+
+Upgrade to a supported version of Ubuntu 24.04 LTS.
+
+#### Additional Information
+
+CCI-002605 Install security-relevant software updates within an organization-defined time period of the release of the updates.
+
+- NIST SP 800-53 Revision 4 :: SI-2 c
+
+- NIST SP 800-53 Revision 5 :: SI-2 c
+
+<a id="rec-1-132"></a>
+
+### 1.132 UBTU-24-900040 (Automated)
+
+*PDF pages 313-314*
+
+> **Derived for automation** (not CIS text): /etc/audit/audit*.{rules,conf} mode=0640; /etc/audit/rules.d/* mode=0640; STIG UBTU-24-900040
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+The operating system must be configured so that audit configuration files are not write-accessible by unauthorized users.
+
+```
+GROUP ID: V-270775
+RULE ID: SV-270775r1068369
+```
+
+#### Rationale
+
+Without the capability to restrict which roles and individuals can select which events are audited, unauthorized personnel may be able to prevent the auditing of critical events.
+
+Misconfigured audits may degrade the system's performance by overwhelming the audit log. Misconfigured audits may also make it more difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+#### Audit
+
+Verify /etc/audit/audit.rules, /etc/audit/rules.d/*, and /etc/audit/auditd.conf files have a mode of "0640" or less permissive with the following command:
+
+```
+$ sudo ls -al /etc/audit/ /etc/audit/rules.d/
+/etc/audit/:
+
+-rw-r-----   1 root root   804 Nov 25 11:01 auditd.conf
+-rw-r-----   1 root root  9128 Dec 27 09:56 audit.rules
+-rw-r-----   1 root root   127 Feb  7  2018 audit-stop.rules
+
+drwxr-x---   2 root root  4096 Dec 27 09:56 rules.d
+
+/etc/audit/rules.d/:
+
+-rw-r----- 1 root root 244 Dec 27 09:56 audit.rules
+-rw-r----- 1 root root 10357 Dec 27 09:56 stig.rules
+```
+
+If /etc/audit/audit.rule, /etc/audit/rules.d/*, or /etc/audit/auditd.conf files have a mode more permissive than "0640", this is a finding.
+
+#### Remediation
+
+Configure "/etc/audit/audit.rules", "/etc/audit/auditd.conf", and "/etc/audit/rules.d/*" files to have a mode of "640" by using the following command:
+
+```
+$ sudo chmod -R 0640 /etc/audit/audit*.{rules,conf} /etc/audit/rules.d/*
+```
+
+#### References
+
+1. CIS Recommendation "Ensure audit configuration files mode is configured"
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.3 Configure Data Access Control Lists<br>Configure data access control lists based on a user’s need to know. Apply data access control lists, also known as access permissions, to local and remote file systems, databases, and applications. | ● | ● | ● |
+| v7 | 14.6 Protect Information through Access Control Lists<br>Protect all information stored on systems with file system, network share, claims, application, or database specific access control lists. These controls will enforce the principle that only authorized individuals should have access to the information based on their need to access the information as a part of their responsibilities. | ● | ● | ● |
+
+#### Additional Information
+
+CCI-000171 Allow organization-defined personnel or roles to select the event types that are to be logged by specific components of the system.
+
+- NIST SP 800-53 :: AU-12 b
+
+- NIST SP 800-53 Revision 4 :: AU-12 b
+
+- NIST SP 800-53 Revision 5 :: AU-12 b
+
+- NIST SP 800-53A :: AU-12.1 (iii)
+
 <a id="rec-1-133"></a>
 
 ### 1.133 UBTU-24-900050 (Automated)
 
 *PDF pages 315-316*
+
+> **Derived for automation** (not CIS text): /etc/audit/audit*.{rules,conf} owner=root; /etc/audit/rules.d/* owner=root; STIG UBTU-24-900050
 
 #### Profile Applicability
 
@@ -86,6 +350,8 @@ CCI-000171 Allow organization-defined personnel or roles to select the event typ
 
 *PDF pages 317-318*
 
+> **Derived for automation** (not CIS text): STIG UBTU-24-900060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -164,6 +430,8 @@ CCI-000171 Allow organization-defined personnel or roles to select the event typ
 
 *PDF pages 319-320*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -236,6 +504,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 321-322*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900080
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -307,6 +577,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.137 UBTU-24-900090 (Automated)
 
 *PDF pages 323-324*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900090
 
 #### Profile Applicability
 
@@ -384,6 +656,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 325-326*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900100
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -460,6 +734,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 327-328*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900110
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -532,6 +808,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 329-330*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900120
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -603,6 +881,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.141 UBTU-24-900130 (Automated)
 
 *PDF pages 331-333*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-24-900130
 
 #### Profile Applicability
 
@@ -690,6 +970,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900140
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -772,6 +1054,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 336-337*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900150
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -853,6 +1137,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.144 UBTU-24-900160 (Automated)
 
 *PDF pages 338-340*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-24-900160
 
 #### Profile Applicability
 
@@ -940,6 +1226,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 341-342*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900170
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1011,6 +1299,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.146 UBTU-24-900180 (Automated)
 
 *PDF pages 343-344*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900180
 
 #### Profile Applicability
 
@@ -1084,6 +1374,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 345-346*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900190
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1156,6 +1448,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 347-348*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900200
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1227,6 +1521,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.149 UBTU-24-900210 (Automated)
 
 *PDF pages 349-350*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900210
 
 #### Profile Applicability
 
@@ -1304,6 +1600,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 351-352*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900220
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1373,6 +1671,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.151 UBTU-24-900230 (Automated)
 
 *PDF pages 353-354*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900230
 
 #### Profile Applicability
 
@@ -1450,6 +1750,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 355-356*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900240
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1526,6 +1828,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 357-358*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900250
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1599,6 +1903,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.154 UBTU-24-900260 (Automated)
 
 *PDF pages 359-360*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900260
 
 #### Profile Applicability
 
@@ -1678,6 +1984,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 361-362*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900270
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1749,6 +2057,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.156 UBTU-24-900280 (Automated)
 
 *PDF pages 363-364*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900280
 
 #### Profile Applicability
 
@@ -1822,6 +2132,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 365-366*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900290
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1894,6 +2206,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 367-368*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900300
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1965,6 +2279,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.159 UBTU-24-900310 (Automated)
 
 *PDF pages 369-370*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900310
 
 #### Profile Applicability
 
@@ -2042,6 +2358,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 371-372*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900320
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2114,6 +2432,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 373-374*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900330
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2185,6 +2505,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.162 UBTU-24-900340 (Automated)
 
 *PDF pages 375-376*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900340
 
 #### Profile Applicability
 
@@ -2268,6 +2590,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 377-378*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900350
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2348,6 +2672,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 379-380*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900510
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2420,6 +2746,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 381-382*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900520
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2491,6 +2819,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.166 UBTU-24-900540 (Automated)
 
 *PDF pages 383-384*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900540
 
 #### Profile Applicability
 
@@ -2572,6 +2902,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 385-386*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900590
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2639,6 +2971,8 @@ Generate audit records for the event types defined in AU-2 c that include the au
 ### 1.168 UBTU-24-900600 (Automated)
 
 *PDF pages 387-388*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900600
 
 #### Profile Applicability
 
@@ -2716,6 +3050,8 @@ Generate audit records for the event types defined in AU-2 c that include the au
 
 *PDF pages 389-390*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900610
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2792,6 +3128,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 391-392*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900730
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2863,6 +3201,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.171 UBTU-24-900740 (Automated)
 
 *PDF pages 393-394*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-24-900740
 
 #### Profile Applicability
 
@@ -2940,6 +3280,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 395-396*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-900750
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3011,6 +3353,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.173 UBTU-24-900920 (Manual)
 
 *PDF pages 397-398*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-900920
 
 #### Profile Applicability
 
@@ -3090,6 +3434,8 @@ CCI-001849 Allocate audit log storage capacity to accommodate organization-defin
 
 *PDF pages 399-400*
 
+> **Derived for automation** (not CIS text): STIG UBTU-24-900950
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -3146,6 +3492,8 @@ CCI-001851 Transfer audit logs per organization-defined frequency to a different
 ### 1.175 UBTU-24-900960 (Manual)
 
 *PDF pages 401-402*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-900960
 
 #### Profile Applicability
 
@@ -3212,6 +3560,8 @@ CCI-001855 Provide a warning to organization-defined personnel, roles, and/or lo
 ### 1.176 UBTU-24-900980 (Automated)
 
 *PDF pages 403-404*
+
+> **Derived for automation** (not CIS text): systemctl restart: auditd.service; STIG UBTU-24-900980
 
 #### Profile Applicability
 
@@ -3290,6 +3640,8 @@ CCI-000139 Alert organization-defined personnel or roles within an organization-
 
 *PDF pages 405-406*
 
+> **Derived for automation** (not CIS text): STIG UBTU-24-901220
+
 #### Profile Applicability
 
 - SEVERITY: CAT III
@@ -3349,6 +3701,8 @@ CCI-001890 Record time stamps for audit records that use Coordinated Universal T
 ### 1.178 UBTU-24-901230 (Automated)
 
 *PDF pages 407-408*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-901230
 
 #### Profile Applicability
 
@@ -3440,6 +3794,8 @@ CCI-001494 Protect audit tools from unauthorized modification.
 
 *PDF pages 409-410*
 
+> **Derived for automation** (not CIS text): STIG UBTU-24-901240
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3529,6 +3885,8 @@ CCI-001494 Protect audit tools from unauthorized modification.
 ### 1.180 UBTU-24-901250 (Automated)
 
 *PDF pages 411-412*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-901250
 
 #### Profile Applicability
 
@@ -3623,6 +3981,8 @@ CCI-001493 Protect audit tools from unauthorized access.
 
 *PDF pages 413-414*
 
+> **Derived for automation** (not CIS text): STIG UBTU-24-901260
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3686,6 +4046,8 @@ CCI-001495 Protect audit tools from unauthorized deletion.
 ### 1.182 UBTU-24-901270 (Automated)
 
 *PDF pages 415-416*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-901270
 
 #### Profile Applicability
 
@@ -3751,6 +4113,8 @@ CCI-001495 Protect audit tools from unauthorized deletion.
 
 *PDF pages 417-418*
 
+> **Derived for automation** (not CIS text): STIG UBTU-24-901280
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3814,6 +4178,8 @@ CCI-001495 Protect audit tools from unauthorized deletion.
 ### 1.184 UBTU-24-901300 (Automated)
 
 *PDF pages 419-420*
+
+> **Derived for automation** (not CIS text): /var/log/audit/* mode=600; STIG UBTU-24-901300
 
 #### Profile Applicability
 
@@ -3902,6 +4268,8 @@ CCI-000163 Protect audit information from unauthorized modification.
 ### 1.185 UBTU-24-901310 (Automated)
 
 *PDF pages 421-422*
+
+> **Derived for automation** (not CIS text): /var/log/audit/* owner=root; STIG UBTU-24-901310
 
 #### Profile Applicability
 
@@ -4000,6 +4368,8 @@ CCI-000164 Protect audit information from unauthorized deletion.
 ### 1.186 UBTU-24-901350 (Automated)
 
 *PDF pages 423-425*
+
+> **Derived for automation** (not CIS text): STIG UBTU-24-901350
 
 #### Profile Applicability
 
@@ -4114,6 +4484,8 @@ CCI-000164 Protect audit information from unauthorized deletion.
 
 *PDF pages 426-427*
 
+> **Derived for automation** (not CIS text): /var/log/audit mode=750; STIG UBTU-24-901380
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4199,6 +4571,8 @@ CCI-000164 Protect audit information from unauthorized deletion.
 ### 1.188 UBTU-24-909000 (Automated)
 
 *PDF pages 428-429*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-24-909000
 
 #### Profile Applicability
 

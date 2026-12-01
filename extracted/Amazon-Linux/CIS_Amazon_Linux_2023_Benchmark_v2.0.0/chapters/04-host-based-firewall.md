@@ -83,6 +83,8 @@ On Amazon Linux 2023, `systemd-networkd` manages the network interfaces and does
 
 *PDF pages 533-534*
 
+> **Derived for automation** (not CIS text): packages query: firewalld; packages install: firewalld
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -208,6 +210,8 @@ FirewallBackend=nftables
 ### 4.1.3 Ensure firewalld.service is configured (Automated)
 
 *PDF pages 537-538*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld.service; systemctl is-active: firewalld.service; systemctl unmask: firewalld.service; systemctl enable --now: firewalld.service
 
 #### Profile Applicability
 
@@ -771,6 +775,8 @@ Alternatively, pre-stage the zone's XML configuration before starting `firewalld
 ### 4.1.9 Ensure conflicting firewall utilities are not in use with firewalld (Automated)
 
 *PDF pages 552-554*
+
+> **Derived for automation** (not CIS text): packages query: iptables-services ufw; packages remove: iptables-services ufw; systemctl is-enabled: nftables.service; systemctl is-active: nftables.service; systemctl stop: nftables.service; systemctl disable --now: nftables.service; systemctl mask: nftables.service
 
 #### Profile Applicability
 

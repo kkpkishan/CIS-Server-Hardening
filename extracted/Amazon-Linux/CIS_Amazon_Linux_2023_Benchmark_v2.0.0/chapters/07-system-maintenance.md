@@ -16,6 +16,8 @@ The Recommendations in this subsection configure access to the critical account-
 
 *PDF pages 1009-1010*
 
+> **Derived for automation** (not CIS text): /etc/passwd mode=u-x,go-wx; /etc/passwd owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -73,6 +75,8 @@ The `setup` package installs `/etc/passwd` with mode `0644`, owned by `root:root
 ### 7.1.2 Ensure access to /etc/passwd- is configured (Automated)
 
 *PDF pages 1011-1012*
+
+> **Derived for automation** (not CIS text): /etc/passwd- mode=u-x,go-wx; /etc/passwd- owner=root group=root
 
 #### Profile Applicability
 
@@ -132,6 +136,8 @@ On a default system `/etc/passwd-` is present with mode `0644`, owned by `root:r
 
 *PDF pages 1013-1014*
 
+> **Derived for automation** (not CIS text): /etc/group mode=u-x,go-wx; /etc/group owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -189,6 +195,8 @@ The `setup` package installs `/etc/group` with mode `0644`, owned by `root:root`
 ### 7.1.4 Ensure access to /etc/group- is configured (Automated)
 
 *PDF pages 1015-1016*
+
+> **Derived for automation** (not CIS text): /etc/group- mode=u-x,go-wx; /etc/group- owner=root group=root
 
 #### Profile Applicability
 
@@ -248,6 +256,8 @@ On a default system `/etc/group-` is present with mode `0644`, owned by `root:ro
 
 *PDF pages 1017-1018*
 
+> **Derived for automation** (not CIS text): /etc/shadow owner=root group=root; /etc/shadow mode=0000
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -305,6 +315,8 @@ The `setup` package installs `/etc/shadow` with mode `0000`, owned by `root:root
 ### 7.1.6 Ensure access to /etc/shadow- is configured (Automated)
 
 *PDF pages 1019-1020*
+
+> **Derived for automation** (not CIS text): /etc/shadow- owner=root group=root; /etc/shadow- mode=0000
 
 #### Profile Applicability
 
@@ -364,6 +376,8 @@ On a default system `/etc/shadow-` is present with mode `0000`, owned by `root:r
 
 *PDF pages 1021-1022*
 
+> **Derived for automation** (not CIS text): /etc/gshadow owner=root group=root; /etc/gshadow mode=0000
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -421,6 +435,8 @@ The `setup` package installs `/etc/gshadow` with mode `0000`, owned by `root:roo
 ### 7.1.8 Ensure access to /etc/gshadow- is configured (Automated)
 
 *PDF pages 1023-1024*
+
+> **Derived for automation** (not CIS text): /etc/gshadow- owner=root group=root; /etc/gshadow- mode=0000
 
 #### Profile Applicability
 
@@ -481,6 +497,8 @@ On a default system `/etc/gshadow-` is present with mode `0000`, owned by `root:
 
 *PDF pages 1025-1026*
 
+> **Derived for automation** (not CIS text): /etc/shells mode=u-x,go-wx; /etc/shells owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -538,6 +556,8 @@ The `setup` package installs `/etc/shells` with mode `0644`, owned by `root:root
 ### 7.1.10 Ensure access to /etc/security/opasswd is configured (Automated)
 
 *PDF pages 1027-1028*
+
+> **Derived for automation** (not CIS text): /etc/security/opasswd mode=u-x,go-rwx; /etc/security/opasswd owner=root group=root; /etc/security/opasswd.old mode=u-x,go-rwx
 
 #### Profile Applicability
 

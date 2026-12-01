@@ -22,6 +22,8 @@ On Amazon Linux 2023, the 6.1 kernel is built without wireless or Bluetooth supp
 
 *PDF pages 387-389*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -109,6 +111,8 @@ Having more addresses has grown in importance with the expansion of smart device
 ### 3.1.2 Ensure bluetooth services are not in use (Automated)
 
 *PDF pages 390-392*
+
+> **Derived for automation** (not CIS text): packages query: bluez; packages remove: bluez; systemctl is-enabled: bluetooth.service; systemctl is-active: bluetooth.service; systemctl stop: bluetooth.service; systemctl mask: bluetooth.service
 
 #### Profile Applicability
 
@@ -224,6 +228,8 @@ On Amazon Linux 2023, the 6.1 kernel is built without DCCP, TIPC, and ATM suppor
 ### 3.2.1 Ensure rds kernel module is not available (Automated)
 
 *PDF pages 394-397*
+
+> **Derived for automation** (not CIS text): kernel modules: rds
 
 #### Profile Applicability
 
@@ -353,6 +359,8 @@ The `rds` kernel module is available as a loadable module (`CONFIG_RDS=m`; `rds.
 
 *PDF pages 398-401*
 
+> **Derived for automation** (not CIS text): kernel modules: sctp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -480,6 +488,8 @@ The `sctp` kernel module is available as a loadable module (`CONFIG_IP_SCTP=m`; 
 ### 3.2.3 Ensure can kernel module is not available (Automated)
 
 *PDF pages 402-405*
+
+> **Derived for automation** (not CIS text): kernel modules: can
 
 #### Profile Applicability
 
@@ -651,6 +661,8 @@ The Recommendations in this subsection cover hardening the system's IPv4 network
 
 *PDF pages 408-411*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -802,6 +814,8 @@ Example:
 ### 3.3.1.2 Ensure net.ipv4.conf.all.forwarding is configured (Automated)
 
 *PDF pages 412-415*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.forwarding=0
 
 #### Profile Applicability
 
@@ -955,6 +969,8 @@ Example:
 
 *PDF pages 416-419*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.forwarding=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1107,6 +1123,8 @@ Example:
 
 *PDF pages 420-423*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1252,6 +1270,8 @@ Example:
 ### 3.3.1.5 Ensure net.ipv4.conf.default.send_redirects is configured (Automated)
 
 *PDF pages 424-427*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.send_redirects=0
 
 #### Profile Applicability
 
@@ -1399,6 +1419,8 @@ Example:
 
 *PDF pages 428-431*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1536,6 +1558,8 @@ Example:
 ### 3.3.1.7 Ensure net.ipv4.icmp_echo_ignore_broadcasts is configured (Automated)
 
 *PDF pages 432-435*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1
 
 #### Profile Applicability
 
@@ -1679,6 +1703,8 @@ Example:
 
 *PDF pages 436-439*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1820,6 +1846,8 @@ Example:
 ### 3.3.1.9 Ensure net.ipv4.conf.default.accept_redirects is configured (Automated)
 
 *PDF pages 440-443*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.accept_redirects=0
 
 #### Profile Applicability
 
@@ -1965,6 +1993,8 @@ Example:
 
 *PDF pages 444-447*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2105,6 +2135,8 @@ Example:
 
 *PDF pages 448-451*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.secure_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2244,6 +2276,8 @@ Example:
 ### 3.3.1.12 Ensure net.ipv4.conf.all.rp_filter is configured (Automated)
 
 *PDF pages 452-456*
+
+> **Derived for automation** (not CIS text): systemctl restart: systemd-sysctl; sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.*.rp_filter=1
 
 #### Profile Applicability
 
@@ -2405,6 +2439,8 @@ Example:
 
 *PDF pages 457-461*
 
+> **Derived for automation** (not CIS text): systemctl restart: systemd-sysctl; sysctl net.ipv4.conf.default.rp_filter=1 net.ipv4.conf.*.rp_filter=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2565,6 +2601,8 @@ Example:
 
 *PDF pages 462-465*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2707,6 +2745,8 @@ Example:
 
 *PDF pages 466-469*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.accept_source_route=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2848,6 +2888,8 @@ Example:
 ### 3.3.1.16 Ensure net.ipv4.conf.all.log_martians is configured (Automated)
 
 *PDF pages 470-473*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1
 
 #### Profile Applicability
 
@@ -2993,6 +3035,8 @@ Example:
 
 *PDF pages 474-477*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.log_martians=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3137,6 +3181,8 @@ Example:
 
 *PDF pages 478-481*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3279,6 +3325,8 @@ Example:
 
 *PDF pages 482-485*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.route_localnet=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3420,6 +3468,8 @@ Example:
 ### 3.3.1.20 Ensure net.ipv4.conf.default.route_localnet is configured (Automated)
 
 *PDF pages 486-489*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.default.route_localnet=0
 
 #### Profile Applicability
 
@@ -3599,6 +3649,8 @@ f_ipv6_chk
 
 *PDF pages 491-494*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.forwarding=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3714,6 +3766,8 @@ Example script:
 ### 3.3.2.2 Ensure net.ipv6.conf.all.forwarding is configured (Automated)
 
 *PDF pages 495-498*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.forwarding=0
 
 #### Profile Applicability
 
@@ -3863,6 +3917,8 @@ Example:
 ### 3.3.2.3 Ensure net.ipv6.conf.default.forwarding is configured (Automated)
 
 *PDF pages 499-502*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.forwarding=0
 
 #### Profile Applicability
 
@@ -4015,6 +4071,8 @@ Example:
 
 *PDF pages 503-506*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_redirects=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4159,6 +4217,8 @@ Example:
 ### 3.3.2.5 Ensure net.ipv6.conf.default.accept_redirects is configured (Automated)
 
 *PDF pages 507-510*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_redirects=0
 
 #### Profile Applicability
 
@@ -4305,6 +4365,8 @@ Example:
 
 *PDF pages 511-514*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_source_route=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4450,6 +4512,8 @@ Example:
 
 *PDF pages 515-518*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_source_route=0
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4594,6 +4658,8 @@ Example:
 ### 3.3.2.8 Ensure net.ipv6.conf.all.accept_ra is configured (Automated)
 
 *PDF pages 519-523*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0
 
 #### Profile Applicability
 
@@ -4745,6 +4811,8 @@ Example:
 ### 3.3.2.9 Ensure net.ipv6.conf.default.accept_ra is configured (Automated)
 
 *PDF pages 524-528*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.default.accept_ra=0
 
 #### Profile Applicability
 

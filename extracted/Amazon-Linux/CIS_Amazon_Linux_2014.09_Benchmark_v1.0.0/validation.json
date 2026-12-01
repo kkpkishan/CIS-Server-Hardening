@@ -22,6 +22,7 @@
  "shell_syntax": {
   "checked": 167,
   "passed": 159,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "4.4.1",
@@ -93,12 +94,24 @@
   "with_additional_information": 0,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "command": 269,
+   "command": 273,
    "file_content": 84,
    "other": 3,
-   "expected_output": 29,
+   "expected_output": 25,
    "script": 21
-  }
+  },
+  "derived": {
+   "audit_rules": 14,
+   "file_content_blocks": 74,
+   "file_permissions": 23,
+   "kernel_modules": 7,
+   "mount": 11,
+   "packages": 29,
+   "paths": 158,
+   "placeholders": 34,
+   "sysctl": 15
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 31573,

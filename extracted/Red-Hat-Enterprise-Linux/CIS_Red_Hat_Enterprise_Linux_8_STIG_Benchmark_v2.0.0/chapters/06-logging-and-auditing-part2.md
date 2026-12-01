@@ -68,6 +68,8 @@ The capturing of system events provides system administrators with information t
 
 *PDF pages 1315-1316*
 
+> **Derived for automation** (not CIS text): packages query: audit audit-libs; packages install: audit audit-libs; STIG RHEL-08-030180
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -143,6 +145,8 @@ T1562, T1562.001 TA0005 M1022
 ### 6.3.1.2 Ensure auditing for processes that start prior to auditd is enabled (Automated)
 
 *PDF pages 1317-1320*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030601
 
 #### Profile Applicability
 
@@ -356,6 +360,8 @@ T1562, T1562.001 TA0005
 
 *PDF pages 1325-1326*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: auditd; systemctl unmask: auditd; systemctl enable: auditd; systemctl start: auditd; STIG RHEL-08-030181
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -444,6 +450,8 @@ T1562, T1562.001 TA0005
 
 *PDF pages 1327-1328*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030602
+
 #### Profile Applicability
 
 - STIG
@@ -526,6 +534,8 @@ Severity: CAT III
 
 *PDF pages 1329-1330*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030061
+
 #### Profile Applicability
 
 - STIG
@@ -590,6 +600,8 @@ Severity: CAT II
 ### 6.3.1.7 Ensure the operating system's audit daemon is configured to label all off-loaded audit logs (Automated)
 
 *PDF pages 1331-1332*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030062
 
 #### Profile Applicability
 
@@ -659,6 +671,8 @@ Severity: CAT II
 ### 6.3.1.8 Ensure the operating system's audit daemon is configured to resolve audit information before writing to disk (Automated)
 
 *PDF pages 1333-1334*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030063
 
 #### Profile Applicability
 
@@ -856,6 +870,8 @@ T1562, T1562.006 TA0005
 ### 6.3.2.3 Ensure system is disabled when audit logs are full (Automated)
 
 *PDF pages 1340-1343*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030040
 
 #### Profile Applicability
 
@@ -1132,6 +1148,8 @@ T1562, T1562.006 TA0005
 
 *PDF pages 1347-1349*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030660
+
 #### Profile Applicability
 
 - STIG
@@ -1207,6 +1225,8 @@ Severity: CAT II
 
 *PDF pages 1350-1351*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030020
+
 #### Profile Applicability
 
 - STIG
@@ -1274,6 +1294,8 @@ Severity: CAT II
 
 *PDF pages 1352-1353*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030731
+
 #### Profile Applicability
 
 - STIG
@@ -1337,6 +1359,8 @@ Severity: CAT II
 
 *PDF pages 1354-1355*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030730
+
 #### Profile Applicability
 
 - STIG
@@ -1399,6 +1423,8 @@ Severity: CAT II
 ### 6.3.2.9 Ensure the audit system is configured to take an appropriate action when the internal event queue is full (Automated)
 
 *PDF pages 1356-1357*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030700
 
 #### Profile Applicability
 
@@ -1486,6 +1512,8 @@ Audit rules can be set:
 ### 6.3.3.1 Ensure changes to system administration scope (sudoers) is collected (Automated)
 
 *PDF pages 1359-1362*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030171
 
 #### Profile Applicability
 
@@ -1609,6 +1637,8 @@ T1562, T1562.006 TA0004 M1047
 
 *PDF pages 1363-1366*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-08-030000
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1731,6 +1761,8 @@ T1562, T1562.006 TA0004 M1047
 
 *PDF pages 1367-1370*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1838,6 +1870,8 @@ T1562, T1562.006 TA0004
 ### 6.3.3.4 Ensure events that modify date and time information are collected (Automated)
 
 *PDF pages 1371-1374*
+
+> **Derived for automation** (not CIS text): 9 audit rules
 
 #### Profile Applicability
 
@@ -1981,6 +2015,8 @@ T1562, T1562.006 TA0005 M1047
 ### 6.3.3.5 Ensure events that modify the system's network environment are collected (Automated)
 
 *PDF pages 1375-1379*
+
+> **Derived for automation** (not CIS text): 11 audit rules
 
 #### Profile Applicability
 
@@ -2282,6 +2318,8 @@ T1562, T1562.006 TA0002 M1026
 
 *PDF pages 1384-1387*
 
+> **Derived for automation** (not CIS text): 12 audit rules; STIG RHEL-08-030420
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2444,6 +2482,8 @@ T1562, T1562.006 TA0007
 ### 6.3.3.8 Ensure events that modify user/group information are collected (Automated)
 
 *PDF pages 1388-1392*
+
+> **Derived for automation** (not CIS text): 8 audit rules; STIG RHEL-08-030130
 
 #### Profile Applicability
 
@@ -2639,6 +2679,8 @@ T1562, T1562.006 TA0004 M1047
 
 *PDF pages 1393-1398*
 
+> **Derived for automation** (not CIS text): 18 audit rules; STIG RHEL-08-030200
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2832,6 +2874,8 @@ T1562, T1562.006 TA0005 M1022
 
 *PDF pages 1399-1402*
 
+> **Derived for automation** (not CIS text): 5 audit rules; STIG RHEL-08-030302
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2968,6 +3012,8 @@ T1562, T1562.006 TA0010 M1034
 
 *PDF pages 1403-1406*
 
+> **Derived for automation** (not CIS text): 3 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3087,6 +3133,8 @@ T1562, T1562.006 TA0001 M1047
 ### 6.3.3.12 Ensure login and logout events are collected (Automated)
 
 *PDF pages 1407-1410*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-08-030600
 
 #### Profile Applicability
 
@@ -3215,6 +3263,8 @@ T1562, T1562.006 TA0001 M1047
 ### 6.3.3.13 Ensure file deletion events by users are collected (Automated)
 
 *PDF pages 1411-1414*
+
+> **Derived for automation** (not CIS text): 6 audit rules; STIG RHEL-08-030361
 
 #### Profile Applicability
 
@@ -3361,6 +3411,8 @@ T1562, T1562.006 TA0005 M1047
 
 *PDF pages 1415-1417*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3468,6 +3520,8 @@ T1562, T1562.006 TA0005 M1022
 ### 6.3.3.15 Ensure successful and unsuccessful attempts to use the chcon command are collected (Automated)
 
 *PDF pages 1418-1421*
+
+> **Derived for automation** (not CIS text): 3 audit rules; STIG RHEL-08-030260
 
 #### Profile Applicability
 
@@ -3603,6 +3657,8 @@ T1562, T1562.006 TA0005 M1022
 
 *PDF pages 1422-1425*
 
+> **Derived for automation** (not CIS text): 3 audit rules; STIG RHEL-08-030330
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -3733,6 +3789,8 @@ T1562, T1562.006 TA0005 M1022
 ### 6.3.3.17 Ensure successful and unsuccessful attempts to use the chacl command are collected (Automated)
 
 *PDF pages 1426-1429*
+
+> **Derived for automation** (not CIS text): 3 audit rules; STIG RHEL-08-030570
 
 #### Profile Applicability
 
@@ -3870,6 +3928,8 @@ T1562, T1562.006 TA0005 M1022
 
 *PDF pages 1430-1433*
 
+> **Derived for automation** (not CIS text): 3 audit rules; STIG RHEL-08-030560
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4003,6 +4063,8 @@ T1562, T1562.006 TA0005 M1022
 ### 6.3.3.19 Ensure kernel module loading unloading and modification is collected (Automated)
 
 *PDF pages 1434-1439*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-08-030360
 
 #### Profile Applicability
 
@@ -4210,6 +4272,8 @@ T1562, T1562.006 TA0004 M1047
 
 *PDF pages 1440-1442*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030121
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4362,6 +4426,8 @@ If the auditing configuration is locked (`-e 2`), then `augenrules` will not war
 
 *PDF pages 1445-1447*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030190
+
 #### Profile Applicability
 
 - STIG
@@ -4456,6 +4522,8 @@ Severity: CAT II
 
 *PDF pages 1448-1450*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030550
+
 #### Profile Applicability
 
 - STIG
@@ -4549,6 +4617,8 @@ Severity: CAT II
 ### 6.3.3.24 Ensure successful and unsuccessful attempts to use the chsh command are collected (Automated)
 
 *PDF pages 1451-1453*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030410
 
 #### Profile Applicability
 
@@ -4650,6 +4720,8 @@ Severity: CAT II
 
 *PDF pages 1454-1456*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030400
+
 #### Profile Applicability
 
 - STIG
@@ -4743,6 +4815,8 @@ Severity: CAT II
 ### 6.3.3.26 Ensure successful and unsuccessful attempts to use the gpasswd command are collected (Automated)
 
 *PDF pages 1457-1459*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030370
 
 #### Profile Applicability
 
@@ -4838,6 +4912,8 @@ Severity: CAT II
 
 *PDF pages 1460-1462*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030350
+
 #### Profile Applicability
 
 - STIG
@@ -4931,6 +5007,8 @@ Severity: CAT II
 ### 6.3.3.28 Ensure successful and unsuccessful attempts to use the pam_timestamp_check command are collected (Automated)
 
 *PDF pages 1463-1465*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030340
 
 #### Profile Applicability
 
@@ -5026,6 +5104,8 @@ Severity: CAT II
 
 *PDF pages 1466-1468*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030320
+
 #### Profile Applicability
 
 - STIG
@@ -5119,6 +5199,8 @@ Severity: CAT II
 ### 6.3.3.30 Ensure successful and unsuccessful attempts to use the unix_chkpwd command are collected (Automated)
 
 *PDF pages 1469-1471*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030317
 
 #### Profile Applicability
 
@@ -5214,6 +5296,8 @@ Severity: CAT II
 
 *PDF pages 1472-1474*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030316
+
 #### Profile Applicability
 
 - STIG
@@ -5307,6 +5391,8 @@ Severity: CAT II
 ### 6.3.3.32 Ensure successful and unsuccessful attempts to use the userhelper command are collected (Automated)
 
 *PDF pages 1475-1477*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030315
 
 #### Profile Applicability
 
@@ -5402,6 +5488,8 @@ Severity: CAT II
 
 *PDF pages 1478-1480*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030314
+
 #### Profile Applicability
 
 - STIG
@@ -5495,6 +5583,8 @@ Severity: CAT II
 ### 6.3.3.34 Ensure successful and unsuccessful attempts to use the semanage command are collected (Automated)
 
 *PDF pages 1481-1483*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030313
 
 #### Profile Applicability
 
@@ -5590,6 +5680,8 @@ Severity: CAT II
 
 *PDF pages 1484-1486*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030312
+
 #### Profile Applicability
 
 - STIG
@@ -5683,6 +5775,8 @@ Severity: CAT II
 ### 6.3.3.36 Ensure successful and unsuccessful attempts to use the postdrop command are collected (Automated)
 
 *PDF pages 1487-1489*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030311
 
 #### Profile Applicability
 
@@ -5784,6 +5878,8 @@ Severity: CAT II
 
 *PDF pages 1490-1492*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030310
+
 #### Profile Applicability
 
 - STIG
@@ -5877,6 +5973,8 @@ Severity: CAT II
 ### 6.3.3.38 Ensure successful and unsuccessful attempts to use the umount command are collected (Automated)
 
 *PDF pages 1493-1495*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030301
 
 #### Profile Applicability
 
@@ -5972,6 +6070,8 @@ Severity: CAT II
 
 *PDF pages 1496-1498*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030300
+
 #### Profile Applicability
 
 - STIG
@@ -6065,6 +6165,8 @@ Severity: CAT II
 ### 6.3.3.40 Ensure successful and unsuccessful attempts to use the ssh-agent command are collected (Automated)
 
 *PDF pages 1499-1501*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030280
 
 #### Profile Applicability
 
@@ -6160,6 +6262,8 @@ Severity: CAT II
 
 *PDF pages 1502-1504*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030290
+
 #### Profile Applicability
 
 - STIG
@@ -6253,6 +6357,8 @@ Severity: CAT II
 ### 6.3.3.42 Ensure successful and unsuccessful attempts to use the chage command are collected (Automated)
 
 *PDF pages 1505-1507*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030250
 
 #### Profile Applicability
 
@@ -6348,6 +6454,8 @@ Severity: CAT II
 
 *PDF pages 1508-1509*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030122
+
 #### Profile Applicability
 
 - STIG
@@ -6438,6 +6546,8 @@ Severity: CAT II
 ### 6.3.3.44 Ensure successful and unsuccessful modifications to the faillock file are collected (Automated)
 
 *PDF pages 1510-1512*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-08-030590
 
 #### Profile Applicability
 
@@ -6694,6 +6804,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007
 
 *PDF pages 1520-1522*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030080
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -6784,6 +6896,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1022
 ### 6.3.4.4 Ensure audit log files group owner is configured (Automated)
 
 *PDF pages 1523-1525*
+
+> **Derived for automation** (not CIS text): systemctl restart: auditd; /var/log/audit/ group=adm
 
 #### Profile Applicability
 
@@ -6884,6 +6998,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007
 ### 6.3.4.5 Ensure audit configuration files mode is configured (Automated)
 
 *PDF pages 1526-1528*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030610
 
 #### Profile Applicability
 
@@ -7078,6 +7194,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007
 
 *PDF pages 1533-1535*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl mode=go-w; /sbin/aureport mode=go-w; /sbin/ausearch mode=go-w
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7152,6 +7270,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007
 
 *PDF pages 1536-1537*
 
+> **Derived for automation** (not CIS text): /sbin/auditctl owner=root; /sbin/aureport owner=root; /sbin/ausearch owner=root
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -7202,6 +7322,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007
 ### 6.3.4.10 Ensure audit tools group owner is configured (Automated)
 
 *PDF pages 1538-1539*
+
+> **Derived for automation** (not CIS text): /sbin/auditctl group=root; /sbin/aureport group=root; /sbin/ausearch group=root
 
 #### Profile Applicability
 
@@ -7257,6 +7379,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1022
 ### 6.3.4.11 Ensure the audit logs are group-owned by root (Automated)
 
 *PDF pages 1540-1541*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030090
 
 #### Profile Applicability
 
@@ -7327,6 +7451,8 @@ Severity: CAT II
 ### 6.3.4.12 Ensure audit tools are mode 0755 or more restrictive (Automated)
 
 *PDF pages 1542-1543*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030620
 
 #### Profile Applicability
 
@@ -7402,6 +7528,8 @@ Severity: CAT II
 ### 6.3.4.13 Ensure the audit tools are owned by root (Automated)
 
 *PDF pages 1544-1545*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030630
 
 #### Profile Applicability
 
@@ -7480,6 +7608,8 @@ Severity: CAT II
 
 *PDF pages 1546-1547*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030640
+
 #### Profile Applicability
 
 - STIG
@@ -7556,6 +7686,8 @@ Severity: CAT II
 ### 6.3.4.15 Ensure the audit log file directories are mode 0700 or more restrictive (Automated)
 
 *PDF pages 1548-1549*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030120
 
 #### Profile Applicability
 
@@ -7634,6 +7766,8 @@ Severity: CAT II
 
 *PDF pages 1550-1551*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030100
+
 #### Profile Applicability
 
 - STIG
@@ -7710,6 +7844,8 @@ Severity: CAT II
 ### 6.3.4.17 Ensure audit log files group owner is root (Automated)
 
 *PDF pages 1552-1553*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030110
 
 #### Profile Applicability
 
@@ -7788,6 +7924,8 @@ Severity: CAT II
 ### 6.3.4.18 Ensure audit log files are mode 0600 or more restrictive (Automated)
 
 *PDF pages 1554-1555*
+
+> **Derived for automation** (not CIS text): /var/log/audit/audit.log mode=0600; STIG RHEL-08-030070
 
 #### Profile Applicability
 

@@ -1,9 +1,9 @@
 {
- "status": "PASS_WITH_WARNINGS",
+ "status": "PASS",
  "errors": [],
- "warnings": [
-  "1 shell blocks fail `bash -n` (no <placeholder> in them): ['6.2.1.1.4'] - check these against the PDF"
- ],
+ "warnings": [],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 300,
  "missing_fields": {},
@@ -71,8 +71,18 @@
   "lines_rec_body": 24121
  },
  "shell_syntax": {
-  "checked": 588,
-  "passed": 564,
+  "checked": 589,
+  "passed": 565,
+  "corrected": [
+   {
+    "id": "6.2.1.1.4",
+    "field": "remediation",
+    "page": 724,
+    "reasons": [
+     "closing quote of the grep pattern is missing in the PDF"
+    ]
+   }
+  ],
   "failed_with_placeholders": [
    {
     "id": "2.1.22",
@@ -213,15 +223,11 @@
     "error": "/bin/bash: line 1: syntax error near unexpected token `<'"
    }
   ],
-  "failed": [
-   {
-    "id": "6.2.1.1.4",
-    "field": "remediation",
-    "page": 724,
-    "error": "/bin/bash: line 8: unexpected EOF while looking for matching `''"
-   }
-  ]
+  "failed": []
  },
+ "info": [
+  "1 CIS scripts/commands do not run as printed (typos, typographic quotes, lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"
+ ],
  "counts": {
   "recommendations": 300,
   "sections": 71,
@@ -241,12 +247,31 @@
   "with_additional_information": 72,
   "with_mitre_attack_mappings": 291,
   "code_blocks": {
-   "script": 131,
-   "expected_output": 161,
-   "command": 621,
+   "script": 132,
+   "command": 659,
+   "expected_output": 123,
    "file_content": 141,
    "other": 26
-  }
+  },
+  "derived": {
+   "audit_rules": 19,
+   "file_content_blocks": 122,
+   "file_permissions": 24,
+   "kernel_modules": 12,
+   "mitre": 291,
+   "mount": 26,
+   "nist_800_53": 276,
+   "packages": 50,
+   "paths": 270,
+   "placeholders": 45,
+   "script_variables": 56,
+   "services": 42,
+   "sshd": 18,
+   "stat_expected": 14,
+   "stig": 1,
+   "sysctl": 15
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 139449,

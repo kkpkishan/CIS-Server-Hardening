@@ -10,6 +10,8 @@
 
 *PDF pages 25-26*
 
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg owner=root group=root
+
 #### Profile Applicability
 
 Level 1
@@ -45,6 +47,8 @@ Run the following to change ownership of `/boot/grub/grub.cfg`:
 ### 3.2 Set Permissions on bootloader config (Scored)
 
 *PDF pages 26-27*
+
+> **Derived for automation** (not CIS text): /boot/grub/grub.cfg mode=og-rwx
 
 #### Profile Applicability
 

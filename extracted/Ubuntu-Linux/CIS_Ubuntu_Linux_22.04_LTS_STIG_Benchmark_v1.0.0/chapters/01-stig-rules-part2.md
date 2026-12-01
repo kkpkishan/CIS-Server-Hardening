@@ -2,11 +2,309 @@
 
 [Back to index](../README.md)
 
+<a id="rec-1-132"></a>
+
+### 1.132 UBTU-22-653075 (Automated)
+
+*PDF pages 304-305*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-653075
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+The operating system must permit only authorized groups to own the audit configuration files.
+
+```
+GROUP ID: V-260603
+RULE ID: SV-260603r958444
+```
+
+#### Rationale
+
+Without the capability to restrict which roles and individuals can select which events are audited, unauthorized personnel may be able to prevent the auditing of critical events.
+
+Misconfigured audits may degrade the system's performance by overwhelming the audit log. Misconfigured audits may also make it more difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+#### Audit
+
+Verify that "/etc/audit/audit.rules", "/etc/audit/auditd.conf", and "/etc/audit/rules.d/*" files are owned by root group by using the following command:
+
+```
+$ sudo ls -al /etc/audit/audit.rules /etc/audit/auditd.conf /etc/audit/rules.d/* | awk '{print $4, $9}'
+
+root /etc/audit/audit.rules
+root /etc/audit/auditd.conf
+root /etc/audit/rules.d/audit.rules
+```
+
+If "/etc/audit/audit.rules", "/etc/audit/auditd.conf", or "/etc/audit/rules.d/*" files are owned by a group other than "root", this is a finding.
+
+#### Remediation
+
+Configure "/etc/audit/audit.rules", "/etc/audit/rules.d/*", and "/etc/audit/auditd.conf" files to be owned by root group by using the following command:
+
+```
+$ sudo chown -R :root /etc/audit/audit.rules /etc/audit/auditd.conf /etc/audit/rules.d/*
+```
+
+#### References
+
+1. CIS Recommendation "Ensure audit configuration files group owner is configured"
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 3.3 Configure Data Access Control Lists<br>Configure data access control lists based on a user’s need to know. Apply data access control lists, also known as access permissions, to local and remote file systems, databases, and applications. | ● | ● | ● |
+| v7 | 14.6 Protect Information through Access Control Lists<br>Protect all information stored on systems with file system, network share, claims, application, or database specific access control lists. These controls will enforce the principle that only authorized individuals should have access to the information based on their need to access the information as a part of their responsibilities. | ● | ● | ● |
+
+#### Additional Information
+
+CCI-000171 Allow organization-defined personnel or roles to select the event types that are to be logged by specific components of the system.
+
+- NIST SP 800-53 :: AU-12 b
+
+- NIST SP 800-53 Revision 4 :: AU-12 b
+
+- NIST SP 800-53 Revision 5 :: AU-12 b
+
+- NIST SP 800-53A :: AU-12.1 (iii)
+
+<a id="rec-1-133"></a>
+
+### 1.133 UBTU-22-654010 (Automated)
+
+*PDF pages 306-307*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654010
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+The operating system must generate audit records for successful/unsuccessful uses of the apparmor_parser command.
+
+```
+GROUP ID: V-260604
+RULE ID: SV-260604r958446
+```
+
+#### Rationale
+
+
+
+#### Audit
+
+Verify the operating system generates an audit record upon successful/unsuccessful attempts to use the "apparmor_parser" command by using the following command:
+
+```
+$ sudo auditctl -l | grep apparmor_parser
+
+-a always,exit -S all -F path=/sbin/apparmor_parser -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng
+```
+
+If the command does not return a line that matches the example or the line is commented out, this is a finding. Note: The "key=" value is arbitrary and can be different from the example output above.
+
+#### Remediation
+
+Configure the audit system to generate an audit event for any successful/unsuccessful use of the "apparmor_parser" command. Add or modify the following line in the "/etc/audit/rules.d/stig.rules" file:
+
+```
+-a always,exit -F path=/sbin/apparmor_parser -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng
+```
+
+To reload the rules file, issue the following command:
+
+```
+$ sudo augenrules --load
+```
+
+Note: The "-k " at the end of the line gives the rule a unique meaning to help during an audit investigation. The does not need to match the example above.
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
+| v7 | 5.5 Implement Automated Configuration Monitoring Systems<br>Utilize a Security Content Automation Protocol (SCAP) compliant configuration monitoring system to verify all security configuration elements, catalog approved exceptions, and alert when unauthorized changes occur. |  | ● | ● |
+
+#### Additional Information
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+<a id="rec-1-134"></a>
+
+### 1.134 UBTU-22-654015 (Automated)
+
+*PDF pages 308-309*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654015
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+The operating system must generate audit records for successful/unsuccessful uses of the chacl command.
+
+```
+GROUP ID: V-260605
+RULE ID: SV-260605r958446
+```
+
+#### Rationale
+
+Without generating audit records that are specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+#### Audit
+
+Verify the audit system generates an audit record upon successful/unsuccessful attempts to use the "chacl" command by using the following command:
+
+```
+$ sudo auditctl -l | grep chacl
+
+-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng
+```
+
+If the command does not return a line that matches the example or the line is commented out, this is a finding. Note: The "key=" value is arbitrary and can be different from the example output above.
+
+#### Remediation
+
+Configure the audit system to generate an audit event for any successful/unsuccessful use of the "chacl" command. Add or modify the following line in the "/etc/audit/rules.d/stig.rules" file:
+
+```
+-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng
+```
+
+To reload the rules file, issue the following command:
+
+```
+$ sudo augenrules --load
+```
+
+Note: The "-k " at the end of the line gives the rule a unique meaning to help during an audit investigation. The does not need to match the example above.
+
+#### References
+
+1. CIS Recommendation "Ensure successful and unsuccessful attempts to use the chacl command are collected"
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
+| v7 | 5.5 Implement Automated Configuration Monitoring Systems<br>Utilize a Security Content Automation Protocol (SCAP) compliant configuration monitoring system to verify all security configuration elements, catalog approved exceptions, and alert when unauthorized changes occur. |  | ● | ● |
+
+#### Additional Information
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+<a id="rec-1-135"></a>
+
+### 1.135 UBTU-22-654020 (Automated)
+
+*PDF pages 310-311*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654020
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+The operating system must generate audit records for successful/unsuccessful uses of the chage command.
+
+```
+GROUP ID: V-260606
+RULE ID: SV-260606r958446
+```
+
+#### Rationale
+
+Without generating audit records that are specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+#### Audit
+
+Verify that an audit event is generated for any successful/unsuccessful use of the "chage" command by using the following command:
+
+```
+$ sudo auditctl -l | grep -w chage
+
+-a always,exit -S all -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-chage
+```
+
+If the command does not return a line that matches the example or the line is commented out, this is a finding. Note: The "key=" value is arbitrary and can be different from the example output above.
+
+#### Remediation
+
+Configure the audit system to generate an audit event for any successful/unsuccessful uses of the "chage" command. Add or modify the following line in the "/etc/audit/rules.d/stig.rules" file:
+
+```
+-a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-chage
+```
+
+To reload the rules file, issue the following command:
+
+```
+$ sudo augenrules --load
+```
+
+Note: The "-k " at the end of the line gives the rule a unique meaning to help during an audit investigation. The does not need to match the example above.
+
+#### CIS Controls
+
+| Version | Control | IG1 | IG2 | IG3 |
+|---|---|---|---|---|
+| v8 | 8.5 Collect Detailed Audit Logs<br>Configure detailed audit logging for enterprise assets containing sensitive data. Include event source, date, username, timestamp, source addresses, destination addresses, and other useful elements that could assist in a forensic investigation. |  | ● | ● |
+| v7 | 5.5 Implement Automated Configuration Monitoring Systems<br>Utilize a Security Content Automation Protocol (SCAP) compliant configuration monitoring system to verify all security configuration elements, catalog approved exceptions, and alert when unauthorized changes occur. |  | ● | ● |
+
+#### Additional Information
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
 <a id="rec-1-136"></a>
 
 ### 1.136 UBTU-22-654025 (Automated)
 
 *PDF pages 312-313*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654025
 
 #### Profile Applicability
 
@@ -84,6 +382,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 314-315*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654030
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -156,6 +456,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 316-317*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654035
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -227,6 +529,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.139 UBTU-22-654040 (Automated)
 
 *PDF pages 318-319*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654040
 
 #### Profile Applicability
 
@@ -302,6 +606,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 320-321*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654045
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -374,6 +680,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 322-323*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654050
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -445,6 +753,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.142 UBTU-22-654055 (Automated)
 
 *PDF pages 324-325*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654055
 
 #### Profile Applicability
 
@@ -522,6 +832,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 326-327*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654060
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -593,6 +905,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.144 UBTU-22-654065 (Automated)
 
 *PDF pages 328-329*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654065
 
 #### Profile Applicability
 
@@ -670,6 +984,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 330-331*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654070
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -741,6 +1057,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.146 UBTU-22-654075 (Automated)
 
 *PDF pages 332-333*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654075
 
 #### Profile Applicability
 
@@ -814,6 +1132,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654080
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -885,6 +1205,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.148 UBTU-22-654085 (Automated)
 
 *PDF pages 336-337*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654085
 
 #### Profile Applicability
 
@@ -962,6 +1284,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 338-339*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654090
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1033,6 +1357,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.150 UBTU-22-654095 (Automated)
 
 *PDF pages 340-341*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654095
 
 #### Profile Applicability
 
@@ -1106,6 +1432,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 342-343*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654100
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1177,6 +1505,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.152 UBTU-22-654105 (Automated)
 
 *PDF pages 344-345*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654105
 
 #### Profile Applicability
 
@@ -1250,6 +1580,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 346-347*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654110
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1321,6 +1653,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.154 UBTU-22-654115 (Automated)
 
 *PDF pages 348-349*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654115
 
 #### Profile Applicability
 
@@ -1398,6 +1732,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 350-351*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654120
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1469,6 +1805,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.156 UBTU-22-654125 (Automated)
 
 *PDF pages 352-353*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654125
 
 #### Profile Applicability
 
@@ -1545,6 +1883,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.157 UBTU-22-654130 (Automated)
 
 *PDF pages 354-356*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654130
 
 #### Profile Applicability
 
@@ -1664,6 +2004,8 @@ CCI-002130 Automatically audit account enabling actions.
 
 *PDF pages 357-359*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654135
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1781,6 +2123,8 @@ CCI-002130 Automatically audit account enabling actions.
 ### 1.159 UBTU-22-654140 (Automated)
 
 *PDF pages 360-362*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654140
 
 #### Profile Applicability
 
@@ -1900,6 +2244,8 @@ CCI-002130 Automatically audit account enabling actions.
 
 *PDF pages 363-365*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654145
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2017,6 +2363,8 @@ CCI-002130 Automatically audit account enabling actions.
 ### 1.161 UBTU-22-654150 (Automated)
 
 *PDF pages 366-368*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654150
 
 #### Profile Applicability
 
@@ -2138,6 +2486,8 @@ CCI-002130 Automatically audit account enabling actions.
 
 *PDF pages 369-370*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-22-654155
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2222,6 +2572,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 371-372*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-22-654160
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2305,6 +2657,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.164 UBTU-22-654165 (Automated)
 
 *PDF pages 373-375*
+
+> **Derived for automation** (not CIS text): 8 audit rules; STIG UBTU-22-654165
 
 #### Profile Applicability
 
@@ -2394,6 +2748,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 376-377*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-22-654170
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2475,6 +2831,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.166 UBTU-22-654175 (Automated)
 
 *PDF pages 378-379*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-22-654175
 
 #### Profile Applicability
 
@@ -2559,6 +2917,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.167 UBTU-22-654180 (Automated)
 
 *PDF pages 380-382*
+
+> **Derived for automation** (not CIS text): 6 audit rules; STIG UBTU-22-654180
 
 #### Profile Applicability
 
@@ -2648,6 +3008,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 383-384*
 
+> **Derived for automation** (not CIS text): 4 audit rules; STIG UBTU-22-654185
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2730,6 +3092,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 385-386*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654190
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2801,6 +3165,8 @@ CCI-000366 Implement the security configuration settings.
 ### 1.170 UBTU-22-654195 (Automated)
 
 *PDF pages 387-388*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654195
 
 #### Profile Applicability
 
@@ -2878,6 +3244,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 389-390*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654200
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2945,6 +3313,8 @@ Generate audit records for the event types defined in AU-2 c that include the au
 ### 1.172 UBTU-22-654205 (Automated)
 
 *PDF pages 391-392*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654205
 
 #### Profile Applicability
 
@@ -3022,6 +3392,8 @@ Generate audit records for the event types defined in AU-2 c that include the au
 
 *PDF pages 393-394*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654210
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3095,6 +3467,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.174 UBTU-22-654215 (Automated)
 
 *PDF pages 395-396*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG UBTU-22-654215
 
 #### Profile Applicability
 
@@ -3174,6 +3548,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 397-398*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654220
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3246,6 +3622,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 399-400*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654225
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3317,6 +3695,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.177 UBTU-22-654230 (Automated)
 
 *PDF pages 401-402*
+
+> **Derived for automation** (not CIS text): 5 audit rules; STIG UBTU-22-654230
 
 #### Profile Applicability
 
@@ -3402,6 +3782,8 @@ CCI-002234 Log the execution of privileged functions.
 ### 1.178 UBTU-22-654235 (Automated)
 
 *PDF pages 403-405*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG UBTU-22-654235
 
 #### Profile Applicability
 
@@ -3496,6 +3878,8 @@ CCI-004188 Monitor the use of maintenance tools that execute with increased priv
 ### 1.179 UBTU-22-671010 (Automated)
 
 *PDF pages 406-407*
+
+> **Derived for automation** (not CIS text): STIG UBTU-22-671010
 
 #### Profile Applicability
 

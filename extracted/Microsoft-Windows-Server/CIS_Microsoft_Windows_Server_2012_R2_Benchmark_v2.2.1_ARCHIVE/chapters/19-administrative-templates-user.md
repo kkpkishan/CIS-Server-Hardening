@@ -28,6 +28,8 @@ This section contains recommendations for personalization settings.
 
 *PDF pages 682-683*
 
+> **Derived for automation** (not CIS text): Enable screen saver = Enabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaveActive
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -81,6 +83,8 @@ Enabling/disabling the screen saver is managed locally by the user.
 ### 19.1.3.2 (L1) Ensure 'Force specific screen saver: Screen saver executable name' is set to 'Enabled: scrnsave.scr' (Scored)
 
 *PDF pages 684-685*
+
+> **Derived for automation** (not CIS text): Force specific screen saver: Screen saver executable name = Enabled: scrnsave.scr; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\Control Panel\Desktop:SCRNSAVE.EXE
 
 #### Profile Applicability
 
@@ -138,6 +142,8 @@ Disabled. (Users can select any screen saver.)
 
 *PDF pages 686-687*
 
+> **Derived for automation** (not CIS text): Password protect the screen saver = Enabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaverIsSecure
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -191,6 +197,8 @@ Whether or not to password protect each screen saver is managed locally by the u
 ### 19.1.3.4 (L1) Ensure 'Screen saver timeout' is set to 'Enabled: 900 seconds or fewer, but not 0' (Scored)
 
 *PDF pages 688-689*
+
+> **Derived for automation** (not CIS text): Screen saver timeout = Enabled: 900 seconds or fewer, but not 0; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\Control Panel\Desktop:ScreenSaveTimeOut
 
 #### Profile Applicability
 
@@ -267,6 +275,8 @@ This section contains recommendations for Notification settings.
 ### 19.5.1.1 (L1) Ensure 'Turn off toast notifications on the lock screen' is set to 'Enabled' (Scored)
 
 *PDF pages 690-691*
+
+> **Derived for automation** (not CIS text): Turn off toast notifications on the lock screen = Enabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications:NoToastApplicationNotificationOnLockScreen
 
 #### Profile Applicability
 
@@ -350,6 +360,8 @@ This section contains recommendations related to Internet Communication settings
 
 *PDF pages 693-694*
 
+> **Derived for automation** (not CIS text): Turn off Help Experience Improvement Program = Enabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Assistance\Client\1.0:NoImplicitFeedback
+
 #### Profile Applicability
 
 - Level 2 - Domain Controller
@@ -426,6 +438,8 @@ This section contains recommendations related to Attachment Manager.
 
 *PDF pages 696-697*
 
+> **Derived for automation** (not CIS text): Do not preserve zone information in file attachments = Disabled; HKU\[USER SID]\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments:SaveZoneInformation
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -479,6 +493,8 @@ Disabled. (Windows marks file attachments with their zone information.)
 ### 19.7.4.2 (L1) Ensure 'Notify antivirus programs when opening attachments' is set to 'Enabled' (Scored)
 
 *PDF pages 698-699*
+
+> **Derived for automation** (not CIS text): Notify antivirus programs when opening attachments = Enabled; HKU\[USER SID]\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Attachments:ScanWithAntiVirus
 
 #### Profile Applicability
 
@@ -636,6 +652,8 @@ This section contains recommendations related to Network Sharing.
 
 *PDF pages 703-704*
 
+> **Derived for automation** (not CIS text): Prevent users from sharing files within their profile. = Enabled; HKU\[USER SID]\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer:NoInplaceSharing
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -748,6 +766,8 @@ This section contains recommendations related to Windows Installer.
 
 *PDF pages 707-708*
 
+> **Derived for automation** (not CIS text): Always install with elevated privileges = Disabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\Windows\Installer:AlwaysInstallElevated
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -829,6 +849,8 @@ This section contains recommendations related to Windows Media Player Playback.
 ### 19.7.43.2.1 (L2) Ensure 'Prevent Codec Download' is set to 'Enabled' (Scored)
 
 *PDF pages 709-710*
+
+> **Derived for automation** (not CIS text): Prevent Codec Download = Enabled; HKU\[USER SID]\SOFTWARE\Policies\Microsoft\WindowsMediaPlayer:PreventCodecDownload
 
 #### Profile Applicability
 

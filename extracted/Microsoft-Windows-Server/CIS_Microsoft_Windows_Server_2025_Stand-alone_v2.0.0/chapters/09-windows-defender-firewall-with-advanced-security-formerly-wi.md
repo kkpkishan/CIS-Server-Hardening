@@ -22,6 +22,8 @@ This section contains recommendations for the Private Profile of the Windows Fir
 
 *PDF pages 264-265*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Firewall state = On (recommended); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile:EnableFirewall; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -76,6 +78,8 @@ On (recommended). (The Windows Firewall with Advanced Security will be active in
 ### 9.2.2 Ensure 'Windows Firewall: Private: Inbound connections' is set to 'Block (default)' (Automated)
 
 *PDF pages 266-267*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Inbound connections = Block (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile:DefaultInboundAction; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -132,6 +136,8 @@ Block (default). (The Windows Firewall with Advanced Security will block all inb
 ### 9.2.3 Ensure 'Windows Firewall: Private: Settings: Display a notification' is set to 'No' (Automated)
 
 *PDF pages 268-269*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Settings: Display a notification = No; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile:DisableNotifications; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -190,6 +196,8 @@ Yes. (Windows Firewall with Advanced Security will display a notification when a
 ### 9.2.4 Ensure 'Windows Firewall: Private: Logging: Name' is configured (Automated)
 
 *PDF pages 270-271*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Name = is configured; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogFilePath; REG_SZ <path>\<filename>.log
 
 #### Profile Applicability
 
@@ -257,6 +265,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Defen
 
 *PDF pages 272-273*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogFileSize; REG_DWORD 16384
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -312,6 +322,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Defen
 ### 9.2.6 Ensure 'Windows Firewall: Private: Logging: Log dropped packets' is set to 'Yes' (Automated)
 
 *PDF pages 274-275*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Log dropped packets = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogDroppedPackets; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -369,6 +381,8 @@ No (default). (Information about dropped packets will not be recorded in the fir
 ### 9.2.7 Ensure 'Windows Firewall: Private: Logging: Log successful connections' is set to 'Yes' (Automated)
 
 *PDF pages 276-277*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Private: Logging: Log successful connections = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PrivateProfile\Logging:LogSuccessfulConnections; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -431,6 +445,8 @@ This section contains recommendations for the Public Profile of the Windows Fire
 
 *PDF pages 279-280*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Firewall state = On (recommended); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:EnableFirewall; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -485,6 +501,8 @@ On (recommended). (The Windows Firewall with Advanced Security will be active in
 ### 9.3.2 Ensure 'Windows Firewall: Public: Inbound connections' is set to 'Block (default)' (Automated)
 
 *PDF pages 281-282*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Inbound connections = Block (default); HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:DefaultInboundAction; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -542,6 +560,8 @@ Block (default). (The Windows Firewall with Advanced Security will block all inb
 
 *PDF pages 283-284*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Settings: Display a notification = No; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile:DisableNotifications; REG_DWORD 1
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -597,6 +617,8 @@ Yes. (Windows Firewall with Advanced Security will display a notification when a
 ### 9.3.4 Ensure 'Windows Firewall: Public: Logging: Name' is configured (Automated)
 
 *PDF pages 285-286*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Name = is configured; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogFilePath; REG_SZ <path>\<filename>.log
 
 #### Profile Applicability
 
@@ -664,6 +686,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Defen
 
 *PDF pages 287-288*
 
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Size limit (KB) = 16,384 KB or greater; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogFileSize; REG_DWORD 16384
+
 #### Profile Applicability
 
 - Level 1 - Member Server
@@ -719,6 +743,8 @@ Computer Configuration\Policies\Windows Settings\Security Settings\Windows Defen
 ### 9.3.6 Ensure 'Windows Firewall: Public: Logging: Log dropped packets' is set to 'Yes' (Automated)
 
 *PDF pages 289-290*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Log dropped packets = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogDroppedPackets; REG_DWORD 1
 
 #### Profile Applicability
 
@@ -776,6 +802,8 @@ No (default). (Information about dropped packets will not be recorded in the fir
 ### 9.3.7 Ensure 'Windows Firewall: Public: Logging: Log successful connections' is set to 'Yes' (Automated)
 
 *PDF pages 291-292*
+
+> **Derived for automation** (not CIS text): Windows Firewall: Public: Logging: Log successful connections = Yes; HKLM\SOFTWARE\Policies\Microsoft\WindowsFirewall\PublicProfile\Logging:LogSuccessfulConnections; REG_DWORD 1
 
 #### Profile Applicability
 

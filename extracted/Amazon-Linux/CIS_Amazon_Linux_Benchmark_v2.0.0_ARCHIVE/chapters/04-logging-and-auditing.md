@@ -224,6 +224,8 @@ This recommendation is designed around the grub bootloader, if LILO or another b
 
 *PDF pages 154-155*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -284,6 +286,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 
 *PDF pages 156-156*
 
+> **Derived for automation** (not CIS text): 5 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -326,6 +330,8 @@ Add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.6 Ensure events that modify the system's network environment are collected (Scored)
 
 *PDF pages 157-158*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -393,6 +399,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 
 *PDF pages 159-159*
 
+> **Derived for automation** (not CIS text): 1 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -427,6 +435,8 @@ Add the following line to the `/etc/audit/audit.rules` file:
 ### 4.1.8 Ensure login and logout events are collected (Scored)
 
 *PDF pages 160-160*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -464,6 +474,8 @@ Add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.9 Ensure session initiation information is collected (Scored)
 
 *PDF pages 161-161*
+
+> **Derived for automation** (not CIS text): 3 audit rules
 
 #### Profile Applicability
 
@@ -507,6 +519,8 @@ The `last` command can be used to read `/var/log/wtmp` (`last` with no parameter
 ### 4.1.10 Ensure discretionary access control permission modification events are collected (Scored)
 
 *PDF pages 162-163*
+
+> **Derived for automation** (not CIS text): 6 audit rules
 
 #### Profile Applicability
 
@@ -569,6 +583,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.11 Ensure unsuccessful unauthorized file access attempts are collected (Scored)
 
 *PDF pages 164-165*
+
+> **Derived for automation** (not CIS text): 4 audit rules
 
 #### Profile Applicability
 
@@ -673,6 +689,8 @@ Add all resulting lines to the `/etc/audit/audit.rules` file.
 
 *PDF pages 168-169*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -726,6 +744,8 @@ This tracks successful and unsuccessful mount commands. File system mounts do no
 ### 4.1.14 Ensure file deletion events by users are collected (Scored)
 
 *PDF pages 170-171*
+
+> **Derived for automation** (not CIS text): 2 audit rules
 
 #### Profile Applicability
 
@@ -781,6 +801,8 @@ At a minimum, configure the audit system to collect file deletion events for all
 
 *PDF pages 172-172*
 
+> **Derived for automation** (not CIS text): 2 audit rules
+
 #### Profile Applicability
 
   Level 2
@@ -817,6 +839,8 @@ Add the following line to the `/etc/audit/audit.rules` file:
 ### 4.1.16 Ensure system administrator actions (sudolog) are collected (Scored)
 
 *PDF pages 173-173*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -856,6 +880,8 @@ The system must be configured with `su` disabled (See Item 5.6 Ensure access to 
 ### 4.1.17 Ensure kernel module loading and unloading is collected (Scored)
 
 *PDF pages 174-175*
+
+> **Derived for automation** (not CIS text): 5 audit rules
 
 #### Profile Applicability
 
@@ -916,6 +942,8 @@ For 64 bit systems add the following lines to the `/etc/audit/audit.rules` file:
 ### 4.1.18 Ensure the audit configuration is immutable (Scored)
 
 *PDF pages 176-176*
+
+> **Derived for automation** (not CIS text): 1 audit rules
 
 #### Profile Applicability
 
@@ -1435,6 +1463,8 @@ Run the following command to restart `rsyslogd`:
 ### 4.2.3 Ensure rsyslog or syslog-ng is installed (Scored)
 
 *PDF pages 190-190*
+
+> **Derived for automation** (not CIS text): packages query: rsyslog syslog-ng; packages install: rsyslog syslog-ng
 
 #### Profile Applicability
 

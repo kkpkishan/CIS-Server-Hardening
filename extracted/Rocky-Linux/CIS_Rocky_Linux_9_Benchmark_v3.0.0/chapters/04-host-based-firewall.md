@@ -77,6 +77,8 @@ Sample securezone zone xml file
 
 *PDF pages 559-560*
 
+> **Derived for automation** (not CIS text): packages query: firewalld; packages install: firewalld
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -198,6 +200,8 @@ FirewallBackend=nftables
 ### 4.1.3 Ensure firewalld.service is configured (Automated)
 
 *PDF pages 563-564*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld.service; systemctl is-active: firewalld.service; systemctl unmask: firewalld.service; systemctl enable --now: firewalld.service
 
 #### Profile Applicability
 
@@ -695,6 +699,8 @@ By default, the `firewalld` default zone is `public`.
 ### 4.1.9 Ensure conflicting firewall utilities are not in use with firewalld (Automated)
 
 *PDF pages 577-578*
+
+> **Derived for automation** (not CIS text): packages query: iptables-services ufw; packages remove: iptables-services ufw; systemctl is-enabled: nftables.service; systemctl is-active: nftables.service; systemctl stop: nftables.service; systemctl disable --now: nftables.service; systemctl mask: nftables.service
 
 #### Profile Applicability
 

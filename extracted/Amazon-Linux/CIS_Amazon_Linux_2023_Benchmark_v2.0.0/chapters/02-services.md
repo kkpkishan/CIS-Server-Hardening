@@ -41,6 +41,8 @@ On Amazon Linux 2023, `nfs-utils` and `rpcbind` (a dependency of `nfs-utils`) ar
 
 *PDF pages 278-280*
 
+> **Derived for automation** (not CIS text): packages query: autofs; packages remove: autofs; systemctl is-enabled: autofs.service; systemctl is-active: autofs.service; systemctl stop: autofs.service; systemctl mask: autofs.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -146,6 +148,8 @@ Run the following commands to stop and mask `autofs.service`:
 
 *PDF pages 281-283*
 
+> **Derived for automation** (not CIS text): packages query: avahi; packages remove: avahi; systemctl is-enabled: avahi-daemon.socket avahi-daemon.service; systemctl is-active: avahi-daemon.socket avahi-daemon.service; systemctl stop: avahi-daemon.socket avahi-daemon.service; systemctl mask: avahi-daemon.socket avahi-daemon.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -246,6 +250,8 @@ Run the following commands to stop and mask the `avahi-daemon.socket` and `avahi
 ### 2.1.3 Ensure dns server services are not in use (Automated)
 
 *PDF pages 284-286*
+
+> **Derived for automation** (not CIS text): packages query: bind; packages remove: bind; systemctl is-enabled: named.service; systemctl is-active: named.service; systemctl stop: named.service; systemctl mask: named.service
 
 #### Profile Applicability
 
@@ -348,6 +354,8 @@ Run the following commands to stop and mask `named.service`:
 
 *PDF pages 287-289*
 
+> **Derived for automation** (not CIS text): packages query: dnsmasq; packages remove: dnsmasq; systemctl is-enabled: dnsmasq.service; systemctl is-active: dnsmasq.service; systemctl stop: dnsmasq.service; systemctl mask: dnsmasq.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -449,6 +457,8 @@ Run the following commands to stop and mask the `dnsmasq.service`:
 
 *PDF pages 290-292*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba; systemctl is-enabled: smb.service; systemctl is-active: smb.service; systemctl stop: smb.service; systemctl mask: smb.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -549,6 +559,8 @@ Run the following commands to stop and mask the `smb.service`:
 ### 2.1.6 Ensure ftp server services are not in use (Automated)
 
 *PDF pages 293-295*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd; systemctl is-enabled: vsftpd.service; systemctl is-active: vsftpd.service; systemctl stop: vsftpd.service; systemctl mask: vsftpd.service
 
 #### Profile Applicability
 
@@ -653,6 +665,8 @@ Run the following commands to stop and mask the `vsftpd.service`:
 
 *PDF pages 296-298*
 
+> **Derived for automation** (not CIS text): packages query: dovecot; packages remove: dovecot; systemctl is-enabled: dovecot.socket dovecot.service; systemctl is-active: dovecot.socket dovecot.service; systemctl stop: dovecot.socket dovecot.service; systemctl mask: dovecot.socket dovecot.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -754,6 +768,8 @@ Run the following commands to stop and mask `dovecot.socket` and `dovecot.servic
 
 *PDF pages 299-301*
 
+> **Derived for automation** (not CIS text): packages query: nfs-utils; packages remove: nfs-utils; systemctl is-enabled: nfs-server.service; systemctl is-active: nfs-server.service; systemctl stop: nfs-server.service; systemctl mask: nfs-server.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -852,6 +868,8 @@ Run the following commands to stop and mask the `nfs-server.service`:
 ### 2.1.9 Ensure print server services are not in use (Automated)
 
 *PDF pages 302-304*
+
+> **Derived for automation** (not CIS text): packages query: cups; packages remove: cups; systemctl is-enabled: cups.socket cups.service; systemctl is-active: cups.socket cups.service; systemctl stop: cups.socket cups.service; systemctl mask: cups.socket cups.service
 
 #### Profile Applicability
 
@@ -958,6 +976,8 @@ Run the following commands to stop and mask the `cups.socket` and `cups.service`
 
 *PDF pages 305-307*
 
+> **Derived for automation** (not CIS text): packages query: rpcbind; packages remove: rpcbind; systemctl is-enabled: rpcbind.socket rpcbind.service; systemctl is-active: rpcbind.socket rpcbind.service; systemctl stop: rpcbind.socket rpcbind.service; systemctl mask: rpcbind.socket rpcbind.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1061,6 +1081,8 @@ Run the following commands to stop and mask the `rpcbind.socket` and `rpcbind.se
 
 *PDF pages 308-310*
 
+> **Derived for automation** (not CIS text): packages query: rsync-daemon; packages remove: rsync-daemon; systemctl is-enabled: rsyncd.socket rsyncd.service; systemctl is-active: rsyncd.socket rsyncd.service; systemctl stop: rsyncd.socket rsyncd.service; systemctl mask: rsyncd.socket rsyncd.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1163,6 +1185,8 @@ Run the following commands to stop and mask the `rsyncd.socket` and `rsyncd.serv
 ### 2.1.12 Ensure snmp services are not in use (Automated)
 
 *PDF pages 311-313*
+
+> **Derived for automation** (not CIS text): packages query: net-snmp; packages remove: net-snmp; systemctl is-enabled: snmpd.service; systemctl is-active: snmpd.service; systemctl stop: snmpd.service; systemctl mask: snmpd.service
 
 #### Profile Applicability
 
@@ -1273,6 +1297,8 @@ Run the following commands to stop and mask the `snmpd.service`:
 
 *PDF pages 314-316*
 
+> **Derived for automation** (not CIS text): packages query: telnet-server; packages remove: telnet-server; systemctl is-enabled: telnet.socket; systemctl is-active: telnet.socket; systemctl stop: telnet.socket; systemctl mask: telnet.socket
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1373,6 +1399,8 @@ Run the following commands to stop and mask `telnet.socket`:
 ### 2.1.14 Ensure tftp server services are not in use (Automated)
 
 *PDF pages 317-319*
+
+> **Derived for automation** (not CIS text): packages query: tftp-server; packages remove: tftp-server; systemctl is-enabled: tftp.socket tftp.service; systemctl is-active: tftp.socket tftp.service; systemctl stop: tftp.socket tftp.service; systemctl mask: tftp.socket tftp.service
 
 #### Profile Applicability
 
@@ -1479,6 +1507,8 @@ Run the following commands to stop and mask `tftp.socket` and `tftp.service`:
 
 *PDF pages 320-322*
 
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid; systemctl is-enabled: squid.service; systemctl is-active: squid.service; systemctl stop: squid.service; systemctl mask: squid.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1577,6 +1607,8 @@ Run the following commands to stop and mask the `squid.service`:
 ### 2.1.16 Ensure web server services are not in use (Automated)
 
 *PDF pages 323-326*
+
+> **Derived for automation** (not CIS text): packages query: httpd nginx; packages remove: httpd nginx; systemctl is-enabled: httpd.socket httpd.service nginx.service; systemctl is-active: httpd.socket httpd.service nginx.service; systemctl stop: httpd.socket httpd.service nginx.service; systemctl mask: httpd.socket httpd.service nginx.service
 
 #### Profile Applicability
 
@@ -1720,6 +1752,8 @@ Run the following commands to stop and mask `nginx.service`:
 
 *PDF pages 327-329*
 
+> **Derived for automation** (not CIS text): systemctl restart: postfix
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1808,6 +1842,8 @@ No mail transfer agent is installed by default. If the `postfix` package is inst
 ### 2.1.18 Ensure a graphical user interface is not in use (Automated)
 
 *PDF pages 330-333*
+
+> **Derived for automation** (not CIS text): packages query: gdm gnome-shell tigervnc-server; packages remove: gdm gnome-shell tigervnc-server
 
 #### Profile Applicability
 
@@ -1911,6 +1947,8 @@ No graphical user interface packages are installed. The default target is `graph
 
 *PDF pages 334-335*
 
+> **Derived for automation** (not CIS text): packages query: xorg-x11-server-common tigervnc-server-minimal; packages remove: xorg-x11-server-common tigervnc-server-minimal
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1984,6 +2022,8 @@ Run the following command to remove the X Windows Server packages:
 ### 2.1.20 Ensure Xwayland is not in use (Automated)
 
 *PDF pages 336-337*
+
+> **Derived for automation** (not CIS text): packages query: xorg-x11-server-Xwayland; packages remove: xorg-x11-server-Xwayland
 
 #### Profile Applicability
 
@@ -2159,6 +2199,8 @@ Insecure service clients are often used as troubleshooting or testing tools. Rem
 
 *PDF pages 342-343*
 
+> **Derived for automation** (not CIS text): packages query: ftp lftp; packages remove: ftp lftp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2223,6 +2265,8 @@ Run the following command to remove `ftp` and `lftp`:
 
 *PDF pages 344-345*
 
+> **Derived for automation** (not CIS text): packages query: openldap-clients; packages remove: openldap-clients
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -2284,6 +2328,8 @@ Run the following command to remove the `openldap-clients` package:
 
 *PDF pages 346-347*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2344,6 +2390,8 @@ Run the following command to remove the `telnet` package:
 ### 2.2.4 Ensure tftp client is not installed (Automated)
 
 *PDF pages 348-349*
+
+> **Derived for automation** (not CIS text): packages query: tftp; packages remove: tftp
 
 #### Profile Applicability
 
@@ -2420,6 +2468,8 @@ On Amazon Linux 2023, `chrony` is installed and `chronyd` is enabled by default.
 
 *PDF pages 351-352*
 
+> **Derived for automation** (not CIS text): packages query: chrony; packages install: chrony
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2482,6 +2532,8 @@ Run the following command to install `chrony`:
 ### 2.3.2 Ensure chrony is configured (Automated)
 
 *PDF pages 353-356*
+
+> **Derived for automation** (not CIS text): systemctl reload: chronyd
 
 #### Profile Applicability
 
@@ -2609,6 +2661,8 @@ Run the following command to reload the `chronyd` configuration:
 ### 2.3.3 Ensure chrony is not run as the root user (Automated)
 
 *PDF pages 357-358*
+
+> **Derived for automation** (not CIS text): systemctl reload: chronyd.service
 
 #### Profile Applicability
 
@@ -2797,6 +2851,8 @@ Run the following commands to unmask, enable, and start `cron`:
 
 *PDF pages 362-363*
 
+> **Derived for automation** (not CIS text): /etc/crontab owner=root group=root; /etc/crontab mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2862,6 +2918,8 @@ Run the following commands to set ownership and permissions on `/etc/crontab`:
 ### 2.4.1.3 Ensure access to /etc/cron.hourly is configured (Automated)
 
 *PDF pages 364-365*
+
+> **Derived for automation** (not CIS text): /etc/cron.hourly/ owner=root group=root; /etc/cron.hourly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -2929,6 +2987,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.ho
 
 *PDF pages 366-367*
 
+> **Derived for automation** (not CIS text): /etc/cron.daily/ owner=root group=root; /etc/cron.daily/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2994,6 +3054,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.da
 ### 2.4.1.5 Ensure access to /etc/cron.weekly is configured (Automated)
 
 *PDF pages 368-369*
+
+> **Derived for automation** (not CIS text): /etc/cron.weekly/ owner=root group=root; /etc/cron.weekly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -3061,6 +3123,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.we
 
 *PDF pages 370-371*
 
+> **Derived for automation** (not CIS text): /etc/cron.monthly/ owner=root group=root; /etc/cron.monthly/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3126,6 +3190,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.mo
 ### 2.4.1.7 Ensure access to /etc/cron.yearly is configured (Automated)
 
 *PDF pages 372-373*
+
+> **Derived for automation** (not CIS text): /etc/cron.yearly/ owner=root group=root; /etc/cron.yearly/ mode=og-rwx
 
 #### Profile Applicability
 
@@ -3195,6 +3261,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.ye
 
 *PDF pages 374-375*
 
+> **Derived for automation** (not CIS text): /etc/cron.d/ owner=root group=root; /etc/cron.d/ mode=og-rwx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3260,6 +3328,8 @@ Run the following commands to set ownership and permissions on the `/etc/cron.d`
 ### 2.4.1.9 Ensure access to crontab is configured (Automated)
 
 *PDF pages 376-380*
+
+> **Derived for automation** (not CIS text): /etc/cron.allow mode=u-x,g-wx,o-rwx; /etc/cron.allow owner=root group=crontab; /etc/cron.allow owner=root group=root
 
 #### Profile Applicability
 
@@ -3448,6 +3518,8 @@ On Amazon Linux 2023, `at` is installed and `atd` is enabled by default; `/etc/a
 ### 2.4.2.1 Ensure access to at is configured (Automated)
 
 *PDF pages 382-385*
+
+> **Derived for automation** (not CIS text): /etc/at.allow mode=u-x,g-wx,o-rwx; /etc/at.deny mode=u-x,g-wx,o-rwx
 
 #### Profile Applicability
 

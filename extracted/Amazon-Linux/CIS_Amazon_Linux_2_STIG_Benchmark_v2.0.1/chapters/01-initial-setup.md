@@ -28,6 +28,8 @@ Note: This should not be considered a comprehensive list of filesystems. You may
 
 *PDF pages 28-29*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -81,6 +83,8 @@ Run the following command to unload the `cramfs` module:
 ### 1.1.1.2 Ensure mounting of squashfs filesystems is disabled (Automated)
 
 *PDF pages 30-31*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -142,6 +146,8 @@ Run the following command to unload the `squashfs` module:
 
 *PDF pages 32-33*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -195,6 +201,8 @@ Run the following command to unload the `udf` module:
 ### 1.1.2 Ensure /tmp is configured (Automated)
 
 *PDF pages 34-37*
+
+> **Derived for automation** (not CIS text): systemctl unmask --now: tmp.mount; STIG RHEL-07-021340
 
 #### Profile Applicability
 
@@ -350,6 +358,8 @@ Severity: CAT III
 
 *PDF pages 38-39*
 
+> **Derived for automation** (not CIS text): systemctl restart: tmp.mount; mount /tmp: noexec
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -414,6 +424,8 @@ Run the following command to restart `tmp.mount`
 
 *PDF pages 40-41*
 
+> **Derived for automation** (not CIS text): systemctl restart: tmp.mount; mount /tmp: nodev
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -477,6 +489,8 @@ Run the following command to restart `tmp.mount`
 ### 1.1.5 Ensure nosuid option set on /tmp partition (Automated)
 
 *PDF pages 42-44*
+
+> **Derived for automation** (not CIS text): systemctl restart: tmp.mount; mount /tmp: nosuid
 
 #### Profile Applicability
 
@@ -617,6 +631,8 @@ Resize `tmpfs` example:
 
 *PDF pages 47-48*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec; STIG RHEL-07-021024
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -683,6 +699,8 @@ Severity: CAT III
 ### 1.1.8 Ensure nodev option set on /dev/shm partition (Automated)
 
 *PDF pages 49-50*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev; STIG RHEL-07-021024
 
 #### Profile Applicability
 
@@ -751,6 +769,8 @@ Severity: CAT III
 
 *PDF pages 51-52*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid; STIG RHEL-07-021024
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -817,6 +837,8 @@ Severity: CAT III
 ### 1.1.10 Ensure separate partition exists for /var (Automated)
 
 *PDF pages 53-54*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition; STIG RHEL-07-021320
 
 #### Profile Applicability
 
@@ -891,6 +913,8 @@ Severity: CAT III
 ### 1.1.11 Ensure separate partition exists for /var/tmp (Automated)
 
 *PDF pages 55-56*
+
+> **Derived for automation** (not CIS text): mount /var/tmp: separate partition
 
 #### Profile Applicability
 
@@ -1088,6 +1112,8 @@ For existing `/var/tmp` partitions, edit the `/etc/fstab` file and add `nosuid` 
 
 *PDF pages 63-64*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1142,6 +1168,8 @@ When modifying `/var/log` it is advisable to bring the system to emergency mode 
 ### 1.1.16 Ensure separate partition exists for /var/log/audit (Automated)
 
 *PDF pages 65-66*
+
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition; STIG RHEL-07-021330
 
 #### Profile Applicability
 
@@ -1216,6 +1244,8 @@ Severity: CAT III
 ### 1.1.17 Ensure separate partition exists for /home (Automated)
 
 *PDF pages 67-68*
+
+> **Derived for automation** (not CIS text): mount /home: separate partition
 
 #### Profile Applicability
 
@@ -1318,6 +1348,8 @@ The actions in this recommendation refer to the `/home` partition, which is the 
 ### 1.1.19 Ensure nosuid is set on users' home directories. (Automated)
 
 *PDF pages 71-72*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-021000
 
 #### Profile Applicability
 
@@ -1488,6 +1520,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 
 *PDF pages 77-78*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-021010
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1556,6 +1590,8 @@ Severity: CAT II
 ### 1.1.23 Ensure noexec option is configured for NFS. (Automated)
 
 *PDF pages 79-80*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-021021
 
 #### Profile Applicability
 
@@ -1630,6 +1666,8 @@ Severity: CAT II
 ### 1.1.24 Ensure nosuid option is set for NFS (Automated)
 
 *PDF pages 81-82*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-021020
 
 #### Profile Applicability
 
@@ -1751,6 +1789,8 @@ Run the following command to set the sticky bit on all world writable directorie
 
 *PDF pages 85-86*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-021030
+
 #### Profile Applicability
 
 - STIG
@@ -1821,6 +1861,8 @@ Severity: CAT II
 ### 1.1.27 Disable Automounting (Automated)
 
 *PDF pages 87-89*
+
+> **Derived for automation** (not CIS text): packages remove: autofs; systemctl mask --now: autofs; STIG RHEL-07-020110
 
 #### Profile Applicability
 
@@ -1917,6 +1959,8 @@ Severity: CAT II
 ### 1.1.28 Disable USB Storage (Automated)
 
 *PDF pages 90-92*
+
+> **Derived for automation** (not CIS text): kernel modules: usb-storage; STIG RHEL-07-020100
 
 #### Profile Applicability
 
@@ -2019,6 +2063,8 @@ For the purpose of this benchmark, the requirement is to ensure that a patch man
 
 *PDF pages 94-95*
 
+> **Derived for automation** (not CIS text): packages query: gpg-pubkey
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2101,6 +2147,8 @@ Configure your package manager repositories according to site policy.
 
 *PDF pages 98-99*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020050
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2169,6 +2217,8 @@ Severity: CAT I
 ### 1.2.4 Ensure software packages have been digitally signed by a Certificate Authority (CA) (Automated)
 
 *PDF pages 100-102*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020060
 
 #### Profile Applicability
 
@@ -2239,6 +2289,8 @@ Severity: CAT I
 
 *PDF pages 103-104*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020200
+
 #### Profile Applicability
 
 - STIG
@@ -2303,6 +2355,8 @@ Severity: CAT III
 ### 1.2.6 Ensure the version of the operating system is an active vendor supported release (Manual)
 
 *PDF pages 105-106*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020250
 
 #### Profile Applicability
 
@@ -2372,6 +2426,8 @@ AIDE is a file integrity checking tool, similar in nature to Tripwire. While it 
 ### 1.3.1 Ensure AIDE is installed (Automated)
 
 *PDF pages 108-109*
+
+> **Derived for automation** (not CIS text): packages query: aide; packages install: aide; STIG RHEL-07-020030
 
 #### Profile Applicability
 
@@ -2449,6 +2505,8 @@ Severity: CAT II
 ### 1.3.2 Ensure filesystem integrity is regularly checked (Automated)
 
 *PDF pages 110-112*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: aidecheck.service aidecheck.timer; systemctl status: aidecheck.timer; systemctl enable: aidecheck.service; systemctl enable --now: aidecheck.timer; /etc/systemd/system/aidecheck.* owner=root group=root; /etc/systemd/system/aidecheck.* mode=0644; STIG RHEL-07-020030
 
 #### Profile Applicability
 
@@ -2579,6 +2637,8 @@ Severity: CAT II
 
 *PDF pages 113-114*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-021600
+
 #### Profile Applicability
 
 - STIG
@@ -2656,6 +2716,8 @@ Severity: CAT III
 
 *PDF pages 115-116*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-021610
+
 #### Profile Applicability
 
 - STIG
@@ -2730,6 +2792,8 @@ Severity: CAT III
 ### 1.3.5 Ensure AIDE is configured to use FIPS 140-2 (Manual)
 
 *PDF pages 117-118*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-021620
 
 #### Profile Applicability
 
@@ -2809,6 +2873,8 @@ The recommendations in this section focus on securing the bootloader and setting
 ### 1.4.1 Ensure bootloader password is set (Automated)
 
 *PDF pages 120-123*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010480
 
 #### Profile Applicability
 
@@ -2976,6 +3042,8 @@ Severity: CAT I
 
 *PDF pages 124-126*
 
+> **Derived for automation** (not CIS text): /boot/grub2/grub.cfg owner=root group=root; /boot/grub2/grub.cfg mode=og-rwx; /boot/grub2/user.cfg owner=root group=root
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3078,6 +3146,8 @@ If LILO or another bootloader is in use in your environment:
 
 *PDF pages 127-128*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010481
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3152,6 +3222,8 @@ Severity: CAT II
 
 *PDF pages 129-131*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-021700
+
 #### Profile Applicability
 
 - STIG
@@ -3201,6 +3273,14 @@ Any changes made to `/etc/default/grub` require you to run `grub2-mkconfig` to r
 ```
 # grub2-mkconfig –o /boot/grub2/grub.cfg
 ```
+
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+# grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+</details>
 
 #### References
 
@@ -3256,6 +3336,8 @@ Severity: CAT II
 ### 1.4.5 Ensure version 7.2 or newer booted with a BIOS have a unique name for the grub superusers account (Manual)
 
 *PDF pages 132-133*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010483
 
 #### Profile Applicability
 
@@ -3319,6 +3401,8 @@ Severity: CAT II
 ### 1.4.6 Ensure version 7.2 or newer booted with UEFI have a unique name for the grub superusers account (Manual)
 
 *PDF pages 134-135*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010492
 
 #### Profile Applicability
 
@@ -3384,6 +3468,8 @@ Severity: CAT II
 ### 1.5.1 Ensure core dumps are restricted (Automated)
 
 *PDF pages 137-138*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: coredump.service; sysctl fs.suid_dumpable=0
 
 #### Profile Applicability
 
@@ -3520,6 +3606,8 @@ On 32 bit systems install a kernel with PAE support, no installation is required
 
 *PDF pages 141-142*
 
+> **Derived for automation** (not CIS text): sysctl kernel.randomize_va_space=2; STIG RHEL-07-040201
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3598,6 +3686,8 @@ Severity: CAT II
 
 *PDF pages 143-144*
 
+> **Derived for automation** (not CIS text): packages query: prelink; packages remove: prelink
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3648,6 +3738,8 @@ Run the following command to uninstall `prelink`:
 ### 1.5.5 Ensure number of concurrent sessions is limited (Automated)
 
 *PDF pages 145-146*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040000
 
 #### Profile Applicability
 
@@ -3709,6 +3801,8 @@ Severity: CAT III
 ### 1.5.6 Ensure the Ctrl-Alt-Delete key sequence is disabled. (Automated)
 
 *PDF pages 147-149*
+
+> **Derived for automation** (not CIS text): systemctl status: ctrl-alt-del.target; systemctl mask: ctrl-alt-del.target; STIG RHEL-07-020230
 
 #### Profile Applicability
 
@@ -3794,6 +3888,8 @@ Severity: CAT I
 
 *PDF pages 150-151*
 
+> **Derived for automation** (not CIS text): systemctl status: kdump.service; systemctl disable: kdump.service; STIG RHEL-07-021300
+
 #### Profile Applicability
 
 - STIG
@@ -3866,6 +3962,8 @@ Severity: CAT II
 ### 1.5.8 Ensure DNS is servers are configured (Automated)
 
 *PDF pages 152-153*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040600
 
 #### Profile Applicability
 
@@ -3948,6 +4046,8 @@ Severity: CAT III
 ### 1.5.9 Ensure NIST FIPS-validated cryptography is configured (Automated)
 
 *PDF pages 154-158*
+
+> **Derived for automation** (not CIS text): packages install: dracut-fips; STIG RHEL-07-021350
 
 #### Profile Applicability
 
@@ -4137,6 +4237,8 @@ References:
 
 *PDF pages 161-162*
 
+> **Derived for automation** (not CIS text): packages query: libselinux; packages install: libselinux
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4244,6 +4346,8 @@ GFCU
 ### 1.6.1.3 Ensure SELinux policy is configured (Automated)
 
 *PDF pages 165-166*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020220
 
 #### Profile Applicability
 
@@ -4410,6 +4514,8 @@ SELINUX=permissive
 
 *PDF pages 170-172*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020210
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -4550,6 +4656,8 @@ Investigate any unconfined processes found during the audit action. They may nee
 
 *PDF pages 175-176*
 
+> **Derived for automation** (not CIS text): packages query: setroubleshoot; packages remove: setroubleshoot
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4592,6 +4700,8 @@ Run the following command to Uninstall `setroubleshoot`:
 ### 1.6.1.8 Ensure the MCS Translation Service (mcstrans) is not installed (Automated)
 
 *PDF pages 177-178*
+
+> **Derived for automation** (not CIS text): packages query: mcstrans; packages remove: mcstrans
 
 #### Profile Applicability
 
@@ -4637,6 +4747,8 @@ Run the following command to uninstall `mcstrans`:
 ### 1.6.1.9 Ensure non-privileged users are prevented from executing privileged functions (Manual)
 
 *PDF pages 179-182*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020020
 
 #### Profile Applicability
 
@@ -4740,6 +4852,8 @@ Severity: CAT II
 ### 1.6.1.10 Ensure system device files are labeled. (Manual)
 
 *PDF pages 183-185*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020900
 
 #### Profile Applicability
 
@@ -4950,6 +5064,8 @@ Edit the `/etc/issue` file with the appropriate contents according to your site 
 
 *PDF pages 191-193*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010050
+
 #### Profile Applicability
 
 - STIG
@@ -5083,6 +5199,8 @@ Edit the `/etc/issue.net` file with the appropriate contents according to your s
 
 *PDF pages 196-197*
 
+> **Derived for automation** (not CIS text): /etc/motd owner=root group=root; /etc/motd mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5128,6 +5246,8 @@ Run the following commands to set permissions on `/etc/motd` :
 ### 1.7.6 Ensure permissions on /etc/issue are configured (Automated)
 
 *PDF pages 198-198*
+
+> **Derived for automation** (not CIS text): /etc/issue owner=root group=root; /etc/issue mode=u-x,go-wx
 
 #### Profile Applicability
 
@@ -5175,6 +5295,8 @@ Run the following commands to set permissions on `/etc/issue` :
 
 *PDF pages 199-200*
 
+> **Derived for automation** (not CIS text): /etc/issue.net owner=root group=root; /etc/issue.net mode=u-x,go-wx
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -5220,6 +5342,8 @@ Run the following commands to set permissions on `/etc/issue.net` :
 ### 1.7.8 Ensure the Standard Mandatory DoD Notice and Consent Banner are configured (Manual)
 
 *PDF pages 201-205*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040170
 
 #### Profile Applicability
 
@@ -5402,6 +5526,8 @@ Note: If GDM is not installed on the system, this section can be skipped
 
 *PDF pages 207-209*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010030
+
 #### Profile Applicability
 
 - STIG
@@ -5483,6 +5609,8 @@ Severity: CAT II
 ### 1.8.2 Ensure Standard Mandatory DoD Notice and Consent Banner displayed via a graphical user logon (Manual)
 
 *PDF pages 210-213*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010040
 
 #### Profile Applicability
 
@@ -5588,6 +5716,8 @@ Severity: CAT II
 
 *PDF pages 214-215*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010060
+
 #### Profile Applicability
 
 - STIG
@@ -5628,7 +5758,8 @@ Edit or create a file in `/etc/dconf/db/gdm.d/` and add the following: _(This is
 
 ```
 [org/gnome/desktop/screensaver]
-# Set this to true to lock the screen when the screensaver activates lock-enabled=true
+# Set this to true to lock the screen when the screensaver activates
+lock-enabled=true
 ```
 
 Run the following command to update the system databases:
@@ -5663,6 +5794,8 @@ Severity: CAT II
 ### 1.8.4 Ensure the graphical user Ctrl-Alt-Delete key sequence is disabled (Automated)
 
 *PDF pages 216-217*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020231
 
 #### Profile Applicability
 
@@ -5807,6 +5940,8 @@ Update the system databases:
 
 *PDF pages 220-221*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010070
+
 #### Profile Applicability
 
 - STIG
@@ -5883,6 +6018,8 @@ Severity: CAT II
 ### 1.8.7 Ensure screensaver lock-enabled is set (Automated)
 
 *PDF pages 222-224*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010062
 
 #### Profile Applicability
 
@@ -5969,6 +6106,8 @@ Severity: CAT II
 
 *PDF pages 225-227*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010081
+
 #### Profile Applicability
 
 - STIG
@@ -6042,6 +6181,8 @@ Severity: CAT II
 
 *PDF pages 228-229*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010082
+
 #### Profile Applicability
 
 - STIG
@@ -6114,6 +6255,8 @@ Severity: CAT II
 ### 1.8.10 Ensure GNOME Idle activation is set (Automated)
 
 *PDF pages 230-231*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010100
 
 #### Profile Applicability
 
@@ -6190,6 +6333,8 @@ Severity: CAT II
 
 *PDF pages 232-234*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010101
+
 #### Profile Applicability
 
 - STIG
@@ -6264,6 +6409,8 @@ Severity: CAT II
 ### 1.8.12 Ensure GNOME Lock Delay is configured (Automated)
 
 *PDF pages 235-236*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-010110
 
 #### Profile Applicability
 
@@ -6340,6 +6487,8 @@ Severity: CAT II
 
 *PDF pages 237-238*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010440
+
 #### Profile Applicability
 
 - STIG
@@ -6408,6 +6557,8 @@ Severity: CAT I
 
 *PDF pages 239-240*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-010450
+
 #### Profile Applicability
 
 - STIG
@@ -6475,6 +6626,8 @@ Severity: CAT I
 ### 1.8.15 Ensure graphical user interface automounter is disabled (Automated)
 
 *PDF pages 241-244*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-020111
 
 #### Profile Applicability
 
@@ -6597,6 +6750,8 @@ Severity: CAT II
 
 *PDF pages 245-246*
 
+> **Derived for automation** (not CIS text): packages update: yum; STIG RHEL-07-020260
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -6667,6 +6822,8 @@ Severity: CAT II
 ### 1.10 Ensure required packages for multifactor authentication are installed (Automated)
 
 *PDF pages 247-249*
+
+> **Derived for automation** (not CIS text): packages install: esc pam_pkcs11; STIG RHEL-07-041001
 
 #### Profile Applicability
 
@@ -6748,6 +6905,8 @@ Severity: CAT II
 
 *PDF pages 250-251*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-032000
+
 #### Profile Applicability
 
 - STIG
@@ -6805,6 +6964,8 @@ Severity: CAT I
 
 *PDF pages 252-253*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-020019
+
 #### Profile Applicability
 
 - STIG
@@ -6830,6 +6991,14 @@ Verify that the `McAfee HIPS` module is active on the system:
 ```
 # ps -ef | grep -i “hipclient”
 ```
+
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+# ps -ef | grep -i "hipclient"
+```
+
+</details>
 
 If the `MFEhiplsm` package is not installed, check for another intrusion detection system:
 

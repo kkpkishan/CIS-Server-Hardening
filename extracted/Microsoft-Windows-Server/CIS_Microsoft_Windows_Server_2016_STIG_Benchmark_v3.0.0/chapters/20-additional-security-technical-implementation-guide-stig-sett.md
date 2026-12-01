@@ -12,6 +12,8 @@ This section contains additional Security Technical Implementation Guide (STIG) 
 
 *PDF pages 1133-1134*
 
+> **Derived for automation** (not CIS text): Accounts require passwords =; STIG WN16-00-000220
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -97,6 +99,8 @@ Severity: CAT II
 ### 20.2 Ensure 'Active Directory AdminSDHolder object is configured with proper audit settings' (STIG DC only) (Manual)
 
 *PDF pages 1135-1138*
+
+> **Derived for automation** (not CIS text): Active Directory AdminSDHolder object is configured with proper audit settings =; STIG WN16-DC-000210
 
 #### Profile Applicability
 
@@ -222,6 +226,8 @@ Severity: CAT II
 
 *PDF pages 1139-1142*
 
+> **Derived for automation** (not CIS text): Active Directory Domain Controllers Organizational Unit (OU) object have the proper access control permissions =; STIG WN16-DC-000100
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -336,6 +342,8 @@ Severity: CAT I
 
 *PDF pages 1143-1146*
 
+> **Derived for automation** (not CIS text): Active Directory Domain Controllers Organizational Unit (OU) object is configured with proper audit settings =; STIG WN16-DC-000200
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -449,6 +457,8 @@ Severity: CAT II
 ### 20.5 Ensure 'Active Directory Domain object is configured with proper audit settings' (STIG DC only) (Manual)
 
 *PDF pages 1147-1150*
+
+> **Derived for automation** (not CIS text): Active Directory Domain object is configured with proper audit settings =; STIG WN16-DC-000180
 
 #### Profile Applicability
 
@@ -584,6 +594,8 @@ Severity: CAT II
 
 *PDF pages 1151-1154*
 
+> **Derived for automation** (not CIS text): Active Directory Group Policy objects are configured with proper audit settings =; STIG WN16-DC-000170
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -701,6 +713,8 @@ Severity: CAT II
 
 *PDF pages 1155-1157*
 
+> **Derived for automation** (not CIS text): Active Directory Group Policy objects have proper access control permissions =; STIG WN16-DC-000090
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -785,6 +799,8 @@ Severity: CAT I
 ### 20.8 Ensure 'Active Directory Infrastructure object is configured with proper audit settings' (STIG DC only) (Manual)
 
 *PDF pages 1158-1161*
+
+> **Derived for automation** (not CIS text): Active Directory Infrastructure object is configured with proper audit settings =; STIG WN16-DC-000190
 
 #### Profile Applicability
 
@@ -900,6 +916,8 @@ Severity: CAT II
 
 *PDF pages 1162-1165*
 
+> **Derived for automation** (not CIS text): Active Directory RID Manager$ object is configured with proper audit settings =; STIG WN16-DC-000220
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1014,6 +1032,8 @@ Severity: CAT II
 
 *PDF pages 1166-1169*
 
+> **Derived for automation** (not CIS text): Active Directory SYSVOL directory must have the proper access control permissions =; STIG WN16-DC-000080
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1107,6 +1127,8 @@ Severity: CAT I
 
 *PDF pages 1170-1171*
 
+> **Derived for automation** (not CIS text): Active Directory user accounts are configured to require the use of a Common Access Card (CAC), Personal Identity Verification (PIV)-compliant hardware token, or Alternate Logon Token (ALT) =; STIG WN16-DC-000310
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1173,6 +1195,8 @@ Severity: CAT II
 
 *PDF pages 1172-1173*
 
+> **Derived for automation** (not CIS text): Administrative accounts cannot be used with applications that access the Internet, such as web browsers, or with potential Internet sources, such as email =; STIG WN16-00-000040
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1230,6 +1254,8 @@ Severity: CAT I
 
 *PDF pages 1174-1175*
 
+> **Derived for automation** (not CIS text): Audit records must be backed up to a different system or media than the system being audited =; STIG WN16-AU-000010
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1283,6 +1309,8 @@ Severity: CAT II
 ### 20.14 Ensure 'Automated mechanisms must be employed to determine the state of system components...' (Manual)
 
 *PDF pages 1176-1177*
+
+> **Derived for automation** (not CIS text): Automated mechanisms must be employed to determine the state of system components... =; STIG WN16-00-000320
 
 #### Profile Applicability
 
@@ -1338,6 +1366,8 @@ Severity: CAT II
 ### 20.15 Ensure 'Data files owned by users must be on a different logical partition from the directory server data files' (STIG DC only) (Manual)
 
 *PDF pages 1178-1179*
+
+> **Derived for automation** (not CIS text): Data files owned by users must be on a different logical partition from the directory server data files =; HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters; STIG WN16-DC-000120
 
 #### Profile Applicability
 
@@ -1404,6 +1434,8 @@ Severity: CAT II
 ### 20.16 Ensure 'Default permissions for the HKEY_LOCAL_MACHINE registry hive must be maintained' (Manual)
 
 *PDF pages 1180-1184*
+
+> **Derived for automation** (not CIS text): Default permissions for the HKEY_LOCAL_MACHINE registry hive must be maintained =; HKLM\SECURITY Type - "Allow" for all Inherited from - "None" for all Principal - Access - Applies to:SYSTEM - Full Control - This key and subkeys, and Administrators - Special - This key and subkeys; HKLM\SOFTWARE Type - "Allow" for all Inherited from - "None" for all Principal - Access - Applies to Users - Read - This key and subkeys, Administrators - Full Control - This key and subkeys, SYSTEM - Full Control - This key and subkeys, CREATOR OWNER - Full Control - This key and subkeys, and ALL APPLICATION PACKAGES - Read - This key and subkeys; STIG WN16-00-000190
 
 #### Profile Applicability
 
@@ -1531,6 +1563,8 @@ Severity: CAT II
 
 *PDF pages 1185-1187*
 
+> **Derived for automation** (not CIS text): Deny-all, permit-by-exception policy to allow the execution of authorized software programs =; STIG WN16-00-000090
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1605,6 +1639,8 @@ Severity: CAT II
 
 *PDF pages 1188-1190*
 
+> **Derived for automation** (not CIS text): Directory data (outside the root DSE) of a non- public directory is configured =; STIG WN16-DC-000150
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1676,6 +1712,8 @@ Severity: CAT I
 ### 20.19 Ensure 'Directory service must be configured to terminate LDAP-based network connections to the directory server after five minutes of inactivity' (STIG DC only) (Manual)
 
 *PDF pages 1191-1192*
+
+> **Derived for automation** (not CIS text): Directory service must be configured to terminate LDAP-based network connections to the directory server after five minutes of inactivity = 300 (5 minutes) or less; STIG WN16-DC-000160
 
 #### Profile Applicability
 
@@ -1760,6 +1798,8 @@ Severity: CAT III
 
 *PDF pages 1193-1194*
 
+> **Derived for automation** (not CIS text): DoD Interoperability Root CA cross-certificates' are installed in the 'Untrusted Certificates Store = on unclassified systems; STIG WN16-PK-000020
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1816,6 +1856,8 @@ Severity: CAT II
 ### 20.21 Ensure 'DoD Root Certificate Authority (CA) certificates' are installed in the 'Trusted Root Store' (Manual)
 
 *PDF pages 1195-1197*
+
+> **Derived for automation** (not CIS text): DoD Root Certificate Authority (CA) certificates' are installed in the 'Trusted Root Store = DoD Root CA 3, DoD Root CA 4, DoD Root CA 5, and DoD Root CA 6; STIG WN16-PK-000010
 
 #### Profile Applicability
 
@@ -1894,6 +1936,8 @@ Severity: CAT II
 
 *PDF pages 1198-1199*
 
+> **Derived for automation** (not CIS text): Domain Controller PKI certificates must be issued by the DoD PKI or an approved External Certificate Authority =; STIG WN16-DC-000290
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -1944,6 +1988,8 @@ Severity: CAT I
 ### 20.23 Ensure 'Domain controllers have a PKI server certificate' (STIG DC only) (Manual)
 
 *PDF pages 1200-1201*
+
+> **Derived for automation** (not CIS text): Domain controllers have a PKI server certificate =; STIG WN16-DC-000280
 
 #### Profile Applicability
 
@@ -1998,6 +2044,8 @@ Severity: CAT II
 ### 20.24 Ensure 'Domain Controllers run on a machine dedicated to that function' (STIG DC only) (Manual)
 
 *PDF pages 1202-1204*
+
+> **Derived for automation** (not CIS text): Domain Controllers run on a machine dedicated to that function =; STIG WN16-DC-000130
 
 #### Profile Applicability
 
@@ -2081,6 +2129,8 @@ Severity: CAT II
 
 *PDF pages 1205-1206*
 
+> **Derived for automation** (not CIS text): Domain-joined systems have a Trusted Platform Module (TPM) enabled and ready for use =; STIG WN16-00-000100
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2142,6 +2192,8 @@ Severity: CAT II
 ### 20.26 Ensure 'Emergency accounts must be automatically removed or disabled after the crisis is resolved or within 72 hours' (Manual)
 
 *PDF pages 1207-1209*
+
+> **Derived for automation** (not CIS text): Emergency accounts must be automatically removed or disabled after the crisis is resolved or within 72 hours =; STIG WN16-00-000340
 
 #### Profile Applicability
 
@@ -2229,6 +2281,8 @@ Severity: CAT II
 
 *PDF pages 1210-1211*
 
+> **Derived for automation** (not CIS text): Event Viewer must be protected from unauthorized modification and deletion = TrustedInstaller - Full Control, Administrators - Read & Execute, SYSTEM - Read & Execute, Users - Read & Execute, ALL APPLICATION PACKAGES - Read & Execute, and ALL RESTRICTED APPLICATION PACKAGES - Read & Execute; STIG WN16-AU-000060
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2290,6 +2344,8 @@ Severity: CAT II
 ### 20.28 Ensure 'Fax Server role' is set to 'Not Installed' (Manual)
 
 *PDF pages 1212-1213*
+
+> **Derived for automation** (not CIS text): Fax Server role = Not Installed; STIG WN16-00-000350
 
 #### Profile Applicability
 
@@ -2370,6 +2426,8 @@ Severity: CAT II
 
 *PDF pages 1214-1215*
 
+> **Derived for automation** (not CIS text): FTP servers are configured to prevent access to the system drive =; STIG WN16-00-000440
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2424,6 +2482,8 @@ Severity: CAT II
 ### 20.30 Ensure 'FTP servers must be configured to prevent anonymous logons' (Manual)
 
 *PDF pages 1216-1217*
+
+> **Derived for automation** (not CIS text): FTP servers must be configured to prevent anonymous logons = Disabled; STIG WN16-00-000430
 
 #### Profile Applicability
 
@@ -2492,6 +2552,8 @@ Severity: CAT II
 
 *PDF pages 1218-1219*
 
+> **Derived for automation** (not CIS text): Host-based firewall is installed and enabled = Installed and Enabled; STIG WN16-00-000310
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2547,6 +2609,8 @@ Severity: CAT II
 ### 20.32 Ensure 'krbtgt account password' is no more than '180 days old' (STIG DC only) (Manual)
 
 *PDF pages 1220-1221*
+
+> **Derived for automation** (not CIS text): krbtgt account password' is no more than '180 days old = No more than 180 days old; STIG WN16-DC-000430
 
 #### Profile Applicability
 
@@ -2608,6 +2672,8 @@ Severity: CAT II
 ### 20.33 Ensure 'Local volumes must use a format that supports NTFS attributes' (Manual)
 
 *PDF pages 1222-1223*
+
+> **Derived for automation** (not CIS text): Local volumes must use a format that supports NTFS attributes =; STIG WN16-00-000150
 
 #### Profile Applicability
 
@@ -2673,6 +2739,8 @@ Severity: CAT I
 
 *PDF pages 1224-1225*
 
+> **Derived for automation** (not CIS text): Manually managed application account passwords are 14 characters in length =; STIG WN16-00-000060
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2728,6 +2796,8 @@ Severity: CAT II
 ### 20.35 Ensure 'Manually managed application account passwords be changed at least annually or when a system administrator with knowledge of the password leaves the organization' (Manual)
 
 *PDF pages 1226-1228*
+
+> **Derived for automation** (not CIS text): Manually managed application account passwords be changed at least annually or when a system administrator with knowledge of the password leaves the organization =; STIG WN16-00-000070
 
 #### Profile Applicability
 
@@ -2798,6 +2868,8 @@ Severity: CAT II
 
 *PDF pages 1229-1230*
 
+> **Derived for automation** (not CIS text): Members of the Backup Operators group have separate accounts for backup duties and normal operational tasks =; STIG WN16-00-000050
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2851,6 +2923,8 @@ Severity: CAT II
 ### 20.37 Ensure 'Non-administrative accounts or groups only have print permissions on printer shares' (Manual)
 
 *PDF pages 1231-1232*
+
+> **Derived for automation** (not CIS text): Non-administrative accounts or groups only have print permissions on printer shares =; STIG WN16-00-000200
 
 #### Profile Applicability
 
@@ -2929,6 +3003,8 @@ Severity: CAT III
 
 *PDF pages 1233-1234*
 
+> **Derived for automation** (not CIS text): Non-system-created file shares must limit access to groups that require it =; STIG WN16-00-000250
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -2997,6 +3073,8 @@ Severity: CAT II
 
 *PDF pages 1235-1236*
 
+> **Derived for automation** (not CIS text): Off-load of audit records of interconnected systems in real time and off-load standalone systems weekly =; STIG WN16-AU-000020
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -3050,6 +3128,8 @@ Severity: CAT II
 ### 20.40 Ensure 'Only Administrators have Administrator rights on the system' (STIG MS only) (Manual)
 
 *PDF pages 1237-1239*
+
+> **Derived for automation** (not CIS text): Only Administrators have Administrator rights on the system = Authorized Administrators; STIG WN16-MS-000010
 
 #### Profile Applicability
 
@@ -3137,6 +3217,8 @@ Severity: CAT I
 
 *PDF pages 1240-1241*
 
+> **Derived for automation** (not CIS text): Only administrators responsible for the Domain Controller to have Administrator rights on the system =; STIG WN16-DC-000010
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -3206,6 +3288,8 @@ Severity: CAT I
 
 *PDF pages 1242-1243*
 
+> **Derived for automation** (not CIS text): Operating System is maintained at a supported servicing level =; STIG WN16-00-000110
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -3265,6 +3349,8 @@ Severity: CAT I
 ### 20.43 Ensure 'Organization created Active Directory Organizational Unit (OU) objects have proper access control permissions' (STIG DC only) (Manual)
 
 *PDF pages 1244-1247*
+
+> **Derived for automation** (not CIS text): Organization created Active Directory Organizational Unit (OU) objects have proper access control permissions =; STIG WN16-DC-000110
 
 #### Profile Applicability
 
@@ -3363,6 +3449,8 @@ Severity: CAT I
 
 *PDF pages 1248-1250*
 
+> **Derived for automation** (not CIS text): Orphaned security identifiers (SIDs) must be removed from user rights =; STIG WN16-00-000460
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -3446,6 +3534,8 @@ Severity: CAT II
 ### 20.45 Ensure 'Outdated or unused accounts are removed or disabled' (Manual)
 
 *PDF pages 1251-1253*
+
+> **Derived for automation** (not CIS text): Outdated or unused accounts are removed or disabled =; STIG WN16-00-000210
 
 #### Profile Applicability
 
@@ -3547,6 +3637,8 @@ Severity: CAT II
 
 *PDF pages 1254-1255*
 
+> **Derived for automation** (not CIS text): Passwords are configured to expire =; STIG WN16-00-000230
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -3635,6 +3727,8 @@ Severity: CAT II
 ### 20.47 Ensure 'Permissions for program file directories must conform to minimum requirements' (Manual)
 
 *PDF pages 1256-1259*
+
+> **Derived for automation** (not CIS text): Permissions for program file directories must conform to minimum requirements =; STIG WN16-00-000170
 
 #### Profile Applicability
 
@@ -3739,6 +3833,8 @@ Severity: CAT II
 
 *PDF pages 1260-1261*
 
+> **Derived for automation** (not CIS text): Permissions for the Application Event Log must prevent access by non-privileged accounts = Eventlog - Full Control, SYSTEM - Full Control, and Administrators -Full Control; STIG WN16-AU-000030
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -3797,6 +3893,8 @@ Severity: CAT II
 ### 20.49 Ensure 'Permissions for the Security Event Log must prevent access by non-privileged accounts' (Manual)
 
 *PDF pages 1262-1263*
+
+> **Derived for automation** (not CIS text): Permissions for the Security Event Log must prevent access by non-privileged accounts = Eventlog - Full Control, SYSTEM - Full Control, and Administrators - Full Control; STIG WN16-AU-000040
 
 #### Profile Applicability
 
@@ -3857,6 +3955,8 @@ Severity: CAT II
 
 *PDF pages 1264-1265*
 
+> **Derived for automation** (not CIS text): Permissions for the System Event Log must prevent access by non-privileged accounts = Eventlog - Full Control, SYSTEM - Full Control, and Administrators - Full Control; STIG WN16-AU-000050
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -3915,6 +4015,8 @@ Severity: CAT II
 ### 20.51 Ensure 'Permissions for the system drive root directory must conform to minimum requirements' (Manual)
 
 *PDF pages 1266-1268*
+
+> **Derived for automation** (not CIS text): Permissions for the system drive root directory must conform to minimum requirements =; STIG WN16-00-000160
 
 #### Profile Applicability
 
@@ -4005,6 +4107,8 @@ Severity: CAT II
 
 *PDF pages 1269-1272*
 
+> **Derived for automation** (not CIS text): Permissions for the Windows installation directory conform to minimum requirements =; STIG WN16-00-000180
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4094,6 +4198,8 @@ Severity: CAT II
 
 *PDF pages 1273-1274*
 
+> **Derived for automation** (not CIS text): Permissions on Active Directory data files only allow System and Administrator access =; HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters; STIG WN16-DC-000070
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4166,6 +4272,8 @@ Severity: CAT I
 
 *PDF pages 1275-1276*
 
+> **Derived for automation** (not CIS text): PKI certificates associated with user accounts must be issued by a DoD PKI or an approved External Certificate Authority (ECA) =; STIG WN16-DC-000300
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4222,6 +4330,8 @@ Severity: CAT I
 ### 20.55 Ensure 'Protection methods such as TLS, encrypted VPN's, or IPsec must be implemented if the data owner has a strict requirement for ensuring data integrity and confidentiality is maintained at every step of the data transfer and handling process' (Manual)
 
 *PDF pages 1277-1278*
+
+> **Derived for automation** (not CIS text): Protection methods such as TLS, encrypted VPN's, or IPsec must be implemented if the data owner has a strict requirement for ensuring data integrity and confidentiality is maintained at every step of the data transfer and handling process =; STIG WN16-00-000290
 
 #### Profile Applicability
 
@@ -4284,6 +4394,8 @@ Severity: CAT II
 
 *PDF pages 1279-1280*
 
+> **Derived for automation** (not CIS text): Separate NSA-approved (Type 1) cryptography is used =; STIG WN16-DC-000140
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4334,6 +4446,8 @@ Severity: CAT II
 ### 20.57 Ensure 'Server Message Block (SMB) v1 protocol must not be installed' (Manual)
 
 *PDF pages 1281-1283*
+
+> **Derived for automation** (not CIS text): Server Message Block (SMB) v1 protocol must not be installed = Not installed; STIG WN16-00-000410
 
 #### Profile Applicability
 
@@ -4412,6 +4526,8 @@ Severity: CAT II
 
 *PDF pages 1284-1285*
 
+> **Derived for automation** (not CIS text): Shared user accounts do not exist =; STIG WN16-00-000080
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4460,6 +4576,8 @@ Severity: CAT II
 ### 20.59 Ensure 'Software certificate installation files must be removed' (Manual)
 
 *PDF pages 1286-1287*
+
+> **Derived for automation** (not CIS text): Software certificate installation files must be removed = Remove all .p12 and .pfx files; STIG WN16-00-000270
 
 #### Profile Applicability
 
@@ -4518,6 +4636,8 @@ Severity: CAT II
 
 *PDF pages 1288-1288*
 
+> **Derived for automation** (not CIS text): System files must be monitored for unauthorized changes =; STIG WN16-00-000240
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4564,6 +4684,8 @@ Severity: CAT II
 ### 20.61 Ensure 'Systems requiring data at rest protections must employ cryptographic mechanisms to prevent unauthorized disclosure and modification of the information at rest' (Manual)
 
 *PDF pages 1289-1290*
+
+> **Derived for automation** (not CIS text): Systems requiring data at rest protections must employ cryptographic mechanisms to prevent unauthorized disclosure and modification of the information at rest =; STIG WN16-00-000280
 
 #### Profile Applicability
 
@@ -4618,6 +4740,8 @@ Severity: CAT II
 ### 20.62 Ensure 'Telnet Client is not installed' (Manual)
 
 *PDF pages 1291-1292*
+
+> **Derived for automation** (not CIS text): Telnet Client is not installed = Not Installed; STIG WN16-00-000390
 
 #### Profile Applicability
 
@@ -4695,6 +4819,8 @@ Severity: CAT II
 ### 20.63 Ensure 'Temporary user accounts must be automatically removed or disabled after 72 hours' (Manual)
 
 *PDF pages 1293-1295*
+
+> **Derived for automation** (not CIS text): Temporary user accounts must be automatically removed or disabled after 72 hours =; STIG WN16-00-000330
 
 #### Profile Applicability
 
@@ -4779,6 +4905,8 @@ Severity: CAT II
 
 *PDF pages 1296-1297*
 
+> **Derived for automation** (not CIS text): TFTP Client = not installed; STIG WN16-00-000400
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4849,6 +4977,8 @@ Severity: CAT II
 
 *PDF pages 1298-1299*
 
+> **Derived for automation** (not CIS text): The system must have the Roles and Features required for it documented =; STIG WN16-00-000300
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4906,6 +5036,8 @@ Severity: CAT II
 
 *PDF pages 1300-1301*
 
+> **Derived for automation** (not CIS text): The system uses a host-based intrusion detection or prevention system =; STIG WN16-00-000140
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -4959,6 +5091,8 @@ Severity: CAT II
 ### 20.67 Ensure 'The system uses an anti-virus program' (Manual)
 
 *PDF pages 1302-1303*
+
+> **Derived for automation** (not CIS text): The system uses an anti-virus program =; STIG WN16-00-000120
 
 #### Profile Applicability
 
@@ -5036,6 +5170,8 @@ Severity: CAT I
 
 *PDF pages 1304-1305*
 
+> **Derived for automation** (not CIS text): Unified Extensible Firmware Interface (UEFI) firmware must be configured and run in UEFI mode, not Legacy BIOS = UEFI mode; STIG WN16-00-000480
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -5109,6 +5245,8 @@ Severity: CAT III
 
 *PDF pages 1306-1307*
 
+> **Derived for automation** (not CIS text): US DoD CCEB Interoperability Root CA cross- certificates' are installed in the 'Untrusted Certificates Store = on unclassified systems; STIG WN16-PK-000030
+
 #### Profile Applicability
 
 - STIG Member Server
@@ -5166,6 +5304,8 @@ Severity: CAT II
 
 *PDF pages 1308-1309*
 
+> **Derived for automation** (not CIS text): Users with Administrative privileges have separate accounts for administrative duties and normal operational tasks =; STIG WN16-00-000010
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -5219,6 +5359,8 @@ Severity: CAT I
 ### 20.71 Ensure 'Windows PowerShell 2.0' is 'not installed' (Manual)
 
 *PDF pages 1310-1311*
+
+> **Derived for automation** (not CIS text): Windows PowerShell 2.0 = not installed; STIG WN16-00-000420
 
 #### Profile Applicability
 

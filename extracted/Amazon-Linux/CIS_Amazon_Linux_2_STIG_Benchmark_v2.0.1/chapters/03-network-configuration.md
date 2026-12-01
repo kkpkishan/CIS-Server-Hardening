@@ -16,6 +16,8 @@ To reduce the attack surface of a system, unused network protocols and devices s
 
 *PDF pages 341-343*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 net.ipv6.route.flush=1
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -83,6 +85,14 @@ Ru the following command to update the `grub2` configuration:
 # grub2-mkconfig –o /boot/grub2/grub.cfg
 ```
 
+<details><summary>Corrected copy (not CIS text): typographic quotes/dashes from the word processor replaced by ASCII</summary>
+
+```
+# grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+</details>
+
 OR To disable IPv6 through sysctl settings: Set the following parameters in `/etc/sysctl.conf` or a `/etc/sysctl.d/*` file:
 
 ```
@@ -110,6 +120,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.1.2 Ensure wireless interfaces are disabled (Automated)
 
 *PDF pages 344-346*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-041010
 
 #### Profile Applicability
 
@@ -267,6 +279,8 @@ o
 
 *PDF pages 348-350*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0\|0; net.ipv6.conf.all.forwarding=0\|0; net.ipv6.conf.all.disable_ipv6=; STIG RHEL-07-040740
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -378,6 +392,8 @@ Severity: CAT II
 ### 3.2.2 Ensure packet redirect sending is disabled (Automated)
 
 *PDF pages 351-352*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1; STIG RHEL-07-040650
 
 #### Profile Applicability
 
@@ -503,6 +519,8 @@ o
 ### 3.3.1 Ensure source routed packets are not accepted (Automated)
 
 *PDF pages 354-357*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0 net.ipv6.conf.all.disable_ipv6= net.ipv4.route.flush=1 net.ipv6.route.flush=1; STIG RHEL-07-040610
 
 #### Profile Applicability
 
@@ -665,6 +683,8 @@ Severity: CAT II
 
 *PDF pages 358-361*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.conf.all.disable_ipv6= net.ipv4.route.flush=1 net.ipv6.route.flush=1; STIG RHEL-07-040640
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -817,6 +837,8 @@ Severity: CAT II
 
 *PDF pages 362-363*
 
+> **Derived for automation** (not CIS text): STIG RHEL-07-040670
+
 #### Profile Applicability
 
 - STIG
@@ -876,6 +898,8 @@ Severity: CAT II
 ### 3.3.4 Ensure secure ICMP redirects are not accepted (Automated)
 
 *PDF pages 364-365*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -940,6 +964,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 366-367*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1003,6 +1029,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.6 Ensure broadcast ICMP requests are ignored (Automated)
 
 *PDF pages 368-369*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1; STIG RHEL-07-040630
 
 #### Profile Applicability
 
@@ -1084,6 +1112,8 @@ Severity: CAT II
 
 *PDF pages 370-371*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1139,6 +1169,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.8 Ensure Reverse Path Filtering is enabled (Automated)
 
 *PDF pages 372-374*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1; STIG RHEL-07-040611
 
 #### Profile Applicability
 
@@ -1232,6 +1264,8 @@ Severity: CAT II
 
 *PDF pages 375-376*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1288,6 +1322,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.10 Ensure IPv6 router advertisements are not accepted (Automated)
 
 *PDF pages 377-379*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.conf.all.disable_ipv6= net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -1386,6 +1422,8 @@ Note: This should not be considered a comprehensive list of uncommon network pro
 
 *PDF pages 381-382*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp; STIG RHEL-07-020101
+
 #### Profile Applicability
 
 - Level 2 - Server
@@ -1452,6 +1490,8 @@ Severity: CAT II
 ### 3.4.2 Ensure SCTP is disabled (Automated)
 
 *PDF pages 383-384*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -1534,6 +1574,8 @@ Note: Configuration of a live system's firewall directly over a remote connectio
 
 *PDF pages 387-388*
 
+> **Derived for automation** (not CIS text): packages query: firewalld iptables; packages install: firewalld iptables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1592,6 +1634,8 @@ Run the following command to install `FirewallD` and `iptables`:
 
 *PDF pages 389-390*
 
+> **Derived for automation** (not CIS text): packages query: iptables-services; packages remove: iptables-services; systemctl stop: iptables ip6tables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1643,6 +1687,8 @@ Run the following commands to stop the services included in the `iptables-servic
 ### 3.5.1.3 Ensure nftables either not installed or masked with firewalld (Automated)
 
 *PDF pages 391-392*
+
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables; systemctl status: nftables; systemctl is-enabled: nftables
 
 #### Profile Applicability
 
@@ -1715,6 +1761,8 @@ systemctl --now mask nftables
 ### 3.5.1.4 Ensure firewalld service enabled and running (Automated)
 
 *PDF pages 393-394*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: firewalld; systemctl unmask: firewalld; systemctl enable --now: firewalld; STIG RHEL-07-040520
 
 #### Profile Applicability
 
@@ -1806,6 +1854,8 @@ Severity: CAT II
 ### 3.5.1.5 Ensure firewalld default zone is set (Automated)
 
 *PDF pages 395-397*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040810
 
 #### Profile Applicability
 
@@ -2142,6 +2192,8 @@ include "/etc/nftables/nftables.rules"
 
 *PDF pages 405-406*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages install: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2196,6 +2248,8 @@ Run the following command to install `nftables`
 ### 3.5.2.2 Ensure firewalld is either not installed or masked with nftables (Automated)
 
 *PDF pages 407-408*
+
+> **Derived for automation** (not CIS text): packages query: firewalld; packages remove: firewalld; systemctl is-enabled: firewalld; systemctl mask --now: firewalld
 
 #### Profile Applicability
 
@@ -2264,6 +2318,8 @@ OR Run the following command to stop and mask firewalld
 ### 3.5.2.3 Ensure iptables-services not installed with nftables (Automated)
 
 *PDF pages 409-410*
+
+> **Derived for automation** (not CIS text): packages query: iptables-services; packages remove: iptables-services; systemctl stop: iptables ip6tables
 
 #### Profile Applicability
 
@@ -2499,6 +2555,8 @@ Example:
 ### 3.5.2.7 Ensure nftables loopback traffic is configured (Automated)
 
 *PDF pages 417-419*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -2743,6 +2801,8 @@ accept
 
 *PDF pages 424-424*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: nftables; systemctl enable: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2908,6 +2968,8 @@ This section provides guidance for installing, enabling, removing, and disabling
 
 *PDF pages 430-431*
 
+> **Derived for automation** (not CIS text): packages install: iptables iptables-services
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2954,6 +3016,8 @@ Run the following command to install `iptables` and `iptables-services`
 
 *PDF pages 432-433*
 
+> **Derived for automation** (not CIS text): packages query: nftables; packages remove: nftables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2999,6 +3063,8 @@ Run the following command to remove `nftables`:
 ### 3.5.3.1.3 Ensure firewalld is either not installed or masked with iptables (Automated)
 
 *PDF pages 434-435*
+
+> **Derived for automation** (not CIS text): packages query: firewalld; packages remove: firewalld; systemctl status: firewalld; systemctl is-enabled: firewalld; systemctl mask --now: firewalld
 
 #### Profile Applicability
 
@@ -3213,6 +3279,8 @@ Configure iptables in accordance with site policy. The following commands will i
 ### 3.5.3.2.3 Ensure iptables rules exist for all open ports (Automated)
 
 *PDF pages 441-443*
+
+> **Derived for automation** (not CIS text): STIG RHEL-07-040100
 
 #### Profile Applicability
 
@@ -3453,6 +3521,8 @@ iptables: Saving firewall rules to /etc/sysconfig/iptables:[  OK  ]
 
 *PDF pages 449-450*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: iptables; systemctl status: iptables; systemctl enable --now: iptables
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3545,6 +3615,8 @@ ip6tables -A INPUT -p tcp --dport 22 -m state --state NEW -j ACCEPT
 
 *PDF pages 452-454*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3630,6 +3702,8 @@ Run the following commands to implement the loopback rules:
 
 *PDF pages 455-457*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3707,6 +3781,8 @@ Configure iptables in accordance with site policy. The following commands will i
 ### 3.5.3.3.3 Ensure ip6tables firewall rules exist for all open ports (Automated)
 
 *PDF pages 458-460*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -3803,6 +3879,8 @@ For each port identified in the audit which does not have a firewall rule establ
 
 *PDF pages 461-463*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -3880,6 +3958,8 @@ Run the following commands to implement a default DROP policy:
 ### 3.5.3.3.5 Ensure ip6tables rules are saved (Automated)
 
 *PDF pages 464-467*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.disable_ipv6=
 
 #### Profile Applicability
 
@@ -4001,6 +4081,8 @@ ip6tables: Saving firewall rules to /etc/sysconfig/ip6table[  OK  ]
 
 *PDF pages 468-469*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: ip6tables; systemctl status: ip6tables; systemctl start --now: ip6tables; sysctl net.ipv6.conf.all.disable_ipv6=
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -4081,6 +4163,8 @@ Run the following command to enable and start `ip6tables`:
 ### 3.5.4 Ensure IP tunnels are not configured (Automated)
 
 *PDF pages 470-471*
+
+> **Derived for automation** (not CIS text): systemctl status: ipsec; STIG RHEL-07-040820
 
 #### Profile Applicability
 

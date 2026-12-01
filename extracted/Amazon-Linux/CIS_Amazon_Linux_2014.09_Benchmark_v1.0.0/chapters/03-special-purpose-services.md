@@ -47,6 +47,8 @@ umask 027
 
 *PDF pages 53-54*
 
+> **Derived for automation** (not CIS text): packages query: xorg-x11-server-common; packages remove: xorg-x11-server-common
+
 #### Profile Applicability
 
   Level 1
@@ -167,6 +169,8 @@ chkconfig: 0:off 1:off 2:off 3:off 4:off 5:off 6:off
 
 *PDF pages 55-56*
 
+> **Derived for automation** (not CIS text): packages query: dhcp; packages remove: dhcp
+
 #### Profile Applicability
 
   Level 1
@@ -269,6 +273,8 @@ OPTIONS="-u ntp:ntp"
 
 *PDF pages 57-58*
 
+> **Derived for automation** (not CIS text): packages query: openldap-servers openldap-clients; packages remove: openldap-servers openldap-clients
+
 #### Profile Applicability
 
   Level 1
@@ -356,6 +362,8 @@ rpcsvcgssd: 0:off 1:off 2:off 3:off 4:off 5:off 6:off
 
 *PDF pages 59-59*
 
+> **Derived for automation** (not CIS text): packages query: bind; packages remove: bind
+
 #### Profile Applicability
 
   Level 1
@@ -388,6 +396,8 @@ package bind is not installed
 ### 3.10 Remove FTP Server (Not Scored)
 
 *PDF pages 59-60*
+
+> **Derived for automation** (not CIS text): packages query: vsftpd; packages remove: vsftpd
 
 #### Profile Applicability
 
@@ -422,6 +432,8 @@ package vsftpd is not installed
 
 *PDF pages 60-60*
 
+> **Derived for automation** (not CIS text): packages query: httpd; packages remove: httpd
+
 #### Profile Applicability
 
   Level 1
@@ -454,6 +466,8 @@ package httpd is not installed
 ### 3.12 Remove Dovecot (IMAP and POP3 services) (Not Scored)
 
 *PDF pages 60-61*
+
+> **Derived for automation** (not CIS text): packages query: dovecot; packages remove: dovecot
 
 #### Profile Applicability
 
@@ -492,6 +506,8 @@ package dovecot is not installed
 
 *PDF pages 61-61*
 
+> **Derived for automation** (not CIS text): packages query: samba; packages remove: samba
+
 #### Profile Applicability
 
   Level 1
@@ -525,6 +541,8 @@ package samba is not installed
 
 *PDF pages 62-62*
 
+> **Derived for automation** (not CIS text): packages query: squid; packages remove: squid
+
 #### Profile Applicability
 
   Level 1
@@ -557,6 +575,8 @@ package squid is not installed
 ### 3.15 Remove SNMP Server (Not Scored)
 
 *PDF pages 62-63*
+
+> **Derived for automation** (not CIS text): packages query: net-snmp; packages remove: net-snmp
 
 #### Profile Applicability
 

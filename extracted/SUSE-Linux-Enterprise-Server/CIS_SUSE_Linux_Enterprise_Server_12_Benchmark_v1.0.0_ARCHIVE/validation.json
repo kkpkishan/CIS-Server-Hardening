@@ -4,6 +4,8 @@
  "warnings": [
   "Formatting repaired: {'heading_in_code_font': 7}"
  ],
+ "summary_table_renumbered": [],
+ "summary_table_only": [],
  "title_mismatches": [],
  "summary_table_count": 193,
  "missing_fields": {},
@@ -24,6 +26,7 @@
  "shell_syntax": {
   "checked": 175,
   "passed": 169,
+  "corrected": [],
   "failed_with_placeholders": [
    {
     "id": "7.4.1",
@@ -83,12 +86,25 @@
   "with_additional_information": 0,
   "with_mitre_attack_mappings": 0,
   "code_blocks": {
-   "command": 257,
+   "command": 261,
    "other": 12,
    "file_content": 79,
-   "expected_output": 29,
+   "expected_output": 25,
    "script": 20
-  }
+  },
+  "derived": {
+   "audit_rules": 14,
+   "file_content_blocks": 69,
+   "file_permissions": 19,
+   "kernel_modules": 7,
+   "mount": 11,
+   "packages": 13,
+   "paths": 148,
+   "placeholders": 31,
+   "services": 16,
+   "sysctl": 14
+  },
+  "repaired": 0
  },
  "text_coverage": {
   "pdf_words": 29208,

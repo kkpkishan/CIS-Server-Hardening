@@ -14,6 +14,8 @@ Directories that are used for system-wide functions can be further protected by 
 
 *PDF pages 10-11*
 
+> **Derived for automation** (not CIS text): mount /tmp: separate partition
+
 #### Profile Applicability
 
   Level 2
@@ -49,6 +51,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 ### 2.2 Set nodev option for /tmp Partition (Scored)
 
 *PDF pages 11-11*
+
+> **Derived for automation** (not CIS text): mount /tmp: nodev
 
 #### Profile Applicability
 
@@ -87,6 +91,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 
 *PDF pages 12-12*
 
+> **Derived for automation** (not CIS text): mount /tmp: nosuid
+
 #### Profile Applicability
 
   Level 2
@@ -124,6 +130,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 12-13*
 
+> **Derived for automation** (not CIS text): mount /tmp: noexec
+
 #### Profile Applicability
 
   Level 2
@@ -160,6 +168,8 @@ Edit the `/etc/fstab` file and add `noexec` to the fourth field (mounting option
 ### 2.5 Create Separate Partition for /var (Scored)
 
 *PDF pages 13-13*
+
+> **Derived for automation** (not CIS text): mount /var: separate partition
 
 #### Profile Applicability
 
@@ -239,6 +249,8 @@ and edit the `/etc/fstab` file to contain the following line:
 
 *PDF pages 14-15*
 
+> **Derived for automation** (not CIS text): mount /var/log: separate partition
+
 #### Profile Applicability
 
   Level 2
@@ -274,6 +286,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 
 *PDF pages 15-16*
 
+> **Derived for automation** (not CIS text): mount /var/log/audit: separate partition
+
 #### Profile Applicability
 
   Level 2
@@ -308,6 +322,8 @@ For systems that were previously installed, use the Logical Volume Manager (LVM)
 ### 2.9 Create Separate Partition for /home (Scored)
 
 *PDF pages 16-17*
+
+> **Derived for automation** (not CIS text): mount /home: separate partition
 
 #### Profile Applicability
 
@@ -471,6 +487,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 
 *PDF pages 19-20*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nodev
+
 #### Profile Applicability
 
   Level 1
@@ -508,6 +526,8 @@ Edit the `/etc/fstab` file and add `nodev` to the fourth field (mounting options
 
 *PDF pages 20-21*
 
+> **Derived for automation** (not CIS text): mount /dev/shm: nosuid
+
 #### Profile Applicability
 
   Level 1
@@ -544,6 +564,8 @@ Edit the `/etc/fstab` file and add `nosuid` to the fourth field (mounting option
 ### 2.16 Add noexec Option to /dev/shm Partition (Scored)
 
 *PDF pages 21-21*
+
+> **Derived for automation** (not CIS text): mount /dev/shm: noexec
 
 #### Profile Applicability
 
@@ -613,6 +635,8 @@ This feature prevents the ability to delete or rename files in world writable di
 
 *PDF pages 22-22*
 
+> **Derived for automation** (not CIS text): kernel modules: cramfs
+
 #### Profile Applicability
 
   Level 2
@@ -647,6 +671,8 @@ install cramfs /bin/true
 ### 2.19 Disable Mounting of freevxfs Filesystems (Not Scored)
 
 *PDF pages 23-23*
+
+> **Derived for automation** (not CIS text): kernel modules: freevxfs
 
 #### Profile Applicability
 
@@ -683,6 +709,8 @@ install freevxfs /bin/true
 
 *PDF pages 23-24*
 
+> **Derived for automation** (not CIS text): kernel modules: jffs2
+
 #### Profile Applicability
 
   Level 2
@@ -717,6 +745,8 @@ install jffs2 /bin/true
 ### 2.21 Disable Mounting of hfs Filesystems (Not Scored)
 
 *PDF pages 24-24*
+
+> **Derived for automation** (not CIS text): kernel modules: hfs
 
 #### Profile Applicability
 
@@ -753,6 +783,8 @@ install hfs /bin/true
 
 *PDF pages 24-25*
 
+> **Derived for automation** (not CIS text): kernel modules: hfsplus
+
 #### Profile Applicability
 
   Level 2
@@ -787,6 +819,8 @@ install hfsplus /bin/true
 ### 2.23 Disable Mounting of squashfs Filesystems (Not Scored)
 
 *PDF pages 25-26*
+
+> **Derived for automation** (not CIS text): kernel modules: squashfs
 
 #### Profile Applicability
 
@@ -823,6 +857,8 @@ install squashfs /bin/true
 
 *PDF pages 26-26*
 
+> **Derived for automation** (not CIS text): kernel modules: udf
+
 #### Profile Applicability
 
   Level 2
@@ -857,6 +893,8 @@ install udf /bin/true
 ### 2.25 Disable Automounting (Scored)
 
 *PDF pages 26-27*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: autofs; systemctl disable: autofs
 
 #### Profile Applicability
 

@@ -28,6 +28,8 @@ AIDE is a file integrity checking tool. While it cannot prevent intrusions, it c
 
 *PDF pages 1205-1206*
 
+> **Derived for automation** (not CIS text): packages query: aide; packages install: aide; STIG RHEL-08-010359
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -109,6 +111,8 @@ T1565, T1565.001 TA0001 M1022
 ### 6.1.2 Ensure filesystem integrity is regularly checked (Automated)
 
 *PDF pages 1207-1209*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: aidecheck.service aidecheck.timer; systemctl status: aidecheck.timer; systemctl enable: aidecheck.service; systemctl enable --now: aidecheck.timer; /etc/systemd/system/aidecheck.* owner=root group=root; /etc/systemd/system/aidecheck.* mode=0644; STIG RHEL-08-010360
 
 #### Profile Applicability
 
@@ -405,6 +409,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007
 
 *PDF pages 1215-1217*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030650
+
 #### Profile Applicability
 
 - STIG
@@ -487,6 +493,8 @@ Severity: CAT II
 
 *PDF pages 1218-1219*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-040310
+
 #### Profile Applicability
 
 - STIG
@@ -553,6 +561,8 @@ Severity: CAT III
 ### 6.1.6 Ensure the file integrity tool is configured to verify extended attributes (Manual)
 
 *PDF pages 1220-1221*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-040300
 
 #### Profile Applicability
 
@@ -690,6 +700,8 @@ On systems where `/var/log/journal/` does not exist but where persistent logging
 ### 6.2.1.1.1 Ensure journald service is enabled and active (Automated)
 
 *PDF pages 1225-1226*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journald.service; systemctl is-active: systemd-journald.service; systemctl unmask: systemd-journald.service; systemctl start: systemd-journald.service
 
 #### Profile Applicability
 
@@ -911,6 +923,8 @@ T1070, T1070.002 TA0040 M1022
 
 *PDF pages 1232-1235*
 
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1004,6 +1018,23 @@ Example:
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): closing quote of the grep pattern is missing in the PDF</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   [ ! -d /etc/systemd/journald.conf.d/ ] && mkdir /etc/systemd/journald.conf.d/
+   if grep -Psq -- '^\h*\[Journal\]' /etc/systemd/journald.conf.d/60-journald.conf; then
+      printf '%s\n' "ForwardToSyslog=no" >> /etc/systemd/journald.conf.d/60-journald.conf
+   else
+      printf '%s\n' "[Journal]" "ForwardToSyslog=no" >> /etc/systemd/journald.conf.d/60-journald.conf
+   fi
+}
+```
+
+</details>
+
 **Note:** If this setting appears in a canonically later file, or later in the same file, the setting will be overwritten Run to following command to update the parameters in the service:
 
 ```
@@ -1036,6 +1067,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 6.2.1.1.5 Ensure journald Storage is configured (Automated)
 
 *PDF pages 1236-1239*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald
 
 #### Profile Applicability
 
@@ -1155,6 +1188,8 @@ T1070, T1070.002, T1562, T1562.006 TA0005 M1022
 ### 6.2.1.1.6 Ensure journald Compress is configured (Automated)
 
 *PDF pages 1240-1243*
+
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald
 
 #### Profile Applicability
 
@@ -1287,6 +1322,8 @@ The `systemd-journal-remote` package includes `systemd-journal-upload`.
 
 *PDF pages 1245-1246*
 
+> **Derived for automation** (not CIS text): packages query: systemd-journal-remote; packages install: systemd-journal-remote
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1346,6 +1383,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 6.2.1.2.2 Ensure systemd-journal-remote authentication is configured (Manual)
 
 *PDF pages 1247-1248*
+
+> **Derived for automation** (not CIS text): systemctl restart: systemd-journal-upload
 
 #### Profile Applicability
 
@@ -1417,6 +1456,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 
 *PDF pages 1249-1250*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-upload.service; systemctl is-active: systemd-journal-upload.service; systemctl unmask: systemd-journal-upload.service; systemctl enable --now: systemd-journal-upload.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1481,6 +1522,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 6.2.1.2.4 Ensure systemd-journal-remote service is not in use (Automated)
 
 *PDF pages 1251-1252*
+
+> **Derived for automation** (not CIS text): systemctl is-enabled: systemd-journal-remote.socket systemd-journal-remote.service; systemctl is-active: systemd-journal-remote.socket systemd-journal-remote.service; systemctl stop: systemd-journal-remote.socket systemd-journal-remote.service; systemctl mask: systemd-journal-remote.socket systemd-journal-remote.service
 
 #### Profile Applicability
 
@@ -1566,6 +1609,8 @@ Rsyslog has evolved over several decades. For this reason it supports three diff
 
 *PDF pages 1254-1255*
 
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog; STIG RHEL-08-030670
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1646,6 +1691,8 @@ T1005, T1005.000, T1070, T1070.002 TA0005 M1029, M1057
 
 *PDF pages 1256-1257*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl is-active: rsyslog.service; systemctl unmask: rsyslog.service; systemctl enable: rsyslog.service; systemctl start: rsyslog.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1711,6 +1758,8 @@ T1070, T1070.002, T1211, T1562, T1562.001 TA0005 M1029
 ### 6.2.2.3 Ensure all remote access methods are monitored (Automated)
 
 *PDF pages 1258-1261*
+
+> **Derived for automation** (not CIS text): packages query: rsyslog; packages install: rsyslog; systemctl reload: rsyslog.service; STIG RHEL-08-010070
 
 #### Profile Applicability
 
@@ -1835,6 +1884,8 @@ T1070, T1070.002 TA0005 M1047
 
 *PDF pages 1262-1265*
 
+> **Derived for automation** (not CIS text): systemctl reload: systemd-journald.service
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1941,6 +1992,23 @@ Example:
 }
 ```
 
+<details><summary>Corrected copy (not CIS text): closing quote of the grep pattern is missing in the PDF</summary>
+
+```
+#!/usr/bin/env bash
+
+{
+   [ ! -d /etc/systemd/journald.conf.d/ ] && mkdir /etc/systemd/journald.conf.d/
+   if grep -Psq -- '^\h*\[Journal\]' /etc/systemd/journald.conf.d/60-journald.conf; then
+      printf '%s\n' "ForwardToSyslog=yes" >> /etc/systemd/journald.conf.d/60-journald.conf
+   else
+      printf '%s\n' "[Journal]" "ForwardToSyslog=yes" >> /etc/systemd/journald.conf.d/60-journald.conf
+   fi
+}
+```
+
+</details>
+
 **Note:** If this setting appears in a canonically later file, or later in the same file, the setting will be overwritten Run to following command to update the parameters in the service: Restart `systemd-journald.service`:
 
 ```
@@ -1980,6 +2048,8 @@ T1070, T1070.002, T1562, T1562.006, T1565 TA0040 M1029
 ### 6.2.2.5 Ensure rsyslog log file creation mode is configured (Automated)
 
 *PDF pages 1266-1267*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -2062,6 +2132,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1022
 
 *PDF pages 1268-1270*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -2132,6 +2204,8 @@ T1070, T1070.002 TA0005 M1047
 ### 6.2.2.7 Ensure rsyslog is configured to send logs to a remote log host (Manual)
 
 *PDF pages 1271-1273*
+
+> **Derived for automation** (not CIS text): systemctl reload: rsyslog.service
 
 #### Profile Applicability
 
@@ -2220,6 +2294,8 @@ T1070, T1070.002, T1562, T1562.006 TA0040 M1029
 ### 6.2.2.8 Ensure rsyslog is not configured to receive logs from a remote client (Automated)
 
 *PDF pages 1274-1275*
+
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog
 
 #### Profile Applicability
 
@@ -2349,6 +2425,8 @@ T1070, T1070.002 TA0040 M1022
 
 *PDF pages 1278-1279*
 
+> **Derived for automation** (not CIS text): systemctl restart: rsyslog.service; STIG RHEL-08-030010
+
 #### Profile Applicability
 
 - STIG
@@ -2427,6 +2505,8 @@ Severity: CAT II
 
 *PDF pages 1280-1281*
 
+> **Derived for automation** (not CIS text): systemctl is-enabled: rsyslog; systemctl is-active: rsyslog; systemctl start: rsyslog.service; systemctl enable: rsyslog.service; STIG RHEL-08-010561
+
 #### Profile Applicability
 
 - STIG
@@ -2499,6 +2579,8 @@ Severity: CAT II
 
 *PDF pages 1282-1283*
 
+> **Derived for automation** (not CIS text): packages install: rsyslog-gnutls; STIG RHEL-08-030680
+
 #### Profile Applicability
 
 - STIG
@@ -2568,6 +2650,8 @@ Severity: CAT II
 
 *PDF pages 1284-1285*
 
+> **Derived for automation** (not CIS text): STIG RHEL-08-030720
+
 #### Profile Applicability
 
 - STIG
@@ -2636,6 +2720,8 @@ Severity: CAT II
 ### 6.2.2.14 Ensure the operating system encrypts audit records off- loaded onto a different system or media from the system being audited (Automated)
 
 *PDF pages 1286-1288*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030710
 
 #### Profile Applicability
 
@@ -2712,6 +2798,8 @@ Severity: CAT II
 ### 6.2.2.15 Ensure the audit system off-loads audit records onto a different system or media from the system being audited (Automated)
 
 *PDF pages 1289-1290*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030690
 
 #### Profile Applicability
 
@@ -2962,6 +3050,8 @@ T1070, T1070.002, T1083, T1083.000 TA0007 M1028
 
 *PDF pages 1298-1299*
 
+> **Derived for automation** (not CIS text): /var/log/messages mode=0640; STIG RHEL-08-010210
+
 #### Profile Applicability
 
 - STIG
@@ -3028,6 +3118,8 @@ Severity: CAT II
 
 *PDF pages 1300-1301*
 
+> **Derived for automation** (not CIS text): /var/log/messages owner=root; STIG RHEL-08-010220
+
 #### Profile Applicability
 
 - STIG
@@ -3092,6 +3184,8 @@ Severity: CAT II
 ### 6.2.3.4 Ensure /var/log/messages group owner is configured (Automated)
 
 *PDF pages 1302-1303*
+
+> **Derived for automation** (not CIS text): /var/log/messages group=root; STIG RHEL-08-010230
 
 #### Profile Applicability
 
@@ -3158,6 +3252,8 @@ Severity: CAT II
 
 *PDF pages 1304-1305*
 
+> **Derived for automation** (not CIS text): /var/log mode=0755; STIG RHEL-08-010240
+
 #### Profile Applicability
 
 - STIG
@@ -3222,6 +3318,8 @@ Severity: CAT II
 ### 6.2.3.6 Ensure /var/log owner is configured (Automated)
 
 *PDF pages 1306-1307*
+
+> **Derived for automation** (not CIS text): /var/log owner=root; STIG RHEL-08-010250
 
 #### Profile Applicability
 
@@ -3288,6 +3386,8 @@ Severity: CAT II
 
 *PDF pages 1308-1309*
 
+> **Derived for automation** (not CIS text): /var/log group=root; STIG RHEL-08-010260
+
 #### Profile Applicability
 
 - STIG
@@ -3353,6 +3453,8 @@ Severity: CAT II
 ### 6.2.3.8 Ensure administrators are notified if an audit processing failure occurs by modifying /etc/aliases (Automated)
 
 *PDF pages 1310-1311*
+
+> **Derived for automation** (not CIS text): STIG RHEL-08-030030
 
 #### Profile Applicability
 

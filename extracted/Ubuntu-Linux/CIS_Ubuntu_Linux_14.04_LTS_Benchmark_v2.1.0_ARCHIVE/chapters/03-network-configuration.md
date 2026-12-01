@@ -16,6 +16,8 @@ The following network parameters are intended for use if the system is to act as
 
 *PDF pages 146-147*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.ip_forward=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -67,6 +69,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.1.2 Ensure packet redirect sending is disabled (Scored)
 
 *PDF pages 148-149*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -134,6 +138,8 @@ The following network parameters are intended for use on both host only and rout
 
 *PDF pages 150-151*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -189,6 +195,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.2 Ensure ICMP redirects are not accepted (Scored)
 
 *PDF pages 152-153*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -246,6 +254,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.3 Ensure secure ICMP redirects are not accepted (Scored)
 
 *PDF pages 154-155*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.secure_redirects=0 net.ipv4.conf.default.secure_redirects=0 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -308,6 +318,8 @@ It has been reported that due to Ubuntu bug #50093 this setting (and some others
 
 *PDF pages 156-157*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -368,6 +380,8 @@ It has been reported that due to Ubuntu bug #50093 this setting (and some others
 
 *PDF pages 158-159*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_echo_ignore_broadcasts=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -420,6 +434,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 160-161*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.icmp_ignore_bogus_error_responses=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -471,6 +487,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.2.7 Ensure Reverse Path Filtering is enabled (Scored)
 
 *PDF pages 162-163*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1 net.ipv4.route.flush=1
 
 #### Profile Applicability
 
@@ -529,6 +547,8 @@ Run the following commands to set the active kernel parameters:
 
 *PDF pages 164-165*
 
+> **Derived for automation** (not CIS text): sysctl net.ipv4.tcp_syncookies=1 net.ipv4.route.flush=1
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -584,6 +604,8 @@ IPv6 is a networking protocol that supersedes IPv4. It has more routable address
 ### 3.3.1 Ensure IPv6 router advertisements are not accepted (Not Scored)
 
 *PDF pages 166-167*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -641,6 +663,8 @@ Run the following commands to set the active kernel parameters:
 ### 3.3.2 Ensure IPv6 redirects are not accepted (Not Scored)
 
 *PDF pages 168-169*
+
+> **Derived for automation** (not CIS text): sysctl net.ipv6.conf.all.accept_redirect=0 net.ipv6.conf.default.accept_redirect=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0 net.ipv6.route.flush=1
 
 #### Profile Applicability
 
@@ -898,6 +922,8 @@ Contents of the `/etc/hosts.deny` file may include additional options depending 
 
 *PDF pages 175-175*
 
+> **Derived for automation** (not CIS text): /etc/hosts.allow owner=root group=root; /etc/hosts.allow mode=644
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -941,6 +967,8 @@ Run the following commands to set permissions on `/etc/hosts.allow`:
 ### 3.4.5 Ensure permissions on /etc/hosts.deny are configured (Scored)
 
 *PDF pages 176-176*
+
+> **Derived for automation** (not CIS text): /etc/hosts.deny owner=root group=root; /etc/hosts.deny mode=644
 
 #### Profile Applicability
 
@@ -992,6 +1020,8 @@ The Linux kernel modules support several network protocols that are not commonly
 
 *PDF pages 177-178*
 
+> **Derived for automation** (not CIS text): kernel modules: dccp
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1036,6 +1066,8 @@ install dccp /bin/true
 ### 3.5.2 Ensure SCTP is disabled (Not Scored)
 
 *PDF pages 179-179*
+
+> **Derived for automation** (not CIS text): kernel modules: sctp
 
 #### Profile Applicability
 
@@ -1082,6 +1114,8 @@ install sctp /bin/true
 
 *PDF pages 180-180*
 
+> **Derived for automation** (not CIS text): kernel modules: rds
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1126,6 +1160,8 @@ install rds /bin/true
 ### 3.5.4 Ensure TIPC is disabled (Not Scored)
 
 *PDF pages 181-181*
+
+> **Derived for automation** (not CIS text): kernel modules: tipc
 
 #### Profile Applicability
 
@@ -1206,6 +1242,8 @@ Ubuntu is distributed with the UFW service which acts as a front end to iptables
 ### 3.6.1 Ensure iptables is installed (Scored)
 
 *PDF pages 183-183*
+
+> **Derived for automation** (not CIS text): packages query: iptables; packages install: iptables
 
 #### Profile Applicability
 

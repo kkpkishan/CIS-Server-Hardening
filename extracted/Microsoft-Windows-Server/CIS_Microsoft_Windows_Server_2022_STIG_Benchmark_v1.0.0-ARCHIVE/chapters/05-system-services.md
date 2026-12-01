@@ -12,6 +12,8 @@ This section contains recommendations for system services.
 
 *PDF pages 376-377*
 
+> **Derived for automation** (not CIS text): Microsoft FTP Service (FTPSVC) = Not Installed; HKLM\SYSTEM\CurrentControlSet\Services\FTPSVC:Start; STIG WN22-00-000330
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -100,6 +102,8 @@ Severity: CAT II
 
 *PDF pages 378-379*
 
+> **Derived for automation** (not CIS text): Peer Name Resolution Protocol (PNRPsvc) = Not Installed; HKLM\SYSTEM\CurrentControlSet\Services\PNRPsvc:Start; STIG WN22-00-000340
+
 #### Profile Applicability
 
 - STIG Domain Controller
@@ -184,6 +188,8 @@ Severity: CAT II
 
 *PDF pages 380-381*
 
+> **Derived for automation** (not CIS text): Print Spooler (Spooler) = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Spooler:Start
+
 #### Profile Applicability
 
 - Level 1 - Domain Controller
@@ -243,6 +249,8 @@ Automatic
 
 *PDF pages 382-383*
 
+> **Derived for automation** (not CIS text): Print Spooler (Spooler) = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Spooler:Start
+
 #### Profile Applicability
 
 - Level 2 - Member Server
@@ -299,6 +307,8 @@ Automatic
 ### 5.5 Ensure 'Simple TCP/IP Services (simptcp)' is set to 'Not Installed' (Automated)
 
 *PDF pages 384-385*
+
+> **Derived for automation** (not CIS text): Simple TCP/IP Services (simptcp) = Not Installed; HKLM\SYSTEM\CurrentControlSet\Services\simptcp:Start; STIG WN22-00-000350
 
 #### Profile Applicability
 

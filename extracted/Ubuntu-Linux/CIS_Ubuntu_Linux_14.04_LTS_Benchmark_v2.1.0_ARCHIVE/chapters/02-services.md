@@ -476,6 +476,8 @@ It is recommended that physical systems and virtual guests lacking direct access
 
 *PDF pages 112-113*
 
+> **Derived for automation** (not CIS text): packages query: ntp chrony; packages install: ntp chrony
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1532,6 +1534,8 @@ apt-get remove talk
 
 *PDF pages 142-143*
 
+> **Derived for automation** (not CIS text): packages query: telnet; packages remove: telnet
+
 #### Profile Applicability
 
 - Level 1 - Server
@@ -1577,6 +1581,8 @@ Run the following command to uninstall `telnet`:
 ### 2.3.5 Ensure LDAP client is not installed (Scored)
 
 *PDF pages 144-144*
+
+> **Derived for automation** (not CIS text): packages query: ldap-utils; packages remove: ldap-utils
 
 #### Profile Applicability
 

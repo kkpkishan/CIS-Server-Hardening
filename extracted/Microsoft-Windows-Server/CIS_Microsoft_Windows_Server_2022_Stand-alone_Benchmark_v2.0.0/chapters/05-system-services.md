@@ -12,6 +12,8 @@ This section contains recommendations for system services.
 
 *PDF pages 258-259*
 
+> **Derived for automation** (not CIS text): Print Spooler (Spooler) = Disabled; HKLM\SYSTEM\CurrentControlSet\Services\Spooler:Start; REG_DWORD 4
+
 #### Profile Applicability
 
 - Level 2 - Member Server

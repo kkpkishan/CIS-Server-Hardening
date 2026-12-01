@@ -8,7 +8,10 @@ Source PDF: `CIS_Red_Hat_Enterprise_Linux_10_Benchmark_v1.0.1.pdf` · released 0
 | Automated / Manual | 307 / 21 |
 | Level 1 / Level 2 | 242 / 86 |
 | Word coverage | 167,316 / 167,316 words of the PDF |
-| Validation | **PASS_WITH_WARNINGS** (0 errors, 1 warnings; see `validation.json`) |
+| Validation | **PASS** (0 errors, 0 warnings; see `validation.json`) |
+| CIS code that does not run as printed | 1 blocks, corrected copy added next to each |
+| Misprinted headings repaired | 0 recommendations |
+| In the Summary Table, missing from the PDF body | none |
 
 Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`
 

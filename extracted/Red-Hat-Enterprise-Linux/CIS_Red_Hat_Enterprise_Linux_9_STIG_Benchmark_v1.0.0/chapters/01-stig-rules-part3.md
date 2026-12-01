@@ -2,11 +2,997 @@
 
 [Back to index](../README.md)
 
+<a id="rec-1-398"></a>
+
+### 1.398 RHEL-09-654040 (Automated)
+
+*PDF pages 678-680*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654040
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the setfacl command.
+
+```
+GROUP ID: V-258182
+RULE ID: SV-258182r1045331
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit the execution of the "setfacl" command with the following command:
+
+```
+$ sudo auditctl -l | grep setfacl
+
+-a always,exit -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod
+```
+
+If the command does not return a line, or the line is commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "setfacl" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
+
+```
+-a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-399"></a>
+
+### 1.399 RHEL-09-654045 (Automated)
+
+*PDF pages 681-683*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654045
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the chcon command.
+
+```
+GROUP ID: V-258183
+RULE ID: SV-258183r1045334
+```
+
+#### Rationale
+
+Without generating audit records that are specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account that is being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000468-GPOS-00212, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit the execution of the "chcon" command with the following command:
+
+```
+$ sudo auditctl -l | grep chcon
+
+-a always,exit -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod
+```
+
+If the command does not return a line, or the line is commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "chcon" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
+
+```
+-a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-400"></a>
+
+### 1.400 RHEL-09-654050 (Automated)
+
+*PDF pages 684-686*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654050
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the semanage command.
+
+```
+GROUP ID: V-258184
+RULE ID: SV-258184r1045337
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit the execution of the "semanage" command with the following command:
+
+```
+$ sudo auditctl -l | grep semanage
+
+-a always,exit -S all -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update
+```
+
+If the command does not return a line, or the line is commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "semanage" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
+
+```
+-a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+- 
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-401"></a>
+
+### 1.401 RHEL-09-654055 (Automated)
+
+*PDF pages 687-689*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654055
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the setfiles command.
+
+```
+GROUP ID: V-258185
+RULE ID: SV-258185r1045340
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit the execution of the "setfiles" command with the following command:
+
+```
+$ sudo auditctl -l | grep setfiles
+
+-a always,exit -S all -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update
+```
+
+If the command does not return a line, or the line is commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate audit records upon successful/unsuccessful attempts to use the "setfiles" command by adding or updating the following rule in "/etc/audit/rules.d/audit.rules":
+
+```
+-a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+- 
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-402"></a>
+
+### 1.402 RHEL-09-654060 (Automated)
+
+*PDF pages 690-692*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654060
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the setsebool command.
+
+```
+GROUP ID: V-258186
+RULE ID: SV-258186r1045343
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000463-GPOS-00207, SRG-OS-000465-GPOS-00209
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit the execution of the "setsebool" command with the following command:
+
+```
+$ sudo auditctl -l | grep setsebool
+
+-a always,exit -S all -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged
+```
+
+If the command does not return a line, or the line is commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "setsebool " command by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
+
+```
+-a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-403"></a>
+
+### 1.403 RHEL-09-654065 (Automated)
+
+*PDF pages 693-695*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-09-654065
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the rename, unlink, rmdir, renameat, and unlinkat system calls.
+
+```
+GROUP ID: V-258187
+RULE ID: SV-258187r1045346
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000466-GPOS-00210, SRG-OS-000467-GPOS-00211, SRG-OS-000468-GPOS-00212
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit successful/unsuccessful attempts to use the "rename", "unlink", "rmdir", "renameat", and "unlinkat" system calls with the following command:
+
+```
+$ sudo auditctl -l | grep 'rename\|unlink\|rmdir'
+
+-a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
+-a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete
+```
+
+If the command does not return an audit rule for "rename", "unlink", "rmdir", "renameat", and "unlinkat" or any of the lines returned are commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "rename", "unlink", "rmdir", "renameat", and "unlinkat" system calls by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
+
+```
+-a always,exit -F arch=b32 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete
+-a always,exit -F arch=b64 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-404"></a>
+
+### 1.404 RHEL-09-654070 (Automated)
+
+*PDF pages 696-699*
+
+> **Derived for automation** (not CIS text): 8 audit rules; STIG RHEL-09-654070
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the truncate, ftruncate, creat, open, openat, and open_by_handle_at system calls.
+
+```
+GROUP ID: V-258188
+RULE ID: SV-258188r1045349
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000064-GPOS-00033, SRG-OS-000458-GPOS-00203, SRG-OS-000461-GPOS-00205
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit successful/unsuccessful attempts to use the "truncate", "ftruncate", "creat", "open", "openat", and "open_by_handle_at" system calls with the following command:
+
+```
+$ sudo auditctl -l | grep 'open\b\|openat\|open_by_handle_at\|truncate\|creat'
+
+-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
+-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access
+-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
+-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access
+```
+
+If the output does not produce rules containing "-F exit=-EPERM", this is a finding. If the output does not produce rules containing "-F exit=-EACCES", this is a finding. If the command does not return an audit rule for "truncate", "ftruncate", "creat", "open", "openat", and "open_by_handle_at" or any of the lines returned are commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "truncate", "ftruncate", "creat", "open", "openat", and "open_by_handle_at" system calls by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
+
+```
+-a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
+-a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access
+
+-a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
+-a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-405"></a>
+
+### 1.405 RHEL-09-654075 (Automated)
+
+*PDF pages 700-702*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-09-654075
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the delete_module system call.
+
+```
+GROUP ID: V-258189
+RULE ID: SV-258189r1045352
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000471-GPOS-00216, SRG-OS-000477-GPOS-00222
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit the execution of the "delete_module" system call with the following command:
+
+```
+$ sudo auditctl -l | grep delete_module
+
+-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+```
+
+If both the "b32" and "b64" audit rules are not defined for the "delete_module" system call, or any of the lines returned are commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "delete_module" system call by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
+
+```
+-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
+-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+- 
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
+<a id="rec-1-406"></a>
+
+### 1.406 RHEL-09-654080 (Automated)
+
+*PDF pages 703-705*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-09-654080
+
+#### Profile Applicability
+
+- SEVERITY: CAT II
+
+#### Description
+
+RHEL 9 must audit all uses of the init_module and finit_module system calls.
+
+```
+GROUP ID: V-258190
+RULE ID: SV-258190r1045355
+```
+
+#### Rationale
+
+Without generating audit records specific to the security and mission needs of the organization, it would be difficult to establish, correlate, and investigate the events relating to an incident or identify those responsible for one.
+
+Audit records can be generated from various components within the information system (e.g., module or policy filter).
+
+When a user logs on, the auid is set to the uid of the account being authenticated. Daemons are not user sessions and have the loginuid set to -1. The auid representation is an unsigned 32-bit integer, which equals 4294967295. The audit system interprets -1, 4294967295, and "unset" in the same way.
+
+The system call rules are loaded into a matching engine that intercepts each system call made by all programs on the system. Therefore, it is very important to use system call rules only when absolutely necessary since these affect performance. The more rules, the bigger the performance hit. The performance can be helped, however, by combining system calls into one rule whenever possible.
+
+Satisfies: SRG-OS-000037-GPOS-00015, SRG-OS-000042-GPOS-00020, SRG-OS-000062-GPOS-00031, SRG-OS-000392-GPOS-00172, SRG-OS-000462-GPOS-00206, SRG-OS-000471-GPOS-00215, SRG-OS-000471-GPOS-00216, SRG-OS-000477-GPOS-00222
+
+#### Audit
+
+Verify that RHEL 9 is configured to audit the execution of the "init_module" and "finit_module" system calls with the following command:
+
+```
+$ sudo auditctl -l | grep init_module
+
+-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng
+```
+
+If both the "b32" and "b64" audit rules are not defined for the "init_module" system call, or any of the lines returned are commented out, this is a finding.
+
+#### Remediation
+
+Configure RHEL 9 to generate an audit event for any successful/unsuccessful use of the "init_module" and "finit_module" system calls by adding or updating the following rules in the "/etc/audit/rules.d/audit.rules" file:
+
+```
+-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
+-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng
+```
+
+To load the rules to the kernel immediately, use the following command:
+
+```
+$ sudo augenrules --load
+```
+
+#### Additional Information
+
+CCI-000130 Ensure that audit records containing information that establishes what type of event occurred.
+
+- NIST SP 800-53 :: AU-3
+
+- NIST SP 800-53 Revision 4 :: AU-3
+
+- NIST SP 800-53 Revision 5 :: AU-3 a
+
+- NIST SP 800-53A :: AU-3.1
+
+CCI-000135 Generate audit records containing the organization-defined additional information that is to be included in the audit records.
+
+- NIST SP 800-53 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 4 :: AU-3 (1)
+
+- NIST SP 800-53 Revision 5 :: AU-3 (1)
+
+- NIST SP 800-53A :: AU-3 (1).1 (ii)
+
+CCI-000169 Provide audit record generation capability for the event types the system is capable of auditing as defined in AU-2 a. on organization-defined information system components.
+
+- NIST SP 800-53 :: AU-12 a
+
+- NIST SP 800-53 Revision 4 :: AU-12 a
+
+- NIST SP 800-53 Revision 5 :: AU-12 a
+
+- NIST SP 800-53A :: AU-12.1 (ii)
+
+- 
+
+CCI-000172 Generate audit records for the event types defined in AU-2 c that include the audit record content defined in AU-3.
+
+- NIST SP 800-53 :: AU-12 c
+
+- NIST SP 800-53 Revision 4 :: AU-12 c
+
+- NIST SP 800-53 Revision 5 :: AU-12 c
+
+- NIST SP 800-53A :: AU-12.1 (iv)
+
+CCI-002884 Log organization-defined audit events for nonlocal maintenance and diagnostic sessions.
+
+- NIST SP 800-53 Revision 4 :: MA-4 (1) (a)
+
+- NIST SP 800-53 Revision 5 :: MA-4 (1) (a)
+
 <a id="rec-1-407"></a>
 
 ### 1.407 RHEL-09-654085 (Automated)
 
 *PDF pages 706-708*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654085
 
 #### Profile Applicability
 
@@ -113,6 +1099,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 709-711*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654090
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -218,6 +1206,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 712-713*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654095
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -318,6 +1308,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.410 RHEL-09-654100 (Automated)
 
 *PDF pages 714-716*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654100
 
 #### Profile Applicability
 
@@ -424,6 +1416,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 717-719*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654105
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -528,6 +1522,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.412 RHEL-09-654110 (Automated)
 
 *PDF pages 720-722*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654110
 
 #### Profile Applicability
 
@@ -634,6 +1630,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 723-725*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654115
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -739,6 +1737,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 726-728*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654120
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -843,6 +1843,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.415 RHEL-09-654125 (Automated)
 
 *PDF pages 729-731*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654125
 
 #### Profile Applicability
 
@@ -951,6 +1953,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 732-734*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654130
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1055,6 +2059,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.417 RHEL-09-654135 (Automated)
 
 *PDF pages 735-737*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654135
 
 #### Profile Applicability
 
@@ -1161,6 +2167,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 738-740*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654140
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1265,6 +2273,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.419 RHEL-09-654145 (Automated)
 
 *PDF pages 741-743*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654145
 
 #### Profile Applicability
 
@@ -1371,6 +2381,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 744-746*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654150
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1475,6 +2487,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.421 RHEL-09-654155 (Automated)
 
 *PDF pages 747-749*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654155
 
 #### Profile Applicability
 
@@ -1581,6 +2595,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 750-752*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654160
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1685,6 +2701,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.423 RHEL-09-654165 (Automated)
 
 *PDF pages 753-755*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654165
 
 #### Profile Applicability
 
@@ -1791,6 +2809,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 756-758*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654170
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -1895,6 +2915,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.425 RHEL-09-654175 (Automated)
 
 *PDF pages 759-761*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654175
 
 #### Profile Applicability
 
@@ -2001,6 +3023,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 762-764*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654180
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2106,6 +3130,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 765-765*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654185
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2166,6 +3192,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.428 RHEL-09-654190 (Automated)
 
 *PDF pages 766-766*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654190
 
 #### Profile Applicability
 
@@ -2228,6 +3256,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 767-767*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654195
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2289,6 +3319,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 768-768*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654200
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2349,6 +3381,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 ### 1.431 RHEL-09-654205 (Automated)
 
 *PDF pages 769-770*
+
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654205
 
 #### Profile Applicability
 
@@ -2438,6 +3472,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.432 RHEL-09-654210 (Automated)
 
 *PDF pages 771-772*
+
+> **Derived for automation** (not CIS text): 4 audit rules; STIG RHEL-09-654210
 
 #### Profile Applicability
 
@@ -2529,6 +3565,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.433 RHEL-09-654215 (Automated)
 
 *PDF pages 773-776*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654215
 
 #### Profile Applicability
 
@@ -2685,6 +3723,8 @@ CCI-002132 The information system notifies organization-defined personnel or rol
 
 *PDF pages 777-780*
 
+> **Derived for automation** (not CIS text): 2 audit rules; STIG RHEL-09-654220
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2840,6 +3880,8 @@ CCI-002132 The information system notifies organization-defined personnel or rol
 
 *PDF pages 781-783*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654225
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -2992,6 +4034,8 @@ CCI-002132 The information system notifies organization-defined personnel or rol
 ### 1.436 RHEL-09-654230 (Automated)
 
 *PDF pages 784-786*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654230
 
 #### Profile Applicability
 
@@ -3146,6 +4190,8 @@ CCI-002132 The information system notifies organization-defined personnel or rol
 
 *PDF pages 787-789*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654235
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3298,6 +4344,8 @@ CCI-002132 The information system notifies organization-defined personnel or rol
 ### 1.438 RHEL-09-654240 (Automated)
 
 *PDF pages 790-793*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654240
 
 #### Profile Applicability
 
@@ -3482,6 +4530,8 @@ CCI-002132 The information system notifies organization-defined personnel or rol
 
 *PDF pages 794-796*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654245
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3635,6 +4685,8 @@ CCI-002132 The information system notifies organization-defined personnel or rol
 
 *PDF pages 797-798*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654250
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3703,6 +4755,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.441 RHEL-09-654255 (Automated)
 
 *PDF pages 799-800*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654255
 
 #### Profile Applicability
 
@@ -3803,6 +4857,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 
 *PDF pages 801-802*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654260
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -3867,6 +4923,8 @@ CCI-002884 Log organization-defined audit events for nonlocal maintenance and di
 ### 1.443 RHEL-09-654265 (Automated)
 
 *PDF pages 803-804*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654265
 
 #### Profile Applicability
 
@@ -3936,6 +4994,8 @@ CCI-000140 Take organization-defined actions upon audit failure include, shuttin
 ### 1.444 RHEL-09-654270 (Automated)
 
 *PDF pages 805-806*
+
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654270
 
 #### Profile Applicability
 
@@ -4026,6 +5086,8 @@ CCI-000172 Generate audit records for the event types defined in AU-2 c that inc
 
 *PDF pages 807-808*
 
+> **Derived for automation** (not CIS text): 1 audit rules; STIG RHEL-09-654275
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4104,6 +5166,8 @@ CCI-000162 Protect audit information from unauthorized access.
 ### 1.446 RHEL-09-671010 (Automated)
 
 *PDF pages 809-810*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-671010
 
 #### Profile Applicability
 
@@ -4186,6 +5250,8 @@ CCI-002450 Implement organization-defined types of cryptography for each specifi
 
 *PDF pages 811-812*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-671015
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4253,6 +5319,8 @@ CCI-000196 The information system, for password-based authentication, stores onl
 
 *PDF pages 813-813*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-671020
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4307,6 +5375,8 @@ CCI-000068 Implement cryptographic mechanisms to protect the confidentiality of 
 ### 1.449 RHEL-09-671025 (Automated)
 
 *PDF pages 814-815*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-671025
 
 #### Profile Applicability
 
@@ -4368,6 +5438,8 @@ CCI-000196 The information system, for password-based authentication, stores onl
 ### 1.450 RHEL-09-672020 (Manual)
 
 *PDF pages 816-818*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-672020
 
 #### Profile Applicability
 
@@ -4462,6 +5534,8 @@ CCI-003123 Implement organization-defined cryptographic mechanisms to protect th
 
 *PDF pages 819-820*
 
+> **Derived for automation** (not CIS text): STIG RHEL-09-672025
+
 #### Profile Applicability
 
 - SEVERITY: CAT II
@@ -4517,6 +5591,8 @@ CCI-000803 Implement mechanisms for authentication to a cryptographic module tha
 ### 1.452 RHEL-09-672050 (Automated)
 
 *PDF pages 821-822*
+
+> **Derived for automation** (not CIS text): STIG RHEL-09-672050
 
 #### Profile Applicability
 

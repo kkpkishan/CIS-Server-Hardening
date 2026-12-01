@@ -22,6 +22,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 
 *PDF pages 303-304*
 
+> **Derived for automation** (not CIS text): Enable screen saver = Enabled; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveActive
+
 #### Profile Applicability
 
   Level 1 - Member Server
@@ -67,6 +69,8 @@ Not Configured
 ### 19.1.3.2 Set 'Force specific screen saver: Screen saver executable name' to 'Enabled:scrnsave.scr' (Scored)
 
 *PDF pages 304-305*
+
+> **Derived for automation** (not CIS text): Force specific screen saver: Screen saver executable name = Enabled:scrnsave.scr; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\SCRNSAVE.EXE
 
 #### Profile Applicability
 
@@ -116,6 +120,8 @@ Not Configured
 
 *PDF pages 305-306*
 
+> **Derived for automation** (not CIS text): Password protect the screen saver = Enabled; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaverIsSecure
+
 #### Profile Applicability
 
   Level 1 - Member Server
@@ -161,6 +167,8 @@ Not Configured
 ### 19.1.3.4 Set 'Screen saver timeout:Seconds' to 'Enabled:900 or fewer seconds' (Scored)
 
 *PDF pages 306-307*
+
+> **Derived for automation** (not CIS text): Screen saver timeout:Seconds = Enabled:900 or fewer seconds; HKU\<SID>\Software\Policies\Microsoft\Windows\Control Panel\Desktop\ScreenSaveTimeOut
 
 #### Profile Applicability
 
@@ -225,6 +233,8 @@ This section is intentionally blank and exists to ensure the structure of Window
 ### 19.5.1.1 Set 'Turn off toast notifications on the lock screen' to 'Enabled' (Scored)
 
 *PDF pages 308-309*
+
+> **Derived for automation** (not CIS text): Turn off toast notifications on the lock screen = Enabled; HKU\<SID>\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\PushNotifications\NoToastApplicationNotificationOnLockScreen
 
 #### Profile Applicability
 
