@@ -21,6 +21,22 @@ Extraction is done for every benchmark PDF: 80 PDFs, 25,037 recommendations,
 all passing validation with 100% word coverage. Per-benchmark details are in
 [extracted/README.md](extracted/README.md).
 
+Ready for building the roles:
+
+- every recommendation has its Audit and Remediation as ordered blocks, with
+  commands, scripts, expected output and file content told apart;
+- CIS scripts that do not run as printed (typos, typographic quotes, lost line
+  breaks) carry a corrected copy next to the original, checked with `bash -n`;
+- headings CIS misprinted (a missing *Audit:*, Remediation text under *Default
+  Value:*) are repaired and listed;
+- `derived` facts per recommendation: packages, services, sysctl keys, kernel
+  modules, mount options, file modes, audit rules, sshd settings, script
+  parameters; for Windows the setting, value, GPO path, registry key/value/type
+  and auditpol subcategory; STIG ids, NIST 800-53 and MITRE mappings;
+- [extracted/crossref.json](extracted/crossref.json) links the same
+  recommendation across OS versions; recommendations missing from a PDF point
+  to the benchmarks that have them.
+
 | Operating system | PDFs | Recommendations | Ansible role |
 |---|---|---|---|
 | Amazon Linux (2023, 2, 2 STIG, older) | 8 | 2,224 | next: Amazon Linux 2023 and 2 |

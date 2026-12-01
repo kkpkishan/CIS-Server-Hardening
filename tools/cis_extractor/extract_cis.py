@@ -19,6 +19,11 @@ Table of Contents, word-for-word coverage, CIS Controls IG appendices, bash
 syntax of scripts) and writes validation.json, so a missing or merged
 recommendation is reported instead of silently lost.
 
+For building automation it also adds, per recommendation, a corrected copy of
+any CIS script that does not run as printed, repairs of misprinted headings,
+and `derived` facts (packages, services, sysctl, registry, GPO path, STIG ids,
+...; see derive.py), plus extracted/crossref.json across all benchmarks.
+
 Usage:
     python extract_cis.py PDF [PDF ...] [-o OUTPUT_DIR] [-j JOBS]
     python extract_cis.py /path/to/CIS/OS -o extracted -j 6   # every PDF, one sub-folder per OS
@@ -27,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import json
 import re
 import shutil
@@ -41,7 +47,10 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("PyMuPDF is required: pip install -r requirements.txt")
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import derive  # noqa: E402  (shell corrections + derived facts)
 
 # --------------------------------------------------------------------------- #
 # Patterns
@@ -313,6 +322,8 @@ def bulletize(text: str) -> str:
 
 
 def same_code_block(a: Line, b: Line) -> bool:
+    if b.text.lstrip().startswith("#!") and a.text.strip() != "{":
+        return False  # a shebang starts a new script (CIS sometimes prints "{" above it)
     if a.page == b.page:
         return (b.y0 - a.y1) < max(6.0, 0.6 * a.height)
     return b.page == a.page + 1 and a.last_on_page and b.first_on_page
@@ -366,6 +377,9 @@ def visible_end(line: Line) -> float:
     return line.x1 - char_width(line) * (len(t) - len(t.rstrip()))
 
 
+# "# certificate files - just CA for a client": a comment line of a config
+# example, never a command that Word wrapped
+PROSE_COMMENT_RE = re.compile(r"^\s*#\s+[A-Za-z][A-Za-z,()]*(?:\s+(?:-\s+)?[A-Za-z][A-Za-z,()]*){3,}\s*$")
 PROMPT_START_RE = re.compile(r"^(?:[#$]\s|#!|[{}]|-AND|-OR|- OR|- AND)")
 
 
@@ -385,14 +399,19 @@ def code_text(lines: list[Line], right_limit: float | None = None) -> tuple[str,
         cw = char_width(l)
         prev = rows[-1] if rows else None
         if prev and prev["text"].strip() and t.strip():
-            if not prev["text"].endswith((" ", "\t")):
+            # Word also breaks after a hyphen or slash, well before the edge; any
+            # other line ending 10+ characters before the edge was not wrapped.
+            if not prev["text"].endswith((" ", "\t")) and (
+                    not right_limit or prev["text"].endswith(("-", "/"))
+                    or prev["x1"] >= right_limit - 10 * cw):
                 note_join(prev["text"], t)
                 prev["text"] += t.lstrip()
                 prev["x1"] = l.x1
                 joined += 1
                 continue
             if (right_limit and not t.startswith((" ", "\t")) and abs(l.x0 - base) < cw
-                    and not PROMPT_START_RE.match(t)):
+                    and not PROMPT_START_RE.match(t) and not (PROSE_COMMENT_RE.match(prev["text"])
+                                 and re.search(r"[=(\[{$/#]", t.split()[0]))):
                 first_word = t.split()[0]
                 # Word moves a word to the next line when it would end past the
                 # margin; positions are on a fixed character grid.
@@ -414,16 +433,45 @@ def code_text(lines: list[Line], right_limit: float | None = None) -> tuple[str,
     return "\n".join(out), joined
 
 
+PROMPT_LINE_RE = re.compile(r"^\s*[#$]\s+\S")
+KNOWN_COMMANDS = set("""
+aa-enforce aa-status aide apparmor_parser apparmor_status apt apt-cache apt-get apt-key augenrules ausearch
+auditctl authselect awk bash cat chage chgrp chmod chown chronyc chrony cp crontab cut dconf df dnf
+dpkg dpkg-query du echo egrep faillock find findmnt fips-mode-setup firewall-cmd gdbus getenforce getent
+gpg grep grub-mkconfig grub2-mkconfig grub2-setpassword grubby gsettings head id ip ip6tables iptables
+iptables-save ip6tables-save journalctl less ln loginctl ls lsmod lsof mkdir modinfo modprobe mokutil
+mount mv needs-restarting netstat nft nmcli ntpq openssl pam-auth-update passwd pgrep printf ps
+pwck grpck readlink rm rmmod rpm rsyslogd sed semanage semodule sestatus setenforce sh sort source ss
+ssh-keygen sshd stat sudo swapon sysctl systemctl systemd-analyze tail tee test timedatectl touch tr
+ufw umask uniq update-crypto-policies update-grub update-initramfs useradd userdel usermod vi visudo
+wc who xargs yum zypper cd export unset sha256sum sha512sum ln restorecon chcon getsebool setsebool
+""".split())
+
+
+def looks_like_command(line: str) -> bool:
+    """'# auditctl -l | grep time-change' (a command) vs '# module(load="imtcp")'
+    or '# Set this to true ...' (commented lines of a file)."""
+    m = re.match(r"^\s*[#$]\s+(?:sudo\s+)?(\S+)", line)
+    if not m:
+        return False
+    tok = m.group(1)
+    return tok in KNOWN_COMMANDS or bool(re.match(r"^/(?:usr/)?s?bin/[\w.-]+$", tok)) or tok.endswith("ctl")
+
+
 def classify_code(text: str, label: str | None, context: str = "", previous_role: str | None = None) -> str:
     """Role of a code block: script | command | expected_output | file_content | other.
     `label` is the paragraph right before the block, `context` the one before that."""
     lines = [l for l in text.splitlines() if l.strip()]
     first = lines[0].lstrip() if lines else ""
     lab = label or ""
-    if first.startswith("#!"):
+    if first.startswith("#!") or (first == "{" and len(lines) > 1 and lines[1].lstrip().startswith("#!")):
         return "script"
     if previous_role and ALTERNATIVE_RE.match(lab):
         return previous_role  # "- OR -" between two alternatives of the same kind
+    if lines and all(PROMPT_LINE_RE.match(l) for l in lines) and (
+            COMMAND_LABEL_RE.search(lab) or all(looks_like_command(l) for l in lines)):
+        # "Run the following command and verify the output:" + "# sshd -T | grep ..."
+        return "command"
     if OUTPUT_LABEL_RE.search(lab):
         return "expected_output"
     if lines and all(re.match(r"^\s*[#$]\s+\S", l) for l in lines):
@@ -433,6 +481,12 @@ def classify_code(text: str, label: str | None, context: str = "", previous_role
     if FILE_LABEL_RE.search(lab):
         return "file_content"
     if lines and re.match(r"^\s*[#$]\s+\S", lines[0]):
+        # "# comment" + configuration lines (rsyslog `global(...)`, `key = value`)
+        # shown as an example of a file to edit
+        rest = [l for l in lines[1:] if not re.match(r"^\s*[#$]\s", l)]
+        if rest and FILE_LABEL_RE.search(context) and all(
+                re.match(r"^\s*[\w.$-]+\s*\(|^\s*[\w.-]+\s*=", l) for l in rest):
+            return "file_content"
         return "command"
     if FILE_LABEL_RE.search(context):
         return "file_content"
@@ -491,9 +545,13 @@ def blocks_markdown(blocks: list[dict]) -> str:
     for b in blocks:
         if b["type"] == "code":
             fence = "```"
-            while fence in b["text"]:
+            while fence in b["text"] or fence in b.get("corrected_text", ""):
                 fence += "`"
             out.append(f"{fence}\n{b['text']}\n{fence}")
+            if b.get("corrected_text"):
+                why = "; ".join(b["corrections"])
+                out.append(f"<details><summary>Corrected copy (not CIS text): {why}</summary>\n\n"
+                           f"{fence}\n{b['corrected_text']}\n{fence}\n\n</details>")
         else:
             out.append(b["markdown"])
     return "\n\n".join(out)
@@ -1071,6 +1129,77 @@ def parse_listing_positions(doc, start: int, end: int, body_size: float) -> list
     return [(r["id"], re.sub(r"\s+", " ", " ".join(r["title"])).strip(), r["bold"]) for r in rows]
 
 
+def make_entry(key: str, blocks: list[dict]) -> dict:
+    """A recommendation field: Markdown text + ordered blocks (+ lists)."""
+    entry: dict = {"text": blocks_markdown(blocks), "blocks": blocks}
+    if key == "profile_applicability":
+        entry["items"] = [re.sub(r"^-\s*", "", b["text"]).strip() for b in blocks if b["type"] == "text"]
+    if key == "references":
+        items: list[str] = []
+        for b in blocks:
+            if b["type"] != "text":
+                continue
+            if re.match(r"^\d+\.\s", b["text"]) or not items:
+                items.append(re.sub(r"^\d+\.\s*", "", b["text"]).strip())
+            else:
+                items[-1] = join_wrapped(items[-1] + " ", b["text"])
+        entry["items"] = items
+    if key in ("audit", "remediation"):
+        code = [b for b in blocks if b["type"] == "code"]
+        entry["scripts"] = [b["text"] for b in code if b["role"] == "script"]
+        entry["commands"] = [b["text"] for b in code if b["role"] == "command"]
+        for name, role in (("expected_outputs", "expected_output"), ("file_contents", "file_content"),
+                           ("other_code", "other")):
+            entry[name] = [{"label": b["label"], "text": b["text"]} for b in code if b["role"] == role]
+    return entry
+
+
+# First paragraph of an audit procedure (used when CIS left out the "Audit:" heading).
+AUDIT_START_RE = re.compile(
+    r"^(?:\d+\.\s+)?(?:(?:Run|Use|Execute|Perform)\s+the\s+following\b.*?\b(?:verify|check|determine|confirm|"
+    r"ensure|review|audit|list|show)\b|(?:Verify|Check|Review|Inspect|Confirm|Determine)\b)", re.I)
+REMEDIATION_START_RE = re.compile(
+    r"^(?:\d+\.\s+)?(?:Change|Configure|Set|Run|Remove|Add|Edit|Install|Create|Disable|Enable|Update|"
+    r"Modify|Replace|Delete|Restrict|Use|Uninstall|Lock|Mask|Stop)\b|^To\s", re.I)
+
+
+def repair_fields(rec: dict, order: list[str]) -> list[str]:
+    """Fix section headings CIS misprinted, so audit and remediation text end up
+    under Audit and Remediation. Returns a note for every repair."""
+    notes = []
+    # 1. "Audit:" heading missing: the audit procedure is printed at the end of
+    #    the section before "Remediation:" (e.g. RHEL 8 v4.0.0 2.1.18, 3.3.1.4).
+    if not rec.get("audit") and rec.get("remediation") and "remediation" in order:
+        idx = order.index("remediation")
+        prev = order[idx - 1] if idx else None
+        if prev in ("description", "rationale", "impact", "additional_information") and rec.get(prev):
+            bl = rec[prev]["blocks"]
+            for k in range(1, len(bl)):
+                b = bl[k]
+                if (b["type"] == "text" and AUDIT_START_RE.match(b["text"])
+                        and any(x["type"] == "code" for x in bl[k:])):
+                    rec[prev] = make_entry(prev, bl[:k])
+                    rec["audit"] = make_entry("audit", bl[k:])
+                    order.insert(idx, "audit")
+                    notes.append(f"'Audit:' heading missing in the PDF: the audit procedure printed at the end "
+                                 f"of {FIELD_TITLES[prev]} (page {b['page']}) was moved to Audit")
+                    break
+    # 2. "Remediation:" directly followed by "Default Value:" and then the
+    #    remediation text (e.g. RHEL 9 STIG v1.0.0 1.120).
+    rem = rec.get("remediation")
+    if rem is not None and not rem["text"].strip() and rec.get("default_value") and "remediation" in order:
+        idx = order.index("remediation")
+        if idx + 1 < len(order) and order[idx + 1] == "default_value":
+            dv = rec["default_value"]["blocks"]
+            first = next((b for b in dv if b["type"] == "text"), None)
+            if first and REMEDIATION_START_RE.match(first["text"]):
+                rec["remediation"] = make_entry("remediation", dv)
+                rec["default_value"] = None
+                notes.append("'Remediation:' heading is followed directly by 'Default Value:' in the PDF: "
+                             "the remediation text printed under Default Value was moved to Remediation")
+    return notes
+
+
 def parse_pdf(pdf_path: Path) -> dict:
     JOINED_FRAGMENTS.clear()
     HEADING_WORDS.clear()
@@ -1083,11 +1212,23 @@ def parse_pdf(pdf_path: Path) -> dict:
     meta = parse_metadata(doc, pdf_path)
 
     lines: list[Line] = []
-    images: list[int] = []
+    image_uses: list[tuple[int, int, object]] = []
     for p in range(rec_start, rec_end):
         lines.extend(page_lines(doc[p], p, body_size))
-        if doc[p].get_images():
-            images.append(p + 1)
+        for im in doc[p].get_image_info(xrefs=True):
+            image_uses.append((p + 1, im.get("xref", 0), pymupdf.Rect(im["bbox"])))
+    # Bullet glyphs drawn as tiny pictures and a watermark/logo repeated on
+    # most pages are decoration; any other picture may carry content.
+    pages_of: dict[int, set] = defaultdict(set)
+    for pg, x, _ in image_uses:
+        pages_of[x].add(pg)
+    npages = max(1, rec_end - rec_start)
+
+    def decorative(x, r) -> bool:
+        return (r.width < 24 and r.height < 24) or bool(x and len(pages_of[x]) >= 0.3 * npages)
+    images = sorted({pg for pg, x, r in image_uses if not decorative(x, r)})
+    decorative_images = sum(1 for _, x, r in image_uses if decorative(x, r))
+    platform = "windows" if "windows" in f"{meta.get('title') or ''} {pdf_path.name}".lower() else "linux"
 
     lines, fixes = normalize_lines(lines)
 
@@ -1225,39 +1366,22 @@ def parse_pdf(pdf_path: Path) -> dict:
                                 for l in sorted(flines, key=lambda l: (l.gy(), l.x0)) if l.text.strip())
                 rec[key] = {"text": raw, "mappings": mappings}
                 continue
-            blocks = build_blocks(flines, right_limit)
-            entry: dict = {"text": blocks_markdown(blocks), "blocks": blocks}
-            if key == "profile_applicability":
-                entry["items"] = [re.sub(r"^-\s*", "", b["text"]).strip() for b in blocks if b["type"] == "text"]
-            if key == "references":
-                items = []
-                for b in blocks:
-                    if b["type"] != "text":
-                        continue
-                    if re.match(r"^\d+\.\s", b["text"]) or not items:
-                        items.append(re.sub(r"^\d+\.\s*", "", b["text"]).strip())
-                    else:
-                        items[-1] = join_wrapped(items[-1] + " ", b["text"])
-                entry["items"] = items
-            if key in ("audit", "remediation"):
-                entry["scripts"] = [b["text"] for b in blocks if b["type"] == "code" and b["role"] == "script"]
-                entry["commands"] = [b["text"] for b in blocks if b["type"] == "code" and b["role"] == "command"]
-                entry["expected_outputs"] = [
-                    {"label": b["label"], "text": b["text"]}
-                    for b in blocks if b["type"] == "code" and b["role"] == "expected_output"
-                ]
-                entry["file_contents"] = [
-                    {"label": b["label"], "text": b["text"]}
-                    for b in blocks if b["type"] == "code" and b["role"] == "file_content"
-                ]
-                entry["other_code"] = [
-                    {"label": b["label"], "text": b["text"]}
-                    for b in blocks if b["type"] == "code" and b["role"] == "other"
-                ]
-            rec[key] = entry
+            rec[key] = make_entry(key, build_blocks(flines, right_limit))
+        for note in repair_fields(rec, r.order):
+            rec.setdefault("repairs", []).append(note)
+            warnings.append(f"{r.id}: {note}")
+        for key in ("audit", "remediation"):
+            for b in (rec.get(key) or {}).get("blocks", []):
+                if b["type"] == "code":
+                    fix = derive.correct_shell(b)
+                    if fix:
+                        b["corrected_text"], b["corrections"] = fix
+            if rec.get(key) and any(b.get("corrected_text") for b in rec[key]["blocks"]):
+                rec[key]["text"] = blocks_markdown(rec[key]["blocks"])
         profiles = rec["profile_applicability"]["items"] if rec["profile_applicability"] else []
         rec["levels"] = sorted({int(m.group(1)) for p in profiles for m in [re.search(r"Level\s+(\d)", p)] if m})
         rec["field_order"] = r.order
+        rec["derived"] = derive.derive(rec, platform)
         out_recs.append(rec)
 
     # ---- metadata sections -------------------------------------------- #
@@ -1273,7 +1397,7 @@ def parse_pdf(pdf_path: Path) -> dict:
 
     # ---- validation ----------------------------------------------------- #
     validation = validate(doc, ranges, body_size, out_recs, sections, stats, warnings, images,
-                          unknown_bold_headings)
+                          unknown_bold_headings, decorative_images)
     cov = text_coverage(doc, ranges["rec"], out_recs,
                         out_sections + [{"id": "", "title": "", "blocks": intro_blocks}])
     validation["text_coverage"] = cov
@@ -1354,14 +1478,15 @@ def text_coverage(doc, rec_range: tuple[int, int], recs: list[dict], sections: l
 
 
 def shell_syntax_check(recs: list[dict]) -> dict | None:
-    """Run `bash -n` on scripts and on '# command' blocks. CIS commands that
-    contain <placeholders> (e.g. `chage --maxdays <N> <user>`) cannot parse and
-    are listed separately; any other failure points at an extraction problem
-    or a typo in the benchmark itself."""
-    bash = shutil.which("bash")
-    if not bash:
+    """Run `bash -n` on scripts and on '# command' blocks.
+    passed: the block parses as printed. corrected: it does not (or it has
+    typographic quotes) and the corrected copy next to it parses.
+    failed_with_placeholders: CIS commands with <placeholders> (e.g.
+    `chage --maxdays <N> <user>`) that cannot parse until filled in.
+    failed: anything else, i.e. a CIS typo that could not be corrected."""
+    if not derive.BASH:
         return None
-    res = {"checked": 0, "passed": 0, "failed_with_placeholders": [], "failed": []}
+    res = {"checked": 0, "passed": 0, "corrected": [], "failed_with_placeholders": [], "failed": []}
     for r in recs:
         for f in ("audit", "remediation"):
             if not r.get(f):
@@ -1369,22 +1494,34 @@ def shell_syntax_check(recs: list[dict]) -> dict | None:
             for b in r[f]["blocks"]:
                 if b["type"] != "code":
                     continue
-                lines = [x for x in b["text"].splitlines() if x.strip()]
-                if b["role"] == "script":
-                    src = b["text"]
-                elif lines and all(re.match(r"^\s*[#$]\s+\S", x) for x in lines):
-                    src = "\n".join(re.sub(r"^\s*[#$]\s", "", x) for x in b["text"].splitlines())
-                else:
+                src = derive.shell_source(b)
+                if src is None:
                     continue
                 res["checked"] += 1
-                p = subprocess.run([bash, "-n"], input=src, capture_output=True, text=True)
-                if p.returncode == 0:
+                item = {"id": r["id"], "field": f, "page": b["page"]}
+                if b.get("corrected_text"):
+                    res["corrected"].append({**item, "reasons": b["corrections"]})
+                    continue
+                err = derive.bash_error(src)
+                if err is None:
                     res["passed"] += 1
                     continue
-                item = {"id": r["id"], "field": f, "page": b["page"],
-                        "error": (p.stderr.strip().splitlines() or [""])[0]}
-                (res["failed_with_placeholders"] if PLACEHOLDER_RE.search(src) else res["failed"]).append(item)
+                item["error"] = err
+                if derive.PLACEHOLDER_RE.search(src):
+                    res["failed_with_placeholders"].append(item)
+                else:
+                    if derive.restore_separators(src) != src:
+                        item["note"] = ("line breaks lost in the PDF (statements run together); "
+                                        "not repairable automatically")
+                    res["failed"].append(item)
     return res
+
+
+def cosmetic_title(t: str) -> str:
+    """Title with HTML entities decoded and doubled words collapsed."""
+    t = html.unescape(t)
+    t = re.sub(r"\b(\w+)(\s+\1\b)+", r"\1", t, flags=re.I)
+    return norm_title(t)
 
 
 def norm_title(t: str) -> str:
@@ -1392,7 +1529,8 @@ def norm_title(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", t.lower())
 
 
-def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, unknown_bold) -> dict:
+def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, unknown_bold,
+             decorative_images: int = 0) -> dict:
     v: dict = {"status": "PASS", "errors": [], "warnings": list(warnings)}
     ids = [r["id"] for r in recs]
     dup = [i for i, c in Counter(ids).items() if c > 1]
@@ -1412,9 +1550,34 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
         summary = [(i, t) for i, t, is_sec in rows if not is_sec]
         summary_sections = [(i, t) for i, t, is_sec in rows if is_sec]
         summary_ids = [i for i, _ in summary]
-        missing = [i for i in summary_ids if i not in ids]
-        extra = [i for i in ids if i not in summary_ids]
-        by_id_all = {r["id"]: r for r in recs}
+        st_title = dict(summary)
+        by_id = {r["id"]: r for r in recs}
+        body_by_title: dict[str, list[str]] = defaultdict(list)
+        for r in recs:
+            body_by_title[norm_title(r["full_title"])].append(r["id"])
+        st_by_title: dict[str, list[str]] = defaultdict(list)
+        for i, t in summary:
+            st_by_title[norm_title(t)].append(i)
+        # CIS sometimes numbers a recommendation differently in the body and in
+        # the Summary Table: pair them by title.
+        renumbered = []
+        for i, t in summary:
+            r = by_id.get(i)
+            if r and norm_title(r["full_title"]) == norm_title(t):
+                continue
+            other = [j for j in body_by_title.get(norm_title(t), []) if j != i]
+            if other:
+                renumbered.append({"summary_table_id": i, "body_id": other[0], "title": t})
+        paired_st = {x["summary_table_id"] for x in renumbered}
+        paired_body = {x["body_id"] for x in renumbered}
+        missing = [i for i in summary_ids if i not in ids and i not in paired_st]
+        extra = [i for i in ids if i not in summary_ids and i not in paired_body]
+        by_id_all = by_id
+        if renumbered:
+            v["warnings"].append(f"{len(renumbered)} recommendations are numbered differently in the body and in "
+                                 f"the Summary Table (CIS numbering slip; body numbers used, pairs in "
+                                 f"summary_table_renumbered)")
+        v["summary_table_renumbered"] = renumbered
         if extra:
             # complete recommendations in the body that CIS left out of the Summary Table
             complete = [i for i in extra if all(by_id_all[i].get(f) for f in REQUIRED_FIELDS)]
@@ -1422,32 +1585,51 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
             if complete:
                 v["warnings"].append(f"In the PDF body but missing from its Summary Table "
                                      f"(CIS omission; extracted in full): {complete}")
+            v["body_only"] = complete
+        only_st = []
         if missing:
             # A recommendation CIS left in the Summary Table but dropped from the
             # body has no title line anywhere in the Recommendations pages.
             a0, b0 = ranges["rec"]
             body_text = "\n".join(doc[p].get_text() for p in range(a0, b0))
             absent = [i for i in missing
-                      if not re.search(rf"(?m)^\s*{re.escape(i)}\s+\S", body_text)]
+                      if not re.search(rf"(?m)^\s*{re.escape(i)}\s+\S", body_text)
+                      or (i in ids and norm_title(by_id[i]["full_title"]) != norm_title(st_title[i]))]
             really = [i for i in missing if i not in absent]
-            if absent:
-                v["warnings"].append(f"In the Summary Table but with no page in the PDF body "
-                                     f"(CIS omission, nothing to extract): {absent}")
+            only_st = [{"id": i, "title": st_title[i]} for i in absent]
             if really:
                 v["errors"].append(f"In Summary Table but not extracted: {really}")
+        # an id of the Summary Table reused in the body for another title
+        for i in summary_ids:
+            if (i in ids and i not in paired_st and norm_title(by_id[i]["full_title"]) != norm_title(st_title[i])
+                    and st_by_title.get(norm_title(by_id[i]["full_title"])) and i not in [x["id"] for x in only_st]):
+                only_st.append({"id": i, "title": st_title[i]})
+        v["summary_table_only"] = only_st
+        if only_st:
+            v["warnings"].append(f"In the Summary Table but with no page in the PDF body (CIS omission, "
+                                 f"nothing to extract; see summary_table_only): {[x['id'] for x in only_st]}")
         if extra:
             v["errors"].append(f"Extracted but not in Summary Table: {extra}")
         if [i for i in ids if i in summary_ids] != [i for i in summary_ids if i in ids]:
             v["warnings"].append("Recommendation order differs from Summary Table")
-        by_id = {r["id"]: r for r in recs}
-        mismatched = []
+        mismatched, cosmetic = [], []
+        renum_ids = paired_st | paired_body
         for i, t in summary:
             r = by_id.get(i)
-            if r and norm_title(t) != norm_title(r["full_title"]):
-                mismatched.append({"id": i, "summary_table": t, "extracted": r["full_title"]})
+            if not r or i in renum_ids or i in [x["id"] for x in only_st]:
+                continue
+            if norm_title(t) != norm_title(r["full_title"]):
+                item = {"id": i, "summary_table": t, "extracted": r["full_title"]}
+                if cosmetic_title(t) == cosmetic_title(r["full_title"]):
+                    cosmetic.append(item)
+                else:
+                    mismatched.append(item)
         if mismatched:
             v["warnings"].append(f"{len(mismatched)} titles differ from the Summary Table (see title_mismatches)")
         v["title_mismatches"] = mismatched
+        if cosmetic:
+            # HTML entities (&amp;) or a doubled word printed in the Summary Table
+            v["title_differences_cosmetic"] = cosmetic
         # assessment status from the Summary Table when the title has none
         status_by_id = {i: status_name(ASSESSMENT_RE.search(t)) for i, t in summary}
         filled = 0
@@ -1604,19 +1786,25 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
         v["errors"].append(f"{stats['lines_unassigned']} lines in the Recommendations part were not assigned")
     if images:
         v["warnings"].append(f"Images on pages {images}: their content is not text and is not extracted")
+    if decorative_images:
+        v["decorative_images_ignored"] = decorative_images  # bullet glyphs, watermark, logos
     if unknown_bold:
         v["warnings"].append(f"Unrecognised bold headings: {dict(unknown_bold)}")
 
-    # 5. Code sanity: curly quotes / odd characters that would break shell commands
+    # 5. Code sanity: typographic quotes/dashes left in shell code (not corrected)
     odd = []
     for r in recs:
         for f in ("audit", "remediation"):
             if r.get(f):
                 for b in r[f]["blocks"]:
-                    if b["type"] == "code" and re.search(r"[‘’“”–—]", b["text"]):
+                    if b["type"] != "code" or b.get("role") not in ("script", "command") or b.get("corrected_text"):
+                        continue
+                    code = b["text"].split("\n") if b["role"] == "script" else \
+                        [x for x in b["text"].split("\n") if derive.PROMPT_RE.match(x)]
+                    if any(derive.TYPO_CHARS_RE.search(x) for x in code):
                         odd.append(f"{r['id']}:{f}")
     if odd:
-        v["warnings"].append(f"Code blocks containing typographic quotes/dashes: {sorted(set(odd))}")
+        v["warnings"].append(f"Shell code with typographic quotes/dashes not corrected: {sorted(set(odd))}")
 
     # 6. Shell syntax check of every audit/remediation script and command
     shell = shell_syntax_check(recs)
@@ -1624,8 +1812,12 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
         v["shell_syntax"] = shell
         if shell["failed"]:
             v["warnings"].append(
-                f"{len(shell['failed'])} shell blocks fail `bash -n` (no <placeholder> in them): "
-                f"{sorted({f['id'] for f in shell['failed']})} - check these against the PDF")
+                f"{len(shell['failed'])} shell blocks fail `bash -n` as printed in the PDF and could not be "
+                f"corrected: {sorted({f['id'] for f in shell['failed']})} (see shell_syntax.failed)")
+        if shell["corrected"]:
+            v["info"] = v.get("info", []) + [
+                f"{len(shell['corrected'])} CIS scripts/commands do not run as printed (typos, typographic quotes, "
+                f"lost line breaks); a corrected copy is stored next to each (corrected_text, corrections)"]
 
     v["counts"] = {
         "recommendations": len(recs),
@@ -1637,6 +1829,8 @@ def validate(doc, ranges, body_size, recs, sections, stats, warnings, images, un
         **{f"with_{f}": sum(1 for r in recs if r.get(f)) for f in FIELD_ORDER},
         "code_blocks": Counter(b["role"] for r in recs for f in ("audit", "remediation") if r.get(f)
                                for b in r[f]["blocks"] if b["type"] == "code"),
+        "derived": dict(sorted(Counter(k for r in recs for k in (r.get("derived") or {})).items())),
+        "repaired": sum(1 for r in recs if r.get("repairs")),
     }
     if v["errors"]:
         v["status"] = "FAIL"
@@ -1687,10 +1881,15 @@ def to_output_json(data: dict) -> dict:
                  "blocks": slim_blocks(s["blocks"])} for s in data["sections"]]
     return {
         "format": {
-            "name": "cis-benchmark-extract", "version": 2,
+            "name": "cis-benchmark-extract", "version": 3,
             "notes": ("Each field is a list of blocks in PDF order. Text blocks are Markdown. "
                       "Code blocks have 'role' (script | command | expected_output | file_content | other) "
-                      "and 'label' (the sentence before the block, e.g. 'Verify the output includes:')."),
+                      "and 'label' (the sentence before the block, e.g. 'Verify the output includes:'). "
+                      "'text' is always the PDF text; a code block that does not run as printed also has "
+                      "'corrected_text' and 'corrections' (why). 'derived' holds facts read from the "
+                      "recommendation by pattern matching (packages, services, sysctl, registry, GPO path, "
+                      "STIG ids, ...) to help write automation; the blocks remain the authority. "
+                      "'repairs' lists misprinted headings that were fixed."),
         },
         "benchmark": data["benchmark"],
         "sections": sections,
@@ -1725,6 +1924,11 @@ def rec_markdown(r: dict) -> list[str]:
     status = f" ({r['assessment_status']})" if r["assessment_status"] else ""
     out = [f'<a id="{anchor(r["id"])}"></a>', "", f"### {r['id']} {r['title']}{status}", "",
            f"*PDF pages {r['page_start']}-{r['page_end']}*", ""]
+    for note in r.get("repairs", []):
+        out += [f"> **Repaired:** {note}", ""]
+    summ = derive.summary(r.get("derived") or {})
+    if summ:
+        out += [f"> **Derived for automation** (not CIS text): {summ.replace('|', chr(92) + '|')}", ""]
     if r.get("preamble"):
         out += [r["preamble"]["text"], ""]
     for key in FIELD_ORDER:
@@ -1823,6 +2027,10 @@ def write_markdown(data: dict, out_dir: Path) -> list[str]:
              f"| Level 1 / Level 2 | {c['level1']} / {c['level2']} |",
              f"| Word coverage | {cov['pdf_words'] - cov['missing_words']:,} / {cov['pdf_words']:,} words of the PDF |",
              f"| Validation | **{v['status']}** ({len(v['errors'])} errors, {len(v['warnings'])} warnings; see `validation.json`) |",
+             f"| CIS code that does not run as printed | {len((v.get('shell_syntax') or {}).get('corrected', []))} blocks, corrected copy added next to each |",
+             f"| Misprinted headings repaired | {c.get('repaired', 0)} recommendations |",
+             (f"| In the Summary Table, missing from the PDF body | {', '.join(x['id'] for x in v.get('summary_table_only', []))} |"
+              if v.get("summary_table_only") else "| In the Summary Table, missing from the PDF body | none |"),
              "", "Machine-readable: `benchmark.json` (all fields, code blocks with roles) · `index.csv`", "",
              "## Chapters", ""]
     lines += [f"- [{label}](chapters/{name})" for name, label in files]
@@ -1844,7 +2052,8 @@ def write_csv(data: dict, path: Path) -> None:
         w = csv.writer(fh)
         w.writerow(["id", "title", "assessment_status", "profiles", "section", "page_start", "page_end",
                     "has_impact", "audit_scripts", "audit_commands", "audit_expected_outputs",
-                    "remediation_scripts", "remediation_commands", "cis_v8", "cis_v7"])
+                    "remediation_scripts", "remediation_commands", "cis_v8", "cis_v7",
+                    "corrected_code_blocks", "repairs", "derived"])
         for r in data["recommendations"]:
             a, m = r.get("audit") or {}, r.get("remediation") or {}
             cc = (r.get("cis_controls") or {}).get("mappings", [])
@@ -1857,6 +2066,10 @@ def write_csv(data: dict, path: Path) -> None:
                 len(m.get("scripts", [])), len(m.get("commands", [])),
                 "; ".join(c["control_id"] for c in cc if c["version"] == "v8"),
                 "; ".join(c["control_id"] for c in cc if c["version"] == "v7"),
+                sum(1 for f in ("audit", "remediation") for b in (r.get(f) or {}).get("blocks", [])
+                    if b.get("corrected_text")),
+                len(r.get("repairs", [])),
+                derive.summary(r.get("derived") or {}),
             ])
 
 
@@ -1905,14 +2118,72 @@ def write_summary(out_root: Path) -> None:
     lines = ["# Extracted CIS Benchmarks", "",
              "Generated by `tools/cis_extractor/extract_cis.py` from the official CIS Benchmark PDFs. "
              "Each folder has `README.md` (index + chapters), `benchmark.json`, `index.csv` and `validation.json`.", "",
-             "| OS | Benchmark | Released | Recommendations | Word coverage | Validation |",
-             "|---|---|---|---|---|---|"]
+             "Cross-benchmark index: [crossref.json](crossref.json) (each recommendation title and the "
+             "benchmarks/ids that contain it).", "",
+             "| OS | Benchmark | Released | Recommendations | Word coverage | Corrected code | Repaired | Validation |",
+             "|---|---|---|---|---|---|---|---|"]
     for os_name, meta, v, cov, rel in rows:
         words = f"{cov.get('coverage_percent', '?')}%"
+        corrected = len((v.get("shell_syntax") or {}).get("corrected", []))
         lines.append(f"| {os_name.replace('-', ' ')} | [{meta['title']}]({rel.as_posix()}/README.md) | "
                      f"{meta.get('release_date') or ''} | {v['counts']['recommendations']} | {words} | "
+                     f"{corrected or ''} | {v['counts'].get('repaired') or ''} | "
                      f"{v['status']} ({len(v['errors'])} errors, {len(v['warnings'])} warnings) |")
     (out_root / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def crossref_key(title: str) -> str:
+    t = re.sub(r"^\((?:L\d|NG|BL|SA)\)\s*", "", title)
+    return cosmetic_title(t)
+
+
+def write_crossref(out_root: Path) -> None:
+    """extracted/crossref.json: every recommendation title and the benchmarks
+    (with ids) that contain it, so one Ansible task can serve several OS
+    versions and a recommendation missing from one PDF can be read in another.
+    Also adds `same_title_in` to the gaps listed in each validation.json."""
+    index: dict[str, dict] = {}
+    titles: dict[str, dict[str, str]] = {}
+    for bj in sorted(out_root.glob("*/*/benchmark.json")):
+        rel = bj.parent.relative_to(out_root).as_posix()
+        with bj.open(encoding="utf-8") as fh:
+            data = json.load(fh)
+        titles[rel] = {}
+        for r in data["recommendations"]:
+            k = crossref_key(r["title"])
+            titles[rel][r["id"]] = r["title"]
+            e = index.setdefault(k, {"title": r["title"], "in": []})
+            e["in"].append([rel, r["id"], r.get("assessment_status")])
+    items = sorted(index.values(), key=lambda e: e["title"].lower())
+    body = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in items)
+    (out_root / "crossref.json").write_text(
+        '{"format":"title -> [benchmark folder, recommendation id, assessment status]",\n"titles":[\n'
+        + body + "\n]}\n", encoding="utf-8")
+
+    def elsewhere(rel: str, title: str) -> list:
+        e = index.get(crossref_key(title))
+        if not e:
+            return []
+        os_name = rel.split("/")[0]
+        hits = [x[:2] for x in e["in"] if x[0] != rel]
+        hits.sort(key=lambda x: (x[0].split("/")[0] != os_name, x[0]), reverse=False)
+        return hits[:8]
+
+    for vf in sorted(out_root.glob("*/*/validation.json")):
+        rel = vf.parent.relative_to(out_root).as_posix()
+        v = json.loads(vf.read_text(encoding="utf-8"))
+        changed = False
+        for item in v.get("summary_table_only", []):
+            item["same_title_in"] = elsewhere(rel, re.sub(r"\s*\((?:Automated|Manual|Scored|Not Scored)\)\s*$", "",
+                                                         item["title"]))
+            changed = True
+        for item in (v.get("shell_syntax") or {}).get("failed", []):
+            t = titles.get(rel, {}).get(item["id"])
+            if t:
+                item["same_title_in"] = elsewhere(rel, t)
+                changed = True
+        if changed:
+            vf.write_text(json.dumps(v, indent=1, ensure_ascii=False, default=dict), encoding="utf-8")
 
 
 def main(argv=None) -> int:
@@ -1955,6 +2226,7 @@ def main(argv=None) -> int:
               f"{res['warnings']} warnings -> {res['out']}")
         if res["status"] == "FAIL":
             worst = max(worst, 1)
+    write_crossref(args.output)
     write_summary(args.output)
     return worst
 
