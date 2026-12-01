@@ -26,14 +26,35 @@
    "status": {
     "aws": "CONDITIONAL",
     "azure": "CONDITIONAL",
-    "gcp": "CONDITIONAL"
+    "gcp": "APPLY"
    },
    "when": [
     "not_domain_joined"
    ],
-   "why": "On workgroup VMs the provisioning agent sets up the built-in Administrator (EC2Launch) or the deployment admin; disabling it can leave no usable administrator.",
+   "why": "AWS: the launch password ('Get Windows password') belongs to the built-in Administrator, and EC2Launch enables that account when an instance starts from a Sysprep'd AMI (EC2Launch v2 unattend.xml runs `net user Administrator /ACTIVE:YES`; EC2Launch v1 sets the password with `/ACTIVE:YES`). The CIS policy then disables it again at the next Group Policy refresh, leaving a workgroup VM with no administrator. Google Cloud: the built-in Administrator is already disabled by default; access uses accounts created by `reset-windows-password`.",
    "how": [
-    "Create and test another administrator (or domain join) first; AWS can re-enable it with EC2Rescue through Systems Manager, Azure with the VMAccess extension / Run Command."
+    "AWS (workgroup VMs): create and test another administrator first (user data or Ansible), store its password in Secrets Manager, then apply. Recovery: SSM Run Command, or EC2Rescue through Systems Manager, which can re-enable the local Administrator.",
+    "Azure (workgroup VMs): VMAccess 'Reset password' enables a disabled account and can add a new local admin, so it remains the recovery path (not on domain controllers).",
+    "Google Cloud: apply as written; it is the image default.",
+    "Domain-joined VMs: apply as written."
+   ],
+   "sources": [
+    {
+     "title": "AWS: Create an AMI using Windows Sysprep with EC2Launch v2 (unattend.xml commands)",
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sysprep-using-ec2launchv2.html"
+    },
+    {
+     "title": "AWS: Reset the Windows admin password with EC2Launch v2",
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html"
+    },
+    {
+     "title": "Microsoft: Reset Remote Desktop Services or its administrator password in a Windows VM",
+     "url": "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/reset-rdp"
+    },
+    {
+     "title": "Google Cloud: Manage accounts and credentials on Windows VMs",
+     "url": "https://cloud.google.com/compute/docs/instances/windows/generating-credentials"
+    }
    ]
   },
   "win-rdp-off": {
@@ -111,7 +132,7 @@
    ],
    "aws": "CONDITIONAL",
    "azure": "CONDITIONAL",
-   "gcp": "CONDITIONAL"
+   "gcp": "APPLY"
   },
   {
    "id": "1.1.1.2.1.35",

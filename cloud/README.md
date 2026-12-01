@@ -537,27 +537,38 @@ Matches 51 recommendations in 25 benchmarks.
 
 ### Built-in Administrator account disabled
 
-<a id="win-admin-disabled"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Conditional**
+<a id="win-admin-disabled"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Apply**
 
 **When it conflicts:** Windows VM is not joined to an AD domain (workgroup / stand-alone) (`cis_domain_joined: false`)
 
-**Why:** On workgroup VMs the provisioning agent sets up the built-in Administrator (EC2Launch) or the deployment admin; disabling it can leave no usable administrator.
+**Why:** AWS: the launch password ('Get Windows password') belongs to the built-in Administrator, and EC2Launch enables that account when an instance starts from a Sysprep'd AMI (EC2Launch v2 unattend.xml runs `net user Administrator /ACTIVE:YES`; EC2Launch v1 sets the password with `/ACTIVE:YES`). The CIS policy then disables it again at the next Group Policy refresh, leaving a workgroup VM with no administrator. Google Cloud: the built-in Administrator is already disabled by default; access uses accounts created by `reset-windows-password`.
 
 **How:**
 
-- Create and test another administrator (or domain join) first; AWS can re-enable it with EC2Rescue through Systems Manager, Azure with the VMAccess extension / Run Command.
+- AWS (workgroup VMs): create and test another administrator first (user data or Ansible), store its password in Secrets Manager, then apply. Recovery: SSM Run Command, or EC2Rescue through Systems Manager, which can re-enable the local Administrator.
+- Azure (workgroup VMs): VMAccess 'Reset password' enables a disabled account and can add a new local admin, so it remains the recovery path (not on domain controllers).
+- Google Cloud: apply as written; it is the image default.
+- Domain-joined VMs: apply as written.
+
+**Sources:** [AWS: Create an AMI using Windows Sysprep with EC2Launch v2 (unattend.xml commands)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sysprep-using-ec2launchv2.html) · [AWS: Reset the Windows admin password with EC2Launch v2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html) · [Microsoft: Reset Remote Desktop Services or its administrator password in a Windows VM](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/reset-rdp) · [Google Cloud: Manage accounts and credentials on Windows VMs](https://cloud.google.com/compute/docs/instances/windows/generating-credentials)
 
 Matches 15 recommendations in 15 benchmarks.
 
 ### Rename the Administrator account
 
-<a id="win-admin-rename"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Adjust**
+<a id="win-admin-rename"></a>AWS: **Adjust** · Azure: **Adjust** · Google Cloud: **Apply**
 
-**Why:** The provisioning and password-reset tools act on the admin account (EC2Launch setAdminAccount and 'Get Windows password', Azure VMAccess reset, GCP reset-windows-password).
+**Why:** AWS: when an instance boots from a Sysprep'd AMI, the EC2Launch v2 unattend.xml runs `net user Administrator /ACTIVE:YES ...` and `EC2Launch.exe internal randomize-password --username Administrator`, by name. An account renamed inside the image no longer matches these steps, and EC2 Image Builder users report Sysprep/AWSTOE failures after renaming it during the build. Renaming does not change the account's SID or password (Microsoft), so a rename done after EC2Launch has set the password keeps the 'Get Windows password' value valid. EC2Launch v1 (Windows Server 2016/2019) finds the built-in administrator by its -500 SID and prints its current name with the encrypted password. Azure: the admin user is named at deployment; VMAccess 'Reset password' with a name that does not exist adds a new local admin. Google Cloud: the built-in Administrator is disabled by default and not used for access.
 
 **How:**
 
-- Rename it at image build and check that password retrieval/reset still targets the renamed account on a test instance before rolling out.
+- AWS: keep the built-in Administrator untouched in the AMI and the Image Builder pipeline. Apply the rename after first boot, once EC2Launch has set the password: from user data (runs after the setAdminAccount task), SSM State Manager, Ansible or a domain GPO. Log in with the new name and the password from 'Get Windows password' (the console's RDP dialog may still suggest 'Administrator').
+- AWS: the EC2Launch v2 password reset (deleting `.run-once`) re-runs setAdminAccount for the name in agent-config.yml (default `Administrator`). After a rename, either set `setAdminAccount` `name:` to the new name, or use SSM Run Command / EC2Rescue to reset the password.
+- AWS, if the rename must be baked into the AMI: EC2Launch v2 has a documented option to change the administrator user name (`setAdminAccount` `name:`). AWS does not document how it interacts with the unattend.xml steps above, so verify once: build the AMI with the name set, launch with a key pair, retrieve the password, RDP with the new name, and check `Get-LocalUser | Where-Object SID -like '*-500'` and that no second 'Administrator' account was created.
+- Azure: apply. Record the new name; VMAccess reset must use it to reset that account (another name creates an extra admin account). Not supported on domain controllers.
+- Google Cloud: apply as written.
+
+**Sources:** [AWS: Create an AMI using Windows Sysprep with EC2Launch v2 (unattend.xml commands)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sysprep-using-ec2launchv2.html) · [AWS: EC2Launch v2 task definitions (setAdminAccount name, PreReady stage)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2launch-v2-task-definitions.html) · [AWS What's New, Jul 2020: EC2Launch v2 can change the local administrator's username](https://aws.amazon.com/about-aws/whats-new/2020/07/introducing-ec2-launch-v2-simplify-customizing-windows-instances) · [AWS: Reset the Windows admin password with EC2Launch v2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html) · [AWS re:Post (community experts): renaming the local admin in EC2 Image Builder](https://repost.aws/questions/QU1LTdW0KERAOdOCbcCxQU1A/renaming-local-admin-account-using-ec2-image-builder-for-windows-11-images) · [EC2Launch v1 scripts (community mirror): Set-AdminAccount selects the SID ending in -500](https://github.com/grephq/Amazon-EC2-Windows/blob/master/Module/Scripts/Set-AdminAccount.ps1) · [Microsoft: Local accounts (a renamed Administrator keeps its SID)](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts) · [Microsoft: Reset Remote Desktop Services or its administrator password in a Windows VM](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/reset-rdp) · [Google Cloud: Manage accounts and credentials on Windows VMs](https://cloud.google.com/compute/docs/instances/windows/generating-credentials)
 
 Matches 33 recommendations in 33 benchmarks.
 
@@ -764,40 +775,40 @@ Recommendations needing attention = everything except *Apply*.
 | Debian Linux | [CIS Debian Linux 12 Benchmark v2.0.0](Debian-Linux/CIS_Debian_Linux_12_Benchmark_v2.0.0.md) | 333 | 91 / 92 / 91 | Azure |
 | Debian Linux | [CIS Debian Linux 13 Benchmark v1.1.0](Debian-Linux/CIS_Debian_Linux_13_Benchmark_v1.1.0.md) | 350 | 90 / 91 / 90 | Azure |
 | Debian Linux | [CIS Debian Linux 9 Benchmark v1.0.1](Debian-Linux/CIS_Debian_Linux_9_Benchmark_v1.0.1_ARCHIVE.md) | 218 | 67 / 68 / 67 | Azure |
-| Microsoft Windows Server | [CIS Azure Compute Microsoft Windows Server 2019 Benchmark v1.0.0](Microsoft-Windows-Server/CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0.-ARCHIVE.md) | 250 | 22 / 22 / 22 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2003 Benchmark [imported] v3.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2003_Benchmark_imported_v3.1.0_ARCHIVE.md) | 220 | 8 / 8 / 8 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.3.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_(non-R2)_Benchmark_v3.3.0_ARCHIVE.md) | 317 | 36 / 36 / 36 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 R2 Benchmark v3.2.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_R2_Benchmark_v3.2.0_ARCHIVE.md) | 327 | 35 / 35 / 35 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 R2 Benchmark v3.3.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_R2_Benchmark_v3.3.0_ARCHIVE.md) | 336 | 37 / 37 / 37 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.0.0.md) | 293 | 32 / 32 / 32 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 (non-R2) Benchmark v2.4.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v2.4.0_ARCHIVE.md) | 354 | 38 / 38 / 38 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 (non-R2) Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v3.0.0_ARCHIVE.md) | 355 | 39 / 39 / 39 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 v 1.0.0 0 1 - 3 1 - 2013](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_Benchmark_v1.0.0_ARCHIVE.md) | 245 | 9 / 9 / 9 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v1.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v1.0.0.md) | 215 | 17 / 17 / 17 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v1.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v1.1.0.md) | 238 | 22 / 22 / 22 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.0.0.md) | 301 | 28 / 28 / 28 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v2.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.1.0.md) | 309 | 32 / 32 / 32 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.0.md) | 318 | 34 / 34 / 34 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.1_ARCHIVE.md) | 321 | 35 / 35 / 35 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.3.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.3.0_ARCHIVE.md) | 329 | 35 / 35 / 35 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.4.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.4.0_ARCHIVE.md) | 348 | 37 / 37 / 37 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.5.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.5.0_ARCHIVE.md) | 354 | 37 / 37 / 37 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.6.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.6.0_ARCHIVE.md) | 359 | 39 / 39 / 39 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v3.0.0_ARCHIVE.md) | 363 | 40 / 40 / 40 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 (non-R2) Benchmark v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_non-R2_Benchmark_v2.0.0.md) | 312 | 33 / 33 / 33 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2016 Benchmark v4.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_Benchmark_v4.0.0.md) | 422 | 49 / 49 / 49 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2016 STIG Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_STIG_Benchmark_v3.0.0.md) | 521 | 55 / 55 / 55 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 Benchmark v5.0.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Benchmark_v5.0.1.md) | 400 | 51 / 51 / 51 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 STIG Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_STIG_Benchmark_v3.0.0.md) | 528 | 57 / 57 / 57 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 Stand-alone v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0.md) | 356 | 39 / 39 / 39 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 Stand-alone v4.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.0.md) | 363 | 42 / 42 / 42 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 Benchmark v5.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Benchmark_v5.1.0.md) | 408 | 51 / 51 / 51 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 STIG Benchmark v1.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v1.0.0-ARCHIVE.md) | 533 | 55 / 55 / 55 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 STIG Benchmark v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v2.0.0.md) | 540 | 58 / 58 / 58 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 Stand-alone Benchmark v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Stand-alone_Benchmark_v2.0.0.md) | 342 | 36 / 36 / 36 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 Stand-alone Benchmark v2.0.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Stand-alone_Benchmark_v2.0.1.md) | 342 | 36 / 36 / 36 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2025 Benchmark v2.1.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2025_Benchmark_v2.1.1.md) | 428 | 51 / 51 / 51 | - |
-| Microsoft Windows Server | [CIS Microsoft Windows Server 2025 Stand-alone v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2025_Stand-alone_v2.0.0.md) | 361 | 36 / 36 / 36 | - |
+| Microsoft Windows Server | [CIS Azure Compute Microsoft Windows Server 2019 Benchmark v1.0.0](Microsoft-Windows-Server/CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0.-ARCHIVE.md) | 250 | 22 / 22 / 21 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2003 Benchmark [imported] v3.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2003_Benchmark_imported_v3.1.0_ARCHIVE.md) | 220 | 8 / 8 / 7 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.3.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_(non-R2)_Benchmark_v3.3.0_ARCHIVE.md) | 317 | 36 / 36 / 34 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 R2 Benchmark v3.2.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_R2_Benchmark_v3.2.0_ARCHIVE.md) | 327 | 35 / 35 / 33 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 R2 Benchmark v3.3.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_R2_Benchmark_v3.3.0_ARCHIVE.md) | 336 | 37 / 37 / 35 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.0.0.md) | 293 | 32 / 32 / 30 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 (non-R2) Benchmark v2.4.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v2.4.0_ARCHIVE.md) | 354 | 38 / 38 / 36 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 (non-R2) Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v3.0.0_ARCHIVE.md) | 355 | 39 / 39 / 38 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 v 1.0.0 0 1 - 3 1 - 2013](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_Benchmark_v1.0.0_ARCHIVE.md) | 245 | 9 / 9 / 8 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v1.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v1.0.0.md) | 215 | 17 / 17 / 16 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v1.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v1.1.0.md) | 238 | 22 / 22 / 21 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.0.0.md) | 301 | 28 / 28 / 26 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 v2.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.1.0.md) | 309 | 32 / 32 / 30 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.0.md) | 318 | 34 / 34 / 32 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.1_ARCHIVE.md) | 321 | 35 / 35 / 33 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.3.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.3.0_ARCHIVE.md) | 329 | 35 / 35 / 33 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.4.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.4.0_ARCHIVE.md) | 348 | 37 / 37 / 35 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.5.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.5.0_ARCHIVE.md) | 354 | 37 / 37 / 35 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v2.6.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.6.0_ARCHIVE.md) | 359 | 39 / 39 / 37 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 R2 Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v3.0.0_ARCHIVE.md) | 363 | 40 / 40 / 39 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2012 (non-R2) Benchmark v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2012_non-R2_Benchmark_v2.0.0.md) | 312 | 33 / 33 / 31 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2016 Benchmark v4.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_Benchmark_v4.0.0.md) | 422 | 49 / 49 / 48 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2016 STIG Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2016_STIG_Benchmark_v3.0.0.md) | 521 | 55 / 55 / 54 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 Benchmark v5.0.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Benchmark_v5.0.1.md) | 400 | 51 / 51 / 50 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 STIG Benchmark v3.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_STIG_Benchmark_v3.0.0.md) | 528 | 57 / 57 / 56 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 Stand-alone v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0.md) | 356 | 39 / 39 / 38 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2019 Stand-alone v4.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.0.md) | 363 | 42 / 42 / 41 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 Benchmark v5.1.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Benchmark_v5.1.0.md) | 408 | 51 / 51 / 50 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 STIG Benchmark v1.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v1.0.0-ARCHIVE.md) | 533 | 55 / 55 / 54 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 STIG Benchmark v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v2.0.0.md) | 540 | 58 / 58 / 57 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 Stand-alone Benchmark v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Stand-alone_Benchmark_v2.0.0.md) | 342 | 36 / 36 / 35 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2022 Stand-alone Benchmark v2.0.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2022_Stand-alone_Benchmark_v2.0.1.md) | 342 | 36 / 36 / 35 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2025 Benchmark v2.1.1](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2025_Benchmark_v2.1.1.md) | 428 | 51 / 51 / 50 | - |
+| Microsoft Windows Server | [CIS Microsoft Windows Server 2025 Stand-alone v2.0.0](Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2025_Stand-alone_v2.0.0.md) | 361 | 36 / 36 / 35 | - |
 | Red Hat Enterprise Linux | [CIS Red Hat Enterprise Linux 10 Benchmark v1.0.1](Red-Hat-Enterprise-Linux/CIS_Red_Hat_Enterprise_Linux_10_Benchmark_v1.0.1.md) | 328 | 92 / 93 / 92 | Azure |
 | Red Hat Enterprise Linux | [CIS Red Hat Enterprise Linux 8 Benchmark v4.0.0](Red-Hat-Enterprise-Linux/CIS_Red_Hat_Enterprise_Linux_8_Benchmark_v4.0.0.md) | 322 | 94 / 95 / 94 | Azure |
 | Red Hat Enterprise Linux | [CIS Red Hat Enterprise Linux 8 STIG Benchmark v2.0.0](Red-Hat-Enterprise-Linux/CIS_Red_Hat_Enterprise_Linux_8_STIG_Benchmark_v2.0.0.md) | 556 | 157 / 158 / 157 | Azure |

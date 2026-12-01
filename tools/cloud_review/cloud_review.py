@@ -157,6 +157,8 @@ def rule_md(rule: dict, heading: str = "###") -> list[str]:
     out += [f"**Why:** {rule['why']}", "", "**How:**", ""]
     out += [f"- {h}" for h in rule["how"]]
     out.append("")
+    if rule.get("sources"):
+        out += ["**Sources:** " + " · ".join(f"[{t}]({u})" for t, u in rule["sources"]), ""]
     return out
 
 
@@ -240,7 +242,9 @@ def write_benchmark(rv: dict, out_root: Path) -> dict:
         "generated_by": "tools/cloud_review/cloud_review.py",
         "statuses": STATUS_TEXT,
         "conditions": {k: {"description": v[0], "ansible": v[1]} for k, v in CONDITIONS.items() if k in conds},
-        "rules": {r["id"]: {k: r[k] for k in ("name", "status", "when", "why", "how") if k in r} for r in rules_used},
+        "rules": {r["id"]: {k: ([{"title": t, "url": u} for t, u in r[k]] if k == "sources" else r[k])
+                            for k in ("name", "status", "when", "why", "how", "sources") if k in r}
+                  for r in rules_used},
         "controls": rv["controls"],
         "apply_as_written": [x["id"] for x in rv["as_written"]],
         "cis_cloud_notes": rv["notes"],

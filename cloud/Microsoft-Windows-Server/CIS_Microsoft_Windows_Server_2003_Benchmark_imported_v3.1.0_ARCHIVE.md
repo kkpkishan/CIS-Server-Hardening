@@ -6,10 +6,10 @@ Source: [`extracted/Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2003_B
 
 | Status | AWS | Azure | Google Cloud |
 |---|---|---|---|
-| **Conditional**: apply unless the workload condition is true | 3 | 3 | 3 |
+| **Conditional**: apply unless the workload condition is true | 3 | 3 | 2 |
 | **Adjust**: apply with cloud-specific settings | 4 | 4 | 4 |
 | **N/A**: the hardware/component does not exist on cloud VMs; harmless to apply | 1 | 1 | 1 |
-| **Apply**: apply as written | 212 | 212 | 212 |
+| **Apply**: apply as written | 212 | 212 | 213 |
 
 ## Workload conditions
 
@@ -25,7 +25,7 @@ Source: [`extracted/Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2003_B
 | ID | Title | AWS | Azure | GCP | Rule |
 |---|---|---|---|---|---|
 | 1.1.1.1.2.3 | Set 'Account lockout threshold' is set to '6' or fewer | Adjust | Adjust | Adjust | [Account lockout including the Administrator](#win-lockout) |
-| 1.1.1.2.1.5 | Set 'Accounts: Administrator account status' to 'Disabled' | Conditional | Conditional | Conditional | [Built-in Administrator account disabled](#win-admin-disabled) |
+| 1.1.1.2.1.5 | Set 'Accounts: Administrator account status' to 'Disabled' | Conditional | Conditional | Apply | [Built-in Administrator account disabled](#win-admin-disabled) |
 | 1.1.1.2.1.35 | Set 'Devices: Allowed to format and eject removable media' to 'Administrators' | N/A | N/A | N/A | [Hardware that cloud VMs do not have](#win-no-hardware) |
 | 1.2.3.2.1 | Configure 'Configure Automatic Updates' | Adjust | Adjust | Adjust | [Automatic Updates schedule](#win-updates) |
 | 1.2.3.2.5 | Configure 'No auto-restart with logged on users for scheduled automatic updates installations' | Adjust | Adjust | Adjust | [Automatic Updates schedule](#win-updates) |
@@ -37,15 +37,20 @@ Source: [`extracted/Microsoft-Windows-Server/CIS_Microsoft_Windows_Server_2003_B
 
 ### Built-in Administrator account disabled
 
-<a id="win-admin-disabled"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Conditional**
+<a id="win-admin-disabled"></a>AWS: **Conditional** · Azure: **Conditional** · Google Cloud: **Apply**
 
 **When it conflicts:** Windows VM is not joined to an AD domain (workgroup / stand-alone) (`cis_domain_joined: false`)
 
-**Why:** On workgroup VMs the provisioning agent sets up the built-in Administrator (EC2Launch) or the deployment admin; disabling it can leave no usable administrator.
+**Why:** AWS: the launch password ('Get Windows password') belongs to the built-in Administrator, and EC2Launch enables that account when an instance starts from a Sysprep'd AMI (EC2Launch v2 unattend.xml runs `net user Administrator /ACTIVE:YES`; EC2Launch v1 sets the password with `/ACTIVE:YES`). The CIS policy then disables it again at the next Group Policy refresh, leaving a workgroup VM with no administrator. Google Cloud: the built-in Administrator is already disabled by default; access uses accounts created by `reset-windows-password`.
 
 **How:**
 
-- Create and test another administrator (or domain join) first; AWS can re-enable it with EC2Rescue through Systems Manager, Azure with the VMAccess extension / Run Command.
+- AWS (workgroup VMs): create and test another administrator first (user data or Ansible), store its password in Secrets Manager, then apply. Recovery: SSM Run Command, or EC2Rescue through Systems Manager, which can re-enable the local Administrator.
+- Azure (workgroup VMs): VMAccess 'Reset password' enables a disabled account and can add a new local admin, so it remains the recovery path (not on domain controllers).
+- Google Cloud: apply as written; it is the image default.
+- Domain-joined VMs: apply as written.
+
+**Sources:** [AWS: Create an AMI using Windows Sysprep with EC2Launch v2 (unattend.xml commands)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sysprep-using-ec2launchv2.html) · [AWS: Reset the Windows admin password with EC2Launch v2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ResettingAdminPassword_EC2Launchv2.html) · [Microsoft: Reset Remote Desktop Services or its administrator password in a Windows VM](https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/reset-rdp) · [Google Cloud: Manage accounts and credentials on Windows VMs](https://cloud.google.com/compute/docs/instances/windows/generating-credentials)
 
 Recommendations: 1.1.1.2.1.5
 
