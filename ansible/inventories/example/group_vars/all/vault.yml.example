@@ -1,11 +1,19 @@
 ---
-# Copy to vault.yml, fill in, then encrypt:
-#   ansible-vault encrypt inventories/<name>/group_vars/all/vault.yml
-# Run playbooks with --ask-vault-pass (or vault_password_file outside the repo).
+# Passwords shared by several servers. Step by step: docs/INVENTORY.md
+#
+#   cp group_vars/all/vault.yml.example group_vars/all/vault.yml
+#   (type the real values)
+#   ansible-vault encrypt group_vars/all/vault.yml
+#   head -1 group_vars/all/vault.yml        -> $ANSIBLE_VAULT;1.1;AES256
+#
+# Later: ansible-vault view | edit | rekey group_vars/all/vault.yml
+# Run playbooks with --ask-vault-pass or --vault-password-file ~/.ansible/cis-vault-pass
+# Names start with vault_ and are used in hosts.yml as "{{ vault_name }}".
 
-vault_onprem_ssh_password: "change-me"
-vault_onprem_become_password: "change-me"
-vault_windows_admin_password: "change-me"
+vault_onprem_sudo_password: "change-me"          # sudo password of the on-prem admin user
+vault_win1_admin_password: "change-me"           # Windows local Administrator of win1
+vault_domain_ansible_password: "change-me"       # domain account svc-ansible
 
-# GRUB bootloader password hash (grub-mkpasswd-pbkdf2 / grub2-setpassword output):
+# GRUB bootloader password (output of grub-mkpasswd-pbkdf2). Optional:
+# without it the bootloader control is reported as MANUAL.
 # cis_grub_password_hash: "grub.pbkdf2.sha512.600000.ABC...DEF"

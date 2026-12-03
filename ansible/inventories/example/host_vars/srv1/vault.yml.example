@@ -1,0 +1,6 @@
+---
+# Passwords for srv1 only.
+#   cp host_vars/srv1/vault.yml.example host_vars/srv1/vault.yml
+#   ansible-vault encrypt host_vars/srv1/vault.yml
+vault_srv1_ssh_password: "change-me"
+vault_srv1_sudo_password: "change-me"

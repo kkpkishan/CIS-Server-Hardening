@@ -1,0 +1,5 @@
+---
+# Settings for win1 only.
+# cis_windows_admin_name: "srv-admin"   # rename the built-in Administrator (cloud: after first boot);
+#                                        # then change ansible_user in hosts.yml too
+cis_rdp_needed: true

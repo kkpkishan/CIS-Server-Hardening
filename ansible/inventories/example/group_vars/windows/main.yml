@@ -1,0 +1,10 @@
+---
+# How Ansible connects to every Windows server (WinRM over HTTPS).
+# See docs/WINDOWS.md for enabling WinRM on the server.
+ansible_connection: winrm
+ansible_winrm_transport: ntlm                  # kerberos for domain accounts (set per host)
+ansible_winrm_scheme: https
+ansible_port: 5986
+ansible_winrm_server_cert_validation: ignore   # 'validate' once the server has a trusted certificate
+ansible_winrm_read_timeout_sec: 120
+ansible_winrm_operation_timeout_sec: 100

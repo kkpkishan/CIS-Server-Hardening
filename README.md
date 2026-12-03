@@ -35,7 +35,8 @@ cd ansible && ansible-playbook -i inventories/example/hosts.yml playbooks/scan.y
 cd ansible && ansible-playbook -i inventories/example/hosts.yml playbooks/harden.yml -l web1
 ```
 
-Where SSH keys and passwords go, the questions the run asks (cloud or
+Where servers, SSH keys, Windows users and passwords go, and how to encrypt
+them with ansible-vault: [docs/INVENTORY.md](docs/INVENTORY.md). The questions the run asks (cloud or
 on-prem, disks for missing partitions, running services, confirmation) and
 the report: [docs/RUNNING.md](docs/RUNNING.md). What keeps a server
 reachable: [docs/SAFETY.md](docs/SAFETY.md).

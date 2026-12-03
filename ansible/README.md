@@ -20,7 +20,8 @@ ansible-playbook -i inventories/prod/hosts.yml playbooks/scan.yml -l web1
 ansible-playbook -i inventories/prod/hosts.yml playbooks/harden.yml -l web1
 ```
 
-- How to run it, and where SSH keys and passwords go: [../docs/RUNNING.md](../docs/RUNNING.md)
+- How to run it: [../docs/RUNNING.md](../docs/RUNNING.md)
+- Servers, SSH keys, Windows users, passwords and ansible-vault, step by step: [../docs/INVENTORY.md](../docs/INVENTORY.md)
 - Cloud vs on-prem: asked at the start, or `cis_platform` in the inventory; see [../cloud/README.md](../cloud/README.md)
 - Missing partitions and disks: [../docs/PARTITIONS.md](../docs/PARTITIONS.md)
 - What keeps the server reachable: [../docs/SAFETY.md](../docs/SAFETY.md)

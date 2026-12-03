@@ -1,4 +1,7 @@
 .facts_cache/
 *.retry
-inventories/*/group_vars/all/vault.yml
-!inventories/example/group_vars/all/vault.yml.example
+# secrets: vault files (even encrypted ones need git add -f on purpose), keys
+inventories/**/vault.yml
+inventories/**/*.pem
+inventories/**/*.key
+!inventories/**/vault.yml.example

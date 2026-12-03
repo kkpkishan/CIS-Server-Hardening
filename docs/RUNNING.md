@@ -26,6 +26,11 @@ cd ansible && ansible-galaxy collection install -r requirements.yml
 
 ## 2. Inventory: servers, SSH keys and passwords
 
+**Step-by-step guide with an example for every case** (AWS/Azure/GCP keys,
+on-prem SSH and sudo passwords, bastion, other SSH port, Windows local and
+domain accounts, vault create/encrypt/edit, vault password file, checks and
+error messages): [INVENTORY.md](INVENTORY.md). Short version:
+
 Copy the example and edit it:
 
 ```bash
@@ -39,7 +44,10 @@ cp -r inventories/example inventories/prod
 | SSH private key | `hosts.yml` → `ansible_ssh_private_key_file` | `~/.ssh/aws-prod.pem` (keep the key on your machine, never in the repo) |
 | SSH password (on-prem only) | `group_vars/all/vault.yml` → `ansible_password: "{{ vault_... }}"` | encrypted with ansible-vault |
 | sudo password | `group_vars/all/vault.yml` → `ansible_become_password` | not needed on cloud images (passwordless sudo) |
-| Windows password | `group_vars/all/vault.yml` → `vault_windows_admin_password` | used by `ansible_password` in hosts.yml |
+| Windows user | `hosts.yml` → `ansible_user` | `Administrator`, or `svc-ansible@CORP.EXAMPLE.COM` |
+| Windows password | `group_vars/all/vault.yml` → `vault_win1_admin_password` | used by `ansible_password` in hosts.yml |
+| WinRM settings | `group_vars/windows/main.yml` | port 5986, HTTPS, NTLM |
+| Password of one server only | `host_vars/<host>/vault.yml` | encrypted the same way |
 | GRUB password hash | `group_vars/all/vault.yml` → `cis_grub_password_hash` | output of `grub-mkpasswd-pbkdf2` |
 | Cloud or on-prem | `hosts.yml` group vars → `cis_platform` | `aws`, `azure`, `gcp`, `onprem` (asked when missing) |
 | Disks for missing partitions | `host_vars/<host>.yml` | see [PARTITIONS.md](PARTITIONS.md) |

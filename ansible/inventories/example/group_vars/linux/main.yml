@@ -1,0 +1,10 @@
+---
+# Settings for every Linux server. Per server: host_vars/<host>.yml
+# Full list: docs/VARIABLES.md
+
+# Python on the servers is found automatically.
+# ansible_python_interpreter: /usr/bin/python3
+
+# cis_firewall_allow_ports: ["443/tcp"]
+# cis_allowed_services: [nginx]
+# cis_time_servers: [ntp1.example.com, ntp2.example.com]   # on-prem time servers
