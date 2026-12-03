@@ -1,0 +1,49 @@
+---
+# One empty disk -> volume group cis_partition_lvm_vg -> one logical volume
+# per missing path (sizes from cis_partition_lvm_sizes, percent of the VG).
+
+- name: partitions_lvm | Resolve the disk path
+  ansible.builtin.command: "realpath {{ _cis_partition_lvm_disk }}"
+  changed_when: false
+  register: _lv_real
+
+- name: partitions_lvm | Check the disk is empty and not in use
+  ansible.builtin.shell: |
+    d={{ _lv_real.stdout | quote }}
+    [ -b "$d" ] || { echo "not a block device"; exit 3; }
+    if findmnt -rno SOURCE | grep -q "^$d"; then echo "mounted"; exit 3; fi
+    if pvs --noheadings -o pv_name,vg_name 2>/dev/null | grep -q "$d .*{{ cis_partition_lvm_vg }}"; then echo "ours"; exit 0; fi
+    if [ "$(lsblk -no NAME "$d" | wc -l)" -gt 1 ]; then echo "has partitions"; exit 3; fi
+    if blkid -p "$d" >/dev/null 2>&1; then echo "has a signature"; exit {{ 0 if cis_partition_force | bool else 3 }}; fi
+    root=$(findmnt -no SOURCE /); case "$root" in "$d"*) echo "root disk"; exit 3;; esac
+    echo empty
+  args:
+    executable: /bin/bash
+  changed_when: false
+  failed_when: _lv_chk.rc not in [0]
+  register: _lv_chk
+
+- name: partitions_lvm | Install LVM tools
+  ansible.builtin.package:
+    name: lvm2
+    state: present
+
+- name: partitions_lvm | Create the volume group
+  community.general.lvg:
+    vg: "{{ cis_partition_lvm_vg }}"
+    pvs: "{{ _lv_real.stdout }}"
+    state: present
+
+- name: partitions_lvm | Create one logical volume per path
+  community.general.lvol:
+    vg: "{{ cis_partition_lvm_vg }}"
+    lv: "{{ item | regex_replace('^/', '') | regex_replace('/', '_') }}"
+    size: "{{ cis_partition_lvm_sizes[item] | default(10) }}%VG"
+    shrink: false
+  loop: "{{ _pt_create }}"
+
+- name: partitions_lvm | Use the logical volumes as devices
+  ansible.builtin.set_fact:
+    _cis_partition_devices: >-
+      {{ _cis_partition_devices | combine(dict(_pt_create | zip(_pt_create | map('regex_replace', '^/', '')
+         | map('regex_replace', '/', '_') | map('regex_replace', '^', '/dev/' ~ cis_partition_lvm_vg ~ '/')))) }}

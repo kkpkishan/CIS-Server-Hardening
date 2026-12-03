@@ -1,0 +1,34 @@
+---
+- name: report | Build the rows
+  ansible.builtin.set_fact:
+    _rp_rows: >-
+      {%- set out = [] -%}
+      {%- for c in cis_plan_all | default(cis_controls) -%}
+        {%- set r = cis_results.get(c.id) -%}
+        {%- if r -%}{%- set st, det = r.status, r.detail -%}
+        {%- elif c.kind == 'manual' -%}{%- set st, det = 'MANUAL', c.args.reason | default('CIS marks this Manual') -%}
+        {%- elif _cis_run_error is defined -%}{%- set st, det = 'ERROR', 'not run: ' ~ _cis_run_error -%}
+        {%- else -%}{%- set st, det = ('ERROR' if c.run else 'SKIPPED'), ('no result recorded' if c.run else c.why) -%}
+        {%- endif -%}
+        {%- set _ = out.append({'id': c.id, 'title': c.title, 'section': c.section | default(''), 'profiles': c.profiles | default([]) | join(','),
+              'kind': c.kind, 'status': st, 'detail': det | default('') | string,
+              'cloud': (c.cloud | default({})).get(_cis_platform, 'APPLY') if _cis_platform != 'onprem' else '',
+              'cloud_rules': c.cloud_rules | default([]) | join(','), 'cis_audit': '', 'evidence': ''}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: report | Write the report files
+  ansible.builtin.include_role:
+    name: cis_report
+  vars:
+    cis_report_rows: "{{ _rp_rows }}"
+    cis_report_meta:
+      host: "{{ inventory_hostname }}"
+      os: "{{ _cis_probe.caption }} (build {{ _cis_probe.build }}, {{ _cis_role }})"
+      benchmark: "{{ _cis_bench.title }}"
+      slug: "{{ _cis_bench.slug }}"
+      mode: "{{ cis_mode }}"
+      level: "{{ cis_level }} {{ _cis_role }}"
+      platform: "{{ _cis_platform }}"
+      conditions: "{{ _cis_conditions | default({}) | dict2items | selectattr('value') | map(attribute='key') | join(', ') }}"
+      timestamp: "{{ _cis_ts }}"

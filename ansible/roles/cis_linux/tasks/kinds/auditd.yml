@@ -1,0 +1,174 @@
+---
+# auditd.conf values, CIS audit rules (one file per control in
+# /etc/audit/rules.d), privileged-command rules, and the immutable flag.
+# Rules are adapted to this host: UID_MIN, 64-bit-only architectures, and
+# syscall names the architecture does not have (aarch64).
+# Cloud: single/halt on a full audit disk makes the instance unreachable, so
+# with cis_auditd_cloud_safe the actions become SUSPEND/SYSLOG (ADJUSTED).
+
+- name: auditd | Make sure auditd is installed
+  ansible.builtin.package:
+    name: "{{ 'auditd' if ansible_facts.os_family == 'Debian' else 'audit' }}"
+    state: present
+  check_mode: "{{ _cis_check }}"
+  register: _au_pkg
+  ignore_errors: true
+
+# ------------------------------------------------------------- auditd.conf
+- name: auditd | Settings to write
+  ansible.builtin.set_fact:
+    _au_conf: >-
+      {%- set safe = _cis_cloud and cis_auditd_cloud_safe | bool -%}
+      {%- set cloudsafe = {'disk_full_action': 'SUSPEND', 'disk_error_action': 'SYSLOG', 'admin_space_left_action': 'SUSPEND'} -%}
+      {%- set out = [] -%}
+      {%- for c in cis_run.auditd_conf | default([]) -%}
+        {%- for k, v in c.args.settings.items() -%}
+          {%- set val = cloudsafe[k] if (safe and k in cloudsafe) else (cis_auditd_max_log_file | string if k == 'max_log_file' else v) -%}
+          {%- set _ = out.append({'id': c.id, 'key': k, 'value': val, 'adjusted': safe and k in cloudsafe}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: auditd | Write auditd.conf values
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    regexp: '^\s*#?\s*{{ item.key }}\s*='
+    line: "{{ item.key }} = {{ item.value }}"
+    create: true
+    mode: "0640"
+  loop: "{{ _au_conf }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.key }} = {{ item.value }}"
+  check_mode: "{{ _cis_check }}"
+  register: _au_conf_r
+  ignore_errors: true
+
+# ------------------------------------------------------------- rules
+- name: auditd | Host details for the rules
+  ansible.builtin.shell: |
+    ausyscall --dump 2>/dev/null | awk 'NR>1{print $2}'
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _au_sys
+
+- name: auditd | Build the rule files
+  ansible.builtin.set_fact:
+    _au_files: >-
+      {%- set keep32 = (cis_audit_keep_b32 | bool) if cis_audit_keep_b32 != 'auto' else none -%}
+      {%- set out = [] -%}
+      {%- for c in cis_run.audit_rules | default([]) -%}
+        {%- set rules = c.args.rules | cis_audit_rules_fix(_cis_uid_min, ansible_facts.architecture, _au_sys.stdout_lines | default([]), keep32) -%}
+        {%- set name = c.args.file | default('50-cis-' ~ (c.id | replace('.', '-')) ~ '.rules') -%}
+        {%- set _ = out.append({'id': c.id, 'file': name, 'rules': rules, 'dropped': c.args.rules | length - rules | length}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: auditd | Write the rule files
+  ansible.builtin.copy:
+    dest: "/etc/audit/rules.d/{{ item.file }}"
+    content: |
+      ## Managed by Ansible - CIS {{ item.id }}
+      {% for r in item.rules %}
+      {{ r }}
+      {% endfor %}
+    owner: root
+    group: root
+    mode: "0640"
+  loop: "{{ _au_files | selectattr('rules') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.file }}"
+  check_mode: "{{ _cis_check }}"
+  register: _au_rules_r
+  ignore_errors: true
+
+- name: auditd | Find SUID/SGID programs for the privileged-command rules
+  ansible.builtin.shell: |
+    for p in $(findmnt -n -l -k -it $(awk '/nodev/ { print $2 }' /proc/filesystems | paste -sd,) | grep -Pv "noexec|nosuid" | awk '{print $1}'); do
+      find "$p" -xdev -perm /6000 -type f 2>/dev/null
+    done | sort -u
+  args:
+    executable: /bin/bash
+  changed_when: false
+  check_mode: false
+  register: _au_priv_files
+  when: cis_run.audit_priv is defined
+  async: 1800
+  poll: 10
+
+- name: auditd | Write the privileged-command rules
+  ansible.builtin.copy:
+    dest: /etc/audit/rules.d/50-cis-privileged.rules
+    content: |
+      ## Managed by Ansible - CIS use of privileged commands
+      {% for f in _au_priv_files.stdout_lines | default([]) %}
+      -a always,exit -F path={{ f }} -F perm=x -F auid>={{ _cis_uid_min }} -F auid!=unset -k privileged
+      {% endfor %}
+    owner: root
+    group: root
+    mode: "0640"
+  when: cis_run.audit_priv is defined
+  check_mode: "{{ _cis_check }}"
+  register: _au_priv_r
+  ignore_errors: true
+
+- name: auditd | Is the loaded configuration immutable (-e 2)?
+  ansible.builtin.command: auditctl -s
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _au_status
+
+- name: auditd | Load the rules
+  ansible.builtin.command: augenrules --load
+  when:
+    - not _cis_check
+    - _au_rules_r is changed or _au_priv_r is changed
+    - "'enabled 2' not in _au_status.stdout"
+  register: _au_load
+  changed_when: true
+  failed_when: false
+
+- name: auditd | Apply auditd.conf
+  ansible.builtin.command: "{{ 'service auditd restart' if ansible_facts.os_family == 'RedHat' else 'systemctl restart auditd' }}"
+  when: not _cis_check and _au_conf_r is changed
+  changed_when: true
+  failed_when: false
+
+- name: auditd | Read the loaded rules
+  ansible.builtin.command: auditctl -l
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _au_loaded
+
+- name: auditd | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set immutable = 'enabled 2' in _au_status.stdout | default('') -%}
+      {%- set loaded = _au_loaded.stdout | default('') -%}
+      {%- set fixed = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- for f in _au_files -%}
+        {%- set ch = _au_rules_r.results | default([]) | selectattr('item.id', 'equalto', f.id) | selectattr('changed') | list | length > 0 -%}
+        {%- set keys = f.rules | cis_audit_keys -%}
+        {%- set missing_keys = keys | reject('in', loaded) | list -%}
+        {%- if not f.rules -%}
+          {%- set _ = d.update({f.id: {'status': 'NA', 'detail': 'no rule applies to this architecture'}}) -%}
+        {%- elif f.rules == ['-e 2'] -%}
+          {%- set _ = d.update({f.id: {'status': (fixed if ch else 'PASS') if immutable or _cis_check else ('REBOOT' if ch else 'FAIL'), 'detail': 'audit configuration immutable' ~ ('' if immutable else ' after reboot')}}) -%}
+        {%- elif ch -%}
+          {%- set _ = d.update({f.id: {'status': ('REBOOT' if immutable else fixed), 'detail': ('rules written; loaded at reboot (audit config is immutable)' if immutable else 'rules written and loaded') ~ ((' ; ' ~ f.dropped ~ ' rule(s) not valid on ' ~ ansible_facts.architecture) if f.dropped else '')}}) -%}
+        {%- elif missing_keys -%}
+          {%- set _ = d.update({f.id: {'status': 'REBOOT' if immutable else 'FAIL', 'detail': 'rules on disk but not loaded: ' ~ missing_keys | join(', ')}}) -%}
+        {%- else -%}
+          {%- set _ = d.update({f.id: {'status': 'PASS', 'detail': ''}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for c in cis_run.audit_priv | default([]) -%}
+        {%- set _ = d.update({c.id: {'status': ((('REBOOT' if immutable else fixed)) if _au_priv_r is changed else 'PASS'), 'detail': (_au_priv_files.stdout_lines | default([]) | length) ~ ' programs'}}) -%}
+      {%- endfor -%}
+      {%- for i in _au_conf if i.adjusted -%}
+        {%- set _ = d.update({i.id: {'status': 'ADJUSTED', 'detail': i.key ~ ' = ' ~ i.value ~ ' (cloud-safe; CIS wants single/halt; set cis_auditd_cloud_safe: false to use the CIS value)'}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(_au_conf_r | cis_loop_status(cis_mode)) | combine(d) }}

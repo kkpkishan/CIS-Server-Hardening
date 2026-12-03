@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIS {{ cis_report_meta.mode }} - {{ cis_report_meta.host }}</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--muted:#6b6b66;--line:#e2e1dc;--card:#fff;
+--pass:#2e7d4f;--fixed:#1f6fb2;--fail:#b3261e;--error:#7a1c8c;--reboot:#a35f00;--manual:#5f5f5a;--adj:#8a6d00}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29b;--line:#2e2e2b;--card:#1d1d1b}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:24px 28px 8px}h1{margin:0 0 4px;font-size:20px}header p{margin:2px 0;color:var(--muted)}
+.grid{display:flex;flex-wrap:wrap;gap:10px;padding:12px 28px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:96px;cursor:pointer}
+.tile b{display:block;font-size:22px}.tile span{color:var(--muted);font-size:12px}
+.tile.on{outline:2px solid var(--fg)}
+.bar{padding:6px 28px}input{width:100%;max-width:520px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+table{border-collapse:collapse;width:calc(100% - 56px);margin:8px 28px 40px;background:var(--card);border:1px solid var(--line)}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.id{white-space:nowrap;font-variant-numeric:tabular-nums}td.d{color:var(--muted);max-width:520px;word-break:break-word}
+.s{font-weight:600;font-size:12px;white-space:nowrap}
+.PASS{color:var(--pass)}.FIXED{color:var(--fixed)}.FAIL{color:var(--fail)}.ERROR{color:var(--error)}
+.REBOOT{color:var(--reboot)}.MANUAL,.NA,.SKIPPED{color:var(--manual)}.ADJUSTED{color:var(--adj)}
+details{color:var(--muted)}code{font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>{{ cis_report_meta.benchmark }}</h1>
+<p><b>{{ cis_report_meta.host }}</b> &middot; {{ cis_report_meta.os }} &middot; mode <b>{{ cis_report_meta.mode }}</b> &middot; level {{ cis_report_meta.level }} &middot; platform <b>{{ cis_report_meta.platform }}</b></p>
+<p>Workload conditions: {{ cis_report_meta.conditions or 'none' }} &middot; run {{ cis_report_meta.timestamp }}</p>
+</header>
+<div class="grid" id="tiles">
+{% for k in ['PASS', 'FIXED', 'ADJUSTED', 'REBOOT', 'FAIL', 'ERROR', 'MANUAL', 'NA', 'SKIPPED'] if k in _rp_counts %}
+<div class="tile" data-s="{{ k }}"><b class="{{ k }}">{{ _rp_counts[k] }}</b><span>{{ k }}</span></div>
+{% endfor %}
+</div>
+<div class="bar"><input id="q" placeholder="Filter by id, title, kind or detail"></div>
+<table id="t">
+<thead><tr><th>Id</th><th>Status</th><th>Title</th><th>Kind</th><th>Detail</th><th>CIS audit</th></tr></thead>
+<tbody>
+{% for r in cis_report_rows %}
+<tr data-s="{{ r.status }}"><td class="id">{{ r.id }}</td><td class="s {{ r.status }}">{{ r.status }}</td>
+<td>{{ r.title | e }}{% if r.cloud %}<br><small>cloud: {{ r.cloud }} {{ r.cloud_rules }}</small>{% endif %}</td>
+<td>{{ r.kind }}</td><td class="d">{{ r.detail | e }}{% if r.evidence %}<details><summary>evidence</summary><code>{{ r.evidence | e }}</code></details>{% endif %}</td>
+<td>{{ r.cis_audit }}</td></tr>
+{% endfor %}
+</tbody></table>
+<script>
+(function(){var on=null,q=document.getElementById('q');
+function f(){var v=q.value.toLowerCase();document.querySelectorAll('#t tbody tr').forEach(function(tr){
+var ok=(!on||tr.dataset.s===on)&&(!v||tr.textContent.toLowerCase().indexOf(v)>=0);tr.style.display=ok?'':'none';});}
+document.querySelectorAll('.tile').forEach(function(t){t.onclick=function(){on=(on===t.dataset.s)?null:t.dataset.s;
+document.querySelectorAll('.tile').forEach(function(x){x.classList.toggle('on',x.dataset.s===on)});f();};});
+q.oninput=f;})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+---
+# Settings for every host. Full list: docs/VARIABLES.md
+
+cis_level: 1                 # 1 or 2
+cis_profile: server          # server | workstation
+cis_interactive: true        # ask the questions (cloud/on-prem, disks, services, confirm)
+cis_reboot: false            # allow a reboot when a change needs one
+
+# Security banner shown before login (SSH, console, Windows logon).
+# cis_banner_text: |
+#   Authorized use only. Activity is monitored and logged.
+
+# Services this server needs even though CIS says "not in use":
+# cis_allowed_services: [nginx, rpcbind]
+
+# Extra inbound ports for the host firewall (ports listening now stay open):
+# cis_firewall_allow_ports: ["443/tcp"]
+
+# Missing /var, /var/log, /var/log/audit, /home, /var/tmp partitions:
+# give an EMPTY disk per host in host_vars (see host_vars/web1.yml).

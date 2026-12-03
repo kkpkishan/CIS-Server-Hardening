@@ -1,0 +1,40 @@
+# CIS {{ cis_report_meta.mode }} report - {{ cis_report_meta.host }}
+
+| | |
+|---|---|
+| Host | {{ cis_report_meta.host }} |
+| OS | {{ cis_report_meta.os }} |
+| Benchmark | {{ cis_report_meta.benchmark }} |
+| Profile | level {{ cis_report_meta.level }} |
+| Platform | {{ cis_report_meta.platform }} |
+| Workload conditions | {{ cis_report_meta.conditions or 'none' }} |
+| Run | {{ cis_report_meta.timestamp }} ({{ cis_report_meta.mode }}) |
+
+| Status | Count |
+|---|---|
+{% for k in ['PASS', 'FIXED', 'ADJUSTED', 'REBOOT', 'FAIL', 'ERROR', 'MANUAL', 'NA', 'SKIPPED'] if k in _rp_counts %}
+| {{ k }} | {{ _rp_counts[k] }} |
+{% endfor %}
+
+Status meanings: PASS compliant before the run; FIXED changed by this run;
+ADJUSTED deliberately set to a cloud-safe value (see detail); REBOOT fixed,
+active after a reboot; FAIL not compliant (detail says why it was not
+changed); ERROR the task failed; MANUAL needs a person to review; NA the
+component does not exist here; SKIPPED not selected (level, profile, cloud
+rule or workload condition).
+
+## Needs attention
+
+| Id | Status | Title | Detail |
+|---|---|---|---|
+{% for r in cis_report_rows if r.status in ['FAIL', 'ERROR', 'REBOOT', 'MANUAL', 'ADJUSTED'] %}
+| {{ r.id }} | {{ r.status }} | {{ r.title | replace('|', '\\|') }} | {{ r.detail | replace('|', '\\|') | replace('\n', ' ') | truncate(300) }} |
+{% endfor %}
+
+## All controls
+
+| Id | Status | Title | Kind | CIS audit |
+|---|---|---|---|---|
+{% for r in cis_report_rows %}
+| {{ r.id }} | {{ r.status }} | {{ r.title | replace('|', '\\|') }} | {{ r.kind }} | {{ r.cis_audit }} |
+{% endfor %}

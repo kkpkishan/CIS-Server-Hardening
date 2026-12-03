@@ -1,0 +1,47 @@
+---
+# /etc/motd, /etc/issue, /etc/issue.net with the security warning in
+# cis_banner_text (no OS name/version, no \m \r \s \v escapes). The sshd
+# Banner (sshd kind) points to /etc/issue.net. Ubuntu/Debian dynamic MOTD
+# scripts print the OS version, so their execute bit is removed.
+
+- name: banner | Write the banner files
+  ansible.builtin.copy:
+    dest: "/etc/{{ item.args.file }}"
+    content: "{{ cis_banner_text | regex_replace('\\\\[mrsv]', '') }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ cis_run.banner | selectattr('args.file', 'in', ['motd', 'issue', 'issue.net']) | list }}"
+  loop_control:
+    label: "{{ item.id }} /etc/{{ item.args.file }}"
+  check_mode: "{{ _cis_check }}"
+  register: _bn_r
+  ignore_errors: true
+
+- name: banner | Find dynamic MOTD scripts
+  ansible.builtin.find:
+    paths: /etc/update-motd.d
+    file_type: file
+  register: _bn_motd
+  when: cis_disable_dynamic_motd | bool and (cis_run.banner | selectattr('args.file', 'in', ['motd', 'pam_motd']) | list | length > 0)
+
+- name: banner | Stop dynamic MOTD scripts from printing OS details
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    mode: a-x
+  loop: "{{ _bn_motd.files | default([]) | selectattr('mode', 'search', '[1357]$|[1357].$|[1357]..$') | list }}"
+  loop_control:
+    label: "{{ item.path }}"
+  check_mode: "{{ _cis_check }}"
+  register: _bn_dyn
+  ignore_errors: true
+
+- name: banner | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for c in cis_run.banner if c.args.file == 'pam_motd' -%}
+        {%- set _ = d.update({c.id: {'status': (('FIXED' if not _cis_check else 'FAIL') if _bn_dyn is changed else 'PASS') if cis_disable_dynamic_motd | bool else 'MANUAL',
+                                       'detail': 'dynamic MOTD scripts disabled' if cis_disable_dynamic_motd | bool else 'review /etc/update-motd.d'}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(_bn_r | cis_loop_status(cis_mode)) | combine(d) }}

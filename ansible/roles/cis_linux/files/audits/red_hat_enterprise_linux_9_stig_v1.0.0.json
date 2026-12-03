@@ -1,0 +1,4228 @@
+{
+ "1.2": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/redhat-release\n\nRed Hat Enterprise Linux release 9.2 (Plow)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3": [
+  {
+   "t": "cmd",
+   "c": "dnf history list | more\n\n    ID | Command line | Date and time | Action(s) | Altered -------------------------------------------------------------------------------\n   70 | install aide | 2023-03-05 10:58 | Install | 1\n   69 | update -y | 2023-03-04 14:34 | Update | 18 EE\n   68 | install vlc | 2023-02-21 17:12 | Install | 21\n   67 | update -y | 2023-02-21 17:04 | Update | 7 EE",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5": [
+  {
+   "t": "cmd",
+   "c": "systemctl get-default\n\nmulti-user.target",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active rngd\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active systemd-journald\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8": [
+  {
+   "t": "cmd",
+   "c": "grep -i ctrl /etc/systemd/system.conf\n\nCtrlAltDelBurstAction=none",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.9": [
+  {
+   "t": "cmd",
+   "c": "sudo systemctl status ctrl-alt-del.target\n\nctrl-alt-del.target\nLoaded: masked (Reason: Unit ctrl-alt-del.target is masked.)\nActive: inactive (dead)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.10": [
+  {
+   "t": "cmd",
+   "c": "sudo systemctl status debug-shell.service\n\ndebug-shell.service\nLoaded: masked (Reason: Unit debug-shell.service is masked.)\nActive: inactive (dead)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.11": [
+  {
+   "t": "cmd",
+   "c": "sudo grep password_pbkdf2 /etc/grub2.cfg\n\npassword_pbkdf2  <superusers-accountname>   ${GRUB2_PASSWORD}",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "sudo cat /boot/grub2/user.cfg\n\nGRUB2_PASSWORD=grub.pbkdf2.sha512.10000.C4E08AC72FBFF7E837FD267BFAD7AEB3D42DDC 2C99F2A94DD5E2E75C2DC331B719FE55D9411745F82D1B6CFD9E927D61925F9BBDD1CFAA0080E0 916F7AB46E0D.1302284FCCC52CD73BA3671C6C12C26FF50BA873293B24EE2A96EE3B57963E6D7\n0C83964B473EC8F93B07FE749AA6710269E904A9B08A6BBACB00A2D242AD828",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.12": [
+  {
+   "t": "cmd",
+   "c": "sudo grubby --info=ALL | grep args | grep 'systemd.confirm_spawn'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.13": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -A1 \"superusers\" /etc/grub2.cfg\n\nset superusers=\"<accountname>\"\nexport superusers\npassword_pbkdf2 <accountname> ${GRUB2_PASSWORD}",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.14": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /boot/grub2/grub.cfg\n\nroot /boot/grub2/grub.cfg",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.15": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /boot/grub2/grub.cfg\n\nroot /boot/grub2/grub.cfg",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.16": [
+  {
+   "t": "cmd",
+   "c": "sudo grubby --info=ALL | grep args | grep -v 'vsyscall=none'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "$ sudo grep vsyscall /etc/default/grub",
+      "GRUB_CMDLINE_LINUX=\"vsyscall=none\""
+     ]
+    ]
+   }
+  }
+ ],
+ "1.17": [
+  {
+   "t": "cmd",
+   "c": "sudo grubby --info=ALL | grep args | grep -v 'page_poison=1'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "$ sudo grep page_poison /etc/default/grub",
+      "GRUB_CMDLINE_LINUX=\"page_poison=1\""
+     ]
+    ]
+   }
+  }
+ ],
+ "1.19": [
+  {
+   "t": "cmd",
+   "c": "sudo grubby --info=ALL | grep args | grep -v 'pti=on'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "$ grep pti /etc/default/grub",
+      "GRUB_CMDLINE_LINUX=\"pti=on\""
+     ]
+    ]
+   }
+  }
+ ],
+ "1.20": [
+  {
+   "t": "cmd",
+   "c": "sudo grubby --info=ALL | grep args | grep -v 'audit=1'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "$ grep audit /etc/default/grub",
+      "GRUB_CMDLINE_LINUX=\"audit=1\""
+     ]
+    ]
+   }
+  }
+ ],
+ "1.21": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl kernel.dmesg_restrict\n\nkernel.dmesg_restrict = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.22": [
+  {
+   "t": "cmd",
+   "c": "sysctl kernel.perf_event_paranoid\n\nkernel.perf_event_paranoid = 2",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.23": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl kernel.kexec_load_disabled\n\nkernel.kexec_load_disabled = 1",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo /usr/lib/systemd/systemd-sysctl --cat-config | egrep -v '^(#|;)' | grep -F kernel.kexec_load_disabled | tail -1\n\nkernel.kexec_load_disabled = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.24": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl kernel.kptr_restrict\n\nkernel.kptr_restrict = 1",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo /usr/lib/systemd/systemd-sysctl --cat-config | egrep -v '^(#|;)' | grep -F kernel.kptr_restrict | tail -1\n\nkernel.kptr_restrict =1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.25": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl fs.protected_hardlinks\n\nfs.protected_hardlinks = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.26": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl fs.protected_symlinks\n\nfs.protected_symlinks = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.27": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl kernel.core_pattern\n\nkernel.core_pattern = |/bin/false",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo /usr/lib/systemd/systemd-sysctl --cat-config | egrep -v '^(#|;)' | grep -F kernel.core_pattern | tail -1\n\nkernel.core_pattern = |/bin/false",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.28": [
+  {
+   "t": "cmd",
+   "c": "grep -r atm /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall atm /bin/false\nblacklist atm",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.29": [
+  {
+   "t": "cmd",
+   "c": "grep -r can /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall can /bin/false\nblacklist can",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.30": [
+  {
+   "t": "cmd",
+   "c": "grep -r firewire-core /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall firewire-core /bin/false\nblacklist firewire-core",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.31": [
+  {
+   "t": "cmd",
+   "c": "grep -r sctp /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall sctp /bin/false\nblacklist sctp",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.32": [
+  {
+   "t": "cmd",
+   "c": "grep -r tipc /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall tipc /bin/false\nblacklist tipc",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.33": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl kernel.randomize_va_space\n\nkernel.randomize_va_space = 2",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo /usr/lib/systemd/systemd-sysctl --cat-config | egrep -v '^(#|;)' | grep -F kernel.randomize_va_space | tail -1\n\nkernel.randomize_va_space = 2",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.34": [
+  {
+   "t": "cmd",
+   "c": "sysctl kernel.unprivileged_bpf_disabled\n\nkernel.unprivileged_bpf_disabled = 1",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.35": [
+  {
+   "t": "cmd",
+   "c": "sysctl kernel.yama.ptrace_scope\n\nkernel.yama.ptrace_scope = 1",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.36": [
+  {
+   "t": "cmd",
+   "c": "grep -i ProcessSizeMax /etc/systemd/coredump.conf\n\nProcessSizeMax=0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.37": [
+  {
+   "t": "cmd",
+   "c": "grep -i storage /etc/systemd/coredump.conf\n\nStorage=none",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.38": [
+  {
+   "t": "cmd",
+   "c": "grep -r -s core /etc/security/limits.conf /etc/security/limits.d/*.conf\n\n/etc/security/limits.conf:* hard core 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.39": [
+  {
+   "t": "cmd",
+   "c": "sudo systemctl status systemd-coredump.socket\n\nsystemd-coredump.socket\nLoaded: masked (Reason: Unit systemd-coredump.socket is masked.)\nActive: inactive (dead)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.40": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl user.max_user_namespaces\n\nuser.max_user_namespaces = 0",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.41": [
+  {
+   "t": "cmd",
+   "c": "grep ^flags /proc/cpuinfo | grep -Ev '([^[:alnum:]])(nx)([^[:alnum:]]|$)'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo grubby --info=ALL | grep args | grep -E '([^[:alnum:]])(noexec)([^[:alnum:]])'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.42": [
+  {
+   "t": "cmd",
+   "c": "sudo systemctl is-enabled  kdump\n\ndisabled",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo systemctl is-active kdump\n\nmasked",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo systemctl show  kdump  | grep \"LoadState\\|UnitFileState\"\n\nLoadState=masked\nUnitFileState=masked",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.43": [
+  {
+   "t": "cmd",
+   "c": "sudo gpg -q --keyid-format short --with-fingerprint /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "pub   rsa4096/FD431D51 2009-10-22 [SC]",
+      "Key fingerprint = 567E 347A D004 4ADE 55BA  8A5F 199E 2F91 FD43 1D51 uid                   Red Hat, Inc. (release key 2) <security@redhat.com>",
+      "pub   rsa4096/5A6340B3 2022-03-09 [SC]",
+      "Key fingerprint = 7E46 2425 8C40 6535 D56D  6F13 5054 E4A4 5A63 40B3 uid                   Red Hat, Inc. (auxiliary key 3) <security@redhat.com>"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.44": [
+  {
+   "t": "cmd",
+   "c": "grep -w gpgcheck /etc/dnf/dnf.conf\n\ngpgcheck=1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.45": [
+  {
+   "t": "cmd",
+   "c": "grep localpkg_gpgcheck /etc/dnf/dnf.conf\n\nlocalpkg_gpgcheck=1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.47": [
+  {
+   "t": "cmd",
+   "c": "sudo rpm -Va --noconfig | awk '$1 ~ /..5/ && $2 != \"c\"'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.48": [
+  {
+   "t": "cmd",
+   "c": "grep -i clean_requirements_on_remove /etc/dnf/dnf.conf\n\nclean_requirements_on_remove=True",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.49": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed subscription-manager",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.50": [
+  {
+   "t": "cmd",
+   "c": "rpm -q vsftpd\n\npackage vsftpd is not installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.51": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed sendmail\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.52": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed nfs-utils\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.53": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed ypserv\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.54": [
+  {
+   "t": "cmd",
+   "c": "sudo dnf list --installed rsh-server",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.55": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed telnet-server\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.56": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed gssproxy\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.57": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed iprutils\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.58": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed tuned\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.59": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed tftp-server\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.60": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed quagga\n\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.61": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed \"xorg-x11-server-common\"\nError: No matching Packages to list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.62": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed openssl-pkcs11",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.63": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed gnutls-utils",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.64": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed nss-tools",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.65": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed rng-tools",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.66": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed s-nail\n\ns-nail.x86_64          14.9.22-6.el9",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.67": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed crypto-policies",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.68": [
+  {
+   "t": "cmd",
+   "c": "sudo dnf list --installed postfix",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.69": [
+  {
+   "t": "cmd",
+   "c": "update-crypto-policies --show\n\nFIPS",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "cat /etc/crypto-policies/policies/modules/REQUIRE.pmod",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -E 'rsa_size|hash' /etc/crypto-policies/state/CURRENT.pol\nhash = SHA2-256 SHA2-384 SHA2-512 SHA2-224 SHA3-256 SHA3-384 SHA3-512 SHAKE-256\nmin_rsa_size = 2048",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.70": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /home\n\nUUID=fba5000f-2ffa-4417-90eb-8c54ae74a32f on /home type ext4 (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.71": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /tmp\n\n/dev/mapper/rhel-tmp on /tmp type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.72": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var\n\n/dev/mapper/rootvg-varlv on /var type xfs (rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.73": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log\n\n/dev/mapper/rhel-var_log on /var/log type xfs (rw,nosuid,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.74": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log/audit\n\n/dev/mapper/rootvg-varlogaudit on /var/log/audit type xfs (rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.75": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/tmp\n\n/dev/mapper/rhel-tmp on /var/tmp type xfs (rw,nosuid,nodev,noexec,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.76": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled  autofs\n\nmasked",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.77": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /home\n\ntmpfs on /home type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.78": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /home\n\ntmpfs on /home type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.79": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /home\n\ntmpfs on /home type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.80": [
+  {
+   "t": "cmd",
+   "c": "grep nfs /etc/fstab\n\n192.168.22.2:/mnt/export /data nfs4 rw,nosuid,nodev,noexec,sync,soft,sec=krb5:krb5i:krb5p",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.81": [
+  {
+   "t": "cmd",
+   "c": "grep nfs /etc/fstab\n\n192.168.22.2:/mnt/export /data nfs4 rw,nosuid,nodev,noexec,sync,soft,sec=krb5:krb5i:krb5p",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.82": [
+  {
+   "t": "cmd",
+   "c": "grep nfs /etc/fstab\n\n192.168.22.2:/mnt/export /data nfs4 rw,nosuid,nodev,noexec,sync,soft,sec=krb5:krb5i:krb5p",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.83": [
+  {
+   "t": "cmd",
+   "c": "more /etc/fstab\n\nUUID=2bc871e4-e2a3-4f29-9ece-3be60c835222 /mnt/usbflash vfat noauto,owner,ro,nosuid,nodev,noexec 0 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.84": [
+  {
+   "t": "cmd",
+   "c": "more /etc/fstab\n\nUUID=2bc871e4-e2a3-4f29-9ece-3be60c835222 /mnt/usbflash vfat noauto,owner,ro,nosuid,nodev,noexec 0 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.85": [
+  {
+   "t": "cmd",
+   "c": "more /etc/fstab\n\nUUID=2bc871e4-e2a3-4f29-9ece-3be60c835222 /mnt/usbflash vfat noauto,owner,ro,nosuid,nodev,noexec 0 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.86": [
+  {
+   "t": "cmd",
+   "c": "mount | grep '\\s/boot\\s'\n\n/dev/sda1 on /boot type xfs (rw,nodev,relatime,seclabel,attr2)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.87": [
+  {
+   "t": "cmd",
+   "c": "mount | grep '\\s/boot\\s'\n\n/dev/sda1 on /boot type xfs (rw,nosuid,relatime,seclabe,attr2,inode64,noquota)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.88": [
+  {
+   "t": "cmd",
+   "c": "mount | grep '\\s/boot/efi\\s'\n\n/dev/sda1 on /boot/efi type vfat (rw,nosuid,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=winnt,errors=remount-ro)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.89": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /dev/shm\n\ntmpfs on /dev/shm type tmpfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.90": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /dev/shm\n\ntmpfs on /dev/shm type tmpfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.91": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /dev/shm\n\ntmpfs on /dev/shm type tmpfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.92": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /tmp\n\n/dev/mapper/rhel-tmp on /tmp type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.93": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /tmp\n\n/dev/mapper/rhel-tmp on /tmp type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.94": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /tmp\n\n/dev/mapper/rhel-tmp on /tmp type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.95": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var\n\n/dev/mapper/rhel-var on /var type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.96": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log\n\n/dev/mapper/rhel-var-log on /var/log type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.97": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log\n\n/dev/mapper/rhel-var-log on /var/log type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.98": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log\n\n/dev/mapper/rhel-var-log on /var/log type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.99": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log/audit\n\n/dev/mapper/rhel-var-log-audit on /var/log/audit type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.100": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log/audit\n\n/dev/mapper/rhel-var-log-audit on /var/log/audit type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.101": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/log/audit\n\n/dev/mapper/rhel-var-log-audit on /var/log/audit type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.102": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/tmp\n\n/dev/mapper/rhel-var-tmp on /var/tmp type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.103": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/tmp\n\n/dev/mapper/rhel-var-tmp on /var/tmp type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.104": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/tmp\n\n/dev/mapper/rhel-var-tmp on /var/tmp type xfs (rw,nodev,nosuid,noexec,seclabel)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.105": [
+  {
+   "t": "cmd",
+   "c": "sudo lsblk --tree\n\nNAME                       MAJ:MIN  RM   SIZE     RO    TYPE    MOUNTPOINTS zram0                      252:0    0    8G       0     disk    [SWAP] nvme0n1                    259:0    0    476.9G   0     disk\n|-nvme0n1p1                259:1    0    1G       0     part    /boot/efi |-nvme0n1p2                259:2    0    1G       0     part    /boot |-nvme0n1p3                259:3    0    474.9G   0     part\n  |-luks-<encrypted_id>    253:0    0    474.9G   0     crypt\n    |-rhel-root            253:1    0    16G      0     lvm     /\n    |-rhel-varcache        253:2    0    8G       0     lvm     /var/cache\n    |-rhel-vartmp          253:3    0    4G       0     lvm     /var/tmp\n    |-rhel-varlog          253:4    0    4G       0     lvm     /var/log\n    |-rhel-home            253:5    0    64G      0     lvm     /home\n    |-rhel-varlogaudit     253:6    0    4G       0     lvm /var/log/audit",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "sudo cryptsetup status luks-b74f6910-2547-4399-86b2-8b0252d926d7 /dev/mapper/luks-b74f6910-2547-4399-86b2-8b0252d926d7 is active and is in use.\n  type:    LUKS2\n  cipher:  aes-xts-plain64\n  keysize: 512 bits\n  key location: keyring\n  device:  /dev/nvme0n1p3\n  sector size:  512\n  offset:  32768 sectors\n  size:    995986063 sectors\n  mode:    read/write",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.106": [
+  {
+   "t": "cmd",
+   "c": "grep -r cramfs /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall cramfs /bin/false\nblacklist cramfs",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.107": [
+  {
+   "t": "cmd",
+   "c": "sudo mount | grep '^/dev\\S* on /\\S' | grep --invert-match 'nodev'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.108": [
+  {
+   "t": "cmd",
+   "c": "sudo find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin -perm /022 -exec ls -l {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.109": [
+  {
+   "t": "cmd",
+   "c": "sudo find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type d -exec ls -l\n{} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.110": [
+  {
+   "t": "cmd",
+   "c": "sudo find -L /lib /lib64 /usr/lib /usr/lib64 -perm /022 -type f -exec ls -l\n{} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.111": [
+  {
+   "t": "cmd",
+   "c": "stat -c '%a %n' /var/log\n\n755 /var/log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.112": [
+  {
+   "t": "cmd",
+   "c": "stat -c '%a %n' /var/log/messages\n\n600 /var/log/messages",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.113": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%a %n\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules\n\n755 /sbin/auditctl\n755 /sbin/aureport\n755 /sbin/ausearch\n750 /sbin/autrace\n755 /sbin/auditd\n755 /sbin/rsyslogd\n755 /sbin/augenrules",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.114": [
+  {
+   "t": "cmd",
+   "c": "rpm --verify cronie crontabs | awk '! ($2 == \"c\" && $1 ~ /^.\\..\\.\\.\\.\\..\\./) {print $0}'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.115": [
+  {
+   "t": "cmd",
+   "c": "find /home/bingwa/.[^.]* -maxdepth 0 -perm -740 -exec stat -c \"%a %n\" {} \\; | more\n\n755 /home/bingwa/.somepermissivefile",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.116": [
+  {
+   "t": "cmd",
+   "c": "stat -L -c '%a %n' $(awk -F: '($3>=1000)&&($7 !~ /nologin/){print $6}' /etc/passwd) 2>/dev/null\n\n700 /home/bingwa",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.117": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/group\n\n644 /etc/group",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.118": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/group-\n\n644 /etc/group-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.119": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/gshadow\n\n0 /etc/gshadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.120": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/gshadow-\n\n0 /etc/gshadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.121": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/passwd\n\n644 /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.122": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/passwd-\n\n644 /etc/passwd-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.123": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/shadow-\n\n0 /etc/shadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.124": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/group\n\nroot /etc/group",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.125": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/group\n\nroot /etc/group",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.126": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/group-\n\nroot /etc/group-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.127": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/audit/\n\nroot /etc/audit/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.128": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/audit/\n\nroot /etc/audit/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.129": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/group-\n\nroot /etc/group-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.130": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/gshadow\n\nroot /etc/gshadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.131": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/gshadow\n\nroot /etc/gshadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.132": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/gshadow-\n\nroot /etc/gshadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.133": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/gshadow-\n\nroot /etc/gshadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.134": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/passwd\n\nroot /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.135": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/passwd\n\nroot /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.136": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/passwd-\n\nroot /etc/passwd-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.137": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/passwd-\n\nroot /etc/passwd-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.138": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/shadow\n\nroot /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.139": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/shadow\n\nroot /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.140": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /etc/shadow-\n\nroot /etc/shadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.141": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /etc/shadow-\n\nroot /etc/shadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.142": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%U %n\" /var/log\n\nroot /var/log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.143": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%G %n\" /var/log\n\nroot /var/log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.144": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%U %n\" /var/log/messages\n\n\nroot /var/log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.145": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%G %n\" /var/log/messages\n\nroot /var/log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.146": [
+  {
+   "t": "cmd",
+   "c": "sudo find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -user root -exec stat -L -c \"%U %n\" {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.147": [
+  {
+   "t": "cmd",
+   "c": "sudo find -L /bin /sbin /usr/bin /usr/sbin /usr/libexec /usr/local/bin /usr/local/sbin ! -group root -exec stat -L -c \"%G %n\" {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.148": [
+  {
+   "t": "cmd",
+   "c": "sudo find -L /lib /lib64 /usr/lib /usr/lib64 ! -user root ! -type d -exec stat -L -c \"%U %n\" {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.149": [
+  {
+   "t": "cmd",
+   "c": "sudo find -L /lib /lib64 /usr/lib /usr/lib64 ! -group root ! -type d -exec stat -L -c \"%G %n\" {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.150": [
+  {
+   "t": "cmd",
+   "c": "sudo find /lib /lib64 /usr/lib /usr/lib64 ! -user root -type d -exec stat -c \"%U %n\" {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.151": [
+  {
+   "t": "cmd",
+   "c": "sudo find /lib /lib64 /usr/lib /usr/lib64 ! -group root -type d -exec stat -c \"%G %n\" {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.152": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%U %n\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules\n\nroot /sbin/auditctl\nroot /sbin/aureport\nroot /sbin/ausearch\nroot /sbin/autrace\nroot /sbin/auditd\nroot /sbin/rsyslogd\nroot /sbin/augenrules",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.153": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules\n\nroot /sbin/auditctl\nroot /sbin/aureport\nroot /sbin/ausearch\nroot /sbin/autrace\nroot /sbin/auditd\nroot /sbin/rsyslogd\nroot /sbin/augenrules",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.154": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%U %n\" /etc/cron*\n\nroot /etc/cron.d\nroot /etc/cron.daily\nroot /etc/cron.deny\nroot /etc/cron.hourly\nroot /etc/cron.monthly\nroot /etc/crontab\nroot /etc/cron.weekly",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.155": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%G %n\" /etc/cron*\n\nroot /etc/cron.d\nroot /etc/cron.daily\nroot /etc/cron.deny\nroot /etc/cron.hourly\nroot /etc/cron.monthly\nroot /etc/crontab\nroot /etc/cron.weekly",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.156": [
+  {
+   "t": "cmd",
+   "c": "sudo find  PART  -xdev -type d -perm -0002 -uid +0 -print",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.157": [
+  {
+   "t": "cmd",
+   "c": "sudo find / -type d \\( -perm -0002 -a ! -perm -1000 \\) -print 2>/dev/null\n\ndrwxrwxrwt 7 root root 4096 Jul 26 11:19 /tmp",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.158": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | sudo xargs -I '{}' find '{}' -xdev -nogroup",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.159": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | sudo xargs -I '{}' find '{}' -xdev -nouser",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.160": [
+  {
+   "t": "cmd",
+   "c": "find /dev -context *:device_t:* \\( -type c -o -type b \\) -printf \"%p %Z\\n\"",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find /dev -context *:unlabeled_t:* \\( -type c -o -type b \\) -printf \"%p %Z\\n\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.161": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/shadow\n\n0 /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.162": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed firewalld",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.163": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active firewalld\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.164": [
+  {
+   "t": "cmd",
+   "c": "sudo  firewall-cmd --state\n\n\nrunning",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo firewall-cmd --get-active-zones\n\npublic\n   interfaces: ens33",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo firewall-cmd --info-zone=public | grep target\n\n   target: DROP",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo firewall-cmd --permanent --info-zone=public | grep target\n\n   target: DROP",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.165": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i firewallbackend /etc/firewalld/firewalld.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "FirewallBackend\nFirewallBackend=nftables",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.166": [
+  {
+   "t": "cmd",
+   "c": "sudo firewall-cmd --list-all-zones\n\ncustom (active)\ntarget: DROP\nicmp-block-inversion: no\ninterfaces: ens33\nsources:\nservices: dhcpv6-client dns http https ldaps rpc-bind ssh\nports:\nmasquerade: no\nforward-ports:\nicmp-blocks:\nrich rules:",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.167": [
+  {
+   "t": "cmd",
+   "c": "ip link | grep -i promisc",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.168": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.core.bpf_jit_harden\n\nnet.core.bpf_jit_harden = 2",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.169": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed chrony",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.170": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active chronyd\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.171": [
+  {
+   "t": "cmd",
+   "c": "sudo grep maxpoll /etc/chrony.conf\n\nserver 0.us.pool.ntp.mil iburst maxpoll 16",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo grep -i server /etc/chrony.conf\nserver 0.us.pool.ntp.mil",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.172": [
+  {
+   "t": "cmd",
+   "c": "grep -w port /etc/chrony.conf\n\nport 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.173": [
+  {
+   "t": "cmd",
+   "c": "grep -w cmdport /etc/chrony.conf\n\ncmdport 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.174": [
+  {
+   "t": "cmd",
+   "c": "grep nameserver /etc/resolv.conf\n\nnameserver 192.168.1.2\nnameserver 192.168.1.3",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.175": [
+  {
+   "t": "cmd",
+   "c": "NetworkManager --print-config\n[main]\ndns=none",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.176": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active ipsec\n\nInactive",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo grep -rni conn /etc/ipsec.conf /etc/ipsec.d/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.177": [
+  {
+   "t": "cmd",
+   "c": "postconf -n smtpd_client_restrictions\n\n\nsmtpd_client_restrictions = permit_mynetworks,reject",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.178": [
+  {
+   "t": "cmd",
+   "c": "sudo grep \"postmaster:\\s*root$\" /etc/aliases",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.179": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed libreswan",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.180": [
+  {
+   "t": "cmd",
+   "c": "sudo find / -name shosts.equiv",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.181": [
+  {
+   "t": "cmd",
+   "c": "sudo find / -name .shosts",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.182": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.tcp_syncookies\n\nnet.ipv4.tcp_syncookies = 1",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.183": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.all.accept_redirects\n\nnet.ipv4.conf.all.accept_redirects = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.184": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.all.accept_source_route\n\nnet.ipv4.conf.all.accept_source_route = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.185": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.all.log_martians\n\nnet.ipv4.conf.all.log_martians = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.186": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.default.log_martians\n\nnet.ipv4.conf.default.log_martians = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.187": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.all.rp_filter\n\nnet.ipv4.conf.all.rp_filter = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.188": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.default.accept_redirects\n\nnet.ipv4.conf.default.accept_redirects = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.189": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.default.accept_source_route\n\nnet.ipv4.conf.default.accept_source_route = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.190": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.default.rp_filter\n\nnet.ipv4.conf.default.rp_filter = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.191": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.icmp_echo_ignore_broadcasts\n\nnet.ipv4.icmp_echo_ignore_broadcasts = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.192": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.icmp_ignore_bogus_error_responses\n\nnet.ipv4.icmp_ignore_bogus_error_responses = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.193": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.all.send_redirects\n\nnet.ipv4.conf.all.send_redirects = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.194": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.default.send_redirects\n\nnet.ipv4.conf.default.send_redirects=0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.195": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv4.conf.all.forwarding\n\nnet.ipv4.conf.all.forwarding = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.196": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv6.conf.all.accept_ra\n\nnet.ipv6.conf.all.accept_ra = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.197": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.all.accept_redirects\n\nnet.ipv6.conf.all.accept_redirects = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.198": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv6.conf.all.accept_source_route\n\nnet.ipv6.conf.all.accept_source_route = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.199": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv6.conf.all.forwarding\n\nnet.ipv6.conf.all.forwarding = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.200": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv6.conf.default.accept_ra\n\nnet.ipv6.conf.default.accept_ra = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.201": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv6.conf.default.accept_redirects\n\nnet.ipv6.conf.default.accept_redirects = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.202": [
+  {
+   "t": "cmd",
+   "c": "sudo sysctl net.ipv6.conf.default.accept_source_route\n\nnet.ipv6.conf.default.accept_source_route = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.203": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed openssh-server",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.204": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active sshd\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.205": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed openssh-clients",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.207": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*loglevel'\n\nLogLevel VERBOSE",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.208": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*pubkeyauthentication'\n\nPubkeyAuthentication yes",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.209": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*permitemptypasswords'\n\nPermitEmptyPasswords no",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.210": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*permitrootlogin'\n\nPermitRootLogin no",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.211": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*usepam'\n\nUsePAM yes",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.212": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*include'\n\n/etc/ssh/sshd_config:Include /etc/ssh/sshd_config.d/*.conf /etc/ssh/sshd_config.d/50-redhat.conf:Include /etc/crypto-policies/back-ends/opensshserver.config",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.214": [
+  {
+   "t": "cmd",
+   "c": "grep -i Ciphers /etc/crypto-policies/back-ends/openssh.config\n\nCiphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.215": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i Ciphers /etc/crypto-policies/back-ends/opensshserver.config Ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.216": [
+  {
+   "t": "cmd",
+   "c": "grep -i MACs /etc/crypto-policies/back-ends/openssh.config\n\nMACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.217": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i MACs /etc/crypto-policies/back-ends/opensshserver.config\n\nMACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.218": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*hostbasedauthentication'\n\nHostbasedAuthentication no",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.219": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*permituserenvironment'\n\nPermitUserEnvironment no",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.220": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*rekeylimit'\n\nRekeyLimit 1G 1h",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.221": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*clientalivecountmax'\n\nClientAliveCountMax 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.223": [
+  {
+   "t": "cmd",
+   "c": "sudo find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c \"%G %n\"\n{} \\;\n\nroot /etc/ssh/sshd_config\nroot /etc/ssh/sshd_config.d\nroot /etc/ssh/sshd_config.d/50-cloud-init.conf\nroot /etc/ssh/sshd_config.d/50-redhat.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.224": [
+  {
+   "t": "cmd",
+   "c": "sudo find /etc/ssh/sshd_config /etc/ssh/sshd_config.d -exec stat -c \"%U %n\"\n{} \\;\n\nroot /etc/ssh/sshd_config\nroot /etc/ssh/sshd_config.d\nroot /etc/ssh/sshd_config.d/50-cloud-init.conf\nroot /etc/ssh/sshd_config.d/50-redhat.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.225": [
+  {
+   "t": "cmd",
+   "c": "sudo rpm --verify openssh-server",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.226": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%a %n\" /etc/ssh/*_key\n\n640 /etc/ssh/ssh_host_dsa_key\n640 /etc/ssh/ssh_host_ecdsa_key\n640 /etc/ssh/ssh_host_ed25519_key\n640 /etc/ssh/ssh_host_rsa_key",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.227": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/ssh/*.pub\n\n644 /etc/ssh/ssh_host_dsa_key.pub\n644 /etc/ssh/ssh_host_ecdsa_key.pub\n644 /etc/ssh/ssh_host_ed25519_key.pub\n644 /etc/ssh/ssh_host_rsa_key.pub",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.228": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*compression'\n\nCompression delayed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.229": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*gssapiauthentication'\n\nGSSAPIAuthentication no",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.230": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*kerberosauthentication'\n\nKerberosAuthentication no",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.231": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*ignorerhosts'\n\nIgnoreRhosts yes",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.232": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*ignoreuserknownhosts'\n\nIgnoreUserKnownHosts yes",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.233": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*x11forwarding'\n\nX11forwarding no",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.234": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*strictmodes'\n\nStrictModes yes",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.235": [
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/sshd -dd 2>&1 | awk '/filename/ {print $4}' | tr -d '\\r' | tr '\\n' ' ' | xargs sudo grep -iH '^\\s*printlastlog'\n\nPrintLastLog yes",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.238": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.login-screen banner-message-enable\n\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.239": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.media-handling automount-open\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.240": [
+  {
+   "t": "cmd",
+   "c": "sudo grep system-db /etc/dconf/profile/user\n\nsystem-db:local",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep 'automount-open' /etc/dconf/db/local.d/locks/*\n\n/org/gnome/desktop/media-handling/automount-open",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.241": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.media-handling autorun-never\n\ntrue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.242": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.media-handling autorun-never\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.243": [
+  {
+   "t": "cmd",
+   "c": "grep -i automaticlogin /etc/gdm/custom.conf\n\nAutomaticLoginEnable=false",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.244": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.settings-daemon.peripherals.smartcard removal-action\n\n'lock-screen'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.245": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.settings-daemon.peripherals.smartcard removal-action\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.246": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.screensaver lock-enabled\n\ntrue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.247": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.screensaver lock-enabled\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.248": [
+  {
+   "t": "cmd",
+   "c": "sudo gsettings get org.gnome.desktop.session idle-delay\n\nuint32 900",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.249": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.session idle-delay\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.250": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.screensaver lock-delay\n\nuint32 5",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.251": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.screensaver lock-delay\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.252": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.screensaver picture-uri\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.253": [
+  {
+   "t": "cmd",
+   "c": "function dconf_needs_update { for db in $(find /etc/dconf/db -maxdepth 1 -type f); do db_mtime=$(stat -c %Y \"$db\"); keyfile_mtime=$(stat -c %Y \"$db\".d/* | sort -n | tail -1); if [ -n \"$db_mtime\" ] && [ -n \"$keyfile_mtime\" ] && [ \"$db_mtime\" -lt \"$keyfile_mtime\" ]; then echo \"$db needs update\"; return 1; fi; done; }; dconf_needs_update",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.254": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.login-screen disable-restart-buttons\n\ntrue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.255": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.login-screen disable-restart-buttons\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.256": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.settings-daemon.plugins.media-keys logout\n\n\"['']\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.257": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.settings-daemon.plugins.media-keys logout\n\nfalse",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.258": [
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.login-screen disable-user-list\n\ntrue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.259": [
+  {
+   "t": "cmd",
+   "c": "grep -r usb-storage /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall usb-storage /bin/false\nblacklist usb-storage",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.260": [
+  {
+   "t": "cmd",
+   "c": "sudo dnf list installed usbguard",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.261": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active usbguard\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.262": [
+  {
+   "t": "cmd",
+   "c": "sudo grep AuditBackend /etc/usbguard/usbguard-daemon.conf\n\nAuditBackend=LinuxAudit",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.263": [
+  {
+   "t": "cmd",
+   "c": "sudo usbguard list-rules\n\nallow id 1d6b:0001 serial",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.264": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -r bluetooth /etc/modprobe.conf /etc/modprobe.d/*\n\ninstall bluetooth /bin/false\nblacklist Bluetooth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.265": [
+  {
+   "t": "cmd",
+   "c": "nmcli device status\n\nDEVICE                    TYPE            STATE                    CONNECTION virbr0                      bridge         connected             virbr0 wlp7s0                    wifi              connected            wifiSSID enp6s0                    ethernet     disconnected        --\np2p-dev-wlp7s0     wifi-p2p     disconnected        --\nlo                             loopback    unmanaged           --\nvirbr0-nic                tun              unmanaged          --",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.266": [
+  {
+   "t": "cmd",
+   "c": "grep -i pass_max_days /etc/login.defs\n\nPASS_MAX_DAYS 60",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.267": [
+  {
+   "t": "cmd",
+   "c": "sudo awk -F: '$5 > 60 {printf \"%s %d\\n\", $1, $5}' /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo awk -F: '$5 <= 0 {printf \"%s %d\\n\", $1, $5}' /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.268": [
+  {
+   "t": "cmd",
+   "c": "grep -i create_home /etc/login.defs\n\nCREATE_HOME yes",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.269": [
+  {
+   "t": "cmd",
+   "c": "sudo find /home -maxdepth 2 -type f -name \".[^.]*\" -exec grep -iH -d skip --exclude=.bash_history umask {} \\;\n\n/home/wadea/.bash_history:grep -i umask /etc/bashrc /etc/csh.cshrc /etc/profile\n/home/wadea/.bash_history:grep -i umask /etc/login.defs",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.270": [
+  {
+   "t": "cmd",
+   "c": "sudo awk -F \":\" 'list[$3]++{print $1, $3}' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.271": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($3<1000){print $1 \":\" $3 \":\" $7}' /etc/passwd\n\nroot:0:/bin/bash\nbin:1:/sbin/nologin\ndaemon:2:/sbin/nologin\nadm:3:/sbin/nologin\nlp:4:/sbin/nologin",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.272": [
+  {
+   "t": "cmd",
+   "c": "sudo chage -l <temporary_account_name> | grep -i \"account expires\"",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.273": [
+  {
+   "t": "cmd",
+   "c": "sudo pwck -r",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.276": [
+  {
+   "t": "cmd",
+   "c": "sudo awk -F: '($3>=1000)&&($7 !~ /nologin/){print $1, $3, $6}' /etc/passwd\n\nsmithk:x:1000:1000:smithk:/home/smithk:/bin/bash scsaustin:x:1001:1001:scsaustin:/home/scsaustin:/bin/bash djohnson:x:1002:1002:djohnson:/home/djohnson:/bin/bash",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.277": [
+  {
+   "t": "cmd",
+   "c": "sudo pwck -r\n\nuser 'mailnull': directory 'var/spool/mqueue' does not exist",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.278": [
+  {
+   "t": "cmd",
+   "c": "sudo ls -ld $(awk -F: '($3>=1000)&&($7 !~ /nologin/){print $6}' /etc/passwd)\n\ndrwxr-x--- 2 wadea admin 4096 Jun 5 12:41 wadea",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo grep $(grep wadea /etc/passwd | awk -F: '{print $4}') /etc/group\n\nadmin:x:250:wadea,jonesj,jacksons",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.279": [
+  {
+   "t": "cmd",
+   "c": "grep 'deny =' /etc/security/faillock.conf\n\ndeny = 3",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.280": [
+  {
+   "t": "cmd",
+   "c": "sudo grep even_deny_root /etc/security/faillock.conf\n\neven_deny_root",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.281": [
+  {
+   "t": "cmd",
+   "c": "sudo grep fail_interval /etc/security/faillock.conf\n\nfail_interval = 900",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.282": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -w unlock_time /etc/security/faillock.conf\n\nunlock_time = 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.283": [
+  {
+   "t": "cmd",
+   "c": "less /etc/passwd\n\nroot:x:0:0:root:/root:/bin/bash\n...\ngames:x:12:100:games:/usr/games:/sbin/nologin scsaustin:x:1001:1001:scsaustin:/home/scsaustin:/bin/bash djohnson:x:1002:1002:djohnson:/home/djohnson:/bin/bash",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.284": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '$3 == 0 {print $1}' /etc/passwd\n\nroot",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.285": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -w dir /etc/security/faillock.conf\n\ndir = /var/log/faillock",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.286": [
+  {
+   "t": "cmd",
+   "c": "cut -d : -f 3 /etc/group | uniq -d",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.287": [
+  {
+   "t": "cmd",
+   "c": "sudo find /home -perm -002 -type f -name \".[^.]*\" -exec ls -ld {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.288": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i tmout /etc/profile /etc/profile.d/*.sh\n\n/etc/profile.d/tmout.sh:declare -xr TMOUT=600",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.289": [
+  {
+   "t": "cmd",
+   "c": "grep -r -s maxlogins /etc/security/limits.conf /etc/security/limits.d/*.conf\n\n/etc/security/limits.conf:* hard maxlogins 10",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.290": [
+  {
+   "t": "cmd",
+   "c": "sudo grep audit /etc/security/faillock.conf\n\naudit",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.291": [
+  {
+   "t": "cmd",
+   "c": "grep -i fail_delay /etc/login.defs\n\nFAIL_DELAY 4",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.293": [
+  {
+   "t": "cmd",
+   "c": "grep umask /etc/csh.cshrc\n\numask 077",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.296": [
+  {
+   "t": "cmd",
+   "c": "sudo grep pam_lastlog /etc/pam.d/postlogin\n\nsession required pam_lastlog.so showfailed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.297": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i ^StopIdleSessionSec /etc/systemd/logind.conf\n\nStopIdleSessionSec=900",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.298": [
+  {
+   "t": "cmd",
+   "c": "getenforce\n\nEnforcing",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.299": [
+  {
+   "t": "cmd",
+   "c": "sestatus | grep \"policy name\"\n\nLoaded policy name:             targeted",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.300": [
+  {
+   "t": "cmd",
+   "c": "grep -r sysadm_r /etc/sudoers /etc/sudoers.d\n\n%{designated_group_or_user_name} ALL=(ALL) TYPE=sysadm_t ROLE=sysadm_r ALL",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.301": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -w dir /etc/security/faillock.conf\n\ndir = /var/log/faillock",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ls -Zd /var/log/faillock\n\nunconfined_u:object_r:faillog_t:s0 /var/log/faillock",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.302": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed policycoreutils",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.303": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed policycoreutils-python-utils",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.304": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed sudo",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.305": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -ir 'timestamp_timeout' /etc/sudoers /etc/sudoers.d/\n\n/etc/sudoers:Defaults timestamp_timeout=0",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.306": [
+  {
+   "t": "cmd",
+   "c": "sudo egrep -ir '(!rootpw|!targetpw|!runaspw)' /etc/sudoers /etc/sudoers.d/ | grep -v '#'\n\n/etc/sudoers:Defaults !targetpw\n/etc/sudoers:Defaults !rootpw\n/etc/sudoers:Defaults !runaspw",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.307": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -ir '!authenticate' /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.308": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -riw ALL /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.309": [
+  {
+   "t": "cmd",
+   "c": "grep pam_wheel /etc/pam.d/su\n\nauth             required        pam_wheel.so use_uid",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.310": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed fapolicyd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.311": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active fapolicyd\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.312": [
+  {
+   "t": "cmd",
+   "c": "sudo grep permissive /etc/fapolicyd/fapolicyd.conf\n\npermissive = 0",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo tail /etc/fapolicyd/compiled.rules\n\nallow exe=/usr/bin/python3.7 : ftype=text/x-python\ndeny_audit perm=any pattern=ld_so : all\ndeny perm=any all : all",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.313": [
+  {
+   "t": "cmd",
+   "c": "grep -w retry /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\nretry = 3",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.314": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i nullok /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.317": [
+  {
+   "t": "cmd",
+   "c": "grep pam_pwquality /etc/pam.d/password-auth\n\npassword required pam_pwquality.so",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.318": [
+  {
+   "t": "cmd",
+   "c": "grep pam_pwquality /etc/pam.d/system-auth\n\npassword required pam_pwquality.so",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.319": [
+  {
+   "t": "cmd",
+   "c": "grep rounds /etc/pam.d/password-auth\n\npassword sufficient pam_unix.so sha512 rounds=100000",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.320": [
+  {
+   "t": "cmd",
+   "c": "sudo grep rounds /etc/pam.d/system-auth\n\npassword sufficient pam_unix.so sha512 rounds=100000",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.321": [
+  {
+   "t": "cmd",
+   "c": "grep enforce_for_root /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\n/etc/security/pwquality.conf:enforce_for_root",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.322": [
+  {
+   "t": "cmd",
+   "c": "grep lcredit /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\n/etc/security/pwquality.conf:lcredit = -1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.323": [
+  {
+   "t": "cmd",
+   "c": "grep dcredit /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\n/etc/security/pwquality.conf:dcredit = -1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.324": [
+  {
+   "t": "cmd",
+   "c": "grep -i pass_min_days /etc/login.defs\n\nPASS_MIN_DAYS 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.325": [
+  {
+   "t": "cmd",
+   "c": "sudo awk -F: '$4 < 1 {printf \"%s %d\\n\", $1, $4}' /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.326": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -ri nopasswd /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.327": [
+  {
+   "t": "cmd",
+   "c": "grep minlen /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\nminlen = 15",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.328": [
+  {
+   "t": "cmd",
+   "c": "sudo grep ocredit /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\nocredit = -1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.329": [
+  {
+   "t": "cmd",
+   "c": "grep dictcheck /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\n/etc/security/pwquality.conf:dictcheck = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.330": [
+  {
+   "t": "cmd",
+   "c": "grep ucredit /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\nucredit = -1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.331": [
+  {
+   "t": "cmd",
+   "c": "grep difok /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\ndifok = 8",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.332": [
+  {
+   "t": "cmd",
+   "c": "grep maxclassrepeat /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\nmaxclassrepeat = 4",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.333": [
+  {
+   "t": "cmd",
+   "c": "grep maxrepeat /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf\n\nmaxrepeat = 3",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.335": [
+  {
+   "t": "cmd",
+   "c": "grep crypt_style /etc/libuser.conf\n\ncrypt_style = sha512",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.337": [
+  {
+   "t": "cmd",
+   "c": "sudo grep pam_succeed_if /etc/pam.d/sudo",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.338": [
+  {
+   "t": "cmd",
+   "c": "sudo awk -F: '!$2 {print $1}' /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.339": [
+  {
+   "t": "cmd",
+   "c": "sudo opensc-tool --get-conf-entry app:default:card_driver cac\n\ncac",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.340": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -ir pam_cert_auth /etc/sssd/sssd.conf /etc/sssd/conf.d/\n\npam_cert_auth = True",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.342": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed pcsc-lite",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.343": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active pcscd.socket\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.344": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed opensc",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.345": [
+  {
+   "t": "cmd",
+   "c": "sudo ssh-keygen -y -f /path/to/file",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.346": [
+  {
+   "t": "cmd",
+   "c": "grep sulogin /usr/lib/systemd/system/emergency.service\n\nExecStart=-/usr/lib/systemd/systemd-sulogin-shell emergency",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.347": [
+  {
+   "t": "cmd",
+   "c": "grep sulogin /usr/lib/systemd/system/rescue.service\n\nExecStart=-/usr/lib/systemd/systemd-sulogin-shell rescue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.348": [
+  {
+   "t": "cmd",
+   "c": "sudo openssl x509 -text -in /etc/sssd/pki/sssd_auth_ca_db.pem",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.349": [
+  {
+   "t": "cmd",
+   "c": "sudo find /etc/sssd/sssd.conf /etc/sssd/conf.d/ -type f -exec cat {} \\;\n\n[certmap/testing.test/rule_name]\nmatchrule =<SAN>.*EDIPI@mil\nmaprule = (userCertificate;binary={cert!bin})\ndomains = testing.test",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.350": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -ir cache_credentials /etc/sssd/sssd.conf /etc/sssd/conf.d/\n\ncache_credentials = true",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo grep -ir offline_credentials_expiration /etc/sssd/sssd.conf /etc/sssd/conf.d/\n\noffline_credentials_expiration = 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.351": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed aide",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo /usr/sbin/aide --check",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.352": [
+  {
+   "t": "cmd",
+   "c": "sudo ls -al /etc/cron.* | grep aide\n\n-rwxr-xr-x 1 root root 29 Nov 22 2015 aide",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo grep aide /etc/crontab /var/spool/cron/root\n\n/etc/crontab: 30 04 * * * root usr/sbin/aide\n/var/spool/cron/root: 30 04 * * * root usr/sbin/aide",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo more /etc/cron.daily/aide",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n/usr/sbin/aide --check | /bin/mail -s \"$HOSTNAME - Daily aide integrity check run\" root@sysname.mil",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.353": [
+  {
+   "t": "cmd",
+   "c": "sudo grep sha512 /etc/aide.conf\n\nAll=p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.354": [
+  {
+   "t": "cmd",
+   "c": "sudo grep /usr/bin/au /etc/aide.conf\n\n/usr/sbin/auditctl p+i+n+u+g+s+b+acl+xattrs+sha512\n/usr/sbin/auditd p+i+n+u+g+s+b+acl+xattrs+sha512\n/usr/sbin/ausearch p+i+n+u+g+s+b+acl+xattrs+sha512\n/usr/sbin/aureport p+i+n+u+g+s+b+acl+xattrs+sha512\n/usr/sbin/autrace p+i+n+u+g+s+b+acl+xattrs+sha512\n/usr/sbin/augenrules p+i+n+u+g+s+b+acl+xattrs+sha512",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.355": [
+  {
+   "t": "cmd",
+   "c": "sudo grep acl /etc/aide.conf\n\nAll= p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.356": [
+  {
+   "t": "cmd",
+   "c": "sudo grep xattrs /etc/aide.conf\n\nAll= p+i+n+u+g+s+m+S+sha512+acl+xattrs+selinux",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.357": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed rsyslog",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.358": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed rsyslog-gnutls",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.359": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active rsyslog\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.360": [
+  {
+   "t": "cmd",
+   "c": "grep -i modload /etc/rsyslog.conf /etc/rsyslog.d/*\n\n$ModLoad imtcp\n$ModLoad imrelp\n$ModLoad imudp",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -i 'load=\"imtcp\"' /etc/rsyslog.conf /etc/rsyslog.d/*",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -i 'load=\"imrelp\"' /etc/rsyslog.conf /etc/rsyslog.d/*",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -i serverrun /etc/rsyslog.conf /etc/rsyslog.d/*\n\n$InputTCPServerRun 514\n$InputRELPServerRun 514\n$InputUDPServerRun 514",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -i 'port=\"\\S*\"' /etc/rsyslog.conf /etc/rsyslog.d/*\n\n/etc/rsyslog.conf:#input(type=\"imudp\" port=\"514\") /etc/rsyslog.conf:#input(type=\"imtcp\" port=\"514\") /etc/rsyslog.conf:#Target=\"remote_host\" Port=\"XXX\" Protocol=\"tcp\")",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.361": [
+  {
+   "t": "cmd",
+   "c": "grep -rE '(auth.\\*|authpriv.\\*|daemon.\\*)' /etc/rsyslog.conf /etc/rsyslog.d/\n\n/etc/rsyslog.conf:authpriv.*",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.362": [
+  {
+   "t": "cmd",
+   "c": "grep -i 'StreamDriver[\\.]*AuthMode' /etc/rsyslog.conf /etc/rsyslog.d/*.conf\n\n/etc/rsyslog.conf:$ActionSendStreamDriverAuthMode x509/name",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.363": [
+  {
+   "t": "cmd",
+   "c": "grep -i 'StreamDriver[\\.]*Mode' /etc/rsyslog.conf /etc/rsyslog.d/*.conf\n\n/etc/rsyslog.conf:$ActionSendStreamDriverMode 1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.364": [
+  {
+   "t": "cmd",
+   "c": "grep -Ei 'DefaultNetStreamDriver\\b|StreamDriver.Name' /etc/rsyslog.conf /etc/rsyslog.d/*.conf\n\n/etc/rsyslog.conf:$DefaultNetstreamDriver gtls",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.365": [
+  {
+   "t": "cmd",
+   "c": "grep -i 'type=\"omfwd\"' /etc/rsyslog.conf /etc/rsyslog.d/*.conf\n\n*.* action(type=\"omfwd\" target=\"[remoteloggingserver]\" protocol=\"tcp\" port=\"[port]\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.366": [
+  {
+   "t": "cmd",
+   "c": "grep -s cron /etc/rsyslog.conf /etc/rsyslog.d/*.conf\n\n/etc/rsyslog.conf:*.info;mail.none;authpriv.none;cron.none /var/log/messages /etc/rsyslog.conf:cron.* /var/log/cron",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "logger -p local0.info \"Test message for all facilities.\"",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo tail /var/log/messages",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.367": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed audit",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.368": [
+  {
+   "t": "cmd",
+   "c": "systemctl status auditd.service\n\nauditd.service - Security Auditing Service\nLoaded:loaded (/usr/lib/systemd/system/auditd.service; enabled; vendor preset: enabled)\nActive: active (running) since Tues 2022-05-24 12:56:56 EST; 4 weeks 0 days ago",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.369": [
+  {
+   "t": "cmd",
+   "c": "sudo grep disk_error_action /etc/audit/auditd.conf\n\ndisk_error_action = HALT",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.370": [
+  {
+   "t": "cmd",
+   "c": "sudo grep disk_full_action /etc/audit/auditd.conf\n\ndisk_full_action = HALT",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.371": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -w log_file /etc/audit/auditd.conf\n\nlog_file = /var/log/audit/audit.log",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "df -h /var/log/audit/\n\n/dev/sda2 24G 10.4G 13.6G 43% /var/log/audit",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.372": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -w space_left /etc/audit/auditd.conf\n\nspace_left = 25%",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.373": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -w space_left_action /etc/audit/auditd.conf\n\nspace_left_action = email",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.374": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -w admin_space_left /etc/audit/auditd.conf\n\nadmin_space_left = 5%",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.375": [
+  {
+   "t": "cmd",
+   "c": "sudo grep admin_space_left_action /etc/audit/auditd.conf\n\nadmin_space_left_action = single",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.376": [
+  {
+   "t": "cmd",
+   "c": "sudo grep max_log_file_action /etc/audit/auditd.conf\n\nmax_log_file_action = ROTATE",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.377": [
+  {
+   "t": "cmd",
+   "c": "sudo grep name_format /etc/audit/auditd.conf\n\nname_format = hostname",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.378": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i overflow_action /etc/audit/auditd.conf\n\noverflow_action = syslog",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.379": [
+  {
+   "t": "cmd",
+   "c": "sudo grep action_mail_acct /etc/audit/auditd.conf\n\naction_mail_acct = root",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.380": [
+  {
+   "t": "cmd",
+   "c": "sudo grep local_events /etc/audit/auditd.conf\n\nlocal_events = yes",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.381": [
+  {
+   "t": "cmd",
+   "c": "sudo grep log_group /etc/audit/auditd.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo grep -iw log_file /etc/audit/auditd.conf\n\nlog_file = /var/log/audit/audit.log",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%G %n\" /var/log/audit/audit.log\n\nroot /var/log/audit/audit.log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.382": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -iw log_file /etc/audit/auditd.conf\n\nlog_file = /var/log/audit/audit.log",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo stat -c '%U %n' /var/log/audit\n\nroot /var/log/audit",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.383": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -iw log_file /etc/audit/auditd.conf\n\nlog_file = /var/log/audit/audit.log",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo find /var/log/audit/ -type f -exec stat -c '%a %n' {} \\;\n\nrw-------. 2 root root 237923 Jun 11 11:56 /var/log/audit/audit.log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.384": [
+  {
+   "t": "cmd",
+   "c": "sudo grep freq /etc/audit/auditd.conf\n\nfreq = 100",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.385": [
+  {
+   "t": "cmd",
+   "c": "sudo grep log_format /etc/audit/auditd.conf\n\nlog_format = ENRICHED",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.386": [
+  {
+   "t": "cmd",
+   "c": "sudo grep write_logs /etc/audit/auditd.conf\n\nwrite_logs = yes",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.387": [
+  {
+   "t": "cmd",
+   "c": "sudo find /etc/audit/rules.d/ /etc/audit/audit.rules /etc/audit/auditd.conf -type f -exec stat -c \"%a %n\" {} \\;\n\n600 /etc/audit/rules.d/audit.rules\n640 /etc/audit/audit.rules\n640 /etc/audit/auditd.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.388": [
+  {
+   "t": "cmd",
+   "c": "sudo stat -c \"%a %n\" /etc/audit/auditd.conf\n\n640 /etc/audit/auditd.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.389": [
+  {
+   "t": "cmd",
+   "c": "sudo grubby --info=ALL | grep args | grep -v 'audit_backlog_limit=8192'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.390": [
+  {
+   "t": "cmd",
+   "c": "postconf alias_maps\n\nalias_maps = hash:/etc/aliases",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "postmap -q root hash:/etc/aliases\nisso",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.391": [
+  {
+   "t": "cmd",
+   "c": "dnf list --installed audispd-plugins",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.392": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep execve\n\n-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -F key=execpriv -a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -F key=execpriv -a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -F key=execpriv -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -F key=execpriv",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.393": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep chmod\n\n-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod\n-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.394": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep chown\n\n-a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod\n-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.395": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep xattr\n\n-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod\n-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod\n-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod\n-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.396": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /usr/bin/umount\n\n-a always,exit -S all -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-mount",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.397": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep chacl\n\n-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.398": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep setfacl\n\n-a always,exit -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.399": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep chcon\n\n-a always,exit -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.400": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep semanage\n\n-a always,exit -S all -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.401": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep setfiles\n\n-a always,exit -S all -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.402": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep setsebool\n\n-a always,exit -S all -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.403": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep 'rename\\|unlink\\|rmdir'\n\n-a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete\n-a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.404": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep 'open\\b\\|openat\\|open_by_handle_at\\|truncate\\|creat'\n\n-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access\n-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access\n-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access\n-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.405": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep delete_module\n\n-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng\n-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.406": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep init_module\n\n-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng\n-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.407": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep chage\n\n-a always,exit -S all -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-chage",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.408": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep chsh\n\n-a always,exit -S all -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.409": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep crontab\n\n-a always,exit -S all -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-crontab",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.410": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep gpasswd\n\n-a always,exit -S all -F path=/usr/bin/gpasswd -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-gpasswd",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.411": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep kmod\n\n-a always,exit -S all -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=-1 -F key=modules",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.412": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep newgrp\n\n-a always,exit -S all -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.413": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep timestamp\n\n-a always,exit -S all -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-pam_timestamp_check",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.414": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | egrep '(/usr/bin/passwd)'\n\n-a always,exit -S all -F path=/usr/bin/passwd -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.415": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep postdrop\n\n-a always,exit -S all -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.416": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep postqueue\n\n-a always,exit -S all -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.417": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep ssh-agent\n\n-a always,exit -S all -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-ssh",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.418": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep ssh-keysign\n\n-a always,exit -S all -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-ssh",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.419": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep '/usr/bin/su\\b'\n\n-a always,exit -S all -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-priv_change",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.420": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep '/usr/bin/sudo\\b'\n\n-a always,exit -S all -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.421": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /usr/bin/sudoedit\n\n-a always,exit -S all -F path=/usr/bin/sudoedit -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.422": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep unix_chkpwd\n\n-a always,exit -S all -F path=/usr/sbin/unix_chkpwd -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.423": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep unix_update\n\n-a always,exit -S all -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.424": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep userhelper\n\n-a always,exit -S all -F path=/usr/sbin/userhelper -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.425": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep usermod\n\n-a always,exit -S all -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-usermod",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.426": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /usr/bin/mount\n\n-a always,exit -S all -F path=/usr/bin/mount -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-mount",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.427": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /usr/sbin/init\n\n-a always,exit -S all -F path=/usr/sbin/init -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-init",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.428": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep poweroff\n\n-a always,exit -S all -F path=/usr/sbin/poweroff -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-poweroff",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.429": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep reboot\n\n-a always,exit -S all -F path=/usr/sbin/reboot -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-reboot",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.430": [
+  {
+   "t": "cmd",
+   "c": "sudo cat /etc/audit/rules.d/* | grep shutdown\n\n-a always,exit -S all -F path=/usr/sbin/shutdown -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-shutdown",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.431": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep b32 | grep 'umount\\b'\n\n-a always,exit -F arch=b32 -S umount -F auid>=1000 -F auid!=-1 -F key=privileged-umount",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "1.432": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep umount2\n\n-a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount\n-a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.433": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep '/etc/sudoers[^.]'\n\n-w /etc/sudoers -p wa -k identity",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.434": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /etc/sudoers.d\n\n-w /etc/sudoers.d -p wa -k actions",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.435": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | egrep '(/etc/group)'\n\n-w /etc/group -p wa -k identity",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.436": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | egrep '(/etc/gshadow)'\n\n-w /etc/gshadow -p wa -k identity",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.437": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | egrep '(/etc/security/opasswd)'\n\n-w /etc/security/opasswd -p wa -k identity",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.438": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | egrep '(/etc/passwd)'\n\n-w /etc/passwd -p wa -k identity",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.439": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | egrep '(/etc/shadow)'\n\n-w /etc/shadow -p wa -k identity",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.440": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /var/log/faillock\n\n-w /var/log/faillock -p wa -k logins",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.441": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /var/log/lastlog\n\n-w /var/log/lastlog -p wa -k logins",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.442": [
+  {
+   "t": "cmd",
+   "c": "sudo auditctl -l | grep /var/log/tallylog\n\n-w /var/log/tallylog -p wa -k logins",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.443": [
+  {
+   "t": "cmd",
+   "c": "sudo grep \"\\-f\" /etc/audit/audit.rules\n\n-f 2",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.444": [
+  {
+   "t": "cmd",
+   "c": "sudo grep -i immutable /etc/audit/audit.rules\n\n--loginuid-immutable",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.445": [
+  {
+   "t": "cmd",
+   "c": "sudo grep \"^\\s*[^#]\" /etc/audit/audit.rules | tail -1\n\n-e 2",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.446": [
+  {
+   "t": "cmd",
+   "c": "sudo fips-mode-setup --check\n\nFIPS mode is enabled.",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.447": [
+  {
+   "t": "cmd",
+   "c": "sudo cut -d: -f2 /etc/shadow\n\n$6$kcOnRq/5$NUEYPuyL.wghQwWssXRcLRFiiru7f5JPV6GaJhNC2aK5F3PZpE/BCCtwrxRc/AInKMNX3CdMw11m9STiql12f/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.448": [
+  {
+   "t": "cmd",
+   "c": "sudo grep include /etc/ipsec.conf /etc/ipsec.d/*.conf\n\n/etc/ipsec.conf:include /etc/crypto-policies/back-ends/libreswan.config",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.449": [
+  {
+   "t": "cmd",
+   "c": "grep \"^password.*pam_unix.so.*sha512\" /etc/pam.d/password-auth\n\npassword sufficient pam_unix.so sha512",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.450": [
+  {
+   "t": "cmd",
+   "c": "ls -l /etc/crypto-policies/back-ends/\n\nlrwxrwxrwx. 1 root root  40 Nov 13 16:29 bind.config -> /usr/share/crypto-policies/FIPS/bind.txt\nlrwxrwxrwx. 1 root root  42 Nov 13 16:29 gnutls.config -> /usr/share/crypto-policies/FIPS/gnutls.txt\nlrwxrwxrwx. 1 root root  40 Nov 13 16:29 java.config -> /usr/share/crypto-policies/FIPS/java.txt\nlrwxrwxrwx. 1 root root  46 Nov 13 16:29 javasystem.config -> /usr/share/crypto-policies/FIPS/javasystem.txt\nlrwxrwxrwx. 1 root root  40 Nov 13 16:29 krb5.config -> /usr/share/crypto-policies/FIPS/krb5.txt\nlrwxrwxrwx. 1 root root  45 Nov 13 16:29 libreswan.config -> /usr/share/crypto-policies/FIPS/libreswan.txt\nlrwxrwxrwx. 1 root root  42 Nov 13 16:29 libssh.config -> /usr/share/crypto-policies/FIPS/libssh.txt\n-rw-r--r--. 1 root root 398 Nov 13 16:29 nss.config\nlrwxrwxrwx. 1 root root  43 Nov 13 16:29 openssh.config -> /usr/share/crypto-policies/FIPS/openssh.txt\nlrwxrwxrwx. 1 root root  49 Nov 13 16:29 opensshserver.config -> /usr/share/crypto-policies/FIPS/opensshserver.txt\nlrwxrwxrwx. 1 root root  46 Nov 13 16:29 opensslcnf.config -> /usr/share/crypto-policies/FIPS/opensslcnf.txt\nlrwxrwxrwx. 1 root root  43 Nov 13 16:29 openssl.config -> /usr/share/crypto-policies/FIPS/openssl.txt\nlrwxrwxrwx. 1 root root  48 Nov 13 16:29 openssl_fips.config -> /usr/share/crypto-policies/FIPS/openssl_fips.txt",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.451": [
+  {
+   "t": "cmd",
+   "c": "file /etc/crypto-policies/back-ends/krb5.config",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.452": [
+  {
+   "t": "cmd",
+   "c": "sudo grep include /etc/named.conf\n\ninclude \"/etc/crypto-policies/back-ends/bind.config\";'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ]
+}

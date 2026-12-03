@@ -1,0 +1,207 @@
+---
+# OpenSSH server settings.
+#
+# Where: a managed block at the TOP of /etc/ssh/sshd_config (sshd uses the
+# first value it reads, so this wins over cloud-init's 50-cloud-init.conf
+# and anything later). Without /etc/ssh/sshd_config (SUSE vendor config) a
+# drop-in /etc/ssh/sshd_config.d/00-cis-hardening.conf is used.
+# Values: an existing value that already meets CIS is kept (never loosened);
+# otherwise the CIS value is written. Algorithms are limited to what this
+# OpenSSH supports. The file is validated with `sshd -t` before it is saved.
+# Lock-out guards: AllowUsers lists every current login user; PermitRootLogin
+# is not set to "no" when Ansible itself logs in as root.
+
+- name: sshd | Effective configuration (sshd -T)
+  ansible.builtin.command: "{{ _cis_sshd_bin }} -T"
+  changed_when: false
+  check_mode: false
+  register: _sd_t
+
+- name: sshd | Supported algorithms and version
+  ansible.builtin.shell: |
+    echo "cipher=$(ssh -Q cipher 2>/dev/null | paste -sd,)"
+    echo "mac=$(ssh -Q mac 2>/dev/null | paste -sd,)"
+    echo "kex=$(ssh -Q kex 2>/dev/null | paste -sd,)"
+    echo "version=$(ssh -V 2>&1 | sed -n 's/^OpenSSH_\([0-9]*\.[0-9]*\).*/\1/p')"
+    echo "config=$([ -f /etc/ssh/sshd_config ] && echo file || echo none)"
+    echo "dropin=$([ -d /etc/ssh/sshd_config.d ] && echo yes || echo no)"
+  changed_when: false
+  check_mode: false
+  register: _sd_q
+
+- name: sshd | Lines in our managed block from an earlier run
+  ansible.builtin.shell: >-
+    sed -n '/^# BEGIN CIS hardening/,/^# END CIS hardening/p' /etc/ssh/sshd_config 2>/dev/null;
+    grep -v '^#' /etc/ssh/sshd_config.d/00-cis-hardening.conf 2>/dev/null; true
+  changed_when: false
+  check_mode: false
+  register: _sd_ours
+
+- name: sshd | Weak algorithm lists (CIS)
+  ansible.builtin.set_fact:
+    _sd_weak:
+      Ciphers: [3des-cbc, aes128-cbc, aes192-cbc, aes256-cbc, arcfour, arcfour128, arcfour256, blowfish-cbc, cast128-cbc, rijndael-cbc@lysator.liu.se, chacha20-poly1305@openssh.com]
+      MACs: [hmac-md5, hmac-md5-96, hmac-ripemd160, hmac-sha1, hmac-sha1-96, umac-64@openssh.com, umac-128@openssh.com, hmac-md5-etm@openssh.com, hmac-md5-96-etm@openssh.com, hmac-ripemd160-etm@openssh.com, hmac-sha1-etm@openssh.com, hmac-sha1-96-etm@openssh.com, umac-64-etm@openssh.com]
+      KexAlgorithms: [diffie-hellman-group1-sha1, diffie-hellman-group14-sha1, diffie-hellman-group-exchange-sha1]
+    _sd_eff: "{{ _sd_t.stdout | cis_sshd_t }}"
+    _sd_qk: "{{ _sd_q.stdout | cis_kv(sep='=') }}"
+
+- name: sshd | Work out the settings
+  ansible.builtin.set_fact:
+    _sd_plan: >-
+      {%- set ver = (_sd_qk.version | default('0') | float) -%}
+      {%- set sup = {'Ciphers': (_sd_qk.cipher | default('')).split(','), 'MACs': (_sd_qk.mac | default('')).split(','), 'KexAlgorithms': (_sd_qk.kex | default('')).split(',')} -%}
+      {%- set pref = {'Ciphers': cis_sshd_ciphers, 'MACs': cis_sshd_macs, 'KexAlgorithms': cis_sshd_kex} -%}
+      {%- set out = [] -%}
+      {%- for c in cis_run.sshd | default([]) -%}
+        {%- for o in c.args.opts -%}
+          {%- set k = o.key -%}{%- set cmp = o.cmp -%}
+          {%- set eff = _sd_eff.get(k | lower) -%}
+          {%- set val = (cis_sshd_overrides[k] | string) if k in cis_sshd_overrides else o.value | string -%}
+          {%- set item = {'id': c.id, 'key': k, 'cmp': cmp, 'eff': eff, 'write': none, 'na': '', 'skip': ''} -%}
+          {%- if cmp == 'legacy' or (k == 'Protocol' and ver >= 7.4) -%}
+            {%- set _ = item.update({'na': 'option removed from OpenSSH ' ~ ver}) -%}
+          {%- elif k == 'PermitRootLogin' and _cis_login_user == 'root' and not (cis_ssh_allow_root_lockout | bool) -%}
+            {%- set _ = item.update({'skip': 'Ansible logs in as root; use a sudo user, or set cis_ssh_allow_root_lockout: true'}) -%}
+          {%- elif cmp in ['noweak', 'pq'] -%}
+            {%- set lk = 'KexAlgorithms' if cmp == 'pq' else k -%}
+            {%- set supported = sup[lk] | select | list if sup[lk] | select | list else (eff or '').split(',') -%}
+            {%- set pqs = cis_sshd_pq_kex | select('in', supported) | list -%}
+            {%- set eff_list = (eff or '').split(',') -%}
+            {%- if cmp == 'pq' and not pqs -%}
+              {%- set _ = item.update({'na': 'this OpenSSH ' ~ ver ~ ' has no post-quantum key exchange'}) -%}
+            {%- elif cmp == 'pq' and eff and (eff | cis_algos_ok(_sd_weak[lk])) and (eff_list | select('in', cis_sshd_pq_kex) | list) and 'KexAlgorithms' not in cis_sshd_overrides -%}
+              {%- set _ = item.update({'write': eff, 'key': lk}) -%}
+            {%- elif cmp == 'noweak' and eff and (eff | cis_algos_ok(_sd_weak[lk])) and k not in cis_sshd_overrides -%}
+              {%- set _ = item.update({'write': eff, 'key': lk}) -%}
+            {%- else -%}
+              {%- set picked = supported | cis_algos_pick(pref[lk], _sd_weak[lk]) -%}
+              {%- set picked = (pqs + picked) | unique | list if cmp == 'pq' else picked -%}
+              {%- set _ = item.update({'write': picked | join(','), 'key': lk}) if picked else item.update({'na': 'no strong algorithm supported'}) -%}
+            {%- endif -%}
+          {%- elif eff is not none and (eff | cis_cmp(val, cmp)) and k not in cis_sshd_overrides -%}
+            {%- set _ = item.update({'write': eff}) -%}
+          {%- else -%}
+            {%- set _ = item.update({'write': val}) -%}
+          {%- endif -%}
+          {%- set _ = out.append(item) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+    _sd_access_plan: >-
+      {%- set has = ['allowusers', 'allowgroups', 'denyusers', 'denygroups'] | select('in', _sd_eff) | list -%}
+      {%- set cloudlogin = (_cis_probe_kv.oslogin | default('')) or (_cis_probe_kv.aadlogin | default('')) -%}
+      {%- if cis_sshd_allow_groups | length > 0 -%}{{ {'line': 'AllowGroups ' ~ cis_sshd_allow_groups | join(' ')} }}
+      {%- elif cis_sshd_allow_users | length > 0 -%}{{ {'line': 'AllowUsers ' ~ cis_sshd_allow_users | join(' ')} }}
+      {%- elif _sd_ours.stdout_lines | select('match', '^(AllowUsers|AllowGroups) ') | list -%}{{ {'line': _sd_ours.stdout_lines | select('match', '^(AllowUsers|AllowGroups) ') | first} }}
+      {%- elif has -%}{{ {'line': '', 'ok': 'already set: ' ~ has | join(', ')} }}
+      {%- elif cloudlogin -%}{{ {'line': '', 'skip': 'cloud identity login (GCP OS Login / Azure AD) creates users on demand; set cis_sshd_allow_groups to a group they belong to'} }}
+      {%- else -%}{{ {'line': 'AllowUsers ' ~ _cis_ssh_allow_users | join(' ')} }}
+      {%- endif -%}
+
+- name: sshd | Lines to write
+  ansible.builtin.set_fact:
+    _sd_lines: >-
+      {%- set seen = {} -%}{%- set out = [] -%}
+      {%- for i in (_sd_plan | selectattr('cmp', 'equalto', 'pq') | list) + (_sd_plan | rejectattr('cmp', 'equalto', 'pq') | list) if i.write is not none and not i.na and not i.skip -%}
+        {%- if i.key not in seen -%}{%- set _ = seen.update({i.key: 1}) -%}{%- set _ = out.append(i.key ~ ' ' ~ i.write) -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if cis_run.sshd_access is defined and _sd_access_plan.line -%}{%- set _ = out.append(_sd_access_plan.line) -%}{%- endif -%}
+      {%- for a in cis_sshd_listen_addresses -%}{%- set _ = out.append('ListenAddress ' ~ a) -%}{%- endfor -%}
+      {{ out }}
+    _sd_mode: >-
+      {{ cis_sshd_config_mode if cis_sshd_config_mode != 'auto' else
+         ('block' if _sd_qk.config | default('file') == 'file' else 'dropin') }}
+
+- name: sshd | Write the managed block at the top of sshd_config
+  ansible.builtin.blockinfile:
+    path: /etc/ssh/sshd_config
+    marker: "# {mark} CIS hardening (managed by Ansible) - read first, first value wins"
+    insertbefore: BOF
+    block: "{{ _sd_lines | join('\n') }}"
+    validate: "{{ _cis_sshd_bin }} -t -f %s"
+    backup: true
+  when: _sd_mode == 'block' and _sd_lines | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _sd_write
+  ignore_errors: true
+
+- name: sshd | Write the drop-in (no /etc/ssh/sshd_config on this system)
+  when: _sd_mode == 'dropin' and _sd_lines | length > 0
+  block:
+    - name: sshd | Drop-in file
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-cis-hardening.conf
+        content: "# Managed by Ansible - CIS hardening\n{{ _sd_lines | join('\n') }}\n"
+        owner: root
+        group: root
+        mode: "0600"
+        backup: true
+      check_mode: "{{ _cis_check }}"
+      register: _sd_write
+
+    - name: sshd | Validate the whole configuration
+      ansible.builtin.command: "{{ _cis_sshd_bin }} -t"
+      changed_when: false
+      when: not _cis_check
+  rescue:
+    - name: sshd | Remove the drop-in that failed validation
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d/00-cis-hardening.conf
+        state: absent
+      when: not _cis_check
+
+    - name: sshd | Note the failure
+      ansible.builtin.set_fact:
+        _sd_write: {failed: true, msg: "sshd -t rejected the CIS settings; nothing changed"}
+
+- name: sshd | Reload the SSH server
+  ansible.builtin.shell: "systemctl reload-or-restart {{ _cis_ssh_service }} 2>/dev/null || service {{ _cis_ssh_service }} restart"
+  when: _sd_write is changed and not _cis_check
+  changed_when: true
+
+- name: sshd | Effective configuration after the change
+  ansible.builtin.command: "{{ _cis_sshd_bin }} -T"
+  changed_when: false
+  check_mode: false
+  register: _sd_t2
+
+- name: sshd | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set eff = _sd_t2.stdout | cis_sshd_t -%}
+      {%- set d = {} -%}
+      {%- for i in _sd_plan -%}
+        {%- set prev = d.get(i.id) -%}
+        {%- if i.na -%}
+          {%- set st = {'status': 'NA', 'detail': i.na} -%}
+        {%- elif i.skip -%}
+          {%- set st = {'status': 'FAIL', 'detail': i.skip} -%}
+        {%- else -%}
+          {%- set now = eff.get(i.key | lower) -%}
+          {%- if i.cmp in ['noweak'] -%}{%- set ok = now | cis_algos_ok(_sd_weak[i.key]) -%}
+          {%- elif i.cmp == 'pq' -%}{%- set ok = (now or '').split(',') | select('in', cis_sshd_pq_kex) | list | length > 0 -%}
+          {%- elif i.cmp == 'set' -%}{%- set ok = now not in [none, '', 'none'] -%}
+          {%- else -%}{%- set ok = now | cis_cmp(i.write | default('', true), i.cmp) -%}
+          {%- endif -%}
+          {%- if _cis_check -%}
+            {%- set ok = i.eff is not none and (i.eff | string == i.write | string) -%}
+          {%- endif -%}
+          {%- set chg = (i.eff | string) != ((_sd_lines | select('match', '^' ~ i.key ~ ' ') | first | default(i.key ~ ' ' ~ i.write))[(i.key | length) + 1:]) -%}
+          {%- set st = {'status': ('PASS' if not chg else 'FIXED') if ok else ('ERROR' if _sd_write is failed else 'FAIL'),
+                        'detail': i.key ~ ' ' ~ (now if not _cis_check else i.eff) | default('unset', true) | string | truncate(120)} -%}
+        {%- endif -%}
+        {%- if prev is none or prev.status in ['PASS', 'NA'] -%}{%- set _ = d.update({i.id: st}) -%}{%- endif -%}
+      {%- endfor -%}
+      {%- for c in cis_run.sshd_access | default([]) -%}
+        {%- set has = ['allowusers', 'allowgroups', 'denyusers', 'denygroups'] | select('in', eff) | list -%}
+        {%- if _sd_access_plan.skip is defined -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': _sd_access_plan.skip}}) -%}
+        {%- elif has -%}
+          {%- set before = ['allowusers', 'allowgroups', 'denyusers', 'denygroups'] | select('in', _sd_eff) | list -%}
+          {%- set _ = d.update({c.id: {'status': ('PASS' if before else 'FIXED'), 'detail': has | map('extract', eff) | join(' | ') | truncate(200)}}) -%}
+        {%- else -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'would set ' ~ _sd_access_plan.line if _cis_check else 'not set'}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

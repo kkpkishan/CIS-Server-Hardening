@@ -1,0 +1,39 @@
+---
+# Services that must be enabled and running (auditd, rsyslog, cron, journald).
+# any: true -> the first unit that exists (cron / crond / cronie).
+
+- name: svc_on | Units to enable
+  ansible.builtin.set_fact:
+    _sn: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.svc_on -%}
+        {%- set units = [] -%}
+        {%- for s in c.args.svcs | default([]) -%}
+          {%- set u = s if (s is search('\.(service|socket|timer)$')) else s ~ '.service' -%}
+          {%- if u in _cis_unit_state and u not in units -%}{%- set _ = units.append(u) -%}{%- endif -%}
+        {%- endfor -%}
+        {%- set units = units[:1] if c.args.any | default(false) else units -%}
+        {%- set _ = out.append({'id': c.id, 'units': units, 'want': c.args.svcs | default([])}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: svc_on | Enable and start
+  ansible.builtin.systemd:
+    name: "{{ item.1 }}"
+    enabled: "{{ omit if _cis_unit_state.get(item.1) == 'static' else true }}"
+    masked: false
+    state: started
+  loop: "{{ _sn | subelements('units') }}"
+  loop_control:
+    label: "{{ item.0.id }} {{ item.1 }}"
+  when: ansible_facts.service_mgr == 'systemd'
+  check_mode: "{{ _cis_check }}"
+  register: _sn_r
+  ignore_errors: true
+
+- name: svc_on | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {{ cis_results
+         | combine(_sn | rejectattr('units') | map(attribute='id') | list | cis_status_map('FAIL', 'service not installed'))
+         | combine(_sn_r | cis_loop_status(cis_mode)) }}

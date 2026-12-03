@@ -1,0 +1,5519 @@
+{
+ "1.1.1.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_mod_name=\"overlayfs\" l_mod_type=\"fs\"\n   while IFS= read -r l_mod_path; do\n      if [ -d \"$l_mod_path/${l_mod_name//-/\\/}\" ] &&  \\\n      [ -n \"$(ls -A \"$l_mod_path/${l_mod_name//-/\\/}\")\" ]; then\n         printf '%s\\n' \"$l_mod_name exists in $l_mod_path\"\n      fi\n   done < <(readlink -e /usr/lib/modules/**/kernel/$l_mod_type \\\n   || readlink -e /lib/modules/**/kernel/$l_mod_type)\n}",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod | grep 'overlay'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -P -- '\\b(install|blacklist)\\h+overlay\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "blacklist overlay",
+      "-AND EITHER-",
+      "install overlay /bin/false"
+     ],
+     [
+      "install overlay /bin/true"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.1.1.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_mod_name=\"squashfs\" l_mod_type=\"fs\"\n   while IFS= read -r l_mod_path; do\n      if [ -d \"$l_mod_path/${l_mod_name//-/\\/}\" ] &&  \\\n      [ -n \"$(ls -A \"$l_mod_path/${l_mod_name//-/\\/}\")\" ]; then\n         printf '%s\\n' \"$l_mod_name exists in $l_mod_path\"\n      fi\n   done < <(readlink -e /usr/lib/modules/**/kernel/$l_mod_type \\\n   || readlink -e /lib/modules/**/kernel/$l_mod_type)\n}",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod | grep 'squashfs'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -P -- '\\b(install|blacklist)\\h+squashfs\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "blacklist squashfs",
+      "-AND EITHER-",
+      "install squashfs /bin/false"
+     ],
+     [
+      "install squashfs /bin/true"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.1.1.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_mod_name=\"udf\" l_mod_type=\"fs\"\n   while IFS= read -r l_mod_path; do\n      if [ -d \"$l_mod_path/${l_mod_name//-/\\/}\" ] &&  \\\n      [ -n \"$(ls -A \"$l_mod_path/${l_mod_name//-/\\/}\")\" ]; then\n         printf '%s\\n' \"$l_mod_name exists in $l_mod_path\"\n      fi\n   done < <(readlink -e /usr/lib/modules/**/kernel/$l_mod_type \\\n   || readlink -e /lib/modules/**/kernel/$l_mod_type)\n}",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod | grep 'udf'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -P -- '\\b(install|blacklist)\\h+udf\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "blacklist udf",
+      "-AND EITHER-",
+      "install udf /bin/false"
+     ],
+     [
+      "install udf /bin/true"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.1.1.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_mod_name=\"usb-storage\" l_mod_type=\"drivers\"\n   while IFS= read -r l_mod_path; do\n      if [ -d \"$l_mod_path/${l_mod_name//-/\\/}\" ] &&  \\\n      [ -n \"$(ls -A \"$l_mod_path/${l_mod_name//-/\\/}\")\" ]; then\n         printf '%s\\n' \"$l_mod_name exists in $l_mod_path\"\n      fi\n   done < <(readlink -e /usr/lib/modules/*/{kernel,extra,updates}/\"$l_mod_type\" \\\n   /lib/modules/*/{kernel,extra,updates}/\"$l_mod_type\" | sort -u)\n}",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod | grep -P -- 'usb(_|-)storage'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -P -- '\\b(install|blacklist)\\h+usb_storage\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "blacklist usb_storage",
+      "-AND EITHER-",
+      "install usb_storage /bin/false"
+     ],
+     [
+      "install usb_storage /bin/true"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.1.1.5": [
+  {
+   "t": "cmd",
+   "c": "findmnt -Dkerno fstype | sort -u",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_search=\"$(readlink -e /usr/lib/modules/ || readlink -e /lib/modules/)\"\n   a_module=()\n   while IFS= read -r -d $'\\0' l_module_dir; do\n      if [ ! \"$(basename \"$l_module_dir\")\" = \"nls\" ]; then\n         while IFS= read -r -d $'\\0' l_module_file; do\n            l_mname=\"$(basename \"$l_module_file\" | cut -d'.' -f1)\"\n            if [ -f \"$l_module_file\" ] && ! grep -Psiq -- '\\b'\"$l_mname\"'\\b' \\\n            <<< \"${a_module[*]}\"; then\n               a_module+=(\"$l_mname\")\n            fi\n         done < <(find -L \"$l_module_dir\" -mindepth 1 -maxdepth 1 -type f -print0)\n      fi\n   done < <(find \"$l_search\"/**/kernel/fs/ -mindepth 1 -maxdepth 1 -type d ! -empty -print0)\n   printf '%s\\n' \"\" \"${a_module[@]}\"\n}",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -Pi -- '^\\h*(blacklist|install)\\h+'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_check=() a_output=() a_module=() a_output2=() a_output3=()\n   l_search=\"$(readlink -e /usr/lib/modules/ || readlink -e /lib/modules/)\"\n   IFS=$'\\n' read -r -d '' -a a_mounted < <(findmnt -Dkerno fstype \\\n   | sort -u && printf '\\0' )\n   IFS=$'\\n' read -r -d '' -a a_lsmod < <(lsmod | awk '{print $1}' && printf '\\0' )\n   IFS=$'\\n' read -r -d '' -a a_showconfig < <(modprobe --showconfig | \\\n   grep -Pi -- '^\\h*(blacklist|install)\\h+' && printf '\\0')\n   while IFS= read -r -d $'\\0' l_module_dir; do\n      if [ ! \"$(basename \"$l_module_dir\")\" = \"nls\" ]; then\n         while IFS= read -r -d $'\\0' l_module_file; do\n            l_mname=\"$(basename \"$l_module_file\" | cut -d'.' -f1)\"\n            if [ -f \"$l_module_file\" ] && ! grep -Psiq -- '\\b'\"$l_mname\"'\\b' <<< \"${a_module[*]}\"; then\n               a_module+=(\"$l_mname\")\n            fi\n         done < <(find -L \"$l_module_dir\" -mindepth 1 -maxdepth 1 -type f -print0)\n      fi\n   done < <(find \"$l_search\"/**/kernel/fs/ -mindepth 1 -maxdepth 1 -type d ! -empty -print0)\n   for l_module in \"${a_module[@]}\"; do\n      if grep -Psoiq -- '\\b'\"$l_module\"'\\b' <<< \"${a_mounted[*]}\"; then\n         a_output+=(\"  - \\\"$l_module\\\"\")\n      elif grep -Psoiq -- '\\b'\"$l_module\"'\\b' <<< \"${a_lsmod[*]}\"; then\n         a_output2+=(\"  - \\\"$l_module\\\"\")\n      elif ! grep -Psioq -- '\\binstall\\h+'\"${l_module//-/_}\"'\\h+\\H+\\b' <<< \"${a_showconfig[*]}\" || \\\n      ! grep -Psioq -- '\\bblacklist\\h+'\"${l_module//-/_}\"'\\b' <<< \"${a_showconfig[*]}\"; then\n         a_output3+=(\"  - \\\"$l_module\\\"\")\n      fi\n   done\n   [ \"${#a_output[@]}\" -gt 0 ] && printf '%s\\n' \"\" \\\n   \"- There are \\\"${#a_output[@]}\\\" kernel modules currently mounted:\" \"${a_output[@]}\"\n   [ \"${#a_output2[@]}\" -gt 0 ] && printf '%s\\n' \"\" \\\n   \"- There are \\\"${#a_output2[@]}\\\" kernel modules currently loaded:\" \"${a_output2[@]}\"\n   [ \"${#a_output3[@]}\" -gt 0 ] && printf '%s\\n' \"\" \\\n   \"- There are \\\"${#a_output3[@]}\\\" Kernel modules currently loadable:\" \"${a_output3[@]}\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.1.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /tmp",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled tmp.mount",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.1.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /tmp | grep -v nodev",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.1.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /tmp | grep -v nosuid",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.1.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /tmp | grep -v noexec",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.2.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /dev/shm",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.2.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /dev/shm | grep -v nodev",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.2.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /dev/shm | grep -v nosuid",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.2.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /dev/shm | grep -v noexec",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.3.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt -knf -o TARGET,SOURCE,FSTYPE /home",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.3.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /home | grep -v nodev",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.3.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /home | grep -v nosuid",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.4.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt -knf -o TARGET,SOURCE,FSTYPE /var",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.4.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var | grep -v nodev",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.4.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var | grep -v nosuid",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.5.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt -knf -o TARGET,SOURCE,FSTYPE /var/tmp",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.5.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/tmp | grep -v nodev",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.5.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/tmp | grep -v nosuid",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.5.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/tmp | grep -v noexec",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.6.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt -knf -o TARGET,SOURCE,FSTYPE /var/log",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.6.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/log | grep -v nodev",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.6.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/log | grep -v nosuid",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.6.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/log | grep -v noexec",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.7.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt -knf -o TARGET,SOURCE,FSTYPE /var/log/audit",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.7.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/log/audit | grep -v nodev",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.7.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/log/audit | grep -v nosuid",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.2.7.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt -kn /var/log/audit | grep -v noexec",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.2.1.1": [
+  {
+   "t": "cmd",
+   "c": "grep -r gpgkey /etc/yum.repos.d/* /etc/dnf/dnf.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "for RPM_PACKAGE in $(rpm -qa gpg-pubkey); do\n  echo \"RPM: ${RPM_PACKAGE}\"\n  RPM_SUMMARY=$(rpm -q --queryformat \"%{SUMMARY}\" \"${RPM_PACKAGE}\")\n  RPM_PACKAGER=$(rpm -q --queryformat \"%{PACKAGER}\" \"${RPM_PACKAGE}\")\n  RPM_DATE=$(date +%Y-%m-%d -d \"1970-1-1+$((0x$(rpm -q --queryformat \"%{RELEASE}\" \"${RPM_PACKAGE}\") ))sec\")\n  RPM_KEY_ID=$(rpm -q --queryformat \"%{VERSION}\" \"${RPM_PACKAGE}\")\n  echo \"Packager: ${RPM_PACKAGER}\nSummary: ${RPM_SUMMARY}\nCreation date: ${RPM_DATE}\nKey ID: ${RPM_KEY_ID}\n\"\ndone",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "for PACKAGE in $(find /etc/pki/rpm-gpg/ -type f -exec rpm -qf {} \\; | sort -u); do rpm -q --queryformat \"%{NAME}-%{VERSION} %{PACKAGER} %{SUMMARY}\\\\n\" \"${PACKAGE}\"; done",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.2.1.2": [
+  {
+   "t": "cmd",
+   "c": "dnf config-manager --dump | grep -Pi -- '^\\h*gpgcheck\\h*='",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*gpgcheck\\h*=' /etc/dnf/dnf.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pris -- '^\\h*gpgcheck\\h*=\\h*(0|false|no)\\b' /etc/yum.repos.d /etc/yum/repos.d /etc/distro.repos.d 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.2.1.3": [
+  {
+   "t": "cmd",
+   "c": "dnf config-manager --dump | grep -Pi -- '^\\h*repo_gpgcheck\\h*='",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*repo_gpgcheck\\h*=' /etc/dnf/dnf.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pris -- '^\\h*repo_gpgcheck\\h*=\\h*(0|false|no)\\b' /etc/yum.repos.d /etc/yum/repos.d /etc/distro.repos.d 2>/dev/null",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.2.1.4": [
+  {
+   "t": "cmd",
+   "c": "dnf repolist",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -P -- '^\\h*(baseurl|mirrorlist|metalink)\\h*=' /etc/yum.repos.d/*.repo /etc/dnf/dnf.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.2.1.5": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*install_weak_deps\\h*=\\h*(0|false|no)\\b' /etc/dnf/dnf.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*install_weak_deps\\h*=\\h*(1|true|yes)\\b' /etc/dnf/dnf.conf",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.2.2.1": [
+  {
+   "t": "cmd",
+   "c": "dnf check-update",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "dnf check-release-update",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "dnf needs-restarting -r",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.1.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q libselinux",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.1.2": [
+  {
+   "t": "cmd",
+   "c": "grubby --info=ALL | grep -Po '(selinux|enforcing)=0\\b'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Prs -- '^\\h*([^#\\n\\r]+\\h+)?kernelopts=([^#\\n\\r]+\\h+)?(selinux|enforcing)=0\\b' /boot/grub2 /boot/efi",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '\\b(selinux|enforcing)=0\\b' /etc/kernel/cmdline",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*GRUB_CMDLINE_LINUX(_DEFAULT)?=.*\\b(selinux|enforcing)=0\\b' /etc/default/grub",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.3.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*SELINUXTYPE\\h*=\\h*(targeted|mls)\\b' /etc/selinux/config",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.1.4": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*SELINUX=(enforcing|permissive)\\b' /etc/selinux/config",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "SELINUX=enforcing"
+     ],
+     [
+      "SELINUX=permissive"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "getenforce",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Enforcing"
+     ],
+     [
+      "Permissive"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.3.1.5": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*SELINUX=enforcing\\b' /etc/selinux/config",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "getenforce",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.1.6": [
+  {
+   "t": "cmd",
+   "c": "ps -eZ | grep unconfined_service_t",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.3.1.7": [
+  {
+   "t": "cmd",
+   "c": "rpm -q mcstrans",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.1.8": [
+  {
+   "t": "cmd",
+   "c": "rpm -q setroubleshoot",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.1": [
+  {
+   "t": "cmd",
+   "c": "find /boot -type f -name 'user.cfg' ! -empty -exec grep -HE '^[[:space:]]*GRUB2?_PASSWORD=' {} +",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.2": [
+  {
+   "t": "cmd",
+   "c": "find /boot -type f \\( -name 'grub*' -o -name 'user.cfg' \\) -exec stat -Lc\n'%n %a %U %G' {} +",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.3": [
+  {
+   "t": "cmd",
+   "c": "systemctl show -p ExecStart --value rescue.service",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.4": [
+  {
+   "t": "cmd",
+   "c": "systemctl show -p ExecStart --value emergency.service",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.5": [
+  {
+   "t": "cmd",
+   "c": "grubby --info=ALL | grep -P '^\\h*args=.*\\bsystemd\\.confirm_spawn(?!=(0|no|false|off)\\b)'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '\\bsystemd\\.confirm_spawn(?!=(0|no|false|off)\\b)' /etc/kernel/cmdline",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*GRUB_CMDLINE_LINUX(_DEFAULT)?=.*\\bsystemd\\.confirm_spawn(?!=(0|no|false|off)\\b)' /etc/default/grub",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.5.1": [
+  {
+   "t": "cmd",
+   "c": "sysctl fs.protected_hardlinks",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "fs.protected_hardlinks = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"fs.protected_hardlinks\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psoi '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in:\" \\\n      \"    \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.2": [
+  {
+   "t": "cmd",
+   "c": "sysctl fs.protected_symlinks",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "fs.protected_symlinks = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"fs.protected_symlinks\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psoi '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in:\" \\\n      \"    \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.3": [
+  {
+   "t": "cmd",
+   "c": "sysctl fs.suid_dumpable",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "fs.suid_dumpable = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"fs.suid_dumpable\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psoi '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in:\" \\\n      \"    \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.4": [
+  {
+   "t": "cmd",
+   "c": "sysctl kernel.dmesg_restrict",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "kernel.dmesg_restrict = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"kernel.dmesg_restrict\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psoi '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in:\" \\\n      \"    \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.5": [
+  {
+   "t": "cmd",
+   "c": "sysctl kernel.kptr_restrict",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"kernel.kptr_restrict\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psoi '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in:\" \\\n      \"    \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.6": [
+  {
+   "t": "cmd",
+   "c": "sysctl kernel.randomize_va_space",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "kernel.randomize_va_space = 2"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"kernel.randomize_va_space\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psoi '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in:\" \\\n      \"    \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.7": [
+  {
+   "t": "cmd",
+   "c": "sysctl kernel.yama.ptrace_scope",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"kernel.yama.ptrace_scope\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psoi '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in:\" \\\n      \"    \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.8": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*\\*\\h+hard\\h+core\\b' /etc/security/limits.conf /etc/security/limits.d/*",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*[^#\\n\\r]+\\h+hard\\h+core\\h+([1-9][0-9]*|unlimited|infinity)\\b' /etc/security/limits.conf /etc/security/limits.d/*",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.5.9": [
+  {
+   "t": "cmd",
+   "c": "systemd-analyze cat-config systemd/coredump.conf | grep -P '^(#\\h*/|\\h*ProcessSizeMax\\h*=)'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.10": [
+  {
+   "t": "cmd",
+   "c": "systemd-analyze cat-config systemd/coredump.conf | grep -P '^(#\\h*/|\\h*Storage\\h*=)'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi '^\\h*LEGACY\\b' /etc/crypto-policies/config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.6.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi '^\\h*(hash|sign)\\h*=.*SHA-?1\\b' /etc/crypto-policies/state/CURRENT.pol",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi '^\\h*(hash|sign)@\\S+\\h*=.*SHA-?1\\b' /etc/crypto-policies/state/CURRENT.pol",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi '^\\h*sha1_in_certs\\h*=' /etc/crypto-policies/state/CURRENT.pol",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*mac(@[^=\\h]+)?\\h*=\\h*([^#\\n\\r]+)?-64\\b' /etc/crypto-policies/state/CURRENT.pol",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.6.4": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*cipher(@(lib|open)ssh(-server|-client)?)?\\h*=' /etc/crypto-policies/state/CURRENT.pol",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.5": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*cipher(@(lib|open)ssh(-server|-client)?)?\\h*=' /etc/crypto-policies/state/CURRENT.pol",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.6": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*etm\\b' /etc/crypto-policies/state/CURRENT.pol",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "etm@libssh = DISABLE_ETM",
+      "etm@openssh-client = DISABLE_ETM",
+      "etm@openssh-server = DISABLE_ETM"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.6.7": [
+  {
+   "t": "cmd",
+   "c": "update-crypto-policies --show",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "DEFAULT:PQ"
+     ]
+    ]
+   }
+  }
+ ],
+ "1.7.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_os=\"$(grep -Po '^ID=\"?\\K[^\"]+' /etc/os-release)|$(grep -Po '^NAME=\"?\\K[^\"]+' /etc/os-release)\"\n   a_files=()\n   for l_file in /etc/motd /run/motd /usr/lib/motd /etc/motd.d/* /run/motd.d/* /usr/lib/motd.d/*; do\n      [ -f \"$l_file\" ] || continue\n      l_name=\"$(basename \"$l_file\")\"\n      case \"$l_file\" in\n         /run/motd.d/*) [ -e \"/etc/motd.d/$l_name\" ] && continue ;;\n         /usr/lib/motd.d/*) { [ -e \"/etc/motd.d/$l_name\" ] || [ -e \"/run/motd.d/$l_name\" ]; } && continue ;;\n      esac\n      a_files+=(\"$l_file\")\n   done\n   [ \"${#a_files[@]}\" -gt 0 ] && grep -Psi -- '(\\\\[mrsv]|\\b('\"$l_os\"')\\b)' \"${a_files[@]}\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.2": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/issue",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|\\b$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g')\\b)\" /etc/issue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.3": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/issue.net",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|\\b$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g')\\b)\" /etc/issue.net",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.4": [
+  {
+   "t": "cmd",
+   "c": "[ -e /etc/motd ] && stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/motd",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.7.5": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/issue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.6": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/issue.net",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.1": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.login-screen banner-message-enable",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.login-screen banner-message-text",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.login-screen banner-message-enable",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.login-screen banner-message-text",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.2": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.login-screen disable-user-list",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.login-screen disable-user-list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.3": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.session idle-delay",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.screensaver lock-delay",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.screensaver lock-delay",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.session idle-delay",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.4": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.media-handling automount",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.media-handling automount-open",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.media-handling automount",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.media-handling automount-open",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.5": [
+  {
+   "t": "cmd",
+   "c": "gsettings writable org.gnome.desktop.media-handling autorun-never",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "gsettings get org.gnome.desktop.media-handling autorun-never",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   while IFS= read -r l_file; do\n      awk '/\\[xdmcp\\]/{ f = 1;next } /\\[/{ f = 0 } f {if (/^\\s*Enable\\s*=\\s*true/) print \"The file: \\\"'\"$l_file\"'\\\" includes: \\\"\" $0 \"\\\" in the \\\"[xdmcp]\\\" block\"}' \"$l_file\"\n   done < <(grep -Psil -- '^\\h*\\[xdmcp\\]' /etc/{gdm3,gdm}/{custom,daemon}.conf)\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.8.7": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*WaylandEnable\\h*=\\h*false\\b' /etc/gdm/custom.conf /etc/gdm3/custom.conf",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q autofs",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled autofs.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active autofs.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.2": [
+  {
+   "t": "cmd",
+   "c": "rpm -q avahi",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled avahi-daemon.socket avahi-daemon.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active avahi-daemon.socket avahi-daemon.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.3": [
+  {
+   "t": "cmd",
+   "c": "rpm -q bind",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled named.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active named.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.4": [
+  {
+   "t": "cmd",
+   "c": "rpm -q dnsmasq",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled dnsmasq.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active dnsmasq.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.5": [
+  {
+   "t": "cmd",
+   "c": "rpm -q samba",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled smb.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active smb.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.6": [
+  {
+   "t": "cmd",
+   "c": "rpm -q vsftpd",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled vsftpd.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active vsftpd.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.7": [
+  {
+   "t": "cmd",
+   "c": "rpm -q dovecot",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled dovecot.socket dovecot.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active dovecot.socket dovecot.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.8": [
+  {
+   "t": "cmd",
+   "c": "rpm -q nfs-utils",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled nfs-server.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active nfs-server.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.9": [
+  {
+   "t": "cmd",
+   "c": "rpm -q cups",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled cups.socket cups.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active cups.socket cups.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.10": [
+  {
+   "t": "cmd",
+   "c": "rpm -q rpcbind",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled rpcbind.socket rpcbind.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active rpcbind.socket rpcbind.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.11": [
+  {
+   "t": "cmd",
+   "c": "rpm -q rsync-daemon",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled rsyncd.socket rsyncd.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active rsyncd.socket rsyncd.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.12": [
+  {
+   "t": "cmd",
+   "c": "rpm -q net-snmp",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled snmpd.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active snmpd.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.13": [
+  {
+   "t": "cmd",
+   "c": "rpm -q telnet-server",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled telnet.socket 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active telnet.socket 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.14": [
+  {
+   "t": "cmd",
+   "c": "rpm -q tftp-server",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled tftp.socket tftp.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active tftp.socket tftp.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.15": [
+  {
+   "t": "cmd",
+   "c": "rpm -q squid",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled squid.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active squid.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.16": [
+  {
+   "t": "cmd",
+   "c": "rpm -q httpd nginx",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled httpd.socket httpd.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active httpd.socket httpd.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled nginx.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active nginx.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.17": [
+  {
+   "t": "cmd",
+   "c": "ss -plntu",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "postconf inet_interfaces",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.18": [
+  {
+   "t": "cmd",
+   "c": "rpm -q gdm gnome-shell tigervnc-server",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl get-default",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.19": [
+  {
+   "t": "cmd",
+   "c": "rpm -q xorg-x11-server-common tigervnc-server-minimal",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.20": [
+  {
+   "t": "cmd",
+   "c": "dnf repoquery --installed --whatrequires xorg-x11-server-Xwayland",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "rpm -q xorg-x11-server-Xwayland",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.21": [
+  {
+   "t": "cmd",
+   "c": "ss -plntu",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q ftp lftp",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.2": [
+  {
+   "t": "cmd",
+   "c": "rpm -q openldap-clients",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.3": [
+  {
+   "t": "cmd",
+   "c": "rpm -q telnet",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.4": [
+  {
+   "t": "cmd",
+   "c": "rpm -q tftp",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q chrony",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.2": [
+  {
+   "t": "cmd",
+   "c": "chronyc sources",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -PH -- '^\\h*(server|pool|refclock|confdir|sourcedir)\\h+\\H+' /etc/chrony.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -PHRs -- '^\\h*(server|pool|refclock)\\h+\\H+' <directory>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "2.3.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*OPTIONS=\\\"?\\h*([^#\\n\\r]+\\h+)?-u\\h+root\\b' /etc/sysconfig/chronyd",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -PHsi -- '^\\h*user\\h+root\\b' /etc/chrony.conf /etc/chrony.d/*.conf",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ps -C chronyd -o user=",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.1": [
+  {
+   "t": "cmd",
+   "c": "systemctl list-unit-files | awk '$1~/^crond?\\.service/{print $2}'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl list-units | awk '$1~/^crond?\\.service/{print $3}'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.2": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/crontab",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.3": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.hourly/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.4": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.daily/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.5": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.weekly/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.6": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.monthly/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.7": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.yearly/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.8": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.d/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4.1.9": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Owner: (%U) Group: (%G)' /etc/cron.allow",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Access: (640/-rw-r-----) Owner: (root) Group: (root)"
+     ],
+     [
+      "Access: (640/-rw-r-----) Owner: (root) Group: (crontab)"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "[ -e \"/etc/cron.deny\" ] && stat -Lc 'Access: (%a/%A) Owner: (%U) Group: (%G)' /etc/cron.deny",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.4.2.1": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%a/%A) Owner: (%U) Group: (%G)' /etc/at.allow",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "[ -e \"/etc/at.deny\" ] && stat -Lc 'Access: (%a/%A) Owner: (%U) Group: (%G)' /etc/at.deny",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "3.1.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\"\n   ! grep -Pqs -- '^\\h*0\\b' /sys/module/ipv6/parameters/disable && l_output=\"- IPv6 is not enabled\"\n   if sysctl net.ipv6.conf.all.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\b\" && \\\n      sysctl net.ipv6.conf.default.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\b\"; then\n      l_output=\"- IPv6 is not enabled\"\n   fi\n   [ -z \"$l_output\" ] && l_output=\"- IPv6 is enabled\"\n   echo -e \"\\n$l_output\\n\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.1.2": [
+  {
+   "t": "cmd",
+   "c": "rpm -q bluez",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled bluetooth.service 2>/dev/null | grep 'enabled'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active bluetooth.service 2>/dev/null | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "3.2.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_mod_name=\"rds\" l_mod_type=\"net\"\n   while IFS= read -r l_mod_path; do\n      if [ -d \"$l_mod_path/${l_mod_name//-/\\/}\" ] &&  \\\n      [ -n \"$(ls -A \"$l_mod_path/${l_mod_name//-/\\/}\")\" ]; then\n         printf '%s\\n' \"$l_mod_name exists in $l_mod_path\"\n      fi\n   done < <(readlink -e /usr/lib/modules/**/kernel/$l_mod_type \\\n   || readlink -e /lib/modules/**/kernel/$l_mod_type)\n}",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod | grep -P -- '^rds\\b'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -P -- '\\b(install|blacklist)\\h+rds\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "blacklist rds",
+      "-AND EITHER-",
+      "install rds /bin/false"
+     ],
+     [
+      "install rds /bin/true"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.2.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_mod_name=\"sctp\" l_mod_type=\"net\"\n   while IFS= read -r l_mod_path; do\n      if [ -d \"$l_mod_path/${l_mod_name//-/\\/}\" ] &&  \\\n      [ -n \"$(ls -A \"$l_mod_path/${l_mod_name//-/\\/}\")\" ]; then\n         printf '%s\\n' \"$l_mod_name exists in $l_mod_path\"\n      fi\n   done < <(readlink -e /usr/lib/modules/**/kernel/$l_mod_type \\\n   || readlink -e /lib/modules/**/kernel/$l_mod_type)\n}",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod | grep -P -- '^sctp\\b'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -P -- '\\b(install|blacklist)\\h+sctp\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "blacklist sctp",
+      "-AND EITHER-",
+      "install sctp /bin/false"
+     ],
+     [
+      "install sctp /bin/true"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.2.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_mod_name=\"can\" l_mod_type=\"net\"\n   while IFS= read -r l_mod_path; do\n      if [ -d \"$l_mod_path/${l_mod_name//-/\\/}\" ] &&  \\\n      [ -n \"$(ls -A \"$l_mod_path/${l_mod_name//-/\\/}\")\" ]; then\n         printf '%s\\n' \"$l_mod_name exists in $l_mod_path\"\n      fi\n   done < <(readlink -e /usr/lib/modules/**/kernel/$l_mod_type \\\n   || readlink -e /lib/modules/**/kernel/$l_mod_type)\n}",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "lsmod | grep -P -- '^can\\b'",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "modprobe --showconfig | grep -P -- '\\b(install|blacklist)\\h+can\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "blacklist can",
+      "-AND EITHER-",
+      "install can /bin/false"
+     ],
+     [
+      "install can /bin/true"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.3.1.1": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.ip_forward",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.ip_forward = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.ip_forward\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.2": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.forwarding",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.forwarding = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.forwarding\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.3": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.forwarding",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.forwarding = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.forwarding\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.4": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.send_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.send_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.send_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.5": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.send_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.send_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.send_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.6": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.icmp_ignore_bogus_error_responses",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.icmp_ignore_bogus_error_responses = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.icmp_ignore_bogus_error_responses\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.7": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.icmp_echo_ignore_broadcasts",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.icmp_echo_ignore_broadcasts = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.icmp_echo_ignore_broadcasts\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.8": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.accept_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.accept_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.accept_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.9": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.accept_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.accept_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.accept_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.10": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.secure_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.secure_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.secure_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.11": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.secure_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.secure_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.secure_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.12": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.rp_filter",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.rp_filter = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.rp_filter\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sysctl -a 2>/dev/null | grep -P -- '^net\\.ipv4\\.conf\\.[^.\\h]+\\.rp_filter\\h*=\\h*2\\b'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "3.3.1.13": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.rp_filter",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.rp_filter = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.rp_filter\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sysctl -a 2>/dev/null | grep -P -- '^net\\.ipv4\\.conf\\.[^.\\h]+\\.rp_filter\\h*=\\h*2\\b'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "3.3.1.14": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.accept_source_route",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.accept_source_route = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.accept_source_route\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.15": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.accept_source_route",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.accept_source_route = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.accept_source_route\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.16": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.log_martians",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.log_martians = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.log_martians\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.17": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.log_martians",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.log_martians = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.log_martians\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.18": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.tcp_syncookies",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.tcp_syncookies = 1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.tcp_syncookies\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.19": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.all.route_localnet",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.all.route_localnet = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.all.route_localnet\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.1.20": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv4.conf.default.route_localnet",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv4.conf.default.route_localnet = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv4.conf.default.route_localnet\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_output=()\n   if [ -e /proc/sys/net/ipv6/conf/all/force_forwarding ]; then\n      while IFS= read -r l_line; do\n         a_output+=(\" - running configuration: \\\"$l_line\\\"\")\n      done < <(sysctl -a 2>/dev/null | grep -P -- '^net\\.ipv6\\.conf\\.\\S+\\.force_forwarding\\h*=\\h*1\\b')\n      l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n      || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n      while IFS= read -r l_line; do\n         a_output+=(\" - set in a configuration file: \\\"$l_line\\\"\")\n      done < <(\"$l_systemdsysctl\" --cat-config 2>/dev/null | awk '/^# \\//{f=$2} \\\n\n/^[[:space:]]*net[./]ipv6[./]conf[./][^[:space:]=]+[./]force_forwarding[[:space:]]*=[[:space:]]*1([^0-9]|$)/{print f\": \"$0}')\n   fi\n   [ \"${#a_output[@]}\" -gt 0 ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "3.3.2.2": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.all.forwarding",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.all.forwarding = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.all.forwarding\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.3": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.default.forwarding",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.default.forwarding = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.default.forwarding\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.4": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.all.accept_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.all.accept_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.all.accept_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.5": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.default.accept_redirects",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.default.accept_redirects = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.default.accept_redirects\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.6": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.all.accept_source_route",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.all.accept_source_route = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.all.accept_source_route\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.7": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.default.accept_source_route",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.default.accept_source_route = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.default.accept_source_route\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.8": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.all.accept_ra",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.all.accept_ra = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.all.accept_ra\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.2.9": [
+  {
+   "t": "cmd",
+   "c": "sysctl net.ipv6.conf.default.accept_ra",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "net.ipv6.conf.default.accept_ra = 0"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_parameter_name=\"net.ipv6.conf.default.accept_ra\"\n   l_grep=\"${l_parameter_name//./[./]}\" a_output=() a_files=()\n   l_systemdsysctl=\"$(readlink -e /lib/systemd/systemd-sysctl \\\n   || readlink -e /usr/lib/systemd/systemd-sysctl)\"\n   a_files+=(\"/etc/sysctl.conf\")\n   while IFS= read -r l_fname; do\n      l_file=\"$(readlink -e \"${l_fname//# /}\")\"\n      [ -n \"$l_file\" ] && ! grep -Psiq -- '(^|\\h+)'\"$l_file\"'\\b' \\\n      <<< \"${a_files[*]}\" && a_files+=(\"$l_file\")\n   done < <(\"$l_systemdsysctl\" --cat-config | tac | \\\n   grep -Psio -- '^\\h*#\\h*\\/[^#\\n\\r\\h]+\\.conf\\b')\n   for l_file in \"${a_files[@]}\"; do\n      l_opt=\"$(grep -Psio '^\\h*'\"$l_grep\"'\\h*=\\h*\\H+\\b' \"$l_file\" | tail -n 1)\"\n      l_option_value=\"$(cut -d= -f2 <<< \"$l_opt\" | xargs)\"\n      [ -n \"$l_option_value\" ] && \\\n      a_output+=(\" - \\\"$l_parameter_name = $l_option_value\\\" is set in: \\\"$l_file\\\"\")\n   done\n   [ \"${#a_output[@]}\" -gt \"0\" ] && printf '%s\\n' \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q firewalld",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*FirewallBackend\\h*=\\h*iptables\\b' /etc/firewalld/firewalld.conf",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.3": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled firewalld.service",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "enabled"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active firewalld.service",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "active"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_output=() a_output2=()\n   while IFS= read -r l_zone; do\n      l_zone=\"$(awk -F'(' '{print $1}' <<< \"${l_zone// /}\")\"\n      l_interfaces=\"$(firewall-cmd --zone=\"$l_zone\" --list-interfaces)\"\n      if ! grep -Psq -- '^(lo|virbr[^\\h]+)\\h*$' <<< \"${l_interfaces/ /}\"; then\n         l_ptarget=\"$(firewall-cmd --permanent --zone=\"$l_zone\" --get-target)\"\n         l_target=\"$(cut -d: -f2 <<< \"$(grep -Pso -- '^\\h*target:\\h+\\H+\\b' \\\n         <<< \"$(firewall-cmd --list-all --zone=\"$l_zone\")\")\" | xargs)\"\n         if [ -z \"$l_target\" ] || [ \"${l_target,,}\" = \"accept\" ]; then\n            a_output2+=(\" - Active zone: \\\"$l_zone\\\"\" \\\n            \"    Target is: \\\"$l_target\\\" for interfaces: \\\"$l_interfaces\\\"\")\n         elif [ ! \"${l_target,,}\" = \"${l_ptarget,,}\" ]; then\n            a_output2+=(\" - Active zone: \\\"$l_zone\\\"\" \\\n            \"   Target is: \\\"$l_target\\\" is not a permanent firewall rule\")\n         else\n            a_output+=(\" - Active zone: \\\"$l_zone\\\"\" \\\n            \"    Target is: \\\"$l_target\\\"\"\n            \"    for interfaces: \\\"$l_interfaces\\\"\")\n         fi\n      fi\n   done < <(firewall-cmd --get-active-zones | awk '$1!~/(interface|source)/{print}')\n   printf '%s\\n' \"\" \"${a_output2[@]}\" \"\" \"${a_output[@]}\" \"\"\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.5": [
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --get-zone-of-interface=lo",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --list-all --zone=\"$(firewall-cmd --get-zone-of-interface=lo | xargs)\" | \\\ngrep -Psi -- '^\\h*target:\\h+\\H+'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "target: ACCEPT"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   while IFS= read -r l_zone; do\n      echo \" - Zone: $l_zone\"\n      firewall-cmd --zone=$l_zone --list-rich-rules | \\\n      grep -P -- '(::1|127\\.0\\.0\\.0/8)\\b'\n   done < <(firewall-cmd --get-zone-of-interface=lo | xargs)\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.7": [
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --list-all --zone=\"$(firewall-cmd --list-all | awk '/\\(active\\)/\n{ print $1 }')\" | grep -P -- '^\\h*(services:|ports:)'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.8": [
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --get-default-zone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.9": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled nftables.service",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active nftables.service",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "rpm -q iptables-services",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "rpm -q ufw",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.10": [
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --get-log-denied",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.11": [
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --get-active-zones",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --permanent --zone=<ZONE> --get-target",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --permanent --zone=<ZONE> --query-icmp-block-inversion",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --permanent --zone=<ZONE> --list-icmp-blocks",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --permanent --zone=public --get-target\ndefault",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "firewall-cmd --permanent --zone=public --list-icmp-blocks\ntimestamp-reply timestamp-request",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.1": [
+  {
+   "t": "cmd",
+   "c": "find /etc/ssh/sshd_config -maxdepth 0 \\( -perm /177 -o ! -user root -o ! -group root \\) 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find /etc/ssh/sshd_config.d/ -type f -name '*.conf' \\( -perm /177 -o ! -user root -o ! -group root \\) 2>/dev/null",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.2": [
+  {
+   "t": "cmd",
+   "c": "find /etc/ssh/sshd_config.d/ -maxdepth 0 \\( ! -user root -o ! -group root -o -perm /077 \\)",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*Include\\h+' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n{\n   l_ssh_group=\"\"\n   grep -Psiq -- '^\\h*ID_LIKE=\"?([^#\\n\\r]+)?\\bfedora\\b' /etc/os-release 2>/dev/null && \\\n      grep -Psq -- '^ssh_keys\\b' /etc/group 2>/dev/null && l_ssh_group=\"ssh_keys\"\n   while IFS= read -r l_file; do\n      ssh-keygen -lf \"$l_file\" &>/dev/null || continue\n      while IFS=: read -r l_mode l_owner l_group; do\n         [ \"$l_group\" = \"$l_ssh_group\" ] && l_mask=\"0137\" || l_mask=\"0177\"\n         if [ $(( l_mode & l_mask )) -gt 0 ] || [ \"$l_owner\" != \"root\" ] || \\\n            { [ \"$l_group\" != \"$l_ssh_group\" ] && [ \"$l_group\" != \"root\" ]; }; then\n            printf '%s\\n' \"\\\"$l_file\\\": mode $l_mode owner $l_owner group $l_group\"\n         fi\n      done < <(stat -Lc '%#a:%U:%G' \"$l_file\")\n   done < <(sshd -T 2>/dev/null | awk '$1==\"hostkey\"{print $2}')\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n{\n   l_ssh_group=\"\"\n   grep -Psiq -- '^\\h*ID_LIKE=\"?([^#\\n\\r]+)?\\bfedora\\b' /etc/os-release 2>/dev/null && \\\n      grep -Psq -- '^ssh_keys\\b' /etc/group 2>/dev/null && l_ssh_group=\"ssh_keys\"\n   while IFS= read -r l_key; do\n      l_file=\"${l_key}.pub\"\n      ssh-keygen -lf \"$l_file\" &>/dev/null || continue\n      while IFS=: read -r l_mode l_owner l_group; do\n         if [ $(( l_mode & 0133 )) -gt 0 ] || [ \"$l_owner\" != \"root\" ] || \\\n            { [ \"$l_group\" != \"$l_ssh_group\" ] && [ \"$l_group\" != \"root\" ]; }; then\n            printf '%s\\n' \"\\\"$l_file\\\": mode $l_mode owner $l_owner group $l_group\"\n         fi\n      done < <(stat -Lc '%#a:%U:%G' \"$l_file\")\n   done < <(sshd -T 2>/dev/null | awk '$1==\"hostkey\"{print $2}')\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.5": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n{\n   a_weak=(3des-cbc blowfish-cbc cast128-cbc aes128-cbc aes192-cbc aes256-cbc arcfour arcfour128 arcfour256 rijndael-cbc@lysator.liu.se)\n   l_offered=\"$(sshd -T | awk '$1==\"ciphers\"{print $2}' | tr ',' '\\n')\"\n   for l_alg in \"${a_weak[@]}\"; do\n      grep -Fxq -- \"$l_alg\" <<< \"$l_offered\" && printf '%s\\n' \"$l_alg\"\n   done\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n{\n   a_weak=(diffie-hellman-group1-sha1 diffie-hellman-group14-sha1 diffie-hellman-group-exchange-sha1)\n   l_offered=\"$(sshd -T | awk '$1==\"kexalgorithms\"{print $2}' | tr ',' '\\n')\"\n   for l_alg in \"${a_weak[@]}\"; do\n      grep -Fxq -- \"$l_alg\" <<< \"$l_offered\" && printf '%s\\n' \"$l_alg\"\n   done\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.7": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n{\n   a_weak=(hmac-md5 hmac-md5-96 hmac-ripemd160 hmac-sha1-96 umac-64@openssh.com hmac-md5-etm@openssh.com hmac-md5-96-etm@openssh.com hmac-ripemd160-etm@openssh.com hmac-sha1-96-etm@openssh.com umac-64-etm@openssh.com)\n   l_offered=\"$(sshd -T | awk '$1==\"macs\"{print $2}' | tr ',' '\\n')\"\n   for l_alg in \"${a_weak[@]}\"; do\n      grep -Fxq -- \"$l_alg\" <<< \"$l_offered\" && printf '%s\\n' \"$l_alg\"\n   done\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.8": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep -Pi -- '^\\h*(allow|deny)(users|groups)\\h+\\H+'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.9": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep -Pi -- '^banner\\h+\\/\\H+'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "[ -e \"$(sshd -T | awk '$1 == \"banner\" {print $2}')\" ] && cat \"$(sshd -T | awk '$1 == \"banner\" {print $2}')\"",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|\\b$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g')\\b)\" \"$(sshd -T | awk '$1 == \"banner\" {print $2}')\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.10": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep -Pi -- '(clientaliveinterval|clientalivecountmax)'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.11": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep -i disableforwarding",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "disableforwarding yes"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.12": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep gssapiauthentication",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "gssapiauthentication no"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.13": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep hostbasedauthentication",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "hostbasedauthentication no"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.14": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep ignorerhosts",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "ignorerhosts yes"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.15": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep logingracetime",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "logingracetime 60"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.16": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep loglevel",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "loglevel VERBOSE",
+      "loglevel INFO"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.17": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep maxauthtries",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "maxauthtries 4"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.18": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | awk '$1 ~ /^\\s*maxstartups/{split($2, a, \":\");{if(a[1] > 10 || a[2] > 30 || a[3] > 60) print $0}}'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.1.19": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep -i maxsessions",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "maxsessions 10"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*MaxSessions\\h+\\\"?(1[1-9]|[2-9][0-9]|[1-9][0-9][0-9]+)\\b' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.1.20": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep permitemptypasswords",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "permitemptypasswords no"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.21": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep permitrootlogin",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "permitrootlogin no"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.22": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep permituserenvironment",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "permituserenvironment no"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.1.23": [
+  {
+   "t": "cmd",
+   "c": "sshd -T | grep -i usepam",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "usepam yes"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.2.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q sudo",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.2": [
+  {
+   "t": "cmd",
+   "c": "find /etc/sudoers /etc/sudoers.d/ -type f \\( -perm /0337 -o ! -user root -o ! -group root \\)",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.3": [
+  {
+   "t": "cmd",
+   "c": "find /etc/sudoers.d -maxdepth 0 -type d \\( -perm /0027 -o ! -user root -o ! -group root \\)",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.4": [
+  {
+   "t": "cmd",
+   "c": "grep -rPi -- '^\\h*Defaults\\h+([^#\\n\\r]+,\\h*)?!use_pty\\b' /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.5": [
+  {
+   "t": "cmd",
+   "c": "grep -rPsi \"^\\h*Defaults\\h+([^#]+,\\h*)?logfile\\h*=\\h*(\\\"|\\')?\\H+(\\\"|\\')?(,\\h*\\H+\\h*)*\\h*(#.*)?$\" /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Defaults logfile=\"/var/log/sudo.log\""
+     ]
+    ]
+   }
+  }
+ ],
+ "5.2.6": [
+  {
+   "t": "cmd",
+   "c": "grep -r \"^[^#].*NOPASSWD\" /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.7": [
+  {
+   "t": "cmd",
+   "c": "grep -r '^[^#].*!authenticate' /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.8": [
+  {
+   "t": "cmd",
+   "c": "grep -rPi -- '^\\h*Defaults\\h+([^#]+,\\h*)?pwfeedback\\b' /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.9": [
+  {
+   "t": "cmd",
+   "c": "grep -rPi -- '^\\h*Defaults\\h+([^#]+,\\h*)?visiblepw\\b' /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.10": [
+  {
+   "t": "cmd",
+   "c": "grep -roPi -- 'timestamp_timeout\\h*=\\h*\\K-?[0-9.]+' /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.11": [
+  {
+   "t": "cmd",
+   "c": "grep -rPi -- 'timestamp_type\\h*=\\h*global' /etc/sudoers /etc/sudoers.d/",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.12": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi '^\\h*auth\\h+(?:required|requisite)\\h+pam_wheel\\.so\\h+(?:[^#\\n\\r]+\\h+)?((?!\\2)(use_uid\\b|group=\\H+\\b))\\h+(?:[^#\\n\\r]+\\h+)?((?!\\1)(use_uid\\b|group=\\H+\\b))(\\h+.*)?$' /etc/pam.d/su",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep <group_name> /etc/group",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.3.1.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q pam",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.1.2": [
+  {
+   "t": "cmd",
+   "c": "rpm -q authselect",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.1.3": [
+  {
+   "t": "cmd",
+   "c": "rpm -q libpwquality",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.2.1": [
+  {
+   "t": "cmd",
+   "c": "authselect current",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "authselect check",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.2.2": [
+  {
+   "t": "cmd",
+   "c": "authselect check",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -P -- '\\bpam_faillock\\.so\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.2.3": [
+  {
+   "t": "cmd",
+   "c": "authselect check",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -P -- '\\bpam_pwquality\\.so\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.2.4": [
+  {
+   "t": "cmd",
+   "c": "authselect check",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -P -- '\\bpam_pwhistory\\.so\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.2.5": [
+  {
+   "t": "cmd",
+   "c": "authselect check",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -P -- '\\bpam_unix\\.so\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.3.1.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*deny\\h*=\\h*[1-5]\\b' /etc/security/faillock.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*auth\\h+(requisite|required|sufficient)\\h+pam_faillock\\.so\\h+([^#\\n\\r]+\\h+)?deny\\h*=\\h*(0|[6-9]|[1-9][0-9]+)\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*unlock_time\\h*=\\h*(0|9[0-9][0-9]|[1-9][0-9]{3,})\\b' /etc/security/faillock.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*auth\\h+(requisite|required|sufficient)\\h+pam_faillock\\.so\\h+([^#\\n\\r]+\\h+)?unlock_time\\h*=\\h*([1-9]|[1-9][0-9]|[1-8][0-9][0-9])\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*(even_deny_root|root_unlock_time\\h*=\\h*\\d+)\\b' /etc/security/faillock.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "root_unlock_time = 60"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*root_unlock_time\\h*=\\h*([1-9]|[1-5][0-9])\\b' /etc/security/faillock.conf",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*auth\\h+([^#\\n\\r]+\\h+)pam_faillock\\.so\\h+([^#\\n\\r]+\\h+)?root_unlock_time\\h*=\\h*([1-9]|[1-5][0-9])\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.2.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*difok\\h*=\\h*([2-9]|[1-9][0-9]+)\\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*password\\h+(requisite|required|sufficient)\\h+pam_pwquality\\.so\\h+([^#\\n\\r]+\\h+)?difok\\h*=\\h*([0-1])\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.2.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*minlen\\h*=\\h*(1[4-9]|[2-9][0-9]|[1-9][0-9]{2,})\\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*password\\h+(requisite|required|sufficient)\\h+pam_pwquality\\.so\\h+([^#\\n\\r]+\\h+)?minlen\\h*=\\h*([0-9]|1[0-3])\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.2.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*(minclass|[dulo]credit)\\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "/etc/security/pwquality.conf.d/50-pwcomplexity.conf:dcredit = -1 /etc/security/pwquality.conf.d/50-pwcomplexity.conf:ucredit = -1 /etc/security/pwquality.conf.d/50-pwcomplexity.conf:ocredit = -1 /etc/security/pwquality.conf.d/50-pwcomplexity.conf:lcredit = -1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*password\\h+(requisite|required|sufficient)\\h+pam_pwquality\\.so\\h+([^#\\n\\r]+\\h+)?(minclass=[0-3]|[dulo]credit=[^-]\\d*)\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.2.4": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*maxrepeat\\h*=\\h*[1-3]\\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*password\\h+(requisite|required|sufficient)\\h+pam_pwquality\\.so\\h+([^#\\n\\r]+\\h+)?maxrepeat\\h*=\\h*(0|[4-9]|[1-9][0-9]+)\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.2.5": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*maxsequence\\h*=\\h*[1-3]\\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*password\\h+(requisite|required|sufficient)\\h+pam_pwquality\\.so\\h+([^#\\n\\r]+\\h+)?maxsequence\\h*=\\h*(0|[4-9]|[1-9][0-9]+)\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.2.6": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*dictcheck\\h*=\\h*0\\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*password\\h+(requisite|required|sufficient)\\h+pam_pwquality\\.so\\h+([^#\\n\\r]+\\h+)?dictcheck\\h*=\\h*0\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.2.7": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^\\h*enforce_for_root\\b' /etc/security/pwquality.conf /etc/security/pwquality.conf.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.3.3.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*password\\h+(requisite|required)\\h+pam_pwhistory\\.so\\h+([^#\\n\\r]+\\h+)?remember=(2[4-9]|[3-9][0-9]|[1-9][0-9]{2,})\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.3.3.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*password\\h+(requisite|required)\\h+pam_pwhistory\\.so\\h+([^#\\n\\r]+\\h+)?enforce_for_root\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.3.3.3": [
+  {
+   "t": "cmd",
+   "c": "grep -P -- '^\\h*password\\h+([^#\\n\\r]+)\\h+pam_pwhistory\\.so\\h+([^#\\n\\r]+\\h+)?use_authtok\\b' /etc/pam.d/{password,system}-auth",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "/etc/pam.d/password-auth:password   required   pam_pwhistory.so use_authtok",
+      "/etc/pam.d/system-auth:password   required   pam_pwhistory.so use_authtok"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.3.3.4.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*(auth|account|password|session)\\h+(requisite|required|sufficient)\\h+pam_unix\\.so\\h+([^#\\n\\r]+\\h+)?nullok\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.4.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*password\\h+([^#\\n\\r]+\\h+)?pam_unix\\.so\\h+([^#\\n\\r]+\\h+)?remember=' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.3.3.4.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*password\\h+(requisite|required|sufficient)\\h+pam_unix\\.so(\\h+[^#\\n\\r]+)?\\h+(sha512|yescrypt)\\b' /etc/pam.d/system-auth /etc/pam.d/password-auth",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.3.4.4": [
+  {
+   "t": "cmd",
+   "c": "grep -P -- '^\\h*password\\h+([^#\\n\\r]+)\\h+pam_unix\\.so\\h+([^#\\n\\r]+\\h+)?use_authtok\\b' /etc/pam.d/{password,system}-auth",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "/etc/pam.d/password-auth:password   sufficient   pam_unix.so sha512 shadow use_authtok",
+      "/etc/pam.d/system-auth:password   sufficient   pam_unix.so sha512 shadow use_authtok"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.4.1.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*PASS_MAX_DAYS\\h+\\d+\\b' /etc/login.defs",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2~/^\\$.+\\$/) {if($5 > 365 || $5 < 1)print \"User: \" $1 \" PASS_MAX_DAYS: \" $5}' /etc/shadow",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*PASS_MIN_DAYS\\h+\\d+\\b' /etc/login.defs",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2~/^\\$.+\\$/) {if($4 < 1)print \"User: \" $1 \" PASS_MIN_DAYS: \" $4}' /etc/shadow",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*PASS_WARN_AGE\\h+\\d+\\b' /etc/login.defs",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2~/^\\$.+\\$/) {if($6 < 7)print \"User: \" $1 \" PASS_WARN_AGE: \" $6}' /etc/shadow",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.1.4": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*ENCRYPT_METHOD\\h+(SHA512|YESCRYPT)\\b' /etc/login.defs",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.1.5": [
+  {
+   "t": "cmd",
+   "c": "useradd -D | grep INACTIVE",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2~/^\\$.+\\$/) {if($7 == \"\" || $7 > 45 || $7 < 0)print \"User: \" $1 \" INACTIVE: \" $7 \" days\"}' /etc/shadow",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.2.1": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($3 == 0) { print $1 }' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.2.2": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($4 == 0) { print $1 }' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.2.3": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($3 == 0) { print $1 }' /etc/group",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.2.4": [
+  {
+   "t": "cmd",
+   "c": "passwd -S root | awk '$2 ~ /^(P|L)/ {print \"User: \\\"\" $1 \"\\\" Password is status: \" $2}'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "User: \"root\" Password is status: PS"
+     ]
+    ]
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "5.4.2.5": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_pmask=\"0022\"\n   l_root_path=\"$(su - root -c 'printf \"%s\" \"$PATH\"')\"\n   grep -q  -- \"::\" <<< \"$l_root_path\" && echo \" - root's PATH contains an empty directory (::)\"\n   grep -Pq -- \":\\h*$\" <<< \"$l_root_path\" && echo \" - root's PATH ends with a trailing colon (:)\"\n   grep -Pq -- '(^\\h*|:)\\.(:|\\h*$)' <<< \"$l_root_path\" && echo \" - root's PATH contains the current working directory (.)\"\n   IFS=\":\" read -ra a_path_loc <<< \"$l_root_path\"\n   for l_path in \"${a_path_loc[@]}\"; do\n      [ -z \"$l_path\" ] && continue\n      if [ -d \"$l_path\" ]; then\n         while IFS=: read -r l_fmode l_fown; do\n            [ \"$l_fown\" != \"root\" ] && echo \" - Directory \\\"$l_path\\\" is owned by \\\"$l_fown\\\" (should be owned by root)\"\n            [ $(( l_fmode & l_pmask )) -gt 0 ] && echo \" - Directory \\\"$l_path\\\" is mode \\\"$l_fmode\\\" (should be 0755 or more restrictive)\"\n         done <<< \"$(stat -Lc '%#a:%U' \"$l_path\")\"\n      elif [[ \"$l_path\" != /* ]]; then\n         echo \" - \\\"$l_path\\\" is a relative entry that does not exist\"\n      else\n         l_anc=\"$(dirname \"$(readlink -m \"$l_path\")\")\"\n         while :; do\n            if [ -e \"$l_anc\" ]; then\n               while IFS=: read -r l_fmode l_fown; do\n                  if [ \"$l_fown\" != \"root\" ] || [ $(( l_fmode & l_pmask )) -gt 0 ]; then\n                     echo \" - \\\"$l_path\\\" does not exist and could be created by a user other than root (\\\"$l_anc\\\" is owned by \\\"$l_fown\\\", mode \\\"$l_fmode\\\")\"\n                  fi\n               done <<< \"$(stat -Lc '%#a:%U' \"$l_anc\")\"\n            fi\n            [ \"$l_anc\" = \"/\" ] && break\n            l_anc=\"$(dirname \"$l_anc\")\"\n         done\n      fi\n   done\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.2.6": [
+  {
+   "t": "cmd",
+   "c": "su - root -c 'umask'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.2.7": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_valid_shells=\"^($(awk -F/ '($NF != \"nologin\" && $NF != \"false\") {print}' /etc/shells | paste -s -d '|' -))$\"\n   awk -v pat=\"$l_valid_shells\" -F: '($1!~/^(root|halt|sync|shutdown|nfsnobody)$/ && ($3<'\"$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\"' || $3 == 65534) && $(NF) ~ pat) {print \"Service account: \\\"\" $1 \"\\\" has a valid shell: \" $7}' /etc/passwd\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.2.8": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_valid_shells=\"^($(awk -F/ '($NF != \"nologin\" && $NF != \"false\") {print}' /etc/shells | paste -s -d '|' -))$\"\n   while IFS= read -r l_user; do\n      passwd -S \"$l_user\" | awk '$2 !~ /^L/ {print \"Account: \\\"\" $1 \"\\\" does not have a valid login shell and is not locked\"}'\n   done < <(awk -v pat=\"$l_valid_shells\" -F: '($1 != \"root\" && $(NF) !~ pat) {print $1}' /etc/passwd)\n}",
+   "e": {
+    "k": "empty"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "5.4.3.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps '^\\h*([^#\\n\\r]+)?\\/nologin\\b' /etc/shells",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.3.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n{\n   l_max=900\n   a_files=()\n   while IFS= read -r l_file; do a_files+=(\"$l_file\"); done < <(grep -Pls -- '^([^#\\n\\r]+)?\\bTMOUT\\b' \\\n      /etc/*bashrc /etc/profile /etc/profile.d/*.sh /etc/profile.d/sh.local \\\n      /usr/etc/profile.d/*.sh /usr/etc/profile.d/sh.local 2>/dev/null)\n   l_set=0\n   for l_file in \"${a_files[@]}\"; do\n      l_val=\"$(grep -Po -- '^([^#\\n\\r]+)?\\bTMOUT=\\d+\\b' \"$l_file\" | awk -F= '{v=$2} END{if (NR>0) print v}')\"\n      [ -z \"$l_val\" ] && continue\n      l_set=1\n      l_ro=\"$(grep -P -- '^\\h*(typeset\\h\\-xr\\hTMOUT=\\d+|([^#\\n\\r]+)?\\breadonly\\h+TMOUT\\b)' \"$l_file\")\"\n      l_exp=\"$(grep -P -- '^\\h*(typeset\\h\\-xr\\hTMOUT=\\d+|([^#\\n\\r]+)?\\bexport\\b([^#\\n\\r]+\\b)?TMOUT\\b)' \"$l_file\")\"\n      [ \"$l_val\" -gt 0 ] && [ \"$l_val\" -le \"$l_max\" ] || echo \"$l_file: TMOUT=$l_val is out of range (must be >0 and <=$l_max)\"\n      [ -n \"$l_ro\" ]  || echo \"$l_file: TMOUT is not marked readonly\"\n      [ -n \"$l_exp\" ] || echo \"$l_file: TMOUT is not exported\"\n   done\n   [ \"$l_set\" -eq 0 ] && echo \"TMOUT is not set in any shell initialization file\"\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.4.3.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*UMASK\\h+\\H+' /etc/login.defs",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.3.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n{\n   l_floor=$(( 8#0027 ))\n\n   # Convert a umask argument (octal \"0027\" or symbolic \"u=rwx,g=rx,o=\") to its\n   # decimal deny-bits value; prints \"INVALID\" for a form that cannot be\n   # evaluated statically (relative +/- operators or unknown tokens).\n   f_umask_to_dec() {\n      local l_arg=\"$1\" l_u=0 l_g=0 l_o=0 l_clause l_who l_perms l_bits l_deny\n      if [[ \"$l_arg\" =~ ^[0-7]{3,4}$ ]]; then\n         printf '%d' \"$(( 8#$l_arg ))\"; return 0\n      fi\n      local IFS=','\n      local -a a_clauses=( $l_arg )\n      for l_clause in \"${a_clauses[@]}\"; do\n         if [[ \"$l_clause\" =~ ^([augo]+)=([rwx]*)$ ]]; then\n            l_who=\"${BASH_REMATCH[1]}\"; l_perms=\"${BASH_REMATCH[2]}\"; l_bits=0\n            [[ \"$l_perms\" == *r* ]] && l_bits=$(( l_bits | 4 ))\n            [[ \"$l_perms\" == *w* ]] && l_bits=$(( l_bits | 2 ))\n            [[ \"$l_perms\" == *x* ]] && l_bits=$(( l_bits | 1 ))\n            l_deny=$(( 7 - l_bits ))\n            [[ \"$l_who\" == *a* ]] && { l_u=$l_deny; l_g=$l_deny; l_o=$l_deny; }\n            [[ \"$l_who\" == *u* ]] && l_u=$l_deny\n            [[ \"$l_who\" == *g* ]] && l_g=$l_deny\n            [[ \"$l_who\" == *o* ]] && l_o=$l_deny\n         else\n            printf 'INVALID'; return 0\n         fi\n      done\n      printf '%d' \"$(( l_u * 64 + l_g * 8 + l_o ))\"\n   }\n\n   a_files=(/etc/profile /etc/bashrc /etc/bash.bashrc /etc/profile.d/sh.local)\n   while IFS= read -r -d '' l_file; do\n      a_files+=(\"$l_file\")\n   done < <(find /etc/profile.d/ -type f -name '*.sh' -print0 2>/dev/null)\n\n   for l_file in \"${a_files[@]}\"; do\n      [ -r \"$l_file\" ] || continue\n      grep -Psi -- '^\\h*umask\\h+\\S' \"$l_file\" 2>/dev/null | while IFS= read -r l_line; do\n         l_arg=\"$(printf '%s' \"$l_line\" | grep -Poi -- '^\\h*umask\\h+\\K[^[:space:]#]+')\"\n         [ -n \"$l_arg\" ] || continue\n         l_dec=\"$(f_umask_to_dec \"$l_arg\")\"\n         { [ \"$l_dec\" = \"INVALID\" ] || [ \"$(( l_dec & l_floor ))\" -ne\n\"$l_floor\" ]; } && printf '%s: %s\\n' \"$l_file\" \"$l_line\"\n      done\n   done\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.1.1.1": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-active systemd-journald.service",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "active"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.1.1.2": [
+  {
+   "t": "cmd",
+   "c": "systemctl show -p Id -p UnitFileState -p ActiveState systemd-journal-remote.socket systemd-journal-remote.service | awk -v RS='' '{ id=\"\"; u=0; for(i=1;i<=NF;i++){ if($i ~ /^Id=/) id=substr($i,4); if($i ~ /^UnitFileState=(enabled|enabled-runtime)$/) u=1; if($i ~ /^ActiveState=active$/) u=1 } if(u) print id \" is in use\" }'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.1.1.3": [
+  {
+   "t": "cmd",
+   "c": "systemd-analyze cat-config systemd/journald.conf | grep -Pi -- '^\\h*ForwardToSyslog\\h*=' | tail -n 1",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "ForwardToSyslog=yes"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.1.1.4": [
+  {
+   "t": "cmd",
+   "c": "systemd-analyze cat-config systemd/journald.conf | tac | grep -Psi -- '^\\h*(SystemMaxUse|SystemKeepFree|SystemMaxFileSize|RuntimeMaxUse|RuntimeKeepFree|RuntimeMaxFileSize|MaxFileSec)\\h*='",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.1.5": [
+  {
+   "t": "cmd",
+   "c": "systemd-tmpfiles --cat-config | grep -P -- '/var/log/journal/.*\\.journal'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find /var/log/journal /run/log/journal -type f -name '*.journal*' -perm /0137",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.1.2.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q rsyslog",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.2": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled rsyslog.service",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active rsyslog.service",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_conf=(/etc/rsyslog.conf /etc/rsyslog.d/*.conf)\n   while IFS= read -r l_inc; do\n      for l_f in $l_inc; do\n         [ -d \"$l_f\" ] && a_conf+=(\"$l_f\"/*.conf) || a_conf+=(\"$l_f\")\n      done\n   done < <(grep -Psoih -- '^\\h*(?:\\$IncludeConfig\\h+|include\\h*\\(\\h*file\\h*=\\h*\"?)\\K[^\")\\h]+' \"${a_conf[@]}\" 2>/dev/null)\n   grep -Psi -- '^\\h*(\\$FileCreateMode\\h+|[^#]*\\btype\\h*=\\h*\"?omfile\"?[^#]*\\bfileCreateMode\\h*=\\h*\"?)0[0-7]{3}' \"${a_conf[@]}\" 2>/dev/null\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.4": [
+  {
+   "t": "cmd",
+   "c": "find /etc/rsyslog.conf -not -type l \\( ! -user root -o ! -group root -o -perm /0137 \\) 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find /etc/rsyslog.d/ -type f -name '*.conf' \\( ! -user root -o ! -group root -o -perm /0137 \\) 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.1.2.5": [
+  {
+   "t": "cmd",
+   "c": "find /etc/rsyslog.d/ -maxdepth 0 -type d \\( ! -user root -o ! -group root -o -perm /0022 \\) 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.1.2.6": [
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^[^#]*(WorkDirectory|workDirectory)\\s*[= ]' /etc/rsyslog.conf /etc/rsyslog.d/*.conf 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find /var/lib/rsyslog -maxdepth 0 -type d \\( ! -user root -o ! -group root -o -perm /0077 \\) 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.1.2.7": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_conf=(/etc/rsyslog.conf /etc/rsyslog.d/*.conf)\n   while IFS= read -r l_inc; do\n      for l_f in $l_inc; do\n         [ -d \"$l_f\" ] && a_conf+=(\"$l_f\"/*.conf) || a_conf+=(\"$l_f\")\n      done\n   done < <(grep -Psoih -- '^\\h*(?:\\$IncludeConfig\\h+|include\\h*\\(\\h*file\\h*=\\h*\"?)\\K[^\")\\h]+' \"${a_conf[@]}\" 2>/dev/null)\n   grep -Psi -- '^\\h*module\\(load=\"?(imtcp|imudp|imptcp|imrelp)\"?\\)' \"${a_conf[@]}\" 2>/dev/null\n   grep -Psi -- '^\\h*input\\(type=\"?(imtcp|imudp|imptcp|imrelp)\"?' \"${a_conf[@]}\" 2>/dev/null\n   grep -Psi -- '^\\h*\\$ModLoad\\h+(imtcp|imudp|imptcp|imrelp)\\b' \"${a_conf[@]}\" 2>/dev/null\n   grep -Psi -- '^\\h*\\$(InputTCPServerRun|UDPServerRun|InputPTCPServerRun|InputRELPServerRun)\\b' \"${a_conf[@]}\" 2>/dev/null\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.1.2.8": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_conf=(/etc/rsyslog.conf /etc/rsyslog.d/*.conf)\n   while IFS= read -r l_inc; do\n      for l_f in $l_inc; do\n         [ -d \"$l_f\" ] && a_conf+=(\"$l_f\"/*.conf) || a_conf+=(\"$l_f\")\n      done\n   done < <(grep -Psoih -- '^\\h*(?:\\$IncludeConfig\\h+|include\\h*\\(\\h*file\\h*=\\h*\"?)\\K[^\")\\h]+' \"${a_conf[@]}\" 2>/dev/null)\n   grep -Ph -- '^\\h*[^#[:space:]]' \"${a_conf[@]}\" 2>/dev/null\n}",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ls -l /var/log/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.9": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_conf=(/etc/rsyslog.conf /etc/rsyslog.d/*.conf)\n   while IFS= read -r l_inc; do\n      for l_f in $l_inc; do\n         [ -d \"$l_f\" ] && a_conf+=(\"$l_f\"/*.conf) || a_conf+=(\"$l_f\")\n      done\n   done < <(grep -Psoih -- '^\\h*(?:\\$IncludeConfig\\h+|include\\h*\\(\\h*file\\h*=\\h*\"?)\\K[^\")\\h]+' \"${a_conf[@]}\" 2>/dev/null)\n   grep -Psi -- '^\\h*[^#]\\S*\\h+@@\\S+' \"${a_conf[@]}\" 2>/dev/null\n   grep -Psi -- '^\\h*[^#]*\\baction\\h*\\((?=[^#]*\\bprotocol\\h*=\\h*\"?tcp\\b)[^#]*\\btarget\\h*=\\h*\"?[^#\"\\h)]+' \"${a_conf[@]}\" 2>/dev/null\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.10": [
+  {
+   "t": "cmd",
+   "c": "rpm -q rsyslog-openssl",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.11": [
+  {
+   "t": "cmd",
+   "c": "grep -Psoih -- '^\\h*(?:\\$IncludeConfig\\h+|include\\h*\\(\\h*file\\h*=\\h*\"?)\\K[^\")\\h]+' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi --\n'^[^#]*(StreamDriver|DefaultNetstreamDriver)(\\.Name)?\\s*[= ]\\s*\"?(gtls|ossl)\"?' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^[^#]*(StreamDriverMode\\s*=\\s*\"?1\"?|ActionSendStreamDriverMode\\s+1)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^[^#]*(StreamDriverAuthMode\\s*=\\s*\"?(x509/name|x509/certvalid|x509/fingerprint|anon)\"?|ActionSendStreamDriverAuthMode\\s+(x509/name|x509/certvalid|x509/fingerprint|anon))' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^[^#]*(port\\s*=\\s*\"?6514\"?|:6514)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.12": [
+  {
+   "t": "cmd",
+   "c": "grep -Psoih -- '^\\h*(?:\\$IncludeConfig\\h+|include\\h*\\(\\h*file\\h*=\\h*\"?)\\K[^\")\\h]+' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '^[^#]*(DefaultNetstreamDriverCAFile|StreamDriver\\.CAFile)\\s*[= ]' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "openssl x509 -in /etc/pki/tls/certs/ca-bundle.crt -noout -subject",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.13": [
+  {
+   "t": "cmd",
+   "c": "grep -Psoih -- '^\\h*(?:\\$IncludeConfig\\h+|include\\h*\\(\\h*file\\h*=\\h*\"?)\\K[^\")\\h]+' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '(DefaultNetstreamDriverCertFile|StreamDriver\\.CertFile)\\h*[= ]' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psi -- '(DefaultNetstreamDriverKeyFile|StreamDriver\\.KeyFile)\\h*[= ]' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ls -l /etc/pki/tls/certs/rsyslog-client.crt /etc/pki/tls/private/rsyslog-client.key",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2.14": [
+  {
+   "t": "cmd",
+   "c": "grep -PH '^\\h*(daily|weekly|monthly|rotate|maxage|compress|create)\\b' /etc/logrotate.conf /etc/logrotate.d/*",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.3.1": [
+  {
+   "t": "cmd",
+   "c": "find -L /var/log -type f \\( -perm /0137 -o ! -user root -o ! -group root \\) -exec stat -Lc '%n %U %G %#a' {} +",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.1.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q audit audit-libs",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.1.2": [
+  {
+   "t": "cmd",
+   "c": "grubby --info=ALL | grep -Po '\\baudit=1\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "audit=1"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psoi -- '^\\h*GRUB_CMDLINE_LINUX=\"([^#\\n\\r]+\\h+)?audit=1\\b' /etc/default/grub",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.1.3": [
+  {
+   "t": "cmd",
+   "c": "grubby --info=ALL | grep -Po \"\\baudit_backlog_limit=\\d+\\b\"",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Psoi -- '^\\h*GRUB_CMDLINE_LINUX=\"([^#\\n\\r]+\\h+)?\\baudit_backlog_limit=\\d+\\b' /etc/default/grub",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.1.4": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled auditd",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "enabled"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active auditd",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "active"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.2.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Po -- '^\\h*max_log_file\\h*=\\h*\\d+\\b' /etc/audit/auditd.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.2.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*max_log_file_action\\h*=\\h*keep_logs\\b' /etc/audit/auditd.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "max_log_file_action = keep_logs"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.2.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*disk_full_action\\h*=\\h*(halt|single)\\b' /etc/audit/auditd.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*disk_error_action\\h*=\\h*(syslog|single|halt)\\b' /etc/audit/auditd.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.2.4": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*space_left_action\\h*=\\h*(email|exec|single|halt)\\b' /etc/audit/auditd.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "space_left_action = email"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi -- '^\\h*admin_space_left_action\\h*=\\h*(single|halt)\\b' /etc/audit/auditd.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "admin_space_left_action = single"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '\\bsudoers(\\.d)?\\b' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/sudoers -F perm=wa -F key=scope",
+      "-a always,exit -S all -F dir=/etc/sudoers.d -F perm=wa -F key=scope"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '\\bsudoers(\\.d)?\\b'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/sudoers -F perm=wa -F key=scope",
+      "-a always,exit -S all -F dir=/etc/sudoers.d -F perm=wa -F key=scope"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'execve' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -C euid!=uid -F auid!=unset -S execve,execveat -k user_emulation",
+      "-a always,exit -F arch=b32 -C euid!=uid -F auid!=unset -S execve,execveat -k user_emulation"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'execve'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S execve,execveat -C uid!=euid -F auid!=-1 -F key=user_emulation",
+      "-a always,exit -F arch=b32 -S execve,execveat -C uid!=euid -F auid!=-1 -F key=user_emulation"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.3": [
+  {
+   "t": "cmd",
+   "c": "grep -rPsi \"^\\\\h*Defaults\\\\h+([^#]+,\\\\h*)?logfile\\\\h*=\\\\h*(\\\"|\\')?\\\\H+(\\\"|\\')?(,\\\\h*\\\\H+\\\\h*)*\\\\h*(#.*)?$\" /etc/sudoers*",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'sudo.log' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/var/log/sudo.log -F perm=wa -F key=sudo_log_file"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'sudo.log'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/var/log/sudo.log -F perm=wa -F key=sudo_log_file"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.4": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '(adjtimex|settimeofday|clock_settime|/etc/localtime)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S adjtimex,settimeofday -k time-change",
+      "-a always,exit -F arch=b32 -S adjtimex,settimeofday -k time-change",
+      "-a always,exit -F arch=b64 -S clock_settime -F a0=0x0 -k time-change",
+      "-a always,exit -F arch=b32 -S clock_settime -F a0=0x0 -k time-change",
+      "-a always,exit -S all -F path=/etc/localtime -F perm=wa -k time-change"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '(adjtimex|settimeofday|clock_settime|/etc/localtime)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S adjtimex,settimeofday -F key=time-change",
+      "-a always,exit -F arch=b32 -S adjtimex,settimeofday -F key=time-change",
+      "-a always,exit -F arch=b64 -S clock_settime -F a0=0x0 -F key=time-change",
+      "-a always,exit -F arch=b32 -S clock_settime -F a0=0x0 -F key=time-change",
+      "-a always,exit -S all -F path=/etc/localtime -F perm=wa -F key=time-change"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.5": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'sethostname' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale",
+      "-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'sethostname'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S sethostname,setdomainname -F key=system-locale",
+      "-a always,exit -F arch=b32 -S sethostname,setdomainname -F key=system-locale"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.6": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '/etc/issue' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/issue -F perm=wa -F key=system-locale",
+      "-a always,exit -S all -F path=/etc/issue.net -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '/etc/issue'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/issue -F perm=wa -F key=system-locale",
+      "-a always,exit -S all -F path=/etc/issue.net -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.7": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '/etc/host' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/hosts -F perm=wa -F key=system-locale",
+      "-a always,exit -S all -F path=/etc/hostname -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '/etc/host'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/hosts -F perm=wa -F key=system-locale",
+      "-a always,exit -S all -F path=/etc/hostname -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.8": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '(sysconfig/network|system-connections)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/sysconfig/network -F perm=wa -F key=system-locale",
+      "-a always,exit -S all -F dir=/etc/NetworkManager/system-connections -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '(sysconfig/network|system-connections)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/sysconfig/network -F perm=wa -F key=system-locale",
+      "-a always,exit -S all -F dir=/etc/NetworkManager/system-connections -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.9": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '/etc/systemd/network' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F dir=/etc/systemd/network -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '/etc/systemd/network'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F dir=/etc/systemd/network -F perm=wa -F key=system-locale"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.10": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   UID_MIN=\"$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\"\n   for PARTITION in $(findmnt -n -l -k -it $(awk '/nodev/ { print $2 }' /proc/filesystems | paste -sd,) | grep -Pv \"noexec|nosuid\" | awk '{print $1}'); do\n      while IFS= read -r FILE; do\n         ok=\"\"\n         while IFS= read -r L; do\n            grep -Pq -- '-a\\s+(always,exit|exit,always)' <<< \"$L\" \\\n            && grep -Pq -- '-F\\s+perm=x' <<< \"$L\" \\\n            && grep -Pq -- \"-F\\s+auid>=${UID_MIN}\" <<< \"$L\" \\\n            && grep -Pq -- '-F\\s+auid!=(unset|-1|4294967295)' <<< \"$L\" && ok=\"Y\"\n         done < <(grep -h -- \"path=${FILE}\" /etc/audit/rules.d/*.rules 2>/dev/null)\n         [ -z \"$ok\" ] && printf 'MISSING or incomplete on-disk rule: %s\\n' \"$FILE\"\n      done < <(find \"${PARTITION}\" -xdev \\( -path \"*/containers/storage/*\" -o -path \"*/containerd/*\" -o -path \"*/kubelet/*\" -o -path \"/snap/*\" \\) -prune -o -perm /6000 -type f -print)\n   done\n}",
+   "e": {
+    "k": "empty"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   UID_MIN=\"$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\"\n   RUNNING=\"$(auditctl -l)\"\n   for PARTITION in $(findmnt -n -l -k -it $(awk '/nodev/ { print $2 }' /proc/filesystems | paste -sd,) | grep -Pv \"noexec|nosuid\" | awk '{print $1}'); do\n      while IFS= read -r FILE; do\n         ok=\"\"\n         while IFS= read -r L; do\n            grep -Pq -- '-a\\s+(always,exit|exit,always)' <<< \"$L\" \\\n            && grep -Pq -- '-F\\s+perm=x' <<< \"$L\" \\\n            && grep -Pq -- \"-F\\s+auid>=${UID_MIN}\" <<< \"$L\" \\\n            && grep -Pq -- '-F\\s+auid!=(unset|-1|4294967295)' <<< \"$L\" && ok=\"Y\"\n         done < <(printf '%s\\n' \"$RUNNING\" | grep -- \"path=${FILE}\")\n         [ -z \"$ok\" ] && printf 'MISSING or incomplete loaded rule: %s\\n' \"$FILE\"\n      done < <(find \"${PARTITION}\" -xdev \\( -path \"*/containers/storage/*\" -o -path \"*/containerd/*\" -o -path \"*/kubelet/*\" -o -path \"/snap/*\" \\) -prune -o -perm /6000 -type f -print)\n   done\n}",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.2.3.11": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '(EACCES|EPERM)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access",
+      "-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access",
+      "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access",
+      "-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '(EACCES|EPERM)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=access",
+      "-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=access",
+      "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=access",
+      "-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=access"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.12": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '/etc/group' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/group -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '/etc/group'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/group -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.13": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '/etc/passwd' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/passwd -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '/etc/passwd'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/passwd -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.14": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'shadow' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/shadow -F perm=wa -F key=identity",
+      "-a always,exit -S all -F path=/etc/gshadow -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'shadow'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/shadow -F perm=wa -F key=identity",
+      "-a always,exit -S all -F path=/etc/gshadow -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.15": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'opasswd' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/security/opasswd -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'opasswd'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/security/opasswd -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.16": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'nsswitch' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/nsswitch.conf -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'nsswitch'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/nsswitch.conf -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.17": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'pam' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/pam.conf -F perm=wa -F key=identity",
+      "-a always,exit -S all -F dir=/etc/pam.d -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'pam'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/etc/pam.conf -F perm=wa -F key=identity",
+      "-a always,exit -S all -F dir=/etc/pam.d -F perm=wa -F key=identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.18": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'chmod' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -F key=perm_mod"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'chmod'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.19": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'chown' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=unset -F key=perm_mod"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'chown'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.20": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'xattr' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=unset -F key=perm_mod"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'xattr'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.21": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'mount' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k mounts",
+      "-a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=unset -k mounts"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'mount'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=-1 -F key=mounts",
+      "-a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=-1 -F key=mounts"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.22": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '(utmp|wtmp|btmp)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/var/run/utmp -F perm=wa -F key=session",
+      "-a always,exit -S all -F path=/var/log/wtmp -F perm=wa -F key=session",
+      "-a always,exit -S all -F path=/var/log/btmp -F perm=wa -F key=session"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '(utmp|wtmp|btmp)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/var/run/utmp -F perm=wa -F key=session",
+      "-a always,exit -S all -F path=/var/log/wtmp -F perm=wa -F key=session",
+      "-a always,exit -S all -F path=/var/log/btmp -F perm=wa -F key=session"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.23": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '(lastlog|faillock)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/var/log/lastlog -F perm=wa -F key=logins",
+      "-a always,exit -S all -F dir=/var/run/faillock -F perm=wa -F key=logins"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '(lastlog|faillock)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/var/log/lastlog -F perm=wa -F key=logins",
+      "-a always,exit -S all -F dir=/var/run/faillock -F perm=wa -F key=logins"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.24": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'unlink' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S unlink,unlinkat -F auid>=1000 -F auid!=unset -F key=delete",
+      "-a always,exit -F arch=b32 -S unlink,unlinkat -F auid>=1000 -F auid!=unset -F key=delete"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'unlink'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S unlink,unlinkat -F auid>=1000 -F auid!=-1 -F key=delete",
+      "-a always,exit -F arch=b32 -S unlink,unlinkat -F auid>=1000 -F auid!=-1 -F key=delete"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.25": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'rename' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S rename,renameat,renameat2 -F auid>=1000 -F auid!=unset -F key=delete",
+      "-a always,exit -F arch=b32 -S rename,renameat,renameat2 -F auid>=1000 -F auid!=unset -F key=delete"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'rename'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S rename,renameat,renameat2 -F auid>=1000 -F auid!=-1 -F key=delete",
+      "-a always,exit -F arch=b32 -S rename,renameat,renameat2 -F auid>=1000 -F auid!=-1 -F key=delete"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.26": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'selinux' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F dir=/etc/selinux -F perm=wa -F key=MAC-policy",
+      "-a always,exit -S all -F dir=/usr/share/selinux -F perm=wa -F key=MAC-policy",
+      "-a always,exit -S all -F dir=/var/lib/selinux -F perm=wa -F key=MAC-policy"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'selinux'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F dir=/etc/selinux -F perm=wa -F key=MAC-policy",
+      "-a always,exit -S all -F dir=/usr/share/selinux -F perm=wa -F key=MAC-policy",
+      "-a always,exit -S all -F dir=/var/lib/selinux -F perm=wa -F key=MAC-policy"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.27": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'chcon' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'chcon'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.28": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'setfacl' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'setfacl'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.29": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'chacl' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'chacl'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.30": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'usermod' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -k usermod"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'usermod'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=-1 -F key=usermod"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.31": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '/usr/bin/kmod' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset -k kernel_modules"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- '/usr/bin/kmod'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=-1 -F key=kernel_modules"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.32": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'init_module' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k kernel_modules",
+      "-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k kernel_modules"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'init_module'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=kernel_modules",
+      "-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=kernel_modules"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.33": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- 'delete_module' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k kernel_modules",
+      "-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=unset -k kernel_modules"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -Ps -- 'delete_module'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=kernel_modules",
+      "-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=kernel_modules"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.34": [
+  {
+   "t": "cmd",
+   "c": "grep -Phs -- '^\\h*-[aA]\\h*(task,never|never,task)\\b' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep -P -- '^-a\\h+never,task\\b'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.3.35": [
+  {
+   "t": "cmd",
+   "c": "grep -Ph -- '^\\h*-c\\b' /etc/audit/rules.d/*.rules | tail -1",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-c"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.36": [
+  {
+   "t": "cmd",
+   "c": "grep -Ph -- '^\\h*-e\\h+2\\b' /etc/audit/rules.d/*.rules | tail -1",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-e 2"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -s | grep 'enabled'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "enabled 2"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.3.37": [
+  {
+   "t": "cmd",
+   "c": "augenrules --check",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "/usr/sbin/augenrules: No change"
+     ]
+    ]
+   }
+  }
+ ],
+ "6.2.4.1": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc '%n %a' \"$(dirname \"$(awk -F= '/^\\s*log_file\\s*/{print $2}' /etc/audit/auditd.conf | xargs)\")\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.4.2": [
+  {
+   "t": "cmd",
+   "c": "[ -f /etc/audit/auditd.conf ] && find \"$(dirname \"$(awk -F= '/^\\s*log_file\\s*/{print $2}' /etc/audit/auditd.conf | xargs)\")\" -maxdepth 1 -type f -perm /0137",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.4.3": [
+  {
+   "t": "cmd",
+   "c": "[ -f /etc/audit/auditd.conf ] && find \"$(dirname \"$(awk -F= '/^\\s*log_file\\s*/{print $2}' /etc/audit/auditd.conf | xargs)\")\" -maxdepth 1 -type f ! -user root",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.4.4": [
+  {
+   "t": "cmd",
+   "c": "grep -Po '^\\s*log_group\\s*=\\s*\\K\\S+' /etc/audit/auditd.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "[ -f /etc/audit/auditd.conf ] && find \"$(dirname \"$(awk -F= '/^\\s*log_file\\s*/{print $2}' /etc/audit/auditd.conf | xargs)\")\" -maxdepth 1 -type f \\( ! -group root -a ! -group adm \\)",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.4.5": [
+  {
+   "t": "cmd",
+   "c": "find /etc/audit/ -type f \\( -name '*.conf' -o -name '*.rules' \\) -perm /0137",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.4.6": [
+  {
+   "t": "cmd",
+   "c": "find /etc/audit/ -type f \\( -name '*.conf' -o -name '*.rules' \\) ! -user root",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.4.7": [
+  {
+   "t": "cmd",
+   "c": "find /etc/audit/ -type f \\( -name '*.conf' -o -name '*.rules' \\) ! -group root",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.4.8": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc '%n %a' /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.4.9": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %U\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules | awk '$2 != \"root\" {print}'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.2.4.10": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %G\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules | awk '$2 != \"root\" {print}'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "6.3.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q aide",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.3.2": [
+  {
+   "t": "cmd",
+   "c": "grep -rEi 'aide[[:space:]]+(--check|--update)' /var/spool/cron/ /etc/crontab /etc/cron.d /etc/cron.hourly /etc/cron.daily /etc/cron.weekly /etc/cron.monthly 2>/dev/null",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   for t in $(systemctl list-unit-files --type=timer --no-legend | awk '{print $1}'); do\n      en=\"$(systemctl is-enabled \"$t\" 2>/dev/null)\"; ac=\"$(systemctl is-active \"$t\" 2>/dev/null)\"\n      [ \"$en\" = \"enabled\" ] || [ \"$ac\" = \"active\" ] || continue\n      s=\"$(systemctl show -p Unit --value \"$t\")\"; [ -z \"$s\" ] && s=\"${t%.timer}.service\"\n      systemctl cat \"$s\" 2>/dev/null | grep -Eq 'ExecStart=.*aide[[:space:]]+(--check|--update)' && echo \"$t -> $s\"\n   done\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.3.3": [
+  {
+   "t": "cmd",
+   "c": "grep -E '/(auditctl|auditd|ausearch|aureport|autrace|augenrules)\\b' /etc/aide.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.3.4": [
+  {
+   "t": "cmd",
+   "c": "grep -P '^\\h*report_url' /etc/aide.conf",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.1": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/passwd",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Access: (0644/-rw-r--r--)  Uid: ( 0/ root) Gid: ( 0/ root)"
+     ]
+    ]
+   }
+  }
+ ],
+ "7.1.2": [
+  {
+   "t": "cmd",
+   "c": "[ -e /etc/passwd- ] && stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/passwd-",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.3": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/group",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Access: (0644/-rw-r--r--)  Uid: ( 0/ root) Gid: ( 0/ root)"
+     ]
+    ]
+   }
+  }
+ ],
+ "7.1.4": [
+  {
+   "t": "cmd",
+   "c": "[ -e /etc/group- ] && stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/group-",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.5": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/shadow",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Access: (0/----------)  Uid: ( 0/ root) Gid: ( 0/ root)"
+     ]
+    ]
+   }
+  }
+ ],
+ "7.1.6": [
+  {
+   "t": "cmd",
+   "c": "[ -e /etc/shadow- ] && stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/shadow-",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.7": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/gshadow",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Access: (0/----------)  Uid: ( 0/ root) Gid: ( 0/ root)"
+     ]
+    ]
+   }
+  }
+ ],
+ "7.1.8": [
+  {
+   "t": "cmd",
+   "c": "[ -e /etc/gshadow- ] && stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid:\n( %g/ %G)' /etc/gshadow-",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.9": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc 'Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/shells",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Access: (0644/-rw-r--r--)  Uid: ( 0/ root) Gid: ( 0/ root)"
+     ]
+    ]
+   }
+  }
+ ],
+ "7.1.10": [
+  {
+   "t": "cmd",
+   "c": "[ -e \"/etc/security/opasswd\" ] && stat -Lc '%n Access: (%#a/%A)  Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/security/opasswd",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "[ -e \"/etc/security/opasswd.old\" ] && stat -Lc '%n Access: (%#a/%A)  Uid:\n( %u/ %U) Gid: ( %g/ %G)' /etc/security/opasswd.old",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.11": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_path=(-path \"*/containers/storage/*\" -o -path \"*/containerd/*\" -o -path \"*/kubelet/*\" -o -path \"*/docker/*\" -o -path \"/sys/*\" -o -path \"/snap/*\" -o -path \"/boot/efi/*\")\n   while IFS= read -r l_mount; do\n      find \"$l_mount\" -mount -xdev \\( \"${a_path[@]}\" \\) -prune -o \\\n         \\( \\( -type f -perm -0002 \\) -o \\( -type d -perm -0002 ! -perm -1000 \\) \\) \\\n         -printf '%y %p\\n' 2>/dev/null\n   done < <(findmnt -Dkerno fstype,target | awk '($1 !~ /^[[:space:]]*(nfs|proc|cifs|smb|vfat|iso9660|efivarfs|selinuxfs|ncpfs)/ && $2 !~ /^(\\/run|\\/tmp|\\/var\\/tmp)(\\/|$)/){print $2}')\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.12": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_path=(-path \"*/containers/storage/*\" -o -path \"*/containerd/*\" -o -path \"*/kubelet/*\" -o -path \"*/docker/*\" -o -path \"/sys/*\" -o -path \"/snap/*\" -o -path \"/boot/efi/*\")\n   while IFS= read -r l_mount; do\n      find \"$l_mount\" -mount -xdev \\( \"${a_path[@]}\" \\) -prune -o \\\n         \\( -type f -o -type d \\) \\( -nouser -o -nogroup \\) -printf '%u %g %p\\n' 2>/dev/null\n   done < <(findmnt -Dkerno fstype,target | awk '($1 !~ /^[[:space:]]*(nfs|proc|cifs|smb|vfat|iso9660|efivarfs|selinuxfs|ncpfs)/ && $2 !~ /^(\\/run|\\/tmp|\\/var\\/tmp)(\\/|$)/){print $2}')\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.1.13": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   while IFS= read -r l_mount; do\n      find \"$l_mount\" -xdev -type f \\( -perm -4000 -o -perm -2000 \\) -printf\n'%M %p\\n' 2>/dev/null\n   done < <(findmnt -Dkerno fstype,target,options | awk '($1 !~ /^[[:space:]]*(nfs|proc|smb|vfat|iso9660|efivarfs|selinuxfs)/ && $2 !~ /^\\/run\\/user\\// && $3 !~ /noexec/ && $3 !~ /nosuid/){print $2}')\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "7.2.1": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2 != \"x\" ) { print \"User: \\\"\" $1 \"\\\" is not set to shadowed passwords \"}' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "7.2.2": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2 == \"\" ) { print $1 \" does not have a password \"}' /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "7.2.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   a_passwd_group_gid=(\"$(awk -F: '{print $4}' /etc/passwd | sort -u)\")\n   a_group_gid=(\"$(awk -F: '{print $3}' /etc/group | sort -u)\")\n   a_passwd_group_diff=(\"$(printf '%s\\n' \"${a_group_gid[@]}\" \"${a_passwd_group_gid[@]}\" | sort | uniq -u)\")\n   while IFS= read -r l_gid; do\n      awk -F: '($4 == '\"$l_gid\"') {print \"  - User: \\\"\" $1 \"\\\" has GID: \\\"\" $4 \"\\\" which does not exist in /etc/group\" }' /etc/passwd\n   done < <(printf '%s\\n' \"${a_passwd_group_gid[@]}\" \"${a_passwd_group_diff[@]}\" | sort | uniq -D | uniq)\n   unset a_passwd_group_gid; unset a_group_gid; unset a_passwd_group_diff\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.2.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n  while read -r l_count l_uid; do\n    if [ \"$l_count\" -gt 1 ]; then\n      echo -e \"Duplicate UID: \\\"$l_uid\\\" Users: \\\"$(awk -F: '($3 == n) { print\n$1 }' n=$l_uid /etc/passwd | xargs)\\\"\"\n    fi\n  done < <(cut -f3 -d\":\" /etc/passwd | sort -n | uniq -c)\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.2.5": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   while read -r l_count l_gid; do\n      if [ \"$l_count\" -gt 1 ]; then\n      echo -e \"Duplicate GID: \\\"$l_gid\\\" Groups: \\\"$(awk -F: '($3 == n) { print\n$1 }' n=$l_gid /etc/group | xargs)\\\"\"\n    fi\n  done < <(cut -f3 -d\":\" /etc/group | sort -n | uniq -c)\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.2.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   while read -r l_count l_user; do\n      if [ \"$l_count\" -gt 1 ]; then\n         echo -e \"Duplicate User: \\\"$l_user\\\" Users: \\\"$(awk -F: '($1 == n) { print $1 }' n=$l_user /etc/passwd | xargs)\\\"\"\n      fi\n   done < <(cut -f1 -d\":\" /etc/passwd | sort -n | uniq -c)\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.2.7": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   while read -r l_count l_group; do\n      if [ \"$l_count\" -gt 1 ]; then\n         echo -e \"Duplicate Group: \\\"$l_group\\\" Groups: \\\"$(awk -F: '($1 == n)\n{ print $1 }' n=$l_group /etc/group | xargs)\\\"\"\n      fi\n   done < <(cut -f1 -d\":\" /etc/group | sort -n | uniq -c)\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.2.8": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_valid_shells=\"^($( awk -F\\/ '$NF != \"nologin\" {print}' /etc/shells | sed -rn '/^\\//p' | paste -s -d '|' - ))$\"\n   l_mask='0027'; l_max=\"$( printf '%o' $(( 0777 & ~$l_mask )) )\"\n   while IFS=\" \" read -r l_user l_home; do\n      if [ ! -d \"$l_home\" ]; then\n         printf '%s\\n' \" - User: \\\"$l_user\\\" home directory \\\"$l_home\\\" does not exist\"\n      else\n         while IFS=: read -r l_own l_mode; do\n            [ \"$l_user\" != \"$l_own\" ] && printf '%s\\n' \" - User: \\\"$l_user\\\" home \\\"$l_home\\\" is owned by \\\"$l_own\\\" (should be owned by \\\"$l_user\\\")\"\n            [ $(( $l_mode & $l_mask )) -gt 0 ] && printf '%s\\n' \" - User: \\\"$l_user\\\" home \\\"$l_home\\\" is mode \\\"$l_mode\\\" (should be \\\"$l_max\\\" or more restrictive)\"\n         done <<< \"$(stat -Lc '%U:%#a' \"$l_home\")\"\n      fi\n   done <<< \"$(awk -v pat=\"$l_valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd)\"\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "7.2.9": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_valid_shells=\"^($( awk -F\\/ '$NF != \"nologin\" {print}' /etc/shells | sed -rn '/^\\//p' | paste -s -d '|' - ))$\"\n   f_file_chk() {\n      l_max=\"$( printf '%o' $(( 0777 & ~$l_mask )) )\"\n      [ $(( $l_mode & $l_mask )) -gt 0 ] && printf '%s\\n' \"  - File: \\\"$l_hdfile\\\" is mode \\\"$l_mode\\\" (should be \\\"$l_max\\\" or more restrictive)\"\n      [[ ! \"$l_owner\" =~ ($l_user) ]] && printf '%s\\n' \"  - File: \\\"$l_hdfile\\\" is owned by \\\"$l_owner\\\" (should be owned by \\\"${l_user//|/ or }\\\")\"\n      [[ ! \"$l_gowner\" =~ ($l_group) ]] && printf '%s\\n' \"  - File: \\\"$l_hdfile\\\" is group owned by \\\"$l_gowner\\\" (should be group owned by \\\"${l_group//|/ or }\\\")\"\n   }\n   while IFS=\" \" read -r l_user l_home; do\n      if [ -d \"$l_home\" ]; then\n         l_group=\"$(id -gn \"$l_user\" | xargs)\"; l_group=\"${l_group// /|}\"\n         while IFS= read -r -d $'\\0' l_hdfile; do\n            while read -r l_mode l_owner l_gowner; do\n               case \"$(basename \"$l_hdfile\")\" in\n                  .forward | .rhost | .rhosts ) printf '%s\\n' \"  - File: \\\"$l_hdfile\\\" exists (review and manually delete)\" ;;\n                  .netrc | .bash_history ) l_mask='0177'; f_file_chk ;;\n                  * ) l_mask='0133'; f_file_chk ;;\n               esac\n            done <<< \"$(stat -Lc '%#a %U %G' \"$l_hdfile\")\"\n         done < <(find \"$l_home\" -xdev -type f -name '.*' -print0)\n      fi\n   done <<< \"$(awk -v pat=\"$l_valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd)\"\n}",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ]
+}

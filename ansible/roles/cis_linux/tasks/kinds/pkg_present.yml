@@ -1,0 +1,48 @@
+---
+# Packages a control requires (sudo, auditd, AIDE, rsyslog, AppArmor, ...).
+# any: true -> one of the names is enough (e.g. sudo or sudo-ldap).
+
+- name: pkg_present | Work out the missing packages
+  ansible.builtin.set_fact:
+    _pp: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.pkg_present -%}
+        {%- set names = c.args.pkgs | default([]) -%}
+        {%- set have = names | select('in', _cis_pkgs) | list -%}
+        {%- if c.args.any | default(false) -%}
+          {%- set miss = [] if have else names[:1] -%}
+        {%- else -%}
+          {%- set miss = names | reject('in', _cis_pkgs) | list -%}
+        {%- endif -%}
+        {%- set _ = out.append({'id': c.id, 'missing': miss}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: pkg_present | Install the missing packages
+  ansible.builtin.package:
+    name: "{{ item.missing }}"
+    state: present
+  loop: "{{ _pp | selectattr('missing') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.missing | join(' ') }}"
+  when: not _cis_check
+  register: _pp_r
+  ignore_errors: true
+
+- name: pkg_present | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {{ cis_results
+         | combine(_pp | rejectattr('missing') | map(attribute='id') | list | cis_status_map('PASS', 'installed'))
+         | combine(_pp | selectattr('missing') | map(attribute='id') | list | cis_status_map('FAIL', 'not installed') if _cis_check else {})
+         | combine(_pp_r | cis_loop_status(cis_mode)) }}
+
+- name: pkg_present | Refresh the package list
+  ansible.builtin.package_facts:
+    manager: auto
+  when: _pp_r.changed | default(false) and not _cis_check
+  failed_when: false
+
+- name: pkg_present | Keep the package facts current
+  ansible.builtin.set_fact:
+    _cis_pkgs: "{{ ansible_facts.packages if ansible_facts.packages is defined else (_cis_pkgs | combine(dict(_pp | map(attribute='missing') | flatten | zip(_pp | map(attribute='missing') | flatten | map('regex_replace', '.*', '[]'))))) }}"

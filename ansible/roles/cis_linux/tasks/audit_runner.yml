@@ -1,0 +1,50 @@
+---
+# Run the benchmark's OWN audit commands (from the CIS PDF) on the host and
+# keep the result as evidence. Commands that would change the system or need
+# a site value are not run. Controls without an Ansible fix get their status
+# from here.
+
+- name: audit | Runner directory
+  ansible.builtin.file:
+    path: "{{ cis_state_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  check_mode: false
+
+- name: audit | Copy the runner and the benchmark's audit steps
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ cis_state_dir }}/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0600"
+  loop:
+    - {src: cis_audit.py, dest: cis_audit.py}
+    - {src: "audits/{{ _cis_bench.slug }}.json", dest: audit-steps.json}
+  check_mode: false
+
+- name: audit | Run the CIS audit commands (selected controls)
+  ansible.builtin.command: >-
+    {{ ansible_facts.python.executable | default('/usr/bin/python3') }} {{ cis_state_dir }}/cis_audit.py
+    --steps {{ cis_state_dir }}/audit-steps.json
+    --ids {{ cis_plan_all | selectattr('run') | map(attribute='id') | join(',') | quote }}
+    --timeout {{ cis_audit_timeout }}
+    --out {{ cis_state_dir }}/audit-result.json
+  changed_when: false
+  check_mode: false
+  async: 5400
+  poll: 15
+  register: _ar_run
+  failed_when: false
+
+- name: audit | Read the results
+  ansible.builtin.slurp:
+    src: "{{ cis_state_dir }}/audit-result.json"
+  register: _ar_raw
+  failed_when: false
+
+- name: audit | Parse the results
+  ansible.builtin.set_fact:
+    cis_audit_results: "{{ (_ar_raw.content | b64decode | from_json) if _ar_raw.content is defined else {} }}"

@@ -1,0 +1,410 @@
+---
+# Host firewall with default-deny inbound, without cutting anything off:
+# allowed before the deny is switched on are the SSH port(s), every port
+# listening on a non-loopback address right now (cis_firewall_allow_listening)
+# and cis_firewall_allow_ports. Outbound stays open unless
+# cis_firewall_outbound=deny (then DNS, NTP, HTTP(S) and the cloud metadata
+# endpoints are allowed). Container hosts: routed traffic and other rule sets
+# are not touched (Docker/kube-proxy manage their own).
+# Tools: ufw (Ubuntu), firewalld (RHEL family, SUSE), nftables (Debian).
+
+- name: firewall | Is the firewall tool installed?
+  ansible.builtin.set_fact:
+    _fw_missing: "{{ _cis_check and ({'ufw': 'ufw', 'firewalld': 'firewalld', 'nftables': 'nftables'}[_cis_firewall_tool] | default('x')) not in _cis_pkgs }}"
+
+- name: firewall | Ports in use now
+  ansible.builtin.shell: |
+    {{ _cis_sshd_bin | default('sshd', true) }} -T 2>/dev/null | awk '$1=="port"{print $2"/tcp"}'
+    ss -H -lntu 2>/dev/null | awk '{print $1" "$5}' | while read proto addr; do
+      port=${addr##*:}; host=${addr%:*}
+      case "$host" in 127.*|"[::1]"|"::1"|*%lo) continue;; esac
+      echo "$port/$proto"
+    done
+  changed_when: false
+  check_mode: false
+  register: _fw_ports_raw
+
+- name: firewall | Ports to allow
+  ansible.builtin.set_fact:
+    _fw_ssh: "{{ _fw_ports_raw.stdout_lines | select('match', '^\\d+/tcp$') | first | default('22/tcp') }}"
+    _fw_ports: >-
+      {{ ((_fw_ports_raw.stdout_lines[:1] if not (cis_firewall_allow_listening | bool) else _fw_ports_raw.stdout_lines)
+          + cis_firewall_allow_ports + [ (ansible_port | default(22)) ~ '/tcp' ])
+         | map('regex_replace', '/(tcp|udp)6?$', '/\1') | unique | sort | list }}
+    _fw_settings: "{{ cis_run.firewall | map(attribute='args.setting') | unique | list }}"
+    _fw_out_allow: >-
+      {{ ['53/udp', '53/tcp', '123/udp', '80/tcp', '443/tcp'] }}
+    _fw_out_hosts: >-
+      {{ ['169.254.169.254'] + (['169.254.169.123', '169.254.169.253'] if _cis_platform == 'aws' else [])
+         + (['168.63.129.16'] if _cis_platform == 'azure' else []) + cis_firewall_allow_out }}
+
+# ================================================================= ufw
+- name: firewall | ufw
+  when: _cis_firewall_tool == 'ufw' and not _fw_missing
+  block:
+    - name: firewall | ufw installed
+      ansible.builtin.package:
+        name: ufw
+        state: present
+      check_mode: "{{ _cis_check }}"
+      register: _fw_inst
+
+    - name: firewall | iptables-persistent removed (conflicts with ufw)
+      ansible.builtin.package:
+        name: iptables-persistent
+        state: absent
+      when: "'single' in _fw_settings"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_single
+
+    - name: firewall | ufw must not override the CIS kernel parameters
+      ansible.builtin.lineinfile:
+        path: /etc/default/ufw
+        regexp: '^\s*IPT_SYSCTL='
+        line: IPT_SYSCTL=/etc/sysctl.conf
+      check_mode: "{{ _cis_check }}"
+
+    - name: firewall | Loopback rules
+      community.general.ufw:
+        rule: "{{ item.rule }}"
+        direction: "{{ item.dir }}"
+        interface: "{{ item.iface | default(omit) }}"
+        from_ip: "{{ item.src | default(omit) }}"
+      loop:
+        - {rule: allow, dir: in, iface: lo}
+        - {rule: allow, dir: out, iface: lo}
+        - {rule: deny, dir: in, src: 127.0.0.0/8}
+        - {rule: deny, dir: in, src: "::1"}
+      loop_control:
+        label: "{{ item.rule }} {{ item.dir }} {{ item.iface | default(item.src) }}"
+      when: "'loopback' in _fw_settings or 'default_deny' in _fw_settings"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_lo
+
+    - name: firewall | Allow SSH and the ports in use
+      community.general.ufw:
+        rule: allow
+        port: "{{ item.split('/')[0] }}"
+        proto: "{{ item.split('/')[1] }}"
+        from_ip: "{{ cis_firewall_allow_sources[0] if (cis_firewall_allow_sources | length > 0 and item == _fw_ssh) else 'any' }}"
+      loop: "{{ _fw_ports }}"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_allow
+
+    - name: firewall | Outbound essentials (outbound=deny)
+      community.general.ufw:
+        rule: allow
+        direction: out
+        port: "{{ item.split('/')[0] }}"
+        proto: "{{ item.split('/')[1] }}"
+      loop: "{{ _fw_out_allow }}"
+      when: cis_firewall_outbound == 'deny'
+      check_mode: "{{ _cis_check }}"
+
+    - name: firewall | Outbound to platform endpoints (outbound=deny)
+      community.general.ufw:
+        rule: allow
+        direction: out
+        to_ip: "{{ item }}"
+      loop: "{{ _fw_out_hosts }}"
+      when: cis_firewall_outbound == 'deny'
+      check_mode: "{{ _cis_check }}"
+
+    - name: firewall | Default policies
+      community.general.ufw:
+        default: "{{ item.policy }}"
+        direction: "{{ item.dir }}"
+      loop:
+        - {dir: incoming, policy: deny}
+        - {dir: outgoing, policy: "{{ 'deny' if cis_firewall_outbound == 'deny' else 'allow' }}"}
+        - {dir: routed, policy: deny, skip: "{{ _cis_conditions.container_host or _cis_conditions.routes_traffic }}"}
+      loop_control:
+        label: "{{ item.dir }} {{ item.policy }}"
+      when: not (item.skip | default(false) | bool)
+      check_mode: "{{ _cis_check }}"
+      register: _fw_def
+
+    - name: firewall | Enable ufw
+      community.general.ufw:
+        state: enabled
+      check_mode: "{{ _cis_check }}"
+      register: _fw_on
+
+    - name: firewall | ufw service enabled at boot
+      ansible.builtin.systemd:
+        name: ufw
+        enabled: true
+        state: started
+      check_mode: "{{ _cis_check }}"
+      register: _fw_svc
+
+    - name: firewall | ufw status
+      ansible.builtin.command: ufw status verbose
+      changed_when: false
+      check_mode: false
+      register: _fw_status
+  rescue:
+    - name: firewall | ufw failed - nothing else is changed
+      ansible.builtin.set_fact:
+        _fw_error: "{{ ansible_failed_result.msg | default('failed') | string | truncate(300) }}"
+
+# ================================================================= firewalld
+- name: firewall | firewalld
+  when: _cis_firewall_tool == 'firewalld' and not _fw_missing
+  block:
+    - name: firewall | firewalld installed
+      ansible.builtin.package:
+        name: firewalld
+        state: present
+      check_mode: "{{ _cis_check }}"
+      register: _fw_inst
+
+    - name: firewall | Other firewall services off (they conflict with firewalld)
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: stopped
+        enabled: false
+        masked: true
+      loop: "{{ ['nftables.service', 'iptables.service', 'ip6tables.service'] | select('in', _cis_unit_state) | list }}"
+      when: "'single' in _fw_settings and not _cis_conditions.container_host"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_single
+
+    - name: firewall | nftables backend
+      ansible.builtin.lineinfile:
+        path: /etc/firewalld/firewalld.conf
+        regexp: '^\s*FirewallBackend='
+        line: FirewallBackend=nftables
+      when: "'backend' in _fw_settings"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_backend
+      failed_when: false
+
+    - name: firewall | firewalld running
+      ansible.builtin.systemd:
+        name: firewalld
+        enabled: true
+        masked: false
+        state: started
+      check_mode: "{{ _cis_check }}"
+      register: _fw_svc
+
+    - name: firewall | Current default zone
+      ansible.builtin.command: firewall-cmd --get-default-zone
+      changed_when: false
+      check_mode: false
+      failed_when: false
+      register: _fw_zone_cur
+
+    - name: firewall | Zone to use
+      ansible.builtin.set_fact:
+        _fw_zone: "{{ 'drop' if 'default_deny' in _fw_settings else (_fw_zone_cur.stdout | default('public', true)) }}"
+
+    - name: firewall | Allow SSH and the ports in use (permanent and now)
+      ansible.posix.firewalld:
+        zone: "{{ _fw_zone }}"
+        port: "{{ item }}"
+        permanent: true
+        immediate: true
+        state: enabled
+      loop: "{{ _fw_ports }}"
+      when: _fw_zone_cur.rc | default(1) == 0
+      check_mode: "{{ _cis_check }}"
+      register: _fw_allow
+
+    - name: firewall | Loopback traffic
+      ansible.posix.firewalld:
+        zone: trusted
+        interface: lo
+        permanent: true
+        immediate: true
+        state: enabled
+      when: "'loopback' in _fw_settings and _fw_zone_cur.rc | default(1) == 0"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_lo
+
+    - name: firewall | Drop spoofed loopback addresses
+      ansible.posix.firewalld:
+        zone: "{{ _fw_zone }}"
+        rich_rule: "{{ item }}"
+        permanent: true
+        immediate: true
+        state: enabled
+      loop:
+        - rule family="ipv4" source address="127.0.0.1" destination not address="127.0.0.1" drop
+        - rule family="ipv6" source address="::1" destination not address="::1" drop
+      when: "'loopback' in _fw_settings and _fw_zone_cur.rc | default(1) == 0"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_lo2
+
+    - name: firewall | Block ICMP timestamp requests and replies
+      ansible.posix.firewalld:
+        zone: "{{ _fw_zone }}"
+        icmp_block: "{{ item }}"
+        permanent: true
+        immediate: true
+        state: enabled
+      loop: [timestamp-request, timestamp-reply]
+      when: "'icmp_timestamp' in _fw_settings and _fw_zone_cur.rc | default(1) == 0"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_icmp
+
+    - name: firewall | Default zone drop (ports above already allowed in it)
+      ansible.builtin.command: "firewall-cmd --set-default-zone={{ _fw_zone }}"
+      when: "_fw_zone_cur.stdout | default('') != _fw_zone and not _cis_check and _fw_zone_cur.rc | default(1) == 0"
+      changed_when: true
+      register: _fw_def
+
+    - name: firewall | Log denied packets
+      ansible.builtin.shell: |
+        [ "$(firewall-cmd --get-log-denied)" = "all" ] && echo same || { firewall-cmd --set-log-denied=all >/dev/null && echo changed; }
+      when: "'log_denied' in _fw_settings and not _cis_check and _fw_zone_cur.rc | default(1) == 0"
+      register: _fw_log
+      changed_when: "'changed' in _fw_log.stdout"
+
+    - name: firewall | firewalld state
+      ansible.builtin.shell: firewall-cmd --get-default-zone; firewall-cmd --get-log-denied; firewall-cmd --list-all
+      changed_when: false
+      check_mode: false
+      failed_when: false
+      register: _fw_status
+  rescue:
+    - name: firewall | firewalld failed - nothing else is changed
+      ansible.builtin.set_fact:
+        _fw_error: "{{ ansible_failed_result.msg | default('failed') | string | truncate(300) }}"
+
+# ================================================================= nftables
+- name: firewall | nftables
+  when: _cis_firewall_tool == 'nftables' and not _fw_missing
+  block:
+    - name: firewall | nftables installed
+      ansible.builtin.package:
+        name: nftables
+        state: present
+      check_mode: "{{ _cis_check }}"
+      register: _fw_inst
+
+    - name: firewall | ufw not in use with nftables
+      ansible.builtin.package:
+        name: ufw
+        state: absent
+      when: "'single' in _fw_settings and 'ufw' in _cis_pkgs"
+      check_mode: "{{ _cis_check }}"
+      register: _fw_single
+
+    - name: firewall | Rule set
+      ansible.builtin.copy:
+        dest: /etc/nftables.conf
+        mode: "0700"
+        validate: nft -c -f %s
+        content: |
+          #!/usr/sbin/nft -f
+          # Managed by Ansible - CIS host firewall
+          {% if not _cis_conditions.container_host %}
+          flush ruleset
+          {% else %}
+          table inet cis_filter
+          delete table inet cis_filter
+          {% endif %}
+          table inet {{ 'cis_filter' if _cis_conditions.container_host else 'filter' }} {
+            chain input {
+              type filter hook input priority 0; policy drop;
+              iif "lo" accept
+              ip saddr 127.0.0.0/8 counter drop
+              ip6 saddr ::1 counter drop
+              ct state established,related accept
+              ip protocol icmp icmp type { echo-request, destination-unreachable, time-exceeded, parameter-problem } accept
+              ip6 nexthdr icmpv6 accept
+              {% set tcp = _fw_ports | select('match', '.*/tcp$') | map('regex_replace', '/tcp$', '') | list %}
+              {% set udp = _fw_ports | select('match', '.*/udp$') | map('regex_replace', '/udp$', '') | list %}
+              {% if tcp %}tcp dport { {{ tcp | join(', ') }} } accept{% endif %}
+
+              {% if udp %}udp dport { {{ udp | join(', ') }} } accept{% endif %}
+
+              udp sport 67 udp dport 68 accept
+              udp sport 547 udp dport 546 accept
+            }
+            chain forward {
+              type filter hook forward priority 0; policy {{ 'accept' if (_cis_conditions.container_host or _cis_conditions.routes_traffic) else 'drop' }};
+            }
+            chain output {
+              type filter hook output priority 0; policy {{ 'drop' if cis_firewall_outbound == 'deny' else 'accept' }};
+              oif "lo" accept
+              ct state established,related,new accept
+            }
+          }
+      check_mode: "{{ _cis_check }}"
+      register: _fw_allow
+
+    - name: firewall | Load the rule set
+      ansible.builtin.command: nft -f /etc/nftables.conf
+      when: _fw_allow is changed and not _cis_check
+      changed_when: true
+
+    - name: firewall | nftables service enabled
+      ansible.builtin.systemd:
+        name: nftables
+        enabled: true
+        state: started
+      check_mode: "{{ _cis_check }}"
+      register: _fw_svc
+
+    - name: firewall | nftables state
+      ansible.builtin.command: nft list ruleset
+      changed_when: false
+      check_mode: false
+      failed_when: false
+      register: _fw_status
+  rescue:
+    - name: firewall | nftables failed - nothing else is changed
+      ansible.builtin.set_fact:
+        _fw_error: "{{ ansible_failed_result.msg | default('failed') | string | truncate(300) }}"
+
+- name: firewall | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set fixed = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- set map = {
+          'installed': _fw_inst | default({}),
+          'single': _fw_single | default({}),
+          'enabled': _fw_on | default(_fw_svc | default({})),
+          'backend': _fw_backend | default({}),
+          'loopback': _fw_lo | default({}),
+          'open_ports': _fw_allow | default({}),
+          'default_deny': _fw_def | default({}),
+          'routed': _fw_def | default({}),
+          'zone': _fw_def | default({}),
+          'log_denied': _fw_log | default({}),
+          'icmp_timestamp': _fw_icmp | default({}),
+          'flushed': _fw_allow | default({}),
+          'nft_table': _fw_allow | default({}),
+          'nft_chains': _fw_allow | default({}),
+          'persistent': _fw_svc | default({})} -%}
+      {%- for c in cis_run.firewall -%}
+        {%- set s = c.args.setting -%}
+        {%- if _fw_missing -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': _cis_firewall_tool ~ ' is not installed'}}) -%}
+        {%- elif _fw_error is defined -%}
+          {%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': _cis_firewall_tool ~ ': ' ~ _fw_error}}) -%}
+        {%- elif c.args.tool not in [none, _cis_firewall_tool] and s == 'single' -%}
+          {%- set _ = d.update({c.id: {'status': 'PASS' if not (c.args.tool in _cis_pkgs) else 'FAIL', 'detail': 'firewall tool is ' ~ _cis_firewall_tool}}) -%}
+        {%- elif s == 'outbound' -%}
+          {%- set _ = d.update({c.id: {'status': ('ADJUSTED' if cis_firewall_outbound != 'deny' else (fixed if _fw_def is changed else 'PASS')),
+              'detail': 'outbound allowed (cis_firewall_outbound=allow); set deny + cis_firewall_allow_out to restrict' if cis_firewall_outbound != 'deny' else 'outbound deny with DNS/NTP/HTTP(S)/metadata allowed'}}) -%}
+        {%- elif s == 'routed' and (_cis_conditions.container_host or _cis_conditions.routes_traffic) -%}
+          {%- set _ = d.update({c.id: {'status': 'SKIPPED', 'detail': 'container host / router: routed traffic left to the runtime'}}) -%}
+        {%- elif s == 'flushed' and _cis_conditions.container_host -%}
+          {%- set _ = d.update({c.id: {'status': 'SKIPPED', 'detail': 'container host: other rule sets are not flushed'}}) -%}
+        {%- elif s == 'audit' -%}
+          {%- set _ = d.update({c.id: {'status': 'MANUAL', 'detail': 'checked by the CIS audit commands'}}) -%}
+        {%- else -%}
+          {%- set r = map.get(s, {}) -%}
+          {%- if r.failed | default(false) -%}
+            {%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': r.msg | default('') | string | truncate(200)}}) -%}
+          {%- else -%}
+            {%- set _ = d.update({c.id: {'status': fixed if r.changed | default(false) else 'PASS', 'detail': _cis_firewall_tool ~ (', allowed in: ' ~ _fw_ports | join(' ') if s in ['open_ports', 'default_deny', 'enabled'] else '')}}) -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

@@ -1,0 +1,650 @@
+{
+ "cis_benchmark_index": [
+  {
+   "slug": "azure_compute_microsoft_windows_server_2019_v1.0.0._archive",
+   "folder": "CIS_Azure_Compute_Microsoft_Windows_Server_2019_Benchmark_v1.0.0.-ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Azure Compute Microsoft Windows Server 2019 Benchmark v1.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2019",
+    "edition": "azure"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 250
+  },
+  {
+   "slug": "microsoft_windows_server_2003_imported_v3.1.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2003_Benchmark_imported_v3.1.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2003 Benchmark [imported] v3.1.0",
+   "family": "Windows",
+   "match": {
+    "version": "2003",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    1,
+    0
+   ],
+   "controls": 220
+  },
+  {
+   "slug": "microsoft_windows_server_2008_non_r2_v3.3.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2008_(non-R2)_Benchmark_v3.3.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.3.0",
+   "family": "Windows",
+   "match": {
+    "version": "2008",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    3,
+    0
+   ],
+   "controls": 317
+  },
+  {
+   "slug": "microsoft_windows_server_2008_r2_v3.2.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2008_R2_Benchmark_v3.2.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2008 R2 Benchmark v3.2.0",
+   "family": "Windows",
+   "match": {
+    "version": "2008R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    2,
+    0
+   ],
+   "controls": 327
+  },
+  {
+   "slug": "microsoft_windows_server_2008_r2_v3.3.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2008_R2_Benchmark_v3.3.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2008 R2 Benchmark v3.3.0",
+   "family": "Windows",
+   "match": {
+    "version": "2008R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    3,
+    0
+   ],
+   "controls": 336
+  },
+  {
+   "slug": "microsoft_windows_server_2008_non_r2_v3.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2008_non-R2_Benchmark_v3.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2008 (non-R2) Benchmark v3.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2008",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 293
+  },
+  {
+   "slug": "microsoft_windows_server_2012_non_r2_v2.4.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v2.4.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 (non-R2) Benchmark v2.4.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    4,
+    0
+   ],
+   "controls": 354
+  },
+  {
+   "slug": "microsoft_windows_server_2012_non_r2_v3.0.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_(non-R2)_Benchmark_v3.0.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 (non-R2) Benchmark v3.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 355
+  },
+  {
+   "slug": "microsoft_windows_server_2012_v1.0.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_Benchmark_v1.0.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 v 1.0.0 0 1 - 3 1 - 2013",
+   "family": "Windows",
+   "match": {
+    "version": "2012",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 245
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v1.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v1.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 v1.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 215
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v1.1.0",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v1.1.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 v1.1.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    1,
+    0
+   ],
+   "controls": 238
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 v2.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 301
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.1.0",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.1.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 v2.1.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    1,
+    0
+   ],
+   "controls": 309
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.2.0",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    2,
+    0
+   ],
+   "controls": 318
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.2.1_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.2.1_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 Benchmark v2.2.1",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    2,
+    1
+   ],
+   "controls": 321
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.3.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.3.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 Benchmark v2.3.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    3,
+    0
+   ],
+   "controls": 329
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.4.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.4.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 Benchmark v2.4.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    4,
+    0
+   ],
+   "controls": 348
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.5.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.5.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 Benchmark v2.5.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    5,
+    0
+   ],
+   "controls": 354
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v2.6.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v2.6.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 Benchmark v2.6.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    6,
+    0
+   ],
+   "controls": 359
+  },
+  {
+   "slug": "microsoft_windows_server_2012_r2_v3.0.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2012_R2_Benchmark_v3.0.0_ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 R2 Benchmark v3.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012R2",
+    "edition": "domain"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 363
+  },
+  {
+   "slug": "microsoft_windows_server_2012_non_r2_v2.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2012_non-R2_Benchmark_v2.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2012 (non-R2) Benchmark v2.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2012",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 312
+  },
+  {
+   "slug": "microsoft_windows_server_2016_v4.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2016_Benchmark_v4.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2016 Benchmark v4.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2016",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    4,
+    0,
+    0
+   ],
+   "controls": 422
+  },
+  {
+   "slug": "microsoft_windows_server_2016_stig_v3.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2016_STIG_Benchmark_v3.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2016 STIG Benchmark v3.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2016",
+    "edition": "stig"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 521
+  },
+  {
+   "slug": "microsoft_windows_server_2019_v5.0.1",
+   "folder": "CIS_Microsoft_Windows_Server_2019_Benchmark_v5.0.1",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2019 Benchmark v5.0.1",
+   "family": "Windows",
+   "match": {
+    "version": "2019",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    5,
+    0,
+    1
+   ],
+   "controls": 400
+  },
+  {
+   "slug": "microsoft_windows_server_2019_stig_v3.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2019_STIG_Benchmark_v3.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2019 STIG Benchmark v3.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2019",
+    "edition": "stig"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 528
+  },
+  {
+   "slug": "microsoft_windows_server_2019_stand_alone_v2.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2019_Stand-alone_v2.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2019 Stand-alone v2.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2019",
+    "edition": "standalone"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 356
+  },
+  {
+   "slug": "microsoft_windows_server_2019_stand_alone_v4.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2019_Stand-alone_v4.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2019 Stand-alone v4.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2019",
+    "edition": "standalone"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    4,
+    0,
+    0
+   ],
+   "controls": 363
+  },
+  {
+   "slug": "microsoft_windows_server_2022_v5.1.0",
+   "folder": "CIS_Microsoft_Windows_Server_2022_Benchmark_v5.1.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2022 Benchmark v5.1.0",
+   "family": "Windows",
+   "match": {
+    "version": "2022",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    5,
+    1,
+    0
+   ],
+   "controls": 408
+  },
+  {
+   "slug": "microsoft_windows_server_2022_stig_v1.0.0_archive",
+   "folder": "CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v1.0.0-ARCHIVE",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2022 STIG Benchmark v1.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2022",
+    "edition": "stig"
+   },
+   "archive": true,
+   "stig": true,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 533
+  },
+  {
+   "slug": "microsoft_windows_server_2022_stig_v2.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2022_STIG_Benchmark_v2.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2022 STIG Benchmark v2.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2022",
+    "edition": "stig"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 540
+  },
+  {
+   "slug": "microsoft_windows_server_2022_stand_alone_v2.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2022_Stand-alone_Benchmark_v2.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2022 Stand-alone Benchmark v2.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2022",
+    "edition": "standalone"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 342
+  },
+  {
+   "slug": "microsoft_windows_server_2022_stand_alone_v2.0.1",
+   "folder": "CIS_Microsoft_Windows_Server_2022_Stand-alone_Benchmark_v2.0.1",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2022 Stand-alone Benchmark v2.0.1",
+   "family": "Windows",
+   "match": {
+    "version": "2022",
+    "edition": "standalone"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    1
+   ],
+   "controls": 342
+  },
+  {
+   "slug": "microsoft_windows_server_2025_v2.1.1",
+   "folder": "CIS_Microsoft_Windows_Server_2025_Benchmark_v2.1.1",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2025 Benchmark v2.1.1",
+   "family": "Windows",
+   "match": {
+    "version": "2025",
+    "edition": "domain"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    1,
+    1
+   ],
+   "controls": 428
+  },
+  {
+   "slug": "microsoft_windows_server_2025_stand_alone_v2.0.0",
+   "folder": "CIS_Microsoft_Windows_Server_2025_Stand-alone_v2.0.0",
+   "os": "Microsoft-Windows-Server",
+   "title": "CIS Microsoft Windows Server 2025 Stand-alone v2.0.0",
+   "family": "Windows",
+   "match": {
+    "version": "2025",
+    "edition": "standalone"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 361
+  }
+ ]
+}

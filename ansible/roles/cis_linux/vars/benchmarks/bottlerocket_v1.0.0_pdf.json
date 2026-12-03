@@ -1,0 +1,398 @@
+{
+ "cis_benchmark": {
+  "slug": "bottlerocket_v1.0.0_pdf",
+  "folder": "CIS_BottleRocket_Benchmark_V1.0.0_PDF",
+  "os": "Bottlerocket",
+  "title": "CIS Bottlerocket Benchmark v1.0.0",
+  "family": "Bottlerocket",
+  "match": {
+   "dist": [
+    "Bottlerocket"
+   ],
+   "major": ".*"
+  },
+  "archive": false,
+  "stig": false,
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "controls": 28
+ },
+ "cis_controls": [
+  {
+   "id": "1.1.1.1",
+   "title": "Ensure mounting of udf filesystems is disabled",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "APPLY",
+    "azure": "SKIP",
+    "gcp": "APPLY"
+   },
+   "cloud_rules": [
+    "kmod-udf"
+   ]
+  },
+  {
+   "id": "1.2.1",
+   "title": "Ensure software update repositories are configured",
+   "auto": false,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.3.1",
+   "title": "Ensure dm-verity is configured",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.4.1",
+   "title": "Ensure setuid programs do not create core dumps",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.4.2",
+   "title": "Ensure address space layout randomization (ASLR) is enabled",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.4.3",
+   "title": "Ensure unprivileged eBPF is disabled",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.4.4",
+   "title": "Ensure user namespaces are disabled",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.5.1",
+   "title": "Ensure SELinux is configured",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.5.2",
+   "title": "Ensure Lockdown is configured",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "1.6",
+   "title": "Ensure updates, patches, and additional security software are installed",
+   "auto": false,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "2.1.1.1",
+   "title": "Ensure chrony is configured",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Services",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "time-sync"
+   ]
+  },
+  {
+   "id": "3.1.1",
+   "title": "Ensure packet redirect sending is disabled",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.2.1",
+   "title": "Ensure source routed packets are not accepted",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.2.2",
+   "title": "Ensure ICMP redirects are not accepted",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.2.3",
+   "title": "Ensure secure ICMP redirects are not accepted",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.2.4",
+   "title": "Ensure suspicious packets are logged",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.2.5",
+   "title": "Ensure broadcast ICMP requests are ignored",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.2.6",
+   "title": "Ensure bogus ICMP responses are ignored",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.2.7",
+   "title": "Ensure TCP SYN Cookies is enabled",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.3.1",
+   "title": "Ensure SCTP is disabled",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "3.4.1.1",
+   "title": "Ensure IPv4 default deny firewall policy",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "3.4.1.2",
+   "title": "Ensure IPv4 loopback traffic is configured",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "3.4.1.3",
+   "title": "Ensure IPv4 outbound and established connections are configured",
+   "auto": false,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "3.4.2.1",
+   "title": "Ensure IPv6 default deny firewall policy",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "3.4.2.2",
+   "title": "Ensure IPv6 loopback traffic is configured",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "3.4.2.3",
+   "title": "Ensure IPv6 outbound and established connections are configured",
+   "auto": false,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Network Configuration",
+   "kind": "bottlerocket",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "4.1.1.1",
+   "title": "Ensure journald is configured to write logs to persistent disk",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "bottlerocket",
+   "args": {}
+  },
+  {
+   "id": "4.1.2",
+   "title": "Ensure permissions on journal files are configured",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "bottlerocket",
+   "args": {}
+  }
+ ],
+ "generated_by": "tools/ansible_gen/generate.py"
+}

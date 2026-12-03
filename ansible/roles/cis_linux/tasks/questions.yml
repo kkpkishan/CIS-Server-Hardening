@@ -1,0 +1,149 @@
+---
+# Questions asked once for all hosts of the play (pause runs once).
+# Every question is skipped when the inventory already answers it or when
+# cis_interactive is false.
+
+# ---------------------------------------------------------------- platform
+- name: questions | Use the platform from the inventory or the detection
+  ansible.builtin.set_fact:
+    _cis_platform: "{{ cis_platform | default(_cis_detected_platform) | lower }}"
+    _cis_platform_asked: "{{ cis_platform is not defined }}"
+
+- name: questions | Is each server on AWS, Azure, Google Cloud or on-prem?
+  ansible.builtin.pause:
+    prompt: |
+
+      ================ Where do these servers run? ================
+      Cloud servers get the cloud-safe settings from cloud/README.md
+      (cloud-init SSH users, metadata endpoints, time source, disks).
+      {% for h in ansible_play_hosts if hostvars[h]._cis_platform_asked | default(false) %}
+        {{ '%-30s' | format(h) }} detected: {{ hostvars[h]._cis_detected_platform }}
+      {% endfor %}
+
+      Press Enter to accept, or type one value for all hosts
+      (aws | azure | gcp | onprem), or per host: web1=aws db1=onprem
+  register: _cis_platform_answer
+  run_once: true
+  when:
+    - cis_interactive | bool
+    - ansible_play_hosts | map('extract', hostvars, '_cis_platform_asked') | select | list | length > 0
+
+- name: questions | Apply the platform answer
+  ansible.builtin.set_fact:
+    _cis_platform: >-
+      {{ (_cis_platform_answer.user_input | default('')
+          | cis_parse_answer(ansible_play_hosts, ['aws', 'azure', 'gcp', 'onprem'])).get(inventory_hostname, _cis_platform) }}
+  when: _cis_platform_answer.user_input is defined and _cis_platform_asked
+
+- name: questions | Check the platform value
+  ansible.builtin.assert:
+    that: _cis_platform in ['aws', 'azure', 'gcp', 'onprem']
+    fail_msg: "cis_platform must be aws, azure, gcp or onprem (got {{ _cis_platform }})"
+    quiet: true
+
+- name: questions | Plan the controls for this host
+  ansible.builtin.include_tasks: plan.yml
+
+# ---------------------------------------------------------------- partitions
+- name: questions | Which disk should hold each missing partition?
+  ansible.builtin.pause:
+    prompt: |
+
+      ============ Missing separate partitions (CIS 1.1.2) ============
+      These paths are not separate filesystems. Give a disk and the role
+      copies the data to it, mounts it with the CIS options (nodev, nosuid,
+      noexec) and 'nofail' so the server still boots if the disk is lost.
+      The disk must be EMPTY: it is formatted.
+      {% for h in ansible_play_hosts if hostvars[h]._cis_part_missing | default([]) | length > 0
+           and not hostvars[h]._cis_partition_devices and not hostvars[h]._cis_partition_lvm_disk %}
+        {{ h }}:
+          missing    : {{ hostvars[h]._cis_part_missing | join('  ') }}
+          empty disks: {{ hostvars[h]._cis_empty_disks | join('  ') if hostvars[h]._cis_empty_disks else 'none found - attach a volume first' }}
+      {% endfor %}
+      /tmp is mounted as tmpfs (RAM, size {{ cis_tmp_size }}) when it is not a partition.
+
+      Answer per host  HOST:PATH=DISK[,PATH=DISK]   e.g. web1:/var/log=/dev/nvme1n1,/var/log/audit=/dev/nvme2n1
+      or one disk split with LVM for every missing path:  HOST:lvm=DISK   e.g. web1:lvm=/dev/nvme1n1
+      Leave HOST: out to use the answer for every host. Press Enter to skip
+      (the partition controls are then reported as FAIL with these steps).
+  register: _cis_part_answer
+  run_once: true
+  when:
+    - cis_mode == 'apply'
+    - cis_interactive | bool
+    - >-
+      ansible_play_hosts | map('extract', hostvars) | selectattr('_cis_part_missing', 'defined')
+      | selectattr('_cis_part_missing') | rejectattr('_cis_partition_devices') | rejectattr('_cis_partition_lvm_disk')
+      | list | length > 0
+
+- name: questions | Apply the partition answer
+  ansible.builtin.set_fact:
+    _cis_partition_devices: "{{ _cis_partition_devices | combine(_ans | dict2items | rejectattr('key', 'equalto', 'lvm') | items2dict) }}"
+    _cis_partition_lvm_disk: "{{ _ans.lvm | default(_cis_partition_lvm_disk) }}"
+  vars:
+    _ans: "{{ (_cis_part_answer.user_input | default('') | cis_parse_partitions(ansible_play_hosts)).get(inventory_hostname, {}) }}"
+  when: _cis_part_answer.user_input is defined
+
+# ---------------------------------------------------------------- services
+- name: questions | Stop running services that CIS says should not be in use?
+  ansible.builtin.pause:
+    prompt: |
+
+      ======= Running services covered by 'not in use' controls =======
+      Stopping a service the server needs causes an outage. By default
+      running services are LEFT RUNNING and reported as FAIL.
+      {% for h in ansible_play_hosts if hostvars[h]._cis_running_off | default([]) | length > 0 %}
+        {{ '%-30s' | format(h) }} {{ hostvars[h]._cis_running_off | join('  ') }}
+      {% endfor %}
+
+      Type the units to STOP and mask (e.g. cups.service avahi-daemon.service),
+      'all' to stop all of them, or press Enter to keep them running.
+  register: _cis_svc_answer
+  run_once: true
+  when:
+    - cis_mode == 'apply'
+    - cis_interactive | bool
+    - not (cis_stop_running_services | bool)
+    - ansible_play_hosts | map('extract', hostvars, '_cis_running_off') | map('length') | sum > 0
+
+- name: questions | Apply the services answer
+  ansible.builtin.set_fact:
+    _cis_stop_units: >-
+      {{ _cis_running_off if (cis_stop_running_services | bool) or (_cis_svc_answer.user_input | default('') | trim | lower == 'all')
+         else (_cis_svc_answer.user_input | default('') | split | intersect(_cis_running_off)) }}
+
+# ---------------------------------------------------------------- confirmation
+- name: questions | Final confirmation
+  ansible.builtin.pause:
+    prompt: |
+
+      ===================== CIS hardening plan =====================
+      {% for h in ansible_play_hosts %}{% set v = hostvars[h] %}
+      {{ h }}
+        benchmark : {{ v._cis_bench.title }}  (level {{ cis_level }} {{ cis_profile }})
+        platform  : {{ v._cis_platform }}{{ ' (cloud-safe settings on)' if v._cis_cloud else '' }}
+        controls  : {{ v.cis_plan_all | selectattr('run') | list | length }} run, {{ v.cis_plan_all | rejectattr('run') | list | length }} skipped or not applicable
+        conditions: {{ v._cis_conditions | dict2items | selectattr('value') | map(attribute='key') | join(', ') or 'none' }}
+        partitions: {% if v._cis_part_missing %}{{ v._cis_part_missing | join(' ') }} -> {{ ('LVM on ' ~ v._cis_partition_lvm_disk) if v._cis_partition_lvm_disk else (v._cis_partition_devices | dict2items | map('join', '=') | join(', ') or 'not created (reported)') }}{% else %}all present{% endif %}{% if v._cis_tmp_missing %}; /tmp -> tmpfs{% endif %}
+
+        ssh users : {{ v._cis_ssh_allow_users | join(', ') }}
+        firewall  : {{ v._cis_firewall_tool if cis_firewall else 'not managed' }} (ports listening now stay open)
+        stop units: {{ v._cis_stop_units | default([]) | join(', ') or 'none' }}
+      {% endfor %}
+      A rollback job restores SSH/PAM/sudo/firewall files if Ansible cannot
+      log in again within {{ cis_rollback_minutes }} minutes.
+
+      Type 'yes' to apply:
+  register: _cis_confirm_answer
+  run_once: true
+  when:
+    - cis_mode == 'apply'
+    - cis_interactive | bool
+    - cis_confirm | bool
+
+- name: questions | Stop when not confirmed
+  ansible.builtin.fail:
+    msg: "Cancelled: the answer was not 'yes'. Nothing was changed."
+  when:
+    - _cis_confirm_answer.user_input is defined
+    - _cis_confirm_answer.user_input | trim | lower not in ['yes', 'y']

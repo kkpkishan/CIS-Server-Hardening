@@ -1,0 +1,113 @@
+---
+# File and directory permissions. Modes are applied as symbolic "remove"
+# masks (e.g. u-x,g-wx,o-rwx), so a file that is already stricter than CIS
+# requires is never loosened. Group is kept when it is one of the allowed
+# groups (e.g. shadow for /etc/shadow, ssh_keys for host keys).
+
+- name: perm | Expand special targets (bootloader, ssh keys, audit files, sudoers)
+  ansible.builtin.shell: |
+    set +e
+    case "{{ item.args.what }}" in
+      bootloader)   ls -d /boot/grub/grub.cfg /boot/grub2/grub.cfg /boot/grub2/grubenv /boot/grub2/user.cfg 2>/dev/null ;;
+      sshd_banner)  b=$(sshd -T 2>/dev/null | awk '$1=="banner"{print $2}'); [ -n "$b" ] && [ "$b" != none ] && ls -d "$b" ;;
+      ssh_private_keys) ls -d /etc/ssh/ssh_host_*_key 2>/dev/null ;;
+      ssh_public_keys)  ls -d /etc/ssh/ssh_host_*_key.pub 2>/dev/null ;;
+      sshd_config)  ls -d /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null ;;
+      sudoers)      ls -d /etc/sudoers /etc/sudoers.d /etc/sudoers.d/* 2>/dev/null ;;
+      audit_logs)   f=$(awk -F= '/^\s*log_file/{gsub(/ /,"",$2);print $2}' /etc/audit/auditd.conf 2>/dev/null); d=$(dirname "${f:-/var/log/audit/audit.log}"); ls -d "$d" "$d"/* 2>/dev/null ;;
+      audit_conf)   ls -d /etc/audit/*.conf /etc/audit/*.rules /etc/audit/rules.d/*.rules 2>/dev/null ;;
+      audit_tools)  for t in auditctl aureport ausearch autrace auditd augenrules; do readlink -e /sbin/$t || readlink -e /usr/sbin/$t; done 2>/dev/null | sort -u ;;
+    esac
+    true
+  loop: "{{ cis_run.perm_special | default([]) }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.args.what }}"
+  changed_when: false
+  check_mode: false
+  register: _pm_special
+
+- name: perm | Expand directory globs
+  ansible.builtin.find:
+    paths: "{{ item.1.path }}"
+    patterns: "{{ item.1.glob }}"
+    file_type: any
+    hidden: true
+  loop: "{{ cis_run.perm | default([]) | subelements('args.items') | selectattr('1.glob', 'defined') | list }}"
+  loop_control:
+    label: "{{ item.0.id }} {{ item.1.path }}/{{ item.1.glob }}"
+  register: _pm_glob
+
+- name: perm | Build the list of files
+  ansible.builtin.set_fact:
+    _pm_items: >-
+      {%- set out = [] -%}
+      {%- set sshkeys_group = 'ssh_keys' in (_cis_groups | map(attribute='name') | list) -%}
+      {%- for c in cis_run.perm | default([]) -%}
+        {%- for i in c.args['items'] if i.glob is not defined -%}
+          {%- set _ = out.append({'id': c.id, 'path': i.path, 'mode': i.mode | default(omit), 'owner': i.owner | default('root'), 'groups': i.groups | default(['root'])}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- for r in _pm_glob.results | default([]) -%}
+        {%- for f in r.files | default([]) -%}
+          {%- set _ = out.append({'id': r.item.0.id, 'path': f.path, 'mode': r.item.1.mode, 'owner': r.item.1.owner | default('root'), 'groups': r.item.1.groups | default(['root'])}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- set special = {
+          'bootloader': ('u-x,go-rwx', ['root']),
+          'sshd_banner': ('u-x,go-wx', ['root']),
+          'ssh_private_keys': ('u-x,g-wx,o-rwx' if sshkeys_group else 'u-x,go-rwx', ['root', 'ssh_keys']),
+          'ssh_public_keys': ('u-x,go-wx', ['root']),
+          'sshd_config': ('u-x,go-rwx', ['root']),
+          'audit_conf': ('u-x,g-wx,o-rwx', ['root']),
+          'audit_tools': ('go-w', ['root'])} -%}
+      {%- set loggrp = (_cis_probe_kv.get('audit_log_group') or ('adm' if ansible_facts.os_family == 'Debian' else 'root')) -%}
+      {%- for r in _pm_special.results | default([]) -%}
+        {%- set w = r.item.args.what -%}
+        {%- for p in r.stdout_lines | default([]) -%}
+          {%- if w == 'sudoers' -%}
+            {%- set m = 'u-wx,g-wx,o-rwx' if p != '/etc/sudoers.d' else 'g-w,o-rwx' -%}
+            {%- set _ = out.append({'id': r.item.id, 'path': p, 'mode': m, 'owner': 'root', 'groups': ['root']}) -%}
+          {%- elif w == 'audit_logs' -%}
+            {%- set isdir = loop.first -%}
+            {%- set _ = out.append({'id': r.item.id, 'path': p, 'mode': ('g-w,o-rwx' if isdir else 'u-x,g-wx,o-rwx'), 'owner': 'root', 'groups': ['root', loggrp]}) -%}
+          {%- elif w in special -%}
+            {%- set _ = out.append({'id': r.item.id, 'path': p, 'mode': special[w][0], 'owner': 'root', 'groups': special[w][1]}) -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: perm | Read current owner and group
+  ansible.builtin.stat:
+    path: "{{ item.path }}"
+    get_checksum: false
+    get_mime: false
+  loop: "{{ _pm_items }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.path }}"
+  register: _pm_stat
+
+- name: perm | Set owner, group and mode
+  ansible.builtin.file:
+    path: "{{ item.item.path }}"
+    owner: "{{ item.item.owner }}"
+    group: "{{ item.stat.gr_name if item.stat.gr_name in item.item.groups else item.item.groups[0] }}"
+    mode: "{{ item.item.mode }}"
+    follow: "{{ item.stat.islnk | default(false) }}"
+  loop: "{{ _pm_stat.results | selectattr('stat.exists') | list }}"
+  loop_control:
+    label: "{{ item.item.id }} {{ item.item.path }} {{ item.item.mode }}"
+  check_mode: "{{ _cis_check }}"
+  register: _pm_r
+  ignore_errors: true
+
+- name: perm | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set have = _pm_stat.results | default([]) | selectattr('stat.exists') | map(attribute='item.id') | unique | list -%}
+      {%- set all_ids = (cis_run.perm | default([]) + cis_run.perm_special | default([])) | map(attribute='id') | list -%}
+      {%- set r = _pm_r | cis_loop_status(cis_mode) -%}
+      {{ cis_results
+         | combine(all_ids | reject('in', have) | list | cis_status_map('NA', 'file does not exist on this system'))
+         | combine(have | cis_status_map('PASS', ''))
+         | combine(r) }}

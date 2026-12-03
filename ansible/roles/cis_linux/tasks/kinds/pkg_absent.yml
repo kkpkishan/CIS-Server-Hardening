@@ -1,0 +1,70 @@
+---
+# "<package> is not installed". A removal that would also remove other
+# packages is not done (reported) unless cis_pkg_remove_dependents is true.
+
+- name: pkg_absent | Installed packages per control
+  ansible.builtin.set_fact:
+    _pa: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.pkg_absent -%}
+        {%- set inst = c.args.pkgs | default([]) | select('in', _cis_pkgs) | list -%}
+        {%- set kept = inst | select('in', cis_keep_packages) | list -%}
+        {%- set _ = out.append({'id': c.id, 'pkgs': inst | reject('in', cis_keep_packages) | list, 'kept': kept, 'pre': c.args.pre | default('')}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: pkg_absent | Check what else a removal would remove
+  ansible.builtin.shell: |
+    {% if ansible_facts.os_family == 'Debian' %}
+    apt-get -s remove {{ item.pkgs | map('quote') | join(' ') }} 2>/dev/null | awk '/^Remv /{print $2}'
+    {% else %}
+    rpm -e --test {{ item.pkgs | map('quote') | join(' ') }} 2>&1 | awk '/is needed by/{print $NF}' | sort -u
+    {% endif %}
+  loop: "{{ _pa | selectattr('pkgs') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.pkgs | join(' ') }}"
+  changed_when: false
+  check_mode: false
+  register: _pa_dry
+
+- name: pkg_absent | Decide
+  ansible.builtin.set_fact:
+    _pa_plan: >-
+      {%- set out = [] -%}
+      {%- for r in _pa_dry.results | default([]) -%}
+        {%- set others = r.stdout_lines | default([]) | map('regex_replace', ':.*$', '') | reject('in', r.item.pkgs) | list -%}
+        {%- set _ = out.append(r.item | combine({'others': others, 'ok': (others | length == 0) or (cis_pkg_remove_dependents | bool)})) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: pkg_absent | Run the CIS pre-removal command
+  ansible.builtin.command: "{{ item.pre }}"
+  loop: "{{ _pa_plan | selectattr('ok') | selectattr('pre') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.pre }}"
+  when: not _cis_check
+  failed_when: false
+  changed_when: true
+
+- name: pkg_absent | Remove the packages
+  ansible.builtin.package:
+    name: "{{ item.pkgs }}"
+    state: absent
+  loop: "{{ _pa_plan | selectattr('ok') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.pkgs | join(' ') }}"
+  check_mode: "{{ _cis_check }}"
+  register: _pa_r
+  ignore_errors: true
+
+- name: pkg_absent | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for p in _pa if not p.pkgs -%}
+        {%- set _ = d.update({p.id: {'status': 'FAIL' if p.kept else 'PASS', 'detail': ('kept by cis_keep_packages: ' ~ p.kept | join(', ')) if p.kept else 'not installed'}}) -%}
+      {%- endfor -%}
+      {%- for p in _pa_plan if not p.ok -%}
+        {%- set _ = d.update({p.id: {'status': 'FAIL', 'detail': 'not removed: removing ' ~ p.pkgs | join(' ') ~ ' would also remove ' ~ p.others | join(', ') ~ ' (set cis_pkg_remove_dependents: true to allow)'}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) | combine(_pa_r | cis_loop_status(cis_mode)) }}

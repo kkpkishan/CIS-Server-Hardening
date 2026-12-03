@@ -1,0 +1,39 @@
+---
+# Inputs: cis_report_rows (list), cis_report_meta (dict).
+# Output: <cis_report_dir>/<host>/<timestamp>-<mode>.<fmt> and latest-<mode>.<fmt>
+
+- name: report | Count statuses
+  ansible.builtin.set_fact:
+    _rp_counts: >-
+      {%- set d = {} -%}
+      {%- for r in cis_report_rows -%}{%- set _ = d.update({r.status: d.get(r.status, 0) + 1}) -%}{%- endfor -%}
+      {{ d }}
+
+- name: report | Report directory on the control node
+  ansible.builtin.file:
+    path: "{{ cis_report_dir }}/{{ cis_report_meta.host }}"
+    state: directory
+    mode: "0750"
+  delegate_to: localhost
+  become: false
+  check_mode: false
+
+- name: report | Write the report
+  ansible.builtin.template:
+    src: "report.{{ item.0 }}.j2"
+    dest: "{{ cis_report_dir }}/{{ cis_report_meta.host }}/{{ item.1 }}.{{ item.0 }}"
+    mode: "0640"
+  loop: "{{ cis_report_formats | product([cis_report_meta.timestamp ~ '-' ~ cis_report_meta.mode, 'latest-' ~ cis_report_meta.mode]) | list }}"
+  loop_control:
+    label: "{{ item.1 }}.{{ item.0 }}"
+  delegate_to: localhost
+  become: false
+  check_mode: false
+
+- name: report | Summary
+  ansible.builtin.debug:
+    msg:
+      - "{{ cis_report_meta.host }} - {{ cis_report_meta.benchmark }} ({{ cis_report_meta.mode }}, platform {{ cis_report_meta.platform }})"
+      - "{% for k in ['PASS', 'FIXED', 'ADJUSTED', 'REBOOT', 'FAIL', 'ERROR', 'MANUAL', 'NA', 'SKIPPED'] if k in _rp_counts %}{{ k }}={{ _rp_counts[k] }} {% endfor %}"
+      - "Report: {{ cis_report_dir }}/{{ cis_report_meta.host }}/latest-{{ cis_report_meta.mode }}.html"
+      - "{{ 'Reboot needed for ' ~ _rp_counts.REBOOT ~ ' change(s).' if _rp_counts.REBOOT is defined else '' }}"

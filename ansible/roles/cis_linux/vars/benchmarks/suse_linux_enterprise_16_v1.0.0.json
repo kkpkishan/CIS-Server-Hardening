@@ -1,0 +1,6321 @@
+{
+ "cis_benchmark": {
+  "slug": "suse_linux_enterprise_16_v1.0.0",
+  "folder": "CIS_SUSE_Linux_Enterprise_16_Benchmark_v1.0.0",
+  "os": "SUSE-Linux-Enterprise-Server",
+  "title": "CIS SUSE Linux Enterprise 16 Benchmark v1.0.0",
+  "family": "Suse",
+  "match": {
+   "dist": [
+    "SLES",
+    "SLES_SAP",
+    "SUSE"
+   ],
+   "major": "16"
+  },
+  "archive": false,
+  "stig": false,
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "controls": 336
+ },
+ "cis_controls": [
+  {
+   "id": "1.1.1.1",
+   "title": "Ensure cramfs kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "cramfs",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "1.1.1.2",
+   "title": "Ensure firewire-core kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "firewire-core",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "1.1.1.3",
+   "title": "Ensure freevxfs kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "freevxfs",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "1.1.1.4",
+   "title": "Ensure hfs kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "hfs",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "1.1.1.5",
+   "title": "Ensure hfsplus kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "hfsplus",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "1.1.1.6",
+   "title": "Ensure jffs2 kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "jffs2",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "1.1.1.7",
+   "title": "Ensure overlay kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "overlay",
+    "cmd": "/bin/false",
+    "blacklist": true
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "kmod-overlay"
+   ],
+   "skip_when": [
+    "container_host"
+   ]
+  },
+  {
+   "id": "1.1.1.8",
+   "title": "Ensure squashfs kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "squashfs",
+    "cmd": "/bin/false",
+    "blacklist": true
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "kmod-squashfs"
+   ],
+   "skip_when": [
+    "uses_snaps"
+   ]
+  },
+  {
+   "id": "1.1.1.9",
+   "title": "Ensure udf kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "kmod",
+   "args": {
+    "mod": "udf",
+    "cmd": "/bin/false",
+    "blacklist": true
+   },
+   "cloud": {
+    "aws": "APPLY",
+    "azure": "SKIP",
+    "gcp": "APPLY"
+   },
+   "cloud_rules": [
+    "kmod-udf"
+   ],
+   "cis_cloud_note": "Microsoft Azure requires the usage of `udf`. `udf` **should not** be disabled on systems run on Microsoft Azure."
+  },
+  {
+   "id": "1.1.1.10",
+   "title": "Ensure unused filesystems kernel modules are not available",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Review the list of loadable filesystem modules against your site policy."
+   }
+  },
+  {
+   "id": "1.1.2.1.1",
+   "title": "Ensure /tmp is tmpfs or a separate partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "partition",
+   "args": {
+    "path": "/tmp"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.1.2",
+   "title": "Ensure nodev option set on /tmp partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/tmp",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.1.3",
+   "title": "Ensure nosuid option set on /tmp partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/tmp",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.1.4",
+   "title": "Ensure noexec option set on /tmp partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/tmp",
+    "opt": "noexec"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.2.1",
+   "title": "Ensure /dev/shm is tmpfs or a separate partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "partition",
+   "args": {
+    "path": "/dev/shm"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.2.2",
+   "title": "Ensure nodev option set on /dev/shm partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/dev/shm",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.2.3",
+   "title": "Ensure nosuid option set on /dev/shm partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/dev/shm",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.2.4",
+   "title": "Ensure noexec option set on /dev/shm partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/dev/shm",
+    "opt": "noexec"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.1.2.3.1",
+   "title": "Ensure separate partition exists for /home",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "partition",
+   "args": {
+    "path": "/home"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.3.2",
+   "title": "Ensure nodev option set on /home partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/home",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.3.3",
+   "title": "Ensure nosuid option set on /home partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/home",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.4.1",
+   "title": "Ensure separate partition exists for /var",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "partition",
+   "args": {
+    "path": "/var"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.4.2",
+   "title": "Ensure nodev option set on /var partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.4.3",
+   "title": "Ensure nosuid option set on /var partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.5.1",
+   "title": "Ensure separate partition exists for /var/tmp",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "partition",
+   "args": {
+    "path": "/var/tmp"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.5.2",
+   "title": "Ensure nodev option set on /var/tmp partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/tmp",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.5.3",
+   "title": "Ensure nosuid option set on /var/tmp partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/tmp",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.5.4",
+   "title": "Ensure noexec option set on /var/tmp partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/tmp",
+    "opt": "noexec"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.6.1",
+   "title": "Ensure separate partition exists for /var/log",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "partition",
+   "args": {
+    "path": "/var/log"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.6.2",
+   "title": "Ensure nodev option set on /var/log partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/log",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.6.3",
+   "title": "Ensure nosuid option set on /var/log partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/log",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.6.4",
+   "title": "Ensure noexec option set on /var/log partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/log",
+    "opt": "noexec"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.7.1",
+   "title": "Ensure separate partition exists for /var/log/audit",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "partition",
+   "args": {
+    "path": "/var/log/audit"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.7.2",
+   "title": "Ensure nodev option set on /var/log/audit partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/log/audit",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.7.3",
+   "title": "Ensure nosuid option set on /var/log/audit partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/log/audit",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.1.2.7.4",
+   "title": "Ensure noexec option set on /var/log/audit partition",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/var/log/audit",
+    "opt": "noexec"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.2.1.1",
+   "title": "Ensure GPG keys are configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.2.1.2",
+   "title": "Ensure gpgcheck is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "pkg_repo",
+   "args": {
+    "setting": "gpgcheck"
+   }
+  },
+  {
+   "id": "1.2.1.3",
+   "title": "Ensure repo_gpgcheck is configured",
+   "auto": false,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "pkg_repo",
+   "args": {
+    "setting": "gpgcheck"
+   }
+  },
+  {
+   "id": "1.2.1.4",
+   "title": "Ensure package manager repositories are configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.2.1.5",
+   "title": "Ensure weak dependencies are configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "pkg_repo",
+   "args": {
+    "setting": "weak_deps"
+   }
+  },
+  {
+   "id": "1.2.2.1",
+   "title": "Ensure updates, patches, and additional security software are installed",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.3.1.1",
+   "title": "Ensure SELinux is installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "libselinux1"
+    ]
+   }
+  },
+  {
+   "id": "1.3.1.2",
+   "title": "Ensure SELinux is not disabled in bootloader configuration",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "grub_args",
+   "args": {
+    "add": [],
+    "remove": [
+     "selinux=0",
+     "enforcing=0"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "kernel-cmdline"
+   ]
+  },
+  {
+   "id": "1.3.1.3",
+   "title": "Ensure SELinux policy is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mac",
+   "args": {
+    "setting": "selinux_policy"
+   }
+  },
+  {
+   "id": "1.3.1.4",
+   "title": "Ensure the MCS Translation Service (mcstrans) is not installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "mcstrans"
+    ]
+   }
+  },
+  {
+   "id": "1.3.1.5",
+   "title": "Ensure the SELinux mode is not disabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mac",
+   "args": {
+    "setting": "selinux_not_disabled"
+   }
+  },
+  {
+   "id": "1.3.1.6",
+   "title": "Ensure the SELinux mode is enforcing",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "mac",
+   "args": {
+    "setting": "selinux_enforcing"
+   }
+  },
+  {
+   "id": "1.3.1.7",
+   "title": "Ensure SETroubleshoot is not installed",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Initial Setup",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "setroubleshoot"
+    ]
+   }
+  },
+  {
+   "id": "1.3.1.8",
+   "title": "Ensure no unconfined services exist",
+   "auto": false,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Unconfined processes need a SELinux policy decision per service."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "mac-unconfined"
+   ]
+  },
+  {
+   "id": "1.4.1",
+   "title": "Ensure bootloader password is set",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "grub_password",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "root-recovery"
+   ]
+  },
+  {
+   "id": "1.4.2",
+   "title": "Ensure access to bootloader config is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "perm_special",
+   "args": {
+    "what": "bootloader"
+   }
+  },
+  {
+   "id": "1.5.1",
+   "title": "Ensure fs.protected_hardlinks is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "fs.protected_hardlinks": "1"
+    }
+   }
+  },
+  {
+   "id": "1.5.2",
+   "title": "Ensure fs.protected_symlinks is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "fs.protected_symlinks": "1"
+    }
+   }
+  },
+  {
+   "id": "1.5.3",
+   "title": "Ensure fs.suid_dumpable is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "fs.suid_dumpable": "0"
+    }
+   }
+  },
+  {
+   "id": "1.5.4",
+   "title": "Ensure kernel.dmesg_restrict is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.dmesg_restrict": "1"
+    }
+   }
+  },
+  {
+   "id": "1.5.5",
+   "title": "Ensure kernel.kptr_restrict is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.kptr_restrict": "2"
+    }
+   }
+  },
+  {
+   "id": "1.5.6",
+   "title": "Ensure kernel.randomize_va_space is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.randomize_va_space": "2"
+    }
+   }
+  },
+  {
+   "id": "1.5.7",
+   "title": "Ensure kernel.yama.ptrace_scope is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.yama.ptrace_scope": "1"
+    }
+   }
+  },
+  {
+   "id": "1.5.8",
+   "title": "Ensure systemd-coredump ProcessSizeMax is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "coredump",
+   "args": {
+    "setting": "ProcessSizeMax"
+   }
+  },
+  {
+   "id": "1.5.9",
+   "title": "Ensure systemd-coredump Storage is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "coredump",
+   "args": {
+    "setting": "Storage"
+   }
+  },
+  {
+   "id": "1.6.1",
+   "title": "Ensure crypto-policies-scripts package is installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "crypto-policies-scripts"
+    ]
+   }
+  },
+  {
+   "id": "1.6.2",
+   "title": "Ensure system wide crypto policy is not legacy",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "crypto_policy",
+   "args": {
+    "setting": "not_legacy"
+   }
+  },
+  {
+   "id": "1.6.3",
+   "title": "Ensure system wide crypto policy is not set in sshd configuration",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "crypto_policy",
+   "args": {
+    "setting": "not_legacy"
+   }
+  },
+  {
+   "id": "1.6.4",
+   "title": "Ensure system wide crypto policy disables sha1 hash and signature support",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "crypto_policy",
+   "args": {
+    "setting": "NO-SHA1"
+   }
+  },
+  {
+   "id": "1.6.5",
+   "title": "Ensure system wide crypto policy macs are configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "crypto_policy",
+   "args": {
+    "setting": "NO-WEAKMAC"
+   }
+  },
+  {
+   "id": "1.6.6",
+   "title": "Ensure system wide crypto policy disables cbc for ssh",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "crypto_policy",
+   "args": {
+    "setting": "NO-SSHCBC"
+   }
+  },
+  {
+   "id": "1.6.7",
+   "title": "Ensure system wide crypto policy disables chacha20- poly1305 for ssh",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "crypto_policy",
+   "args": {
+    "setting": "NO-SSHCHACHA20"
+   }
+  },
+  {
+   "id": "1.7.1",
+   "title": "Ensure /etc/motd is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "banner",
+   "args": {
+    "file": "motd"
+   }
+  },
+  {
+   "id": "1.7.2",
+   "title": "Ensure /etc/issue is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "banner",
+   "args": {
+    "file": "issue"
+   }
+  },
+  {
+   "id": "1.7.3",
+   "title": "Ensure /etc/issue.net is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "banner",
+   "args": {
+    "file": "issue.net"
+   }
+  },
+  {
+   "id": "1.7.4",
+   "title": "Ensure pam_motd is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "banner",
+   "args": {
+    "file": "pam_motd"
+   }
+  },
+  {
+   "id": "1.7.5",
+   "title": "Ensure sshd warning Banner is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Banner",
+      "value": "/etc/issue.net",
+      "cmp": "set"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.7.6",
+   "title": "Ensure access to /etc/motd is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/motd",
+      "mode": "u-x,g-wx,o-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.7.7",
+   "title": "Ensure access to /etc/issue is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/issue",
+      "mode": "u-x,g-wx,o-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.7.8",
+   "title": "Ensure access to /etc/issue.net is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/issue.net",
+      "mode": "u-x,g-wx,o-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.7.9",
+   "title": "Ensure access to sshd warning banner is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "perm_special",
+   "args": {
+    "what": "sshd_banner"
+   }
+  },
+  {
+   "id": "1.8.1",
+   "title": "Ensure GDM login banner is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "gdm",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.8.2",
+   "title": "Ensure GDM disable-user-list is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "gdm",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.8.3",
+   "title": "Ensure GDM screen lock is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "gdm",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.8.4",
+   "title": "Ensure GDM automount is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "gdm",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.8.5",
+   "title": "Ensure GDM autorun-never is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "gdm",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.8.6",
+   "title": "Ensure XDMCP is not enabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Initial Setup",
+   "kind": "gdm",
+   "args": {}
+  },
+  {
+   "id": "1.8.7",
+   "title": "Ensure Xwayland is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Initial Setup",
+   "kind": "gdm",
+   "args": {}
+  },
+  {
+   "id": "2.1.1",
+   "title": "Ensure autofs services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L2W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "autofs"
+    ],
+    "svcs": [
+     "autofs.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.2",
+   "title": "Ensure avahi daemon services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L2W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "avahi"
+    ],
+    "svcs": [
+     "avahi-daemon.socket",
+     "avahi-daemon.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.3",
+   "title": "Ensure dhcp server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "kea"
+    ],
+    "svcs": [
+     "kea-dhcp-ddns.service",
+     "kea-dhcp4.service",
+     "kea-dhcp6.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.4",
+   "title": "Ensure dns server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "bind"
+    ],
+    "svcs": [
+     "named.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.5",
+   "title": "Ensure dnsmasq services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "dnsmasq"
+    ],
+    "svcs": [
+     "dnsmasq.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.6",
+   "title": "Ensure samba file server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "samba"
+    ],
+    "svcs": [
+     "smb.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.7",
+   "title": "Ensure ldap server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "openldap2_6",
+     "openldap2"
+    ],
+    "svcs": [
+     "slapd.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.8",
+   "title": "Ensure ftp server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "vsftpd"
+    ],
+    "svcs": [
+     "vsftpd.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.9",
+   "title": "Ensure message access server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "dovecot",
+     "cyrus-imapd"
+    ],
+    "svcs": [
+     "dovecot.socket",
+     "dovecot.service",
+     "cyrus-imapd.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.10",
+   "title": "Ensure network file system services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "nfs-kernel-server"
+    ],
+    "svcs": [
+     "nfs-server.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.11",
+   "title": "Ensure print server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "cups"
+    ],
+    "svcs": [
+     "cups.socket",
+     "cups.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.12",
+   "title": "Ensure rpcbind services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "rpcbind"
+    ],
+    "svcs": [
+     "rpcbind.socket",
+     "rpcbind.service"
+    ]
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "nfs-client"
+   ],
+   "skip_when": [
+    "uses_nfs"
+   ]
+  },
+  {
+   "id": "2.1.13",
+   "title": "Ensure rsync services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "rsync"
+    ],
+    "svcs": [
+     "rsyncd.socket",
+     "rsyncd.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.14",
+   "title": "Ensure snmp services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "net-snmp"
+    ],
+    "svcs": [
+     "snmpd.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.15",
+   "title": "Ensure telnet server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "telnet-server"
+    ],
+    "svcs": [
+     "telnet.socket"
+    ]
+   }
+  },
+  {
+   "id": "2.1.16",
+   "title": "Ensure tftp server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "tftp-server"
+    ],
+    "svcs": [
+     "tftp.socket",
+     "tftp.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.17",
+   "title": "Ensure web proxy server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "squid"
+    ],
+    "svcs": [
+     "squid.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.18",
+   "title": "Ensure web server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "apache2",
+     "nginx"
+    ],
+    "svcs": [
+     "apache2.service",
+     "nginx.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.19",
+   "title": "Ensure xinetd services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "xinetd"
+    ],
+    "svcs": [
+     "xinetd.service"
+    ]
+   }
+  },
+  {
+   "id": "2.1.20",
+   "title": "Ensure X window server services are not in use",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "xwayland"
+    ],
+    "svcs": []
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "2.1.21",
+   "title": "Ensure mail transfer agents are configured for local-only mode",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "mta_local",
+   "args": {}
+  },
+  {
+   "id": "2.1.22",
+   "title": "Ensure only approved services are listening on a network interface",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "2.2.1",
+   "title": "Ensure ftp client is not installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "ftp"
+    ]
+   }
+  },
+  {
+   "id": "2.2.2",
+   "title": "Ensure ldap client is not installed",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "openldap2_6-client"
+    ]
+   }
+  },
+  {
+   "id": "2.2.3",
+   "title": "Ensure nis client is not installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "ypbind"
+    ]
+   }
+  },
+  {
+   "id": "2.2.4",
+   "title": "Ensure telnet client is not installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "telnet"
+    ]
+   }
+  },
+  {
+   "id": "2.2.5",
+   "title": "Ensure tftp client is not installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "tftp"
+    ]
+   }
+  },
+  {
+   "id": "2.3.1.1",
+   "title": "Ensure chrony is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "timesync",
+   "args": {
+    "setting": "servers"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "time-sync"
+   ]
+  },
+  {
+   "id": "2.3.1.2",
+   "title": "Ensure chrony is enabled and running",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "timesync",
+   "args": {
+    "setting": "enabled"
+   }
+  },
+  {
+   "id": "2.4.1.1",
+   "title": "Ensure cron daemon is enabled and active",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "svc_on",
+   "args": {
+    "svcs": [
+     "cron",
+     "crond",
+     "cronie"
+    ],
+    "pkgs": [],
+    "any": true
+   }
+  },
+  {
+   "id": "2.4.1.2",
+   "title": "Ensure access to /etc/crontab is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/crontab",
+      "mode": "og-rwx",
+      "max": "600",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2.4.1.3",
+   "title": "Ensure access to /etc/cron.hourly is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/cron.hourly",
+      "mode": "g-rwx,o-rwx",
+      "max": "700",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "dir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2.4.1.4",
+   "title": "Ensure access to /etc/cron.daily is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/cron.daily",
+      "mode": "g-rwx,o-rwx",
+      "max": "700",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "dir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2.4.1.5",
+   "title": "Ensure access to /etc/cron.weekly is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/cron.weekly",
+      "mode": "g-rwx,o-rwx",
+      "max": "700",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "dir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2.4.1.6",
+   "title": "Ensure access to /etc/cron.monthly is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/cron.monthly",
+      "mode": "g-rwx,o-rwx",
+      "max": "700",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "dir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2.4.1.7",
+   "title": "Ensure access to /etc/cron.yearly is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/cron.yearly",
+      "mode": "g-rwx,o-rwx",
+      "max": "700",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "dir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2.4.1.8",
+   "title": "Ensure access to /etc/cron.d is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/cron.d",
+      "mode": "g-rwx,o-rwx",
+      "max": "700",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "dir"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2.4.1.9",
+   "title": "Ensure access to crontab is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "cron_access",
+   "args": {
+    "what": "cron"
+   }
+  },
+  {
+   "id": "2.4.2.1",
+   "title": "Ensure access to at is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "cron_access",
+   "args": {
+    "what": "at"
+   }
+  },
+  {
+   "id": "2.4.3.1",
+   "title": "Ensure access to systemd timer unit files is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "2.4.3.2",
+   "title": "Ensure access to systemd service unit files is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "2.4.3.3",
+   "title": "Ensure access to systemd timer drop in directories is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "2.4.3.4",
+   "title": "Ensure systemd user timers disable-linger is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "3.1.1",
+   "title": "Ensure IPv6 status is identified",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "manual",
+   "args": {
+    "reason": "IPv6 on/off is a site decision (see cloud rule ipv6-disable)."
+   }
+  },
+  {
+   "id": "3.1.2",
+   "title": "Ensure wireless interfaces are not available",
+   "auto": true,
+   "profiles": [
+    "L1S"
+   ],
+   "section": "Network",
+   "kind": "wireless",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "3.1.3",
+   "title": "Ensure bluetooth services are not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L2W"
+   ],
+   "section": "Network",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "bluez"
+    ],
+    "svcs": [
+     "bluetooth.service"
+    ]
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "3.2.1",
+   "title": "Ensure atm kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "kmod",
+   "args": {
+    "mod": "atm",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "3.2.2",
+   "title": "Ensure can kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "kmod",
+   "args": {
+    "mod": "can",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "3.2.3",
+   "title": "Ensure dccp kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "kmod",
+   "args": {
+    "mod": "dccp",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "3.2.4",
+   "title": "Ensure tipc kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "kmod",
+   "args": {
+    "mod": "tipc",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "3.2.5",
+   "title": "Ensure rds kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "kmod",
+   "args": {
+    "mod": "rds",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "3.2.6",
+   "title": "Ensure sctp kernel module is not available",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "kmod",
+   "args": {
+    "mod": "sctp",
+    "cmd": "/bin/false",
+    "blacklist": true
+   }
+  },
+  {
+   "id": "3.3.1.1",
+   "title": "Ensure net.ipv4.ip_forward is configured",
+   "auto": true,
+   "profiles": [
+    "L1W",
+    "L1S"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.ip_forward": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "3.3.1.2",
+   "title": "Ensure net.ipv4.conf.all.forwarding is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.forwarding": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "3.3.1.3",
+   "title": "Ensure net.ipv4.conf.default.forwarding is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.forwarding": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "3.3.1.4",
+   "title": "Ensure net.ipv4.conf.all.send_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.send_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.5",
+   "title": "Ensure net.ipv4.conf.default.send_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.send_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.6",
+   "title": "Ensure net.ipv4.icmp_ignore_bogus_error_responses is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.icmp_ignore_bogus_error_responses": "1"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.7",
+   "title": "Ensure net.ipv4.icmp_echo_ignore_broadcasts is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.icmp_echo_ignore_broadcasts": "1"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.8",
+   "title": "Ensure net.ipv4.conf.all.accept_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.9",
+   "title": "Ensure net.ipv4.conf.default.accept_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.10",
+   "title": "Ensure net.ipv4.conf.all.secure_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.secure_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.11",
+   "title": "Ensure net.ipv4.conf.default.secure_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.secure_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.12",
+   "title": "Ensure net.ipv4.conf.all.rp_filter is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.rp_filter": "1"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "rp-filter"
+   ],
+   "skip_when": [
+    "container_host",
+    "multi_nic"
+   ]
+  },
+  {
+   "id": "3.3.1.13",
+   "title": "Ensure net.ipv4.conf.default.rp_filter is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.rp_filter": "1"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "rp-filter"
+   ],
+   "skip_when": [
+    "container_host",
+    "multi_nic"
+   ]
+  },
+  {
+   "id": "3.3.1.14",
+   "title": "Ensure net.ipv4.conf.all.accept_source_route is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.15",
+   "title": "Ensure net.ipv4.conf.default.accept_source_route is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.16",
+   "title": "Ensure net.ipv4.conf.all.log_martians is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.log_martians": "1"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.17",
+   "title": "Ensure net.ipv4.conf.default.log_martians is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.log_martians": "1"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.18",
+   "title": "Ensure net.ipv4.tcp_syncookies is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.tcp_syncookies": "1"
+    }
+   }
+  },
+  {
+   "id": "3.3.1.19",
+   "title": "Ensure net.ipv4.conf.lo.route_localnet is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.lo.route_localnet": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.2.1",
+   "title": "Ensure net.ipv6.conf.all.forwarding is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.forwarding": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "3.3.2.2",
+   "title": "Ensure net.ipv6.conf.default.forwarding is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.default.forwarding": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "3.3.2.3",
+   "title": "Ensure net.ipv6.conf.all.accept_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.2.4",
+   "title": "Ensure net.ipv6.conf.default.accept_redirects is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.default.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.2.5",
+   "title": "Ensure net.ipv6.conf.all.accept_source_route is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.2.6",
+   "title": "Ensure net.ipv6.conf.default.accept_source_route is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.default.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "3.3.2.7",
+   "title": "Ensure net.ipv6.conf.all.accept_ra is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.accept_ra": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ipv6-ra"
+   ],
+   "skip_when": [
+    "ipv6_enabled"
+   ]
+  },
+  {
+   "id": "3.3.2.8",
+   "title": "Ensure net.ipv6.conf.default.accept_ra is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Network",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.default.accept_ra": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ipv6-ra"
+   ],
+   "skip_when": [
+    "ipv6_enabled"
+   ]
+  },
+  {
+   "id": "4.1.1",
+   "title": "Ensure firewalld is installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "ipv6": false,
+    "setting": "installed"
+   }
+  },
+  {
+   "id": "4.1.2",
+   "title": "Ensure firewalld backend is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "ipv6": false,
+    "setting": "backend"
+   }
+  },
+  {
+   "id": "4.1.3",
+   "title": "Ensure firewalld.service is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "ipv6": false,
+    "setting": "enabled"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "4.1.4",
+   "title": "Ensure firewalld active zone target is configured",
+   "auto": true,
+   "profiles": [
+    "L2S"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "ipv6": false,
+    "setting": "zone"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "4.1.5",
+   "title": "Ensure firewalld loopback traffic is configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "ipv6": false,
+    "setting": "loopback"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "4.1.6",
+   "title": "Ensure firewalld loopback source address traffic is configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "ipv6": false,
+    "setting": "loopback"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "4.1.7",
+   "title": "Ensure firewalld services and ports are configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "ipv6": false,
+    "setting": "open_ports"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "4.1.8",
+   "title": "Configure firewall to drop all traffic",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Host Based Firewall",
+   "kind": "firewall",
+   "args": {
+    "setting": "default_deny"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "5.1.1",
+   "title": "Ensure access to sshd_config files is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "perm_special",
+   "args": {
+    "what": "sshd_config"
+   }
+  },
+  {
+   "id": "5.1.2",
+   "title": "Ensure access to SSH private host key files is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "perm_special",
+   "args": {
+    "what": "ssh_private_keys"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "ssh-host-keys"
+   ]
+  },
+  {
+   "id": "5.1.3",
+   "title": "Ensure access to SSH public host key files is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "perm_special",
+   "args": {
+    "what": "ssh_public_keys"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "ssh-host-keys"
+   ]
+  },
+  {
+   "id": "5.1.4",
+   "title": "Ensure sshd access is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd_access",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-access"
+   ]
+  },
+  {
+   "id": "5.1.5",
+   "title": "Ensure sshd Banner is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Banner",
+      "value": "/etc/issue.net",
+      "cmp": "set"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.6",
+   "title": "Ensure sshd Ciphers are configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Ciphers",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.7",
+   "title": "Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "ClientAliveInterval",
+      "value": "15",
+      "cmp": "range"
+     },
+     {
+      "key": "ClientAliveCountMax",
+      "value": "3",
+      "cmp": "range"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.8",
+   "title": "Ensure sshd DisableForwarding is enabled",
+   "auto": true,
+   "profiles": [
+    "L1W",
+    "L2S"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "DisableForwarding",
+      "value": "yes",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "sshd-forwarding"
+   ],
+   "skip_when": [
+    "ssh_forwarding"
+   ]
+  },
+  {
+   "id": "5.1.9",
+   "title": "Ensure sshd GSSAPIAuthentication is disabled",
+   "auto": true,
+   "profiles": [
+    "L1W",
+    "L2S"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "GSSAPIAuthentication",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.10",
+   "title": "Ensure sshd HostbasedAuthentication is disabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "HostbasedAuthentication",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.11",
+   "title": "Ensure sshd IgnoreRhosts is enabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "IgnoreRhosts",
+      "value": "yes",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.12",
+   "title": "Ensure sshd KexAlgorithms is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "KexAlgorithms",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.13",
+   "title": "Ensure sshd LoginGraceTime is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "LoginGraceTime",
+      "value": "60",
+      "cmp": "range"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.14",
+   "title": "Ensure sshd LogLevel is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "LogLevel",
+      "value": "VERBOSE",
+      "cmp": "in:INFO,VERBOSE"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.15",
+   "title": "Ensure sshd MACs are configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "MACs",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.16",
+   "title": "Ensure sshd MaxAuthTries is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "MaxAuthTries",
+      "value": "4",
+      "cmp": "le"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.17",
+   "title": "Ensure sshd MaxStartups is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "MaxStartups",
+      "value": "10:30:60",
+      "cmp": "maxstartups"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.18",
+   "title": "Ensure sshd MaxSessions is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "MaxSessions",
+      "value": "10",
+      "cmp": "le"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.19",
+   "title": "Ensure sshd PermitEmptyPasswords is disabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "PermitEmptyPasswords",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.20",
+   "title": "Ensure sshd PermitRootLogin is disabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "PermitRootLogin",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.21",
+   "title": "Ensure sshd PermitUserEnvironment is disabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "PermitUserEnvironment",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.22",
+   "title": "Ensure sshd UsePAM is enabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "UsePAM",
+      "value": "yes",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.23",
+   "title": "Ensure sshd post-quantum cryptography key exchange algorithms are configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "KexAlgorithms",
+      "value": "pq",
+      "cmp": "pq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.1.24",
+   "title": "Ensure sshd ListenAddress is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Access Control",
+   "kind": "manual",
+   "args": {
+    "reason": "ListenAddress depends on the server's IP addresses; set cis_sshd_listen_addresses to enforce it."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "5.2.1",
+   "title": "Ensure sudo is installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "sudo"
+    ],
+    "any": true
+   }
+  },
+  {
+   "id": "5.2.2",
+   "title": "Ensure sudo commands use pty",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sudo",
+   "args": {
+    "setting": "use_pty"
+   }
+  },
+  {
+   "id": "5.2.3",
+   "title": "Ensure sudo log file exists",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sudo",
+   "args": {
+    "setting": "logfile"
+   }
+  },
+  {
+   "id": "5.2.4",
+   "title": "Ensure users must provide password for escalation",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Access Control",
+   "kind": "sudo",
+   "args": {
+    "setting": "nopasswd"
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "sudo-password"
+   ],
+   "skip_when": [
+    "key_only_admins"
+   ]
+  },
+  {
+   "id": "5.2.5",
+   "title": "Ensure re-authentication for privilege escalation is not disabled globally",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sudo",
+   "args": {
+    "setting": "authenticate"
+   }
+  },
+  {
+   "id": "5.2.6",
+   "title": "Ensure sudo timestamp_timeout is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "sudo",
+   "args": {
+    "setting": "timestamp_timeout"
+   }
+  },
+  {
+   "id": "5.2.7",
+   "title": "Ensure access to the su command is restricted",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "su_restrict",
+   "args": {}
+  },
+  {
+   "id": "5.3.1.1",
+   "title": "Ensure latest version of pam is installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "pam"
+    ]
+   }
+  },
+  {
+   "id": "5.3.2.1.1",
+   "title": "Ensure password failed attempts lockout is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "faillock",
+    "key": "deny",
+    "value": "5",
+    "cmp": "le_nonzero"
+   }
+  },
+  {
+   "id": "5.3.2.1.2",
+   "title": "Ensure password unlock time is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "faillock",
+    "key": "unlock_time",
+    "value": "900",
+    "cmp": "unlock"
+   }
+  },
+  {
+   "id": "5.3.2.1.3",
+   "title": "Ensure password failed attempts lockout includes root account",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "faillock",
+    "key": "even_deny_root",
+    "value": "",
+    "cmp": "flag"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "faillock-root"
+   ]
+  },
+  {
+   "id": "5.3.2.2.1",
+   "title": "Ensure password dictionary check is enabled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwquality",
+    "key": "dictcheck",
+    "value": "1",
+    "cmp": "nonzero"
+   }
+  },
+  {
+   "id": "5.3.2.2.2",
+   "title": "Ensure password number of changed characters is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwquality",
+    "key": "difok",
+    "value": "2",
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "5.3.2.2.3",
+   "title": "Ensure password length is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwquality",
+    "key": "minlen",
+    "value": "14",
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "5.3.2.2.4",
+   "title": "Ensure password complexity is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwquality",
+    "key": "minclass",
+    "value": "4",
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "5.3.2.2.5",
+   "title": "Ensure password same consecutive characters is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwquality",
+    "key": "maxrepeat",
+    "value": "3",
+    "cmp": "le_nonzero"
+   }
+  },
+  {
+   "id": "5.3.2.2.6",
+   "title": "Ensure password maximum sequential characters is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwquality",
+    "key": "maxsequence",
+    "value": "3",
+    "cmp": "le_nonzero"
+   }
+  },
+  {
+   "id": "5.3.2.2.7",
+   "title": "Ensure password quality is enforced for the root user",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwquality",
+    "key": "enforce_for_root",
+    "value": "",
+    "cmp": "flag"
+   }
+  },
+  {
+   "id": "5.3.2.3.1",
+   "title": "Ensure password history remember is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwhistory",
+    "key": "remember",
+    "value": "24",
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "5.3.2.3.2",
+   "title": "Ensure password history is enforced for the root user",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_conf",
+   "args": {
+    "file": "pwhistory",
+    "key": "enforce_for_root",
+    "value": "",
+    "cmp": "flag"
+   }
+  },
+  {
+   "id": "5.3.2.3.3",
+   "title": "Ensure pam_pwhistory includes use_authtok",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_stack",
+   "args": {
+    "feature": "pwhistory_use_authtok"
+   }
+  },
+  {
+   "id": "5.3.2.4.1",
+   "title": "Ensure pam_unix does not include nullok",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_stack",
+   "args": {
+    "feature": "unix_no_nullok"
+   }
+  },
+  {
+   "id": "5.3.2.4.2",
+   "title": "Ensure pam_unix does not include remember",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_stack",
+   "args": {
+    "feature": "unix_no_remember"
+   }
+  },
+  {
+   "id": "5.3.2.4.3",
+   "title": "Ensure pam_unix includes a strong password hashing algorithm",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_stack",
+   "args": {
+    "feature": "unix_hash"
+   }
+  },
+  {
+   "id": "5.3.2.4.4",
+   "title": "Ensure pam_unix includes use_authtok",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "pam_stack",
+   "args": {
+    "feature": "unix_use_authtok"
+   }
+  },
+  {
+   "id": "5.4.1.1",
+   "title": "Ensure password expiration is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "login_defs",
+   "args": {
+    "key": "PASS_MAX_DAYS",
+    "value": "365",
+    "cmp": "le_nonzero"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "password-aging"
+   ]
+  },
+  {
+   "id": "5.4.1.2",
+   "title": "Ensure minimum password days is configured",
+   "auto": false,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Access Control",
+   "kind": "login_defs",
+   "args": {
+    "key": "PASS_MIN_DAYS",
+    "value": "1",
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "5.4.1.3",
+   "title": "Ensure password expiration warning days is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "login_defs",
+   "args": {
+    "key": "PASS_WARN_AGE",
+    "value": "7",
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "5.4.1.4",
+   "title": "Ensure strong password hashing algorithm is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "login_defs",
+   "args": {
+    "key": "ENCRYPT_METHOD",
+    "value": "YESCRYPT",
+    "cmp": "hash"
+   }
+  },
+  {
+   "id": "5.4.1.5",
+   "title": "Ensure inactive password lock is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "useradd_inactive",
+   "args": {
+    "days": "45"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "password-aging"
+   ]
+  },
+  {
+   "id": "5.4.1.6",
+   "title": "Ensure all users last password change date is in the past",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "accounts",
+   "args": {
+    "check": "lastchg_future"
+   }
+  },
+  {
+   "id": "5.4.2.1",
+   "title": "Ensure root is the only UID 0 account",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "accounts",
+   "args": {
+    "check": "uid0"
+   }
+  },
+  {
+   "id": "5.4.2.2",
+   "title": "Ensure root is the only GID 0 account",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "accounts",
+   "args": {
+    "check": "root_gid"
+   }
+  },
+  {
+   "id": "5.4.2.3",
+   "title": "Ensure group root is the only GID 0 group",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "accounts",
+   "args": {
+    "check": "gid0_group"
+   }
+  },
+  {
+   "id": "5.4.2.4",
+   "title": "Ensure root account access is controlled",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Root must have a password or be locked; checked only."
+   }
+  },
+  {
+   "id": "5.4.2.5",
+   "title": "Ensure root path integrity",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "audit_only",
+   "args": {
+    "reason": "PATH entries are site specific; checked only."
+   }
+  },
+  {
+   "id": "5.4.2.6",
+   "title": "Ensure root user umask is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "umask",
+   "args": {
+    "scope": "root",
+    "value": "0027"
+   }
+  },
+  {
+   "id": "5.4.2.7",
+   "title": "Ensure system accounts do not have a valid login shell",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "accounts",
+   "args": {
+    "check": "system_shells"
+   }
+  },
+  {
+   "id": "5.4.2.8",
+   "title": "Ensure accounts without a valid login shell are locked",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "accounts",
+   "args": {
+    "check": "lock_nologin"
+   }
+  },
+  {
+   "id": "5.4.3.1",
+   "title": "Ensure nologin is not listed in /etc/shells",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Access Control",
+   "kind": "shells",
+   "args": {}
+  },
+  {
+   "id": "5.4.3.2",
+   "title": "Ensure default user shell timeout is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "shell_timeout",
+   "args": {
+    "seconds": "900"
+   }
+  },
+  {
+   "id": "5.4.3.3",
+   "title": "Ensure default user umask in /etc/login.defs is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "umask",
+   "args": {
+    "scope": "users",
+    "value": "027"
+   }
+  },
+  {
+   "id": "5.4.3.4",
+   "title": "Ensure default user umask in /etc/profile.d is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Access Control",
+   "kind": "umask",
+   "args": {
+    "scope": "users",
+    "value": "027"
+   }
+  },
+  {
+   "id": "6.1.1.1",
+   "title": "Ensure journald service is active",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "svc_on",
+   "args": {
+    "svcs": [
+     "systemd-journald"
+    ],
+    "pkgs": []
+   }
+  },
+  {
+   "id": "6.1.1.2",
+   "title": "Ensure systemd-journal-remote service is not in use",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [],
+    "svcs": [
+     "systemd-journal-remote.socket",
+     "systemd-journal-remote.service"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "6.1.1.3",
+   "title": "Ensure journald Compress is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "journald",
+   "args": {
+    "key": "Compress",
+    "value": "yes"
+   }
+  },
+  {
+   "id": "6.1.1.4",
+   "title": "Ensure journald Storage is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "journald",
+   "args": {
+    "key": "Storage",
+    "value": "persistent"
+   }
+  },
+  {
+   "id": "6.1.1.5",
+   "title": "Ensure journald is configured to send logs to rsyslog",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "journald",
+   "args": {
+    "key": "ForwardToSyslog",
+    "value": "yes",
+    "requires_logging": "rsyslog"
+   }
+  },
+  {
+   "id": "6.1.1.6",
+   "title": "Ensure journald log file rotation is configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "6.1.1.7",
+   "title": "Ensure journald log file access is configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "6.1.2.1",
+   "title": "Ensure rsyslog is installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "rsyslog"
+    ]
+   }
+  },
+  {
+   "id": "6.1.2.2",
+   "title": "Ensure rsyslog service is enabled and active",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "svc_on",
+   "args": {
+    "svcs": [
+     "rsyslog"
+    ],
+    "pkgs": [],
+    "any": true
+   }
+  },
+  {
+   "id": "6.1.2.3",
+   "title": "Ensure journald is configured to send logs to rsyslog",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "journald",
+   "args": {
+    "key": "ForwardToSyslog",
+    "value": "yes",
+    "requires_logging": "rsyslog"
+   }
+  },
+  {
+   "id": "6.1.2.4",
+   "title": "Ensure rsyslog log file creation mode is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "rsyslog",
+   "args": {
+    "setting": "filecreatemode"
+   }
+  },
+  {
+   "id": "6.1.2.5",
+   "title": "Ensure rsyslog logging is configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "6.1.2.6",
+   "title": "Ensure rsyslog is configured to send logs to a remote log host",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "rsyslog",
+   "args": {
+    "setting": "remote"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "6.1.2.7",
+   "title": "Ensure rsyslog is not configured to receive logs from a remote client",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "rsyslog",
+   "args": {
+    "setting": "no_receive"
+   }
+  },
+  {
+   "id": "6.1.2.8",
+   "title": "Ensure logrotate is configured",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "6.1.2.9",
+   "title": "Ensure rsyslog-gnutls is installed",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "rsyslog",
+   "args": {
+    "setting": "remote"
+   }
+  },
+  {
+   "id": "6.1.2.10",
+   "title": "Ensure rsyslog forwarding uses gtls",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "rsyslog",
+   "args": {
+    "setting": "remote"
+   }
+  },
+  {
+   "id": "6.1.2.11",
+   "title": "Ensure rsyslog CA certificates are configured",
+   "auto": false,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "rsyslog",
+   "args": {
+    "setting": "remote"
+   }
+  },
+  {
+   "id": "6.1.3.1",
+   "title": "Ensure access to all logfiles has been configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "logfiles",
+   "args": {}
+  },
+  {
+   "id": "6.2.1.1",
+   "title": "Ensure auditd packages are installed",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "audit"
+    ]
+   }
+  },
+  {
+   "id": "6.2.1.2",
+   "title": "Ensure auditd service is enabled and active",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "svc_on",
+   "args": {
+    "svcs": [
+     "auditd"
+    ],
+    "pkgs": [],
+    "any": true
+   }
+  },
+  {
+   "id": "6.2.1.3",
+   "title": "Ensure auditing for processes that start prior to auditd is enabled",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "grub_args",
+   "args": {
+    "add": [
+     "audit=1"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "kernel-cmdline"
+   ]
+  },
+  {
+   "id": "6.2.1.4",
+   "title": "Ensure audit_backlog_limit is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "grub_args",
+   "args": {
+    "add": [
+     "audit_backlog_limit=8192"
+    ],
+    "remove": []
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "kernel-cmdline"
+   ]
+  },
+  {
+   "id": "6.2.2.1",
+   "title": "Ensure audit log storage size is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "auditd_conf",
+   "args": {
+    "settings": {
+     "max_log_file": "8"
+    }
+   }
+  },
+  {
+   "id": "6.2.2.2",
+   "title": "Ensure audit logs are not automatically deleted",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "auditd_conf",
+   "args": {
+    "settings": {
+     "max_log_file_action": "keep_logs"
+    }
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "6.2.2.3",
+   "title": "Ensure system is disabled when audit logs are full",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "auditd_conf",
+   "args": {
+    "settings": {
+     "disk_full_action": "halt",
+     "disk_error_action": "halt"
+    }
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "6.2.2.4",
+   "title": "Ensure system warns when audit logs are low on space",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "auditd_conf",
+   "args": {
+    "settings": {
+     "space_left_action": "email",
+     "action_mail_acct": "root",
+     "admin_space_left_action": "single"
+    }
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "6.2.3.1",
+   "title": "Ensure modification of the /etc/sudoers file is collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/sudoers -F perm=wa",
+     "-a always,exit -F dir=/etc/sudoers.d -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/sudoers -F perm=wa -k scope",
+     "-a always,exit -F arch=b64 -S all -F dir=/etc/sudoers.d -F perm=wa -k scope"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.2",
+   "title": "Ensure actions as another user are always logged",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -C euid!=uid -F auid!=unset -S execve",
+     "-a always,exit -F arch=b64 -C euid!=uid -F auid!=unset -S execve -k user_emulation"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.3",
+   "title": "Ensure events that modify the sudo log file are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/var/log/sudo.log -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/var/log/sudo.log -F perm=wa -k sudo_log_file"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.4",
+   "title": "Ensure events that modify date and time information are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S adjtimex,settimeofday",
+     "-a always,exit -S clock_settime -F a0=0x0",
+     "-a always,exit -F path=/etc/localtime -F perm=wa",
+     "-a always,exit -F arch=b64 -S adjtimex,settimeofday -k time-change",
+     "-a always,exit -F arch=b64 -S clock_settime -F a0=0x0 -k time-change",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/localtime -F perm=wa -k time-change"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.5",
+   "title": "Ensure events that modify sethostname and setdomainname are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S sethostname,setdomainname",
+     "-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.6",
+   "title": "Ensure events that modify /etc/issue and /etc/issue.net are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/issue -F perm=wa",
+     "-a always,exit -F path=/etc/issue.net -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/issue -F perm=wa -k system-locale",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/issue.net -F perm=wa -k system-locale"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.7",
+   "title": "Ensure events that modify /etc/hosts and /etc/hostname are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/hosts -F perm=wa",
+     "-a always,exit -F path=/etc/hostname -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/hosts -F perm=wa -k system-locale",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/hostname -F perm=wa -k system-locale"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.8",
+   "title": "Ensure events that modify /etc/NetworkManager directory are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F dir=/etc/NetworkManager/ -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F dir=/etc/NetworkManager/ -F perm=wa -k system-locale"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.9",
+   "title": "Ensure use of privileged commands are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_priv",
+   "args": {}
+  },
+  {
+   "id": "6.2.3.10",
+   "title": "Ensure unsuccessful file access attempts are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset",
+     "-a always,exit -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access",
+     "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.11",
+   "title": "Ensure events that modify /etc/group information are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/group -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/group -F perm=wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.12",
+   "title": "Ensure events that modify /etc/passwd information are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/passwd -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/passwd -F perm=wa -k identity \" >> /etc/audit/rules.d/50-identity.rules"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.13",
+   "title": "Ensure events that modify /etc/shadow and /etc/gshadow are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/gshadow -F perm=wa",
+     "-a always,exit -F path=/etc/shadow -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/gshadow -F perm=wa -k identity -a always,exit -F arch=b64 -S all -F path=/etc/shadow -F perm=wa -k identity \" >> /etc/audit/rules.d/50-identity.rules"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.14",
+   "title": "Ensure events that modify /etc/security/opasswd are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/security/opasswd -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/security/opasswd -F perm=wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.15",
+   "title": "Ensure events that modify /etc/pam.d/ information are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F dir=/etc/pam.d -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F dir=/etc/pam.d -F perm=wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.16",
+   "title": "Ensure discretionary access control permission modification events chmod,fchmod,fchmodat,fchmodat2 are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat,fchmodat2 -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.17",
+   "title": "Ensure discretionary access control permission modification events chown,fchown,lchown,fchownat are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.18",
+   "title": "Ensure discretionary access control permission modification events setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.19",
+   "title": "Ensure successful file system mounts are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S mount -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k mounts"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.20",
+   "title": "Ensure session initiation information is collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/var/run/utmp -F perm=wa",
+     "-a always,exit -F path=/var/log/wtmp -F perm=wa",
+     "-a always,exit -F path=/var/log/btmp -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/var/run/utmp -F perm=wa -k session -a always,exit -F arch=b64 -S all -F path=/var/log/wtmp -F perm=wa -k session -a always,exit -F arch=b64 -S all -F path=/var/log/btmp -F perm=wa -k session \" >> /etc/audit/rules.d/50-session.rules"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.21",
+   "title": "Ensure login and logout events are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/var/log/lastlog -F perm=wa",
+     "-a always,exit -F path=/var/run/faillock -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/var/log/lastlog -F perm=wa -k logins",
+     "-a always,exit -F arch=b64 -S all -F path=/var/run/faillock -F perm=wa -k logins"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.22",
+   "title": "Ensure unlink file deletion events by users are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S unlink,unlinkat -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S unlink,unlinkat -F auid>=1000 -F auid!=unset -k delete"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.23",
+   "title": "Ensure rename file deletion events by users are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S rename,renameat,renameat2 -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S rename,renameat,renameat2 -F auid>=1000 -F auid!=unset -k delete"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.24",
+   "title": "Ensure events that modify the system's Mandatory Access Controls are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/etc/selinux -F perm=wa",
+     "-a always,exit -F path=/usr/share/selinux -F perm=wa",
+     "-a always,exit -F path=/var/lib/selinux -F perm=wa",
+     "-a always,exit -F arch=b64 -S all -F path=/etc/selinux -F perm=wa -k MAC-policy",
+     "-a always,exit -F arch=b64 -S all -F path=/usr/share/selinux -F perm=wa -k MAC-policy",
+     "-a always,exit -F arch=b64 -S all -F path=/var/lib/selinux -F perm=wa -k MAC-policy"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.25",
+   "title": "Ensure successful and unsuccessful attempts to use the chcon command are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.26",
+   "title": "Ensure successful and unsuccessful attempts to use the setfacl command are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.27",
+   "title": "Ensure successful and unsuccessful attempts to use the chacl command are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.28",
+   "title": "Ensure successful and unsuccessful attempts to use the usermod command are collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S all -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -k usermod"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.29",
+   "title": "Ensure kernel module loading unloading and modification is collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S all -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset -k kernel_modules"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.30",
+   "title": "Ensure kernel \"init_module\" and \"finit_module\" loading unloading and modification is collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S init_module,finit_module,delete_module,create_module,query_module -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k kernel_modules"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.31",
+   "title": "Ensure kernel \"delete_module\" loading unloading and modification is collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S init_module,finit_module,delete_module,create_module,query_module -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k kernel_modules"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.32",
+   "title": "Ensure kernel \"create_module\" and \"query_module\" loading unloading and modification is collected",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit-S init_module,finit_module,delete_module,create_module,query_module -F auid>=1000 -F auid!=unset",
+     "-a always,exit -F arch=b64 -S create_module,query_module -F auid>=1000 -F auid!=unset -k kernel_modules"
+    ]
+   }
+  },
+  {
+   "id": "6.2.3.33",
+   "title": "Ensure the audit configuration is loaded regardless of errors",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "--loginuid-immutable"
+    ],
+    "file": "10-cis-loginuid.rules"
+   }
+  },
+  {
+   "id": "6.2.3.34",
+   "title": "Ensure the audit configuration is immutable",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-e 2"
+    ],
+    "file": "99-finalize.rules"
+   }
+  },
+  {
+   "id": "6.2.3.35",
+   "title": "Ensure the running and on disk configuration is the same",
+   "auto": false,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Checked with augenrules --check."
+   }
+  },
+  {
+   "id": "6.2.4.1",
+   "title": "Ensure the audit log file directory mode is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_logs"
+   }
+  },
+  {
+   "id": "6.2.4.2",
+   "title": "Ensure audit log files mode is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_logs"
+   }
+  },
+  {
+   "id": "6.2.4.3",
+   "title": "Ensure audit log files owner is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_logs"
+   }
+  },
+  {
+   "id": "6.2.4.4",
+   "title": "Ensure audit log files group owner is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_logs"
+   }
+  },
+  {
+   "id": "6.2.4.5",
+   "title": "Ensure audit configuration files mode is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_conf"
+   }
+  },
+  {
+   "id": "6.2.4.6",
+   "title": "Ensure audit configuration files owner is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_conf"
+   }
+  },
+  {
+   "id": "6.2.4.7",
+   "title": "Ensure audit configuration files group owner is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_conf"
+   }
+  },
+  {
+   "id": "6.2.4.8",
+   "title": "Ensure audit tools mode is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_tools"
+   }
+  },
+  {
+   "id": "6.2.4.9",
+   "title": "Ensure audit tools owner is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_tools"
+   }
+  },
+  {
+   "id": "6.2.4.10",
+   "title": "Ensure audit tools group owner is configured",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "perm_special",
+   "args": {
+    "what": "audit_tools"
+   }
+  },
+  {
+   "id": "6.3.1",
+   "title": "Ensure AIDE is installed",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "aide",
+   "args": {
+    "part": "install"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "6.3.2",
+   "title": "Ensure filesystem integrity is regularly checked",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "aide",
+   "args": {
+    "part": "schedule"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "6.3.3",
+   "title": "Ensure cryptographic mechanisms are used to protect the integrity of audit tools",
+   "auto": true,
+   "profiles": [
+    "L2S",
+    "L2W"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "aide",
+   "args": {
+    "part": "audit_tools"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "7.1.1",
+   "title": "Ensure access to /etc/passwd is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/passwd",
+      "mode": "u-x,go-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.2",
+   "title": "Ensure access to /etc/passwd- is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/passwd-",
+      "mode": "u-x,go-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.3",
+   "title": "Ensure access to /etc/group is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/group",
+      "mode": "u-x,go-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.4",
+   "title": "Ensure access to /etc/group- is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/group-",
+      "mode": "u-x,go-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.5",
+   "title": "Ensure access to /etc/shadow is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/shadow",
+      "mode": "u-x,g-wx,o-rwx",
+      "max": "640",
+      "owner": "root",
+      "groups": [
+       "root",
+       "shadow"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.6",
+   "title": "Ensure access to /etc/shadow- is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/shadow-",
+      "mode": "u-x,g-wx,o-rwx",
+      "max": "640",
+      "owner": "root",
+      "groups": [
+       "root",
+       "shadow"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.7",
+   "title": "Ensure access to /etc/gshadow is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/gshadow",
+      "mode": "u-x,g-wx,o-rwx",
+      "max": "640",
+      "owner": "root",
+      "groups": [
+       "root",
+       "shadow"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.8",
+   "title": "Ensure access to /etc/gshadow- is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/gshadow-",
+      "mode": "u-x,g-wx,o-rwx",
+      "max": "640",
+      "owner": "root",
+      "groups": [
+       "root",
+       "shadow"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.9",
+   "title": "Ensure access to /etc/shells is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/shells",
+      "mode": "u-x,go-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.10",
+   "title": "Ensure access to /etc/security/opasswd is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/security/opasswd",
+      "mode": "u-x,go-rwx",
+      "max": "600",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7.1.11",
+   "title": "Ensure world writable files and directories are secured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "fs_scan",
+   "args": {
+    "check": "world_writable"
+   }
+  },
+  {
+   "id": "7.1.12",
+   "title": "Ensure no files or directories without an owner and a group exist",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "fs_scan",
+   "args": {
+    "check": "unowned"
+   }
+  },
+  {
+   "id": "7.1.13",
+   "title": "Ensure SUID and SGID files are reviewed",
+   "auto": false,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "fs_scan",
+   "args": {
+    "check": "suid"
+   }
+  },
+  {
+   "id": "7.2.1",
+   "title": "Ensure accounts in /etc/passwd use shadowed passwords",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "accounts",
+   "args": {
+    "check": "shadowed"
+   }
+  },
+  {
+   "id": "7.2.2",
+   "title": "Ensure /etc/shadow password fields are not empty",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "accounts",
+   "args": {
+    "check": "empty_password"
+   }
+  },
+  {
+   "id": "7.2.3",
+   "title": "Ensure all groups in /etc/passwd exist in /etc/group",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "accounts",
+   "args": {
+    "check": "groups_exist"
+   }
+  },
+  {
+   "id": "7.2.4",
+   "title": "Ensure no duplicate UIDs exist",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "accounts",
+   "args": {
+    "check": "dup_uids"
+   }
+  },
+  {
+   "id": "7.2.5",
+   "title": "Ensure no duplicate GIDs exist",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "accounts",
+   "args": {
+    "check": "dup_gids"
+   }
+  },
+  {
+   "id": "7.2.6",
+   "title": "Ensure no duplicate user names exist",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "accounts",
+   "args": {
+    "check": "dup_user_names"
+   }
+  },
+  {
+   "id": "7.2.7",
+   "title": "Ensure no duplicate group names exist",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "accounts",
+   "args": {
+    "check": "dup_group_names"
+   }
+  },
+  {
+   "id": "7.2.8",
+   "title": "Ensure local interactive user home directories are configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "home_dirs",
+   "args": {}
+  },
+  {
+   "id": "7.2.9",
+   "title": "Ensure local interactive user dot files access is configured",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "dot_files",
+   "args": {}
+  },
+  {
+   "id": "7.2.10",
+   "title": "Ensure no passwords are stored in /etc/group",
+   "auto": true,
+   "profiles": [
+    "L1S",
+    "L1W"
+   ],
+   "section": "System Maintenance",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  }
+ ],
+ "generated_by": "tools/ansible_gen/generate.py"
+}

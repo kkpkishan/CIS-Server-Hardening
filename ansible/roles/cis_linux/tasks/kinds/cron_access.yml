@@ -1,0 +1,79 @@
+---
+# /etc/cron.allow and /etc/at.allow: created with root, every user that has a
+# crontab today (so no job stops) and cis_cron_allow_users / cis_at_allow_users.
+# Existing allow/deny files get owner root and mode 0640.
+
+- name: cron_access | Users with a crontab today
+  ansible.builtin.shell: ls /var/spool/cron/crontabs /var/spool/cron 2>/dev/null | grep -vE '^(/|crontabs$|$)' | sort -u || true
+  changed_when: false
+  check_mode: false
+  register: _ca_users
+
+- name: cron_access | Allow files to manage
+  ansible.builtin.set_fact:
+    _ca_items: >-
+      {%- set out = [] -%}
+      {%- set crongrp = 'crontab' if 'crontab' in (_cis_groups | map(attribute='name') | list) else 'root' -%}
+      {%- set atgrp = 'daemon' if ansible_facts.os_family == 'Debian' and 'daemon' in (_cis_groups | map(attribute='name') | list) else 'root' -%}
+      {%- for c in cis_run.cron_access -%}
+        {%- if c.args.what == 'cron' -%}
+          {%- set _ = out.append({'id': c.id, 'path': '/etc/cron.allow', 'deny': '/etc/cron.deny', 'group': crongrp,
+              'users': (['root'] + _ca_users.stdout_lines | default([]) + cis_cron_allow_users) | unique | list}) -%}
+        {%- else -%}
+          {%- set _ = out.append({'id': c.id, 'path': '/etc/at.allow', 'deny': '/etc/at.deny', 'group': atgrp,
+              'users': (['root'] + cis_at_allow_users) | unique | list}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: cron_access | Check the allow files
+  ansible.builtin.stat:
+    path: "{{ item.path }}"
+  loop: "{{ _ca_items }}"
+  loop_control:
+    label: "{{ item.path }}"
+  register: _ca_stat
+
+- name: cron_access | Create the allow file when it is missing
+  ansible.builtin.copy:
+    dest: "{{ item.item.path }}"
+    content: "{{ item.item.users | join('\n') }}\n"
+    owner: root
+    group: "{{ item.item.group }}"
+    mode: "0640"
+  loop: "{{ _ca_stat.results | rejectattr('stat.exists') | list }}"
+  loop_control:
+    label: "{{ item.item.id }} {{ item.item.path }}"
+  check_mode: "{{ _cis_check }}"
+  register: _ca_new
+  ignore_errors: true
+
+- name: cron_access | Existing allow/deny files
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop: "{{ (_ca_items | map(attribute='path') | list) + (_ca_items | map(attribute='deny') | list) }}"
+  register: _ca_stat2
+
+- name: cron_access | Owner and mode of existing allow/deny files
+  ansible.builtin.file:
+    path: "{{ item.item }}"
+    owner: root
+    group: "{{ (_ca_items | selectattr('path', 'equalto', item.item) | list + _ca_items | selectattr('deny', 'equalto', item.item) | list) | map(attribute='group') | first }}"
+    mode: u-x,g-wx,o-rwx
+  loop: "{{ _ca_stat2.results | selectattr('stat.exists') | list }}"
+  loop_control:
+    label: "{{ item.item }}"
+  check_mode: "{{ _cis_check }}"
+  register: _ca_perm
+  ignore_errors: true
+
+- name: cron_access | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for i in _ca_items -%}
+        {%- set ch = (_ca_new.results | default([]) | selectattr('item.item.id', 'equalto', i.id) | selectattr('changed') | list | length > 0)
+                  or (_ca_perm.results | default([]) | selectattr('item.item', 'in', [i.path, i.deny]) | selectattr('changed') | list | length > 0) -%}
+        {%- set _ = d.update({i.id: {'status': ('FIXED' if not _cis_check else 'FAIL') if ch else 'PASS', 'detail': i.path ~ ': ' ~ i.users | join(', ')}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

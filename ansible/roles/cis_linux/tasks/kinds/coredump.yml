@@ -1,0 +1,73 @@
+---
+# Core dumps: hard limit 0, fs.suid_dumpable=0 (sysctl kind), and
+# systemd-coredump Storage=none / ProcessSizeMax=0.
+
+- name: coredump | Hard core limit 0 for every user
+  ansible.builtin.copy:
+    dest: /etc/security/limits.d/60-cis-coredump.conf
+    content: |
+      # Managed by Ansible - CIS core dump restriction
+      * hard core 0
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ cis_run.coredump | selectattr('args.setting', 'equalto', 'limits') | list }}"
+  loop_control:
+    label: "{{ item.id }}"
+  check_mode: "{{ _cis_check }}"
+  register: _cd_lim
+  ignore_errors: true
+
+- name: coredump | /etc/sysctl.d exists
+  ansible.builtin.file:
+    path: /etc/sysctl.d
+    state: directory
+    mode: "0755"
+  when: not _cis_check
+
+- name: coredump | suid_dumpable off
+  ansible.posix.sysctl:
+    name: fs.suid_dumpable
+    value: "0"
+    sysctl_file: /etc/sysctl.d/99-zz-cis-hardening.conf
+    sysctl_set: true
+    state: present
+  loop: "{{ cis_run.coredump | selectattr('args.setting', 'equalto', 'limits') | list }}"
+  loop_control:
+    label: "{{ item.id }}"
+  check_mode: "{{ _cis_check }}"
+  register: _cd_sc
+  ignore_errors: true
+
+- name: coredump | systemd-coredump items
+  ansible.builtin.set_fact:
+    _cd_items: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.coredump -%}
+        {%- if c.args.setting in ['limits', 'Storage'] -%}{%- set _ = out.append({'id': c.id, 'k': 'Storage', 'v': 'none'}) -%}{%- endif -%}
+        {%- if c.args.setting in ['limits', 'ProcessSizeMax'] -%}{%- set _ = out.append({'id': c.id, 'k': 'ProcessSizeMax', 'v': '0'}) -%}{%- endif -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: coredump | systemd-coredump settings
+  community.general.ini_file:
+    path: /etc/systemd/coredump.conf.d/60-cis-hardening.conf
+    section: Coredump
+    option: "{{ item.k }}"
+    value: "{{ item.v }}"
+    no_extra_spaces: true
+    create: true
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ _cd_items }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.k }}={{ item.v }}"
+  when: ansible_facts.service_mgr == 'systemd'
+  check_mode: "{{ _cis_check }}"
+  register: _cd_sd
+  ignore_errors: true
+
+- name: coredump | Record results
+  ansible.builtin.set_fact:
+    cis_results: "{{ cis_results | combine([_cd_lim, _cd_sc, _cd_sd] | cis_loop_status(cis_mode)) }}"

@@ -1,0 +1,13 @@
+---
+galaxy_info:
+  author: CIS-Server-Hardening
+  description: Apply or audit a CIS Benchmark on Linux (Ubuntu, Debian, RHEL, Rocky, Amazon Linux, SUSE), cloud aware.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - {name: Ubuntu, versions: [all]}
+    - {name: Debian, versions: [all]}
+    - {name: EL, versions: [all]}
+    - {name: Amazon, versions: [all]}
+    - {name: SLES, versions: [all]}
+dependencies: []

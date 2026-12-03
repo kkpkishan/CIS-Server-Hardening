@@ -11,9 +11,34 @@ official CIS Benchmark PDFs, one operating system at a time.
    Default Value, References, CIS Controls). Each extraction is checked against
    the PDF's own Summary Table / Table of Contents and word for word, so nothing
    is missed. See [tools/cis_extractor](tools/cis_extractor/README.md).
-2. **Build**: write the Ansible role for a benchmark from its extracted data,
-   one task per recommendation, tagged by recommendation id and profile level.
-3. **Test**: run the role against a real instance of the OS, then audit.
+2. **Build**: [tools/ansible_gen](tools/ansible_gen/README.md) maps every
+   recommendation to an Ansible "kind" (sysctl, sshd, PAM, partition, audit
+   rule, registry, user right, ...) with its CIS values and cloud status; the
+   roles in [ansible/](ansible/README.md) apply them.
+3. **Scan and harden**: `playbooks/scan.yml` (no changes) and
+   `playbooks/harden.yml`, with a report per host. See
+   [docs/RUNNING.md](docs/RUNNING.md).
+4. **Test**: containers locally, then one real server per OS
+   ([docs/TESTING.md](docs/TESTING.md)).
+
+## Quick start
+
+```bash
+cd ansible && ansible-galaxy collection install -r requirements.yml
+```
+
+```bash
+cd ansible && ansible-playbook -i inventories/example/hosts.yml playbooks/scan.yml -l web1
+```
+
+```bash
+cd ansible && ansible-playbook -i inventories/example/hosts.yml playbooks/harden.yml -l web1
+```
+
+Where SSH keys and passwords go, the questions the run asks (cloud or
+on-prem, disks for missing partitions, running services, confirmation) and
+the report: [docs/RUNNING.md](docs/RUNNING.md). What keeps a server
+reachable: [docs/SAFETY.md](docs/SAFETY.md).
 
 ## Status
 
@@ -37,16 +62,18 @@ Ready for building the roles:
   recommendation across OS versions; recommendations missing from a PDF point
   to the benchmarks that have them.
 
-| Operating system | PDFs | Recommendations | Ansible role |
-|---|---|---|---|
-| Amazon Linux (2023, 2, 2 STIG, older) | 8 | 2,224 | next: Amazon Linux 2023 and 2 |
-| Bottlerocket | 1 | 28 | not started |
-| Debian Linux (9 to 13, 11 STIG) | 8 | 2,387 | not started |
-| Microsoft Windows Server (2003 to 2025, STIG, Stand-alone) | 34 | 12,008 | not started |
-| Red Hat Enterprise Linux (8, 9, 10, STIG) | 5 | 2,010 | not started |
-| Rocky Linux (8, 9, 10) | 3 | 1,002 | not started |
-| SUSE Linux Enterprise Server (11, 12, 15, 16) | 9 | 2,153 | not started |
-| Ubuntu Linux (12.04 to 26.04, STIG) | 12 | 3,225 | not started |
+| Operating system | PDFs | Recommendations | Remediated by Ansible | Status |
+|---|---|---|---|---|
+| Amazon Linux (2023, 2, 2 STIG, older) | 8 | 2,224 | 1,676 (75%) | container-tested (AL2023) |
+| Bottlerocket | 1 | 28 | 0 (0%) | settings + built-in report |
+| Debian Linux (9 to 13, 11 STIG) | 8 | 2,387 | 2,161 (91%) | container-tested (12) |
+| Microsoft Windows Server (2003 to 2025, STIG, Stand-alone) | 34 | 12,008 | 10,327 (86%) | syntax-checked; needs a Windows server |
+| Red Hat Enterprise Linux (8, 9, 10, STIG) | 5 | 2,010 | 1,434 (71%) | same role as Rocky |
+| Rocky Linux (8, 9, 10) | 3 | 1,002 | 948 (95%) | container-tested (9) |
+| SUSE Linux Enterprise Server (11, 12, 15, 16) | 9 | 2,153 | 1,886 (88%) | not yet tested |
+| Ubuntu Linux (12.04 to 26.04, STIG) | 12 | 3,225 | 2,634 (82%) | container-tested (24.04) |
+
+The rest are checked and reported: CIS "Manual" items and site decisions. See [docs/coverage](docs/coverage/README.md) for every control.
 
 ## Running on AWS, Azure and Google Cloud
 
@@ -63,8 +90,11 @@ file drives the Ansible roles.
 ```
 tools/cis_extractor/   CIS Benchmark PDF -> JSON / Markdown / CSV extractor
 tools/cloud_review/    extracted benchmarks -> cloud deployment notes
+tools/ansible_gen/     extracted + cloud notes -> Ansible control data, coverage docs
 extracted/             extractor output, one folder per OS and benchmark
 cloud/                 cloud deployment notes (AWS, Azure, GCP), one file per benchmark
+ansible/               roles cis_linux, cis_windows, cis_report; playbooks; inventory example; tests
+docs/                  running, partitions, safety, Windows, variables, testing, coverage
 ```
 
 To regenerate `extracted/`, download the PDFs from

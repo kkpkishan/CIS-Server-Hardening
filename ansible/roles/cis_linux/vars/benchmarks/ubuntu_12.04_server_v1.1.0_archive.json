@@ -1,0 +1,3049 @@
+{
+ "cis_benchmark": {
+  "slug": "ubuntu_12.04_server_v1.1.0_archive",
+  "folder": "CIS_Ubuntu_12.04_LTS_Server_Benchmark_v1.1.0_ARCHIVE",
+  "os": "Ubuntu-Linux",
+  "title": "CIS Ubuntu 12.04 LTS Server Benchmark v1.1.0",
+  "family": "Debian",
+  "match": {
+   "dist": [
+    "Ubuntu"
+   ],
+   "version": "12.04"
+  },
+  "archive": true,
+  "stig": false,
+  "version": [
+   1,
+   1,
+   0
+  ],
+  "controls": 182
+ },
+ "cis_controls": [
+  {
+   "id": "1.1",
+   "title": "Install Updates, Patches and Additional Security Software",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Patching and Software Updates",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "2.1",
+   "title": "Create Separate Partition for /tmp",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "partition",
+   "args": {
+    "path": "/tmp"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "2.2",
+   "title": "Set nodev option for /tmp Partition",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/tmp",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "2.3",
+   "title": "Set nosuid option for /tmp Partition",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/tmp",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "2.4",
+   "title": "Set noexec option for /tmp Partition",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/tmp",
+    "opt": "noexec"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "2.5",
+   "title": "Create Separate Partition for /var",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "partition",
+   "args": {
+    "path": "/var"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "2.6",
+   "title": "Bind Mount the /var/tmp directory to /tmp",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "2.7",
+   "title": "Create Separate Partition for /var/log",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "partition",
+   "args": {
+    "path": "/var/log"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "2.8",
+   "title": "Create Separate Partition for /var/log/audit",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "partition",
+   "args": {
+    "path": "/var/log/audit"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "2.9",
+   "title": "Create Separate Partition for /home",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "partition",
+   "args": {
+    "path": "/home"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "2.10",
+   "title": "Add nodev Option to /home",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/home",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "2.11",
+   "title": "Add nodev Option to Removable Media Partitions",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Removable media mounts are site specific."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "2.12",
+   "title": "Add noexec Option to Removable Media Partitions",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Removable media mounts are site specific."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "2.13",
+   "title": "Add nosuid Option to Removable Media Partitions",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Removable media mounts are site specific."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "2.14",
+   "title": "Add nodev Option to /run/shm Partition",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/run/shm",
+    "opt": "nodev"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "2.15",
+   "title": "Add nosuid Option to /run/shm Partition",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/run/shm",
+    "opt": "nosuid"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "2.16",
+   "title": "Add noexec Option to /run/shm Partition",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "mount_opt",
+   "args": {
+    "path": "/run/shm",
+    "opt": "noexec"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "2.17",
+   "title": "Set Sticky Bit on All World-Writable Directories",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "fs_scan",
+   "args": {
+    "check": "sticky"
+   }
+  },
+  {
+   "id": "2.18",
+   "title": "Disable Mounting of cramfs Filesystems",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "kmod",
+   "args": {
+    "mod": "cramfs",
+    "cmd": "/bin/true",
+    "blacklist": false
+   }
+  },
+  {
+   "id": "2.19",
+   "title": "Disable Mounting of freevxfs Filesystems",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "kmod",
+   "args": {
+    "mod": "freevxfs",
+    "cmd": "/bin/true",
+    "blacklist": false
+   }
+  },
+  {
+   "id": "2.20",
+   "title": "Disable Mounting of jffs2 Filesystems",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "kmod",
+   "args": {
+    "mod": "jffs2",
+    "cmd": "/bin/true",
+    "blacklist": false
+   }
+  },
+  {
+   "id": "2.21",
+   "title": "Disable Mounting of hfs Filesystems",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "kmod",
+   "args": {
+    "mod": "hfs",
+    "cmd": "/bin/true",
+    "blacklist": false
+   }
+  },
+  {
+   "id": "2.22",
+   "title": "Disable Mounting of hfsplus Filesystems",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "kmod",
+   "args": {
+    "mod": "hfsplus",
+    "cmd": "/bin/true",
+    "blacklist": false
+   }
+  },
+  {
+   "id": "2.23",
+   "title": "Disable Mounting of squashfs Filesystems",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "kmod",
+   "args": {
+    "mod": "squashfs",
+    "cmd": "/bin/true",
+    "blacklist": false
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "kmod-squashfs"
+   ],
+   "skip_when": [
+    "uses_snaps"
+   ]
+  },
+  {
+   "id": "2.24",
+   "title": "Disable Mounting of udf Filesystems",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "kmod",
+   "args": {
+    "mod": "udf",
+    "cmd": "/bin/true",
+    "blacklist": false
+   },
+   "cloud": {
+    "aws": "APPLY",
+    "azure": "SKIP",
+    "gcp": "APPLY"
+   },
+   "cloud_rules": [
+    "kmod-udf"
+   ]
+  },
+  {
+   "id": "2.25",
+   "title": "Disable Automounting",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Filesystem Configuration",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "autofs"
+    ],
+    "svcs": [
+     "autofs.service"
+    ]
+   }
+  },
+  {
+   "id": "3.1",
+   "title": "Set User/Group Owner on bootloader config",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Secure Boot Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "3.2",
+   "title": "Set Permissions on bootloader config",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Secure Boot Settings",
+   "kind": "perm_special",
+   "args": {
+    "what": "bootloader"
+   }
+  },
+  {
+   "id": "3.3",
+   "title": "Set Boot Loader Password",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Secure Boot Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "root-recovery"
+   ]
+  },
+  {
+   "id": "3.4",
+   "title": "Require Authentication for Single-User Mode",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Secure Boot Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "root-recovery"
+   ]
+  },
+  {
+   "id": "4.1",
+   "title": "Restrict Core Dumps",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Additional Process Hardening",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "fs.suid_dumpable": "0"
+    }
+   }
+  },
+  {
+   "id": "4.2",
+   "title": "Enable XD/NX Support on 32-bit x86 Systems",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Additional Process Hardening",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Hardware/kernel feature; checked only."
+   }
+  },
+  {
+   "id": "4.3",
+   "title": "Enable Randomized Virtual Memory Region Placement",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Additional Process Hardening",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.randomize_va_space": "2"
+    }
+   }
+  },
+  {
+   "id": "4.4",
+   "title": "Disable Prelink",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Additional Process Hardening",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "prelink"
+    ]
+   }
+  },
+  {
+   "id": "4.5",
+   "title": "Activate AppArmor",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Additional Process Hardening",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "5.1.1",
+   "title": "Ensure NIS is not installed",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "nis"
+    ]
+   }
+  },
+  {
+   "id": "5.1.2",
+   "title": "Ensure rsh server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "rsh-server",
+     "rsh-redone-server"
+    ],
+    "svcs": [
+     "rsh.socket",
+     "rlogin.socket",
+     "rexec.socket"
+    ]
+   }
+  },
+  {
+   "id": "5.1.3",
+   "title": "Ensure rsh client is not installed",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "rsh-client",
+     "rsh-reload-client",
+     "rsh-redone-client"
+    ]
+   }
+  },
+  {
+   "id": "5.1.4",
+   "title": "Ensure talk server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "talk-server",
+     "talkd"
+    ],
+    "svcs": [
+     "ntalk.service"
+    ]
+   }
+  },
+  {
+   "id": "5.1.5",
+   "title": "Ensure talk client is not installed",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "talk"
+    ]
+   }
+  },
+  {
+   "id": "5.1.6",
+   "title": "Ensure telnet server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "telnet-server",
+     "telnetd"
+    ],
+    "svcs": [
+     "telnet.socket"
+    ]
+   }
+  },
+  {
+   "id": "5.1.7",
+   "title": "Ensure tftp-server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "tftp-server",
+     "tftpd-hpa"
+    ],
+    "svcs": [
+     "tftp.socket",
+     "tftpd-hpa.service"
+    ]
+   }
+  },
+  {
+   "id": "5.1.8",
+   "title": "Ensure xinetd is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "xinetd"
+    ],
+    "svcs": [
+     "xinetd.service"
+    ]
+   }
+  },
+  {
+   "id": "5.2",
+   "title": "Ensure chargen is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "5.3",
+   "title": "Ensure daytime is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "5.5",
+   "title": "Ensure discard is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "OS Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "6.1",
+   "title": "Ensure the X Window system is not installed",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "xorg-x11-server-common",
+     "xserver-xorg-core",
+     "xserver-common"
+    ],
+    "svcs": []
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "6.2",
+   "title": "Ensure Avahi Server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "avahi-daemon",
+     "avahi"
+    ],
+    "svcs": [
+     "avahi-daemon.socket",
+     "avahi-daemon.service"
+    ]
+   }
+  },
+  {
+   "id": "6.3",
+   "title": "Ensure print server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "6.4",
+   "title": "Ensure DHCP Server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "dhcp-server",
+     "isc-dhcp-server",
+     "kea"
+    ],
+    "svcs": [
+     "dhcpd.service",
+     "isc-dhcp-server.service"
+    ]
+   }
+  },
+  {
+   "id": "6.5",
+   "title": "Configure Network Time Protocol (NTP)",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "time-sync"
+   ]
+  },
+  {
+   "id": "6.6",
+   "title": "Ensure LDAP is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "slapd"
+    ],
+    "svcs": []
+   }
+  },
+  {
+   "id": "6.7",
+   "title": "Ensure NFS and RPC are not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "nfs-utils",
+     "nfs-kernel-server"
+    ],
+    "svcs": [
+     "nfs-server.service"
+    ]
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "nfs-client"
+   ],
+   "skip_when": [
+    "uses_nfs"
+   ]
+  },
+  {
+   "id": "6.8",
+   "title": "Ensure DNS Server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "bind",
+     "bind9"
+    ],
+    "svcs": [
+     "named.service",
+     "bind9.service"
+    ]
+   }
+  },
+  {
+   "id": "6.9",
+   "title": "Ensure FTP Server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "vsftpd"
+    ],
+    "svcs": [
+     "vsftpd.service"
+    ]
+   }
+  },
+  {
+   "id": "6.10",
+   "title": "Ensure HTTP Server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "httpd",
+     "apache2",
+     "nginx"
+    ],
+    "svcs": [
+     "httpd.service",
+     "apache2.service",
+     "nginx.service"
+    ]
+   }
+  },
+  {
+   "id": "6.11",
+   "title": "Ensure IMAP and POP server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "dovecot",
+     "dovecot-imapd",
+     "dovecot-pop3d"
+    ],
+    "svcs": [
+     "dovecot.socket",
+     "dovecot.service"
+    ]
+   }
+  },
+  {
+   "id": "6.12",
+   "title": "Ensure Samba is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "samba"
+    ],
+    "svcs": [
+     "smb.service",
+     "smbd.service"
+    ]
+   }
+  },
+  {
+   "id": "6.13",
+   "title": "Ensure HTTP Proxy Server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "squid"
+    ],
+    "svcs": [
+     "squid.service"
+    ]
+   }
+  },
+  {
+   "id": "6.14",
+   "title": "Ensure SNMP Server is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "net-snmp",
+     "snmpd"
+    ],
+    "svcs": [
+     "snmpd.service"
+    ]
+   }
+  },
+  {
+   "id": "6.15",
+   "title": "Configure Mail Transfer Agent for Local-Only Mode",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "6.16",
+   "title": "Ensure rsync service is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "rsync-daemon"
+    ],
+    "svcs": [
+     "rsyncd.service",
+     "rsync.service"
+    ]
+   }
+  },
+  {
+   "id": "6.17",
+   "title": "Ensure Biosdevname is not enabled",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Special Purpose Services",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "biosdevname"
+    ],
+    "svcs": []
+   }
+  },
+  {
+   "id": "7.1.1",
+   "title": "Disable IP Forwarding",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.ip_forward": "0",
+     "net.ipv4.route.flush": "1"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "7.1.2",
+   "title": "Disable Send Packet Redirects",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "7.2.1",
+   "title": "Disable Source Routed Packet Acceptance",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "7.2.2",
+   "title": "Disable ICMP Redirect Acceptance",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.accept_redirects": "0",
+     "net.ipv4.conf.default.accept_redirects": "0",
+     "net.ipv4.route.flush": "1"
+    }
+   }
+  },
+  {
+   "id": "7.2.3",
+   "title": "Disable Secure ICMP Redirect Acceptance",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.secure_redirects": "0",
+     "net.ipv4.conf.default.secure_redirects": "0",
+     "net.ipv4.route.flush": "1"
+    }
+   }
+  },
+  {
+   "id": "7.2.4",
+   "title": "Log Suspicious Packets",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.log_martians": "1",
+     "net.ipv4.conf.default.log_martians": "1"
+    }
+   }
+  },
+  {
+   "id": "7.2.5",
+   "title": "Enable Ignore Broadcast Requests",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.icmp_echo_ignore_broadcasts": "1"
+    }
+   }
+  },
+  {
+   "id": "7.2.6",
+   "title": "Enable Bad Error Message Protection",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.icmp_ignore_bogus_error_responses": "1",
+     "net.ipv4.route.flush": "1"
+    }
+   }
+  },
+  {
+   "id": "7.2.7",
+   "title": "Enable RFC-recommended Source Route Validation",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.rp_filter": "1",
+     "net.ipv4.conf.default.rp_filter": "1"
+    }
+   }
+  },
+  {
+   "id": "7.2.8",
+   "title": "Enable TCP SYN Cookies",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.tcp_syncookies": "1",
+     "net.ipv4.route.flush": "1"
+    }
+   }
+  },
+  {
+   "id": "7.3.1",
+   "title": "Disable IPv6 Router Advertisements",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "manual",
+   "args": {
+    "reason": "IPv6 on/off is a site decision (see cloud rule ipv6-disable)."
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ipv6-ra"
+   ],
+   "skip_when": [
+    "ipv6_enabled"
+   ]
+  },
+  {
+   "id": "7.3.2",
+   "title": "Disable IPv6 Redirect Acceptance",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "manual",
+   "args": {
+    "reason": "IPv6 on/off is a site decision (see cloud rule ipv6-disable)."
+   }
+  },
+  {
+   "id": "7.3.3",
+   "title": "Disable IPv6",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "manual",
+   "args": {
+    "reason": "IPv6 on/off is a site decision (see cloud rule ipv6-disable)."
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ipv6-disable"
+   ],
+   "skip_when": [
+    "ipv6_enabled"
+   ]
+  },
+  {
+   "id": "7.4.1",
+   "title": "Install TCP Wrappers",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "TCP wrappers are obsolete on current systems; checked only."
+   }
+  },
+  {
+   "id": "7.4.2",
+   "title": "Create /etc/hosts.allow",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "TCP wrappers are obsolete on current systems; checked only."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tcp-wrappers"
+   ]
+  },
+  {
+   "id": "7.4.3",
+   "title": "Verify Permissions on /etc/hosts.allow",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "TCP wrappers are obsolete on current systems; checked only."
+   }
+  },
+  {
+   "id": "7.4.4",
+   "title": "Create /etc/hosts.deny",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "TCP wrappers are obsolete on current systems; checked only."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tcp-wrappers"
+   ]
+  },
+  {
+   "id": "7.4.5",
+   "title": "Verify Permissions on /etc/hosts.deny",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "TCP wrappers are obsolete on current systems; checked only."
+   }
+  },
+  {
+   "id": "7.5.1",
+   "title": "Disable DCCP",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "7.5.2",
+   "title": "Disable SCTP",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "7.5.3",
+   "title": "Disable RDS",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "7.5.4",
+   "title": "Disable TIPC",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "7.6",
+   "title": "Deactivate Wireless Interfaces",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "7.7",
+   "title": "Ensure Firewall is active",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Network Configuration and Firewalls",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "8.1.1.1",
+   "title": "Configure Audit Log Storage Size",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "auditd_conf",
+   "args": {
+    "settings": {
+     "max_log_file": "8"
+    }
+   }
+  },
+  {
+   "id": "8.1.1.2",
+   "title": "Disable System on Audit Log Full",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "8.1.1.3",
+   "title": "Keep All Auditing Information",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "8.1.2",
+   "title": "Install and Enable auditd Service",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "auditd"
+    ]
+   }
+  },
+  {
+   "id": "8.1.3",
+   "title": "Enable Auditing for Processes That Start Prior to auditd",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "grub_args",
+   "args": {
+    "add": [
+     "audit=1"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "kernel-cmdline"
+   ]
+  },
+  {
+   "id": "8.1.4",
+   "title": "Record Events That Modify Date and Time Information",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.5",
+   "title": "Record Events That Modify User/Group Information",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.6",
+   "title": "Record Events That Modify the System's Network Environment",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.7",
+   "title": "Record Events That Modify the System's Mandatory Access Controls",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.8",
+   "title": "Collect Login and Logout Events",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.9",
+   "title": "Collect Session Initiation Information",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.10",
+   "title": "Collect Discretionary Access Control Permission Modification Events",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.11",
+   "title": "Collect Unsuccessful Unauthorized Access Attempts to Files",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.12",
+   "title": "Collect Use of Privileged Commands",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_priv",
+   "args": {}
+  },
+  {
+   "id": "8.1.14",
+   "title": "Collect File Deletion Events by User",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.15",
+   "title": "Collect Changes to System Administration Scope (sudoers)",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.16",
+   "title": "Collect System Administrator Actions (sudolog)",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.17",
+   "title": "Collect Kernel Module Loading and Unloading",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.1.18",
+   "title": "Make the Audit Configuration Immutable",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-e 2"
+    ],
+    "file": "99-finalize.rules"
+   }
+  },
+  {
+   "id": "8.2.1",
+   "title": "Install the rsyslog package",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "rsyslog"
+    ]
+   }
+  },
+  {
+   "id": "8.2.2",
+   "title": "Ensure the rsyslog Service is activated",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.2.3",
+   "title": "Configure /etc/rsyslog.conf",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.2.4",
+   "title": "Create and Set Permissions on rsyslog Log Files",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "8.2.5",
+   "title": "Configure rsyslog to Send Logs to a Remote Log Host",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "8.2.6",
+   "title": "Accept Remote rsyslog Messages Only on Designated Log Hosts",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "8.3.1",
+   "title": "Install AIDE",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "aide"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "8.3.2",
+   "title": "Implement Periodic Execution of File Integrity",
+   "auto": false,
+   "profiles": [
+    "L2"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "8.4",
+   "title": "Configure logrotate",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Logging and Auditing",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "9.1.1",
+   "title": "Enable cron Daemon",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.1.2",
+   "title": "Set User/Group Owner and Permission on /etc/crontab",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.1.3",
+   "title": "Set User/Group Owner and Permission on /etc/cron.hourly",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.1.4",
+   "title": "Set User/Group Owner and Permission on /etc/cron.daily",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.1.5",
+   "title": "Set User/Group Owner and Permission on /etc/cron.weekly",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.1.6",
+   "title": "Set User/Group Owner and Permission on /etc/cron.monthly",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.1.7",
+   "title": "Set User/Group Owner and Permission on /etc/cron.d",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.1.8",
+   "title": "Restrict at/cron to Authorized Users",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.2.1",
+   "title": "Set Password Creation Requirement Parameters Using pam_cracklib",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.2.2",
+   "title": "Set Lockout for Failed Password Attempts",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.2.3",
+   "title": "Limit Password Reuse",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.3.1",
+   "title": "Set SSH Protocol to 2",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Protocol",
+      "value": "2",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.3.2",
+   "title": "Set LogLevel to INFO",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.3.3",
+   "title": "Set Permissions on /etc/ssh/sshd_config",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "perm_special",
+   "args": {
+    "what": "sshd_config"
+   }
+  },
+  {
+   "id": "9.3.4",
+   "title": "Disable SSH X11 Forwarding",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "X11Forwarding",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.3.5",
+   "title": "Set SSH MaxAuthTries to 4 or Less",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "MaxAuthTries",
+      "value": "4",
+      "cmp": "le"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.3.6",
+   "title": "Set SSH IgnoreRhosts to Yes",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "IgnoreRhosts",
+      "value": "yes",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.3.7",
+   "title": "Set SSH HostbasedAuthentication to No",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "HostbasedAuthentication",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.3.8",
+   "title": "Disable SSH Root Login",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "PermitRootLogin",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.3.9",
+   "title": "Set SSH PermitEmptyPasswords to No",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "PermitEmptyPasswords",
+      "value": "no",
+      "cmp": "eq"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.3.10",
+   "title": "Do Not Allow Users to Set Environment Options",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.3.11",
+   "title": "Use Only Approved Cipher in Counter Mode",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.3.12",
+   "title": "Set Idle Timeout Interval for User Login",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.3.13",
+   "title": "Limit Access via SSH",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-access"
+   ]
+  },
+  {
+   "id": "9.3.14",
+   "title": "Set SSH Banner",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Banner",
+      "value": "/etc/issue.net",
+      "cmp": "set"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "9.4",
+   "title": "Restrict root Login to System Console",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "9.5",
+   "title": "Restrict Access to the su Command",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "System Access, Authentication and Authorization",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "10.1.1",
+   "title": "Set Password Expiration Days",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "User Accounts and Environment",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "password-aging"
+   ]
+  },
+  {
+   "id": "10.1.2",
+   "title": "Set Password Change Minimum Number of Days",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "User Accounts and Environment",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "10.1.3",
+   "title": "Set Password Expiring Warning Days",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "User Accounts and Environment",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "10.2",
+   "title": "Disable System Accounts",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "User Accounts and Environment",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "10.3",
+   "title": "Set Default Group for root Account",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "User Accounts and Environment",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "10.4",
+   "title": "Set Default umask for Users",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "User Accounts and Environment",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "10.5",
+   "title": "Lock Inactive User Accounts",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "User Accounts and Environment",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "password-aging"
+   ]
+  },
+  {
+   "id": "11.1",
+   "title": "Set Warning Banner for Standard Login Services",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Warning Banners",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "11.2",
+   "title": "Remove OS Information from Login Warning Banners",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Warning Banners",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "11.3",
+   "title": "Set Graphical Warning Banner",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Warning Banners",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.1",
+   "title": "Verify Permissions on /etc/passwd",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/passwd",
+      "mode": "u-x,g-wx,o-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "12.2",
+   "title": "Verify Permissions on /etc/shadow",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/shadow",
+      "mode": "o-rwx,g-rw",
+      "max": "640",
+      "owner": "root",
+      "groups": [
+       "root",
+       "shadow"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "12.3",
+   "title": "Verify Permissions on /etc/group",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/etc/group",
+      "mode": "u-x,g-wx,o-wx",
+      "max": "644",
+      "owner": "root",
+      "groups": [
+       "root"
+      ],
+      "type": "file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "12.4",
+   "title": "Verify User/Group Ownership on /etc/passwd",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.5",
+   "title": "Verify User/Group Ownership on /etc/shadow",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.6",
+   "title": "Verify User/Group Ownership on /etc/group",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.7",
+   "title": "Find World Writable Files",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.8",
+   "title": "Find Un-owned Files and Directories",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.9",
+   "title": "Find Un-grouped Files and Directories",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.10",
+   "title": "Find SUID System Executables",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "12.11",
+   "title": "Find SGID System Executables",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Verify System File Permissions",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.1",
+   "title": "Ensure Password Fields are Not Empty",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "accounts",
+   "args": {
+    "check": "empty_password"
+   }
+  },
+  {
+   "id": "13.2",
+   "title": "Verify No Legacy \"+\" Entries Exist in /etc/passwd File",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "accounts",
+   "args": {
+    "check": "legacy_plus",
+    "file": "/etc/passwd"
+   }
+  },
+  {
+   "id": "13.3",
+   "title": "Verify No Legacy \"+\" Entries Exist in /etc/shadow File",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "accounts",
+   "args": {
+    "check": "legacy_plus",
+    "file": "/etc/shadow"
+   }
+  },
+  {
+   "id": "13.4",
+   "title": "Verify No Legacy \"+\" Entries Exist in /etc/group File",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "accounts",
+   "args": {
+    "check": "legacy_plus",
+    "file": "/etc/group"
+   }
+  },
+  {
+   "id": "13.5",
+   "title": "Verify No UID 0 Accounts Exist Other Than root",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.7",
+   "title": "Check Permissions on User Home Directories",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.8",
+   "title": "Check User Dot File Permissions",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.9",
+   "title": "Check Permissions on User .netrc Files",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "dot_files",
+   "args": {}
+  },
+  {
+   "id": "13.10",
+   "title": "Check for Presence of User .rhosts Files",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "dot_files",
+   "args": {}
+  },
+  {
+   "id": "13.11",
+   "title": "Check Groups in /etc/passwd",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.12",
+   "title": "Check That Users Are Assigned Valid Home Directories",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.13",
+   "title": "Check User Home Directory Ownership",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.14",
+   "title": "Check for Duplicate UIDs",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.15",
+   "title": "Check for Duplicate GIDs",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.16",
+   "title": "Check for Duplicate User Names",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.17",
+   "title": "Check for Duplicate Group Names",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "13.18",
+   "title": "Check for Presence of User .netrc Files",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "dot_files",
+   "args": {}
+  },
+  {
+   "id": "13.19",
+   "title": "Check for Presence of User .forward Files",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "dot_files",
+   "args": {}
+  },
+  {
+   "id": "13.20",
+   "title": "Ensure shadow group is empty",
+   "auto": false,
+   "profiles": [
+    "L1"
+   ],
+   "section": "Review User and Group Settings",
+   "kind": "accounts",
+   "args": {
+    "check": "shadow_group"
+   }
+  }
+ ],
+ "generated_by": "tools/ansible_gen/generate.py"
+}

@@ -1,0 +1,28 @@
+---
+# Open a new connection (new SSH login + sudo). Success -> cancel the
+# rollback job. Failure -> leave it armed: the files are restored
+# automatically after cis_rollback_minutes.
+
+- name: safety | Close the current SSH connection
+  ansible.builtin.meta: reset_connection
+
+- name: safety | Log in again and use sudo
+  ansible.builtin.command: id -u
+  register: _sf_relogin
+  changed_when: false
+  retries: 3
+  delay: 5
+  until: _sf_relogin is succeeded
+
+- name: safety | Cancel the rollback job
+  ansible.builtin.shell: |
+    systemctl stop cis-rollback-{{ _cis_ts | lower }}.timer 2>/dev/null
+    systemctl stop cis-rollback-{{ _cis_ts | lower }}.service 2>/dev/null
+    [ -f {{ cis_state_dir }}/rollback.pid ] && kill "$(cat {{ cis_state_dir }}/rollback.pid)" 2>/dev/null && rm -f {{ cis_state_dir }}/rollback.pid
+    true
+  changed_when: false
+  when: _sf_relogin.stdout == '0'
+
+- name: safety | Rollback cancelled
+  ansible.builtin.debug:
+    msg: "New SSH login + sudo works; rollback cancelled. Backup kept in {{ cis_backup_dir }}."

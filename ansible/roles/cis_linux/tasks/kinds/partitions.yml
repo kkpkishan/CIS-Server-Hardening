@@ -1,0 +1,247 @@
+---
+# Separate partitions (CIS 1.1.2.x "separate partition exists for X") and
+# their mount options (nodev / nosuid / noexec).
+#
+# - A path that is already a mount point: only its options are fixed.
+# - /dev/shm: always a tmpfs; an fstab line is added for the options.
+# - /tmp missing: tmpfs line in fstab (cis_tmp_mode=tmpfs), active at the
+#   now, after copying its content (skipped when a program has a socket there).
+# - /home, /var, /var/tmp, /var/log, /var/log/audit missing: created ONLY on
+#   a disk given in cis_partition_devices / cis_partition_lvm_disk (or the
+#   answer to the question). Data is copied, the new filesystem is mounted
+#   with the CIS options and 'nofail'. Otherwise the control is reported
+#   with the steps to do it.
+
+- name: partitions | Read /etc/fstab
+  ansible.builtin.slurp:
+    src: /etc/fstab
+  register: _pt_fstab_raw
+  failed_when: false
+
+- name: partitions | Work out what to do per path
+  ansible.builtin.set_fact:
+    _pt_fstab: "{{ _pt_fstab_raw.content | default('') | b64decode }}"
+    _pt_mounted: "{{ _cis_mounts | map(attribute='mount') | list }}"
+    _pt_opts_wanted: >-
+      {%- set d = {} -%}
+      {%- for c in cis_run.mount_opt | default([]) -%}
+        {%- set _ = d.update({c.args.path: (d.get(c.args.path, []) + [c.args.opt]) | unique | list}) -%}
+      {%- endfor -%}
+      {{ d }}
+    _pt_fstype: "{{ cis_partition_fstype if cis_partition_fstype != 'auto' else ('xfs' if ansible_facts.os_family == 'RedHat' else 'ext4') }}"
+
+- name: partitions | Paths to create on a new disk
+  ansible.builtin.set_fact:
+    _pt_create: >-
+      {%- set out = [] -%}
+      {%- for p in _cis_part_missing | sort -%}
+        {%- if p in _cis_partition_devices or _cis_partition_lvm_disk -%}
+          {%- set _ = out.append(p) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ out | sort }}
+
+# ------------------------------------------------------------- partition status
+- name: partitions | Record the partition controls
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for c in cis_run.partition | default([]) -%}
+        {%- set p = c.args.path -%}
+        {%- if p in _pt_mounted -%}
+          {%- set _ = d.update({c.id: {'status': 'PASS', 'detail': p ~ ' is a separate mount'}}) -%}
+        {%- elif p == '/tmp' and cis_tmp_mode == 'tmpfs' -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': '/tmp is not a separate mount; the role makes it a tmpfs (size ' ~ cis_tmp_size ~ ', cis_tmp_mode)'}}) -%}
+        {%- elif p in _pt_create and not _cis_check -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'migration to ' ~ (_cis_partition_devices[p] | default('LVM on ' ~ _cis_partition_lvm_disk)) ~ ' did not finish'}}) -%}
+        {%- else -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': p ~ ' is not a separate partition. Attach an empty disk and set cis_partition_devices: {"' ~ p ~ '": "/dev/<disk>"} (or cis_partition_lvm_disk) and run again' ~ ('; on cloud attach an EBS/Managed/Persistent disk, see cloud rule separate-volumes' if _cis_cloud else '')}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}
+
+# ------------------------------------------------------------- /tmp as tmpfs
+# An fstab line alone is not "for the next boot": any service with
+# PrivateTmp that starts after a daemon-reload mounts it at once and hides
+# the files in /tmp. So /tmp is switched now, in a controlled way: the
+# current content is copied into the new tmpfs first. If a running program
+# listens on a socket in /tmp, nothing is changed and the control says why.
+- name: partitions | Can /tmp be switched to tmpfs safely?
+  ansible.builtin.shell: |
+    socks=$(ss -xlpn 2>/dev/null | awk '$5 ~ "^/tmp/" {print $5}' | sort -u | paste -sd' ')
+    used=$(du -sxk /tmp 2>/dev/null | awk '{print $1}')
+    echo "sockets=$socks"
+    echo "used_kb=${used:-0}"
+  args:
+    executable: /bin/bash
+  changed_when: false
+  check_mode: false
+  register: _pt_tmpchk
+  when: _cis_tmp_missing | bool and cis_tmp_mode == 'tmpfs'
+
+- name: partitions | Switch /tmp to tmpfs (content copied first)
+  when:
+    - _cis_tmp_missing | bool
+    - cis_tmp_mode == 'tmpfs'
+    - not _cis_check
+    - (_pt_tmpchk.stdout | cis_kv(sep='=')).sockets | default('') | length == 0
+  block:
+    - name: partitions | Mount a tmpfs on a staging directory
+      ansible.builtin.shell: |
+        set -e
+        mkdir -p /mnt/cis-stage/tmp
+        mountpoint -q /mnt/cis-stage/tmp || mount -t tmpfs -o {{ _pt_tmp_opts }} tmpfs /mnt/cis-stage/tmp
+        cp -a /tmp/. /mnt/cis-stage/tmp/
+        mount --bind /mnt/cis-stage/tmp /tmp
+        umount -l /mnt/cis-stage/tmp
+      vars:
+        _pt_tmp_opts: "{{ (['mode=1777', 'size=' ~ cis_tmp_size] + _pt_opts_wanted['/tmp'] | default(['nodev', 'nosuid', 'noexec'])) | unique | join(',') }}"
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    - name: partitions | Keep the tmpfs /tmp at boot (fstab)
+      ansible.posix.mount:
+        path: /tmp
+        src: tmpfs
+        fstype: tmpfs
+        opts: "{{ (['defaults', 'rw', 'mode=1777', 'size=' ~ cis_tmp_size] + _pt_opts_wanted['/tmp'] | default(['nodev', 'nosuid', 'noexec'])) | unique | join(',') }}"
+        state: present
+
+    - name: partitions | /tmp is now a tmpfs
+      ansible.builtin.set_fact:
+        cis_results: "{{ cis_results | combine(cis_run.partition | selectattr('args.path', 'equalto', '/tmp') | map(attribute='id') | list | cis_status_map('FIXED', 'tmpfs /tmp (size ' ~ cis_tmp_size ~ ') mounted and in fstab; existing files copied')) }}"
+        _pt_mounted: "{{ _pt_mounted + ['/tmp'] }}"
+        _cis_mounts: "{{ _cis_mounts + [{'mount': '/tmp', 'device': 'tmpfs', 'fstype': 'tmpfs', 'options': 'rw,' ~ (_pt_opts_wanted['/tmp'] | default([]) | join(','))}] }}"
+        _pt_fstab: "{{ _pt_fstab ~ '\ntmpfs /tmp tmpfs ' ~ (['defaults', 'rw', 'mode=1777', 'size=' ~ cis_tmp_size] + _pt_opts_wanted['/tmp'] | default([])) | unique | join(',') ~ ' 0 0\n' }}"
+  rescue:
+    - name: partitions | /tmp could not be switched
+      ansible.builtin.set_fact:
+        cis_results: "{{ cis_results | combine(cis_run.partition | selectattr('args.path', 'equalto', '/tmp') | map(attribute='id') | list | cis_status_map('ERROR', 'switching /tmp failed: ' ~ (ansible_failed_result.stderr | default(ansible_failed_result.msg | default('')) | truncate(200)))) }}"
+
+- name: partitions | /tmp has sockets of running programs
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {{ cis_results | combine(cis_run.partition | selectattr('args.path', 'equalto', '/tmp') | map(attribute='id') | list
+         | cis_status_map('FAIL', 'not switched: running programs listen on ' ~ (_pt_tmpchk.stdout | cis_kv(sep='=')).sockets
+           ~ '. Restart them after setting cis_tmp_mode in a maintenance window, or move their sockets')) }}
+  when:
+    - _cis_tmp_missing | bool
+    - cis_tmp_mode == 'tmpfs'
+    - (_pt_tmpchk.stdout | default('') | cis_kv(sep='=')).sockets | default('') | length > 0
+
+# ------------------------------------------------------------- new disks
+- name: partitions | Prepare LVM on the given disk
+  ansible.builtin.include_tasks: partitions_lvm.yml
+  when:
+    - _cis_partition_lvm_disk | length > 0
+    - _pt_create | length > 0
+    - not _cis_check
+
+- name: partitions | Move each path to its new filesystem
+  ansible.builtin.include_tasks: partitions_migrate.yml
+  loop: "{{ _pt_create }}"
+  loop_control:
+    loop_var: _mp
+  when: not _cis_check
+
+- name: partitions | Refresh mounts
+  ansible.builtin.command: findmnt -rn -o TARGET,SOURCE,FSTYPE,OPTIONS
+  changed_when: false
+  register: _pt_findmnt2
+  when: not _cis_check and (_pt_create | length > 0)
+
+- name: partitions | Re-read fstab after the migrations
+  ansible.builtin.slurp:
+    src: /etc/fstab
+  register: _pt_fstab_raw2
+  failed_when: false
+  when: not _cis_check and (_pt_create | length > 0)
+
+- name: partitions | Use the refreshed data
+  ansible.builtin.set_fact:
+    _pt_fstab: "{{ _pt_fstab_raw2.content | default('') | b64decode }}"
+    _cis_mounts: >-
+      {%- set out = [] -%}
+      {%- for l in _pt_findmnt2.stdout_lines | default([]) -%}
+        {%- set f = l.split(' ') -%}
+        {%- if f | length >= 4 -%}{%- set _ = out.append({'mount': f[0], 'device': f[1], 'fstype': f[2], 'options': f[3]}) -%}{%- endif -%}
+      {%- endfor -%}
+      {{ out }}
+    _pt_mounted: "{{ _pt_findmnt2.stdout_lines | default([]) | map('split', ' ') | map('first') | list }}"
+  when: not _cis_check and (_pt_create | length > 0)
+
+# ------------------------------------------------------------- mount options
+- name: partitions | Mount option targets
+  ansible.builtin.set_fact:
+    _pt_opt_targets: >-
+      {%- set out = [] -%}
+      {%- for p, opts in _pt_opts_wanted.items() -%}
+        {%- set m = (_cis_mounts | selectattr('mount', 'equalto', p) | list | first) | default({}) -%}
+        {%- set e = _pt_fstab | cis_fstab_entry(p) -%}
+        {%- if m or e or p == '/dev/shm' -%}
+          {%- set cur = (e.opts | default('')) if e else '' -%}
+          {%- set run = m.options | default('') -%}
+          {%- set src = e.src | default(m.device | default('tmpfs')) -%}
+          {%- set fst = e.fstype | default(m.fstype | default('tmpfs')) -%}
+          {%- set base = cur if cur else ('defaults,rw' if fst == 'tmpfs' else (run if run else 'defaults')) -%}
+          {%- set _ = out.append({'path': p, 'src': src, 'fstype': fst, 'opts': base | cis_add_opts(opts),
+                                   'dump': e.dump | default('0'), 'passno': e.passno | default('0'),
+                                   'in_fstab': e | length > 0, 'mounted': m | length > 0,
+                                   'missing_run': opts | reject('in', run.split(',')) | list,
+                                   'missing_fstab': opts | reject('in', cur.split(',')) | list}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: partitions | Add the CIS options to fstab
+  ansible.posix.mount:
+    path: "{{ item.path }}"
+    src: "{{ item.src }}"
+    fstype: "{{ item.fstype }}"
+    opts: "{{ item.opts }}"
+    dump: "{{ item.dump }}"
+    passno: "{{ item.passno }}"
+    state: present
+  loop: "{{ _pt_opt_targets | selectattr('missing_fstab') | list }}"
+  loop_control:
+    label: "{{ item.path }} {{ item.opts }}"
+  check_mode: "{{ _cis_check }}"
+  register: _pt_fstab_set
+  ignore_errors: true
+
+- name: partitions | Remount with the new options
+  ansible.builtin.command: "mount -o remount {{ item.path }}"
+  loop: "{{ _pt_opt_targets | selectattr('mounted') | selectattr('missing_run') | list }}"
+  loop_control:
+    label: "{{ item.path }}"
+  when: not _cis_check
+  register: _pt_remount
+  failed_when: false
+  changed_when: _pt_remount.rc == 0
+
+- name: partitions | Record the mount option controls
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for c in cis_run.mount_opt | default([]) -%}
+        {%- set p = c.args.path -%}{%- set o = c.args.opt -%}
+        {%- set t = (_pt_opt_targets | selectattr('path', 'equalto', p) | list | first) | default({}) -%}
+        {%- if not t -%}
+          {%- set _ = d.update({c.id: {'status': 'NA', 'detail': p ~ ' is not a separate partition (see the partition control)'}}) -%}
+        {%- elif o not in t.missing_run and o not in t.missing_fstab -%}
+          {%- set _ = d.update({c.id: {'status': 'PASS', 'detail': o ~ ' set'}}) -%}
+        {%- elif _cis_check -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': o ~ ' missing (' ~ ('running mount' if o in t.missing_run else '') ~ (' fstab' if o in t.missing_fstab else '') ~ ')'}}) -%}
+        {%- else -%}
+          {%- set rm = (_pt_remount.results | default([]) | selectattr('item.path', 'defined') | selectattr('item.path', 'equalto', p) | list | first) | default({}) -%}
+          {%- if o in t.missing_run and rm.rc | default(1) != 0 and t.mounted -%}
+            {%- set _ = d.update({c.id: {'status': 'REBOOT', 'detail': 'fstab updated; remount failed (' ~ (rm.stderr | default('') | truncate(120)) ~ '), active after reboot'}}) -%}
+          {%- elif o in t.missing_run and not t.mounted -%}
+            {%- set _ = d.update({c.id: {'status': 'REBOOT', 'detail': 'fstab updated; active at the next mount'}}) -%}
+          {%- else -%}
+            {%- set _ = d.update({c.id: {'status': 'FIXED', 'detail': o ~ ' added'}}) -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

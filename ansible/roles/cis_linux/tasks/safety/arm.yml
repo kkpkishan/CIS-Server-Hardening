@@ -1,0 +1,101 @@
+---
+# Safety net for the changes that can lock you out (sshd, PAM, sudo,
+# crypto policy, firewall):
+# 1. back up the files they touch, and the firewall state
+# 2. arm a job that restores them after cis_rollback_minutes
+# safety/disarm.yml opens a NEW SSH connection and runs a sudo command; only
+# when that works is the job cancelled. If it does not work (or Ansible
+# dies), the job restores the backup and you can log in again.
+
+- name: safety | Backup and state directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  loop: ["{{ cis_backup_dir }}", "{{ cis_state_dir }}"]
+
+- name: safety | Back up access-related files
+  ansible.builtin.shell: |
+    set -e
+    f={{ cis_backup_dir }}/access-{{ _cis_ts }}.tar.gz
+    paths=""
+    for p in /etc/ssh /etc/pam.d /etc/security /etc/sudoers /etc/sudoers.d /etc/authselect /usr/share/pam-configs \
+             /etc/ufw /etc/default/ufw /etc/firewalld /etc/nftables.conf /etc/sysconfig/nftables.conf \
+             /etc/sysconfig/iptables /etc/sysconfig/ip6tables /etc/iptables /etc/crypto-policies /etc/sysconfig/sshd /etc/login.defs; do
+      [ -e "$p" ] && paths="$paths $p"
+    done
+    if command -v tar >/dev/null 2>&1; then
+      tar -czpf "$f" $paths 2>/dev/null || tar -czpf "$f" $paths
+    else
+      f={{ cis_backup_dir }}/access-{{ _cis_ts }}
+      mkdir -p "$f" && cp -a --parents $paths "$f"/
+    fi
+    echo "$f"
+  args:
+    executable: /bin/bash
+  register: _sf_backup
+  changed_when: false
+
+- name: safety | Record the firewall state before the run
+  ansible.builtin.shell: |
+    echo "ufw=$(ufw status 2>/dev/null | head -1 | awk '{print $2}')"
+    echo "firewalld=$(systemctl is-active firewalld 2>/dev/null)"
+    echo "nftables=$(systemctl is-active nftables 2>/dev/null)"
+    echo "crypto=$(update-crypto-policies --show 2>/dev/null)"
+  register: _sf_fw
+  changed_when: false
+
+- name: safety | Write the rollback script
+  ansible.builtin.copy:
+    dest: /usr/local/sbin/cis-rollback.sh
+    owner: root
+    group: root
+    mode: "0700"
+    content: |
+      #!/bin/bash
+      # Written by the cis_linux Ansible role. Restores SSH/PAM/sudo/firewall
+      # files from {{ _sf_backup.stdout }} because Ansible could not log in
+      # again after hardening (or the run was interrupted).
+      exec >>/var/log/cis-rollback.log 2>&1
+      echo "$(date -Is) rollback starting"
+      {% set st = _sf_fw.stdout | cis_kv(sep='=') %}
+      {% if st.get('ufw') == 'inactive' %}ufw --force disable || true{% endif %}
+
+      {% if st.get('firewalld') != 'active' %}systemctl stop firewalld || true{% endif %}
+
+      {% if st.get('nftables') != 'active' %}systemctl stop nftables || true; nft flush ruleset 2>/dev/null || true{% endif %}
+
+      {% if _sf_backup.stdout.endswith('.tar.gz') %}
+      tar -xzpf {{ _sf_backup.stdout }} -C / || echo "restore failed"
+      {% else %}
+      cp -a {{ _sf_backup.stdout }}/. / || echo "restore failed"
+      {% endif %}
+      {% if st.get('crypto') %}update-crypto-policies --set {{ st.get('crypto') }} || true{% endif %}
+
+      {% if st.get('firewalld') == 'active' %}firewall-cmd --reload || true{% endif %}
+
+      {% if st.get('ufw') == 'active' %}ufw reload || true{% endif %}
+
+      sshd -t && (systemctl reload-or-restart {{ _cis_ssh_service }} || service {{ _cis_ssh_service }} restart)
+      echo "$(date -Is) rollback finished"
+
+- name: safety | Arm the rollback job (systemd timer)
+  ansible.builtin.command: >-
+    systemd-run --unit=cis-rollback-{{ _cis_ts | lower }} --on-active={{ cis_rollback_minutes | int * 60 }}
+    --timer-property=AccuracySec=1s /usr/local/sbin/cis-rollback.sh
+  when: ansible_facts.service_mgr == 'systemd'
+  register: _sf_arm
+  changed_when: false
+
+- name: safety | Arm the rollback job (no systemd)
+  ansible.builtin.shell: |
+    nohup sh -c 'sleep {{ cis_rollback_minutes | int * 60 }}; /usr/local/sbin/cis-rollback.sh' >/dev/null 2>&1 &
+    echo $! > {{ cis_state_dir }}/rollback.pid
+  when: ansible_facts.service_mgr != 'systemd'
+  changed_when: false
+
+- name: safety | Rollback job armed
+  ansible.builtin.debug:
+    msg: "Rollback armed for {{ cis_rollback_minutes }} min; backup {{ _sf_backup.stdout }}"

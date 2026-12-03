@@ -1,0 +1,33 @@
+---
+# Controls without an automatic fix: read the registry value when CIS names
+# one and report it next to what CIS expects (MANUAL review).
+
+- name: audit_only | Values to read
+  ansible.builtin.set_fact:
+    _ao_items: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.audit_only | default([]) -%}
+        {%- for v in c.args['values'] | default([]) if v.path is match('^HKLM') -%}
+          {%- set _ = out.append({'id': c.id, 'path': v.path, 'name': v.name, 'type': 'string', 'data': '', 'cmp': 'eq'}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: audit_only | Read the current values
+  cis_win_registry:
+    items: "{{ _ao_items }}"
+    read_only: true
+  check_mode: false
+  register: _ao
+  when: _ao_items | length > 0
+
+- name: audit_only | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for c in cis_run.audit_only | default([]) -%}
+        {%- set vals = _ao.results | default([]) | selectattr('id', 'equalto', c.id) | list -%}
+        {%- set cur = vals | map(attribute='before') | map('string') | join(', ') -%}
+        {%- set _ = d.update({c.id: {'status': 'MANUAL', 'detail': (c.args.reason | default('Review against the CIS text.')) ~ ((' Current: ' ~ cur ~ '; CIS: ' ~ (c.args.expected | default(''))) if vals else '')}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

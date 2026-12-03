@@ -1,0 +1,23 @@
+---
+# Audit only: nothing on the servers is changed. Writes the report to
+# reports/<host>/latest-audit.{html,csv,json,md}.
+#   ansible-playbook playbooks/scan.yml -l web1
+
+- name: CIS scan | Linux
+  hosts: "{{ cis_hosts | default('linux') }}"
+  become: true
+  gather_facts: true
+  vars:
+    cis_mode: audit
+    cis_confirm: false
+  roles:
+    - role: cis_linux
+
+- name: CIS scan | Windows
+  hosts: "{{ cis_windows_hosts | default('windows') }}"
+  gather_facts: true
+  vars:
+    cis_mode: audit
+    cis_confirm: false
+  roles:
+    - role: cis_windows

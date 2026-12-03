@@ -1,0 +1,234 @@
+---
+# Move one path (_mp) to the device in _cis_partition_devices[_mp].
+#
+# 1 checks: block device, not mounted, empty (or prepared by an earlier run),
+#   not the root disk, big enough
+# 2 mkfs, mount on a staging directory, copy the data (rsync -aAXH)
+# 3 /var: needs a reboot to switch (files are open); done only with
+#   cis_reboot=true, else the copy stays staged and the control reports how
+#   other paths: stop the services that write there, copy again, mount the
+#   new filesystem over the path with the CIS options + nofail, restart
+# The old data stays on the root disk under the mount point (hidden); see
+# docs/PARTITIONS.md to free that space.
+
+- name: "partitions_migrate | {{ _mp }} | Set names"
+  ansible.builtin.set_fact:
+    _mg_dev_in: "{{ _cis_partition_devices[_mp] }}"
+    _mg_name: "{{ _mp | regex_replace('^/', '') | regex_replace('/', '_') }}"
+    _mg_stage: "/mnt/cis-stage/{{ _mp | regex_replace('^/', '') | regex_replace('/', '_') }}"
+    _mg_children: "{{ _pt_create | select('match', '^' ~ _mp ~ '/') | list }}"
+    _mg_opts: "{{ (['defaults'] + (_pt_opts_wanted[_mp] | default([])) + ['nofail'] + (['x-systemd.device-timeout=30s'] if ansible_facts.service_mgr == 'systemd' else [])) | unique | join(',') }}"
+    _mg_services: >-
+      {{ ((['auditd'] if _mp == '/var/log/audit' else [])
+          + (['rsyslog', 'syslog-ng'] if _mp in ['/var/log', '/var'] else [])
+          + cis_partition_stop_services) | unique | list }}
+
+- name: "partitions_migrate | {{ _mp }} | Move the data"
+  block:
+    - name: "partitions_migrate | {{ _mp }} | Check the device"
+      ansible.builtin.shell: |
+        set -u
+        d=$(realpath {{ _mg_dev_in | quote }}) || { echo "ERR: device not found"; exit 3; }
+        [ -b "$d" ] || { echo "ERR: $d is not a block device"; exit 3; }
+        if findmnt -rno SOURCE | grep -qx "$d"; then echo "ERR: $d is already mounted"; exit 3; fi
+        root=$(findmnt -no SOURCE /)
+        rootdisk=$(lsblk -no PKNAME "$root" 2>/dev/null | head -1)
+        devdisk=$(lsblk -no PKNAME "$d" 2>/dev/null | head -1)
+        [ "$d" = "$root" ] && { echo "ERR: $d is the root filesystem"; exit 3; }
+        [ -n "$rootdisk" ] && [ "$(basename "$d")" = "$rootdisk" ] && { echo "ERR: $d holds the root filesystem"; exit 3; }
+        if [ "$(lsblk -no NAME "$d" | wc -l)" -gt 1 ] && [ "${d#/dev/mapper}" = "$d" ] && [ "${d#/dev/{{ cis_partition_lvm_vg }}}" = "$d" ]; then
+          echo "ERR: $d has partitions; give a partition or an empty disk"; exit 3; fi
+        state=empty
+        if blkid -p "$d" >/dev/null 2>&1; then
+          state=formatted
+          lbl=$(blkid -s LABEL -o value "$d" 2>/dev/null)
+          case "$lbl" in cis_*) state=prepared;; esac
+        fi
+        need=$(du -sxk {{ _mp | quote }} 2>/dev/null | awk '{print $1}')
+        size=$(( $(blockdev --getsize64 "$d") / 1024 ))
+        if [ $(( need * 5 / 4 + 102400 )) -gt "$size" ]; then echo "ERR: $d (${size} KiB) is too small for {{ _mp }} (${need} KiB used)"; exit 3; fi
+        echo "$d $state $need $size"
+      args:
+        executable: /bin/bash
+      changed_when: false
+      register: _mg_chk
+
+    - name: "partitions_migrate | {{ _mp }} | Refuse a device that already has data"
+      ansible.builtin.fail:
+        msg: "{{ _mg_chk.stdout.split()[0] }} already has a filesystem. Use an empty disk or set cis_partition_force: true to format it."
+      when: _mg_chk.stdout.split()[1] == 'formatted' and not (cis_partition_force | bool)
+
+    - name: "partitions_migrate | {{ _mp }} | Install rsync"
+      ansible.builtin.package:
+        name: rsync
+        state: present
+
+    - name: "partitions_migrate | {{ _mp }} | Create the filesystem"
+      community.general.filesystem:
+        dev: "{{ _mg_chk.stdout.split()[0] }}"
+        fstype: "{{ _pt_fstype }}"
+        opts: "-L {{ ('cis_' ~ _mg_name)[:12] if _pt_fstype == 'xfs' else 'cis_' ~ _mg_name }}"
+        force: "{{ _mg_chk.stdout.split()[1] == 'formatted' and cis_partition_force | bool }}"
+      when: _mg_chk.stdout.split()[1] != 'prepared'
+
+    - name: "partitions_migrate | {{ _mp }} | Mount it on the staging directory"
+      ansible.posix.mount:
+        path: "{{ _mg_stage }}"
+        src: "{{ _mg_chk.stdout.split()[0] }}"
+        fstype: "{{ _pt_fstype }}"
+        state: ephemeral
+
+    - name: "partitions_migrate | {{ _mp }} | Copy the data (first pass, services running)"
+      ansible.builtin.command: >-
+        rsync -aAXHx --numeric-ids
+        {% for c in _mg_children %}--exclude={{ (c | replace(_mp, '', 1)) ~ '/*' }} {% endfor %}
+        {{ _mp }}/ {{ _mg_stage }}/
+      changed_when: true
+
+    - name: "partitions_migrate | {{ _mp }} | Read the new filesystem UUID"
+      ansible.builtin.command: "blkid -s UUID -o value {{ _mg_chk.stdout.split()[0] }}"
+      changed_when: false
+      register: _mg_uuid
+
+    # ---------------------------------------------------- /var: reboot switch
+    - name: "partitions_migrate | {{ _mp }} | /var needs a reboot to switch"
+      when: _mp == '/var'
+      block:
+        - name: "partitions_migrate | /var | Leave the copy staged (no reboot allowed)"
+          ansible.posix.mount:
+            path: "{{ _mg_stage }}"
+            state: unmounted
+          when: not (cis_reboot | bool)
+
+        - name: "partitions_migrate | /var | Report"
+          ansible.builtin.set_fact:
+            cis_results: >-
+              {{ cis_results | combine(cis_run.partition | selectattr('args.path', 'equalto', '/var') | map(attribute='id') | list
+                 | cis_status_map('FAIL', '/var copied to ' ~ _mg_chk.stdout.split()[0] ~ ' (staged). Run again with cis_reboot=true in a maintenance window to switch; stop your applications or list them in cis_partition_stop_services first')) }}
+          when: not (cis_reboot | bool)
+
+        - name: "partitions_migrate | /var | Stop services that write to /var"
+          ansible.builtin.service:
+            name: "{{ item }}"
+            state: stopped
+          loop: "{{ _mg_services }}"
+          failed_when: false
+          when: cis_reboot | bool
+
+        - name: "partitions_migrate | /var | Final copy"
+          ansible.builtin.command: >-
+            rsync -aAXHx --numeric-ids --delete
+            {% for c in _mg_children %}--exclude={{ (c | replace(_mp, '', 1)) ~ '/*' }} {% endfor %}
+            /var/ {{ _mg_stage }}/
+          when: cis_reboot | bool
+
+        - name: "partitions_migrate | /var | Unmount the staging copy"
+          ansible.posix.mount:
+            path: "{{ _mg_stage }}"
+            state: unmounted
+          when: cis_reboot | bool
+
+        - name: "partitions_migrate | /var | Add /var to fstab"
+          ansible.posix.mount:
+            path: /var
+            src: "UUID={{ _mg_uuid.stdout }}"
+            fstype: "{{ _pt_fstype }}"
+            opts: "{{ _mg_opts }}"
+            passno: "2"
+            state: present
+          when: cis_reboot | bool
+
+        - name: "partitions_migrate | /var | Relabel on SELinux systems"
+          ansible.builtin.file:
+            path: /.autorelabel
+            state: touch
+            mode: "0644"
+          when: cis_reboot | bool and (_cis_probe_kv.selinux | default('') | lower) in ['enforcing', 'permissive']
+
+        - name: "partitions_migrate | /var | Reboot onto the new /var"
+          ansible.builtin.reboot:
+            reboot_timeout: 1200
+          when: cis_reboot | bool
+
+        - name: "partitions_migrate | /var | Report"
+          ansible.builtin.set_fact:
+            cis_results: >-
+              {{ cis_results | combine(cis_run.partition | selectattr('args.path', 'equalto', '/var') | map(attribute='id') | list
+                 | cis_status_map('FIXED', '/var moved to ' ~ _mg_chk.stdout.split()[0] ~ ' (old data hidden under the mount on the root disk)')) }}
+          when: cis_reboot | bool
+
+    # ---------------------------------------------------- live switch
+    - name: "partitions_migrate | {{ _mp }} | Switch to the new filesystem"
+      when: _mp != '/var'
+      block:
+        - name: "partitions_migrate | {{ _mp }} | Move the journal to /run while /var/log changes"
+          ansible.builtin.command: journalctl --relinquish-var
+          when: _mp == '/var/log' and ansible_facts.service_mgr == 'systemd'
+          failed_when: false
+          changed_when: true
+
+        - name: "partitions_migrate | {{ _mp }} | Stop services that write there"
+          ansible.builtin.command: "{{ 'service auditd stop' if item == 'auditd' else 'systemctl stop ' ~ item }}"
+          loop: "{{ _mg_services }}"
+          failed_when: false
+          changed_when: true
+          register: _mg_stopped
+
+        - name: "partitions_migrate | {{ _mp }} | Final copy"
+          ansible.builtin.command: >-
+            rsync -aAXHx --numeric-ids --delete
+            {% for c in _mg_children %}--exclude={{ (c | replace(_mp, '', 1)) ~ '/*' }} {% endfor %}
+            {{ _mp }}/ {{ _mg_stage }}/
+          changed_when: true
+
+        - name: "partitions_migrate | {{ _mp }} | Unmount the staging directory"
+          ansible.posix.mount:
+            path: "{{ _mg_stage }}"
+            state: unmounted
+
+        - name: "partitions_migrate | {{ _mp }} | Mount the new filesystem with the CIS options"
+          ansible.posix.mount:
+            path: "{{ _mp }}"
+            src: "UUID={{ _mg_uuid.stdout }}"
+            fstype: "{{ _pt_fstype }}"
+            opts: "{{ _mg_opts }}"
+            passno: "2"
+            state: mounted
+
+        - name: "partitions_migrate | {{ _mp }} | Restore SELinux labels"
+          ansible.builtin.command: "restorecon -R {{ _mp }}"
+          when: (_cis_probe_kv.selinux | default('') | lower) in ['enforcing', 'permissive']
+          changed_when: false
+          failed_when: false
+
+        - name: "partitions_migrate | {{ _mp }} | Report"
+          ansible.builtin.set_fact:
+            cis_results: >-
+              {{ cis_results | combine(cis_run.partition | selectattr('args.path', 'equalto', _mp) | map(attribute='id') | list
+                 | cis_status_map('FIXED', _mp ~ ' moved to ' ~ _mg_chk.stdout.split()[0] ~ ' (old data hidden under the mount on the root disk)')) }}
+      always:
+        - name: "partitions_migrate | {{ _mp }} | Start the services again"
+          ansible.builtin.command: "{{ 'service auditd start' if item.item == 'auditd' else 'systemctl start ' ~ item.item }}"
+          loop: "{{ _mg_stopped.results | default([]) | selectattr('rc', 'defined') | selectattr('rc', 'equalto', 0) | list }}"
+          loop_control:
+            label: "{{ item.item }}"
+          failed_when: false
+          changed_when: true
+
+        - name: "partitions_migrate | {{ _mp }} | Put the journal back on /var"
+          ansible.builtin.command: journalctl --flush
+          when: _mp == '/var/log' and ansible_facts.service_mgr == 'systemd'
+          failed_when: false
+          changed_when: true
+
+  rescue:
+    - name: "partitions_migrate | {{ _mp }} | Unmount the staging directory after a failure"
+      ansible.builtin.command: "umount {{ _mg_stage }}"
+      failed_when: false
+      changed_when: false
+
+    - name: "partitions_migrate | {{ _mp }} | Report the failure"
+      ansible.builtin.set_fact:
+        cis_results: >-
+          {{ cis_results | combine(cis_run.partition | selectattr('args.path', 'equalto', _mp) | map(attribute='id') | list
+             | cis_status_map('ERROR', 'not moved, nothing switched: ' ~ (ansible_failed_result.msg | default(ansible_failed_result.stdout | default('')) | string | truncate(300)))) }}

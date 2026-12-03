@@ -1,0 +1,17 @@
+---
+- name: auditpol | Check and set the advanced audit policy
+  cis_win_auditpol:
+    items: "{{ _ap_items }}"
+  vars:
+    _ap_items: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.auditpol -%}
+        {%- set _ = out.append({'id': c.id, 'guid': c.args.guid, 'success': c.args.success, 'failure': c.args.failure, 'include': c.args.include | default(true)}) -%}
+      {%- endfor -%}
+      {{ out }}
+  check_mode: "{{ _cis_check }}"
+  register: _ap
+
+- name: auditpol | Record results
+  ansible.builtin.set_fact:
+    cis_results: "{{ cis_results | combine(_ap.results | default([]) | cis_win_status(cis_mode)) }}"

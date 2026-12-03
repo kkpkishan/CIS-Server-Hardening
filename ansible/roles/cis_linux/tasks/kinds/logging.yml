@@ -1,0 +1,173 @@
+---
+# journald settings, rsyslog file mode / no remote input / optional
+# forwarding, and permissions of the files in /var/log.
+
+# ------------------------------------------------------------- journald
+- name: logging | Effective journald configuration
+  ansible.builtin.shell: >-
+    systemd-analyze cat-config systemd/journald.conf 2>/dev/null
+    || cat /etc/systemd/journald.conf /etc/systemd/journald.conf.d/*.conf 2>/dev/null; true
+  changed_when: false
+  check_mode: false
+  register: _lg_jcur
+  when: cis_run.journald is defined
+
+- name: logging | journald settings to change
+  ansible.builtin.set_fact:
+    _lg_jtodo: >-
+      {%- set cur = {} -%}
+      {%- for l in _lg_jcur.stdout_lines | default([]) if l is match('^\s*[A-Za-z]+\s*=') -%}
+        {%- set kv = l.split('=', 1) -%}{%- set _ = cur.update({kv[0] | trim: kv[1] | trim}) -%}
+      {%- endfor -%}
+      {%- set dflt = {'Storage': 'auto', 'Compress': 'yes', 'ForwardToSyslog': 'no'} -%}
+      {%- set out = [] -%}
+      {%- for c in cis_run.journald | default([]) -%}
+        {%- set have = cur.get(c.args.key, dflt.get(c.args.key)) -%}
+        {%- set _ = out.append({'id': c.id, 'key': c.args.key, 'value': c.args.value, 'have': have, 'ok': (have | lower) == (c.args.value | lower)}) -%}
+      {%- endfor -%}
+      {{ out }}
+  when: cis_run.journald is defined
+
+- name: logging | journald settings
+  community.general.ini_file:
+    path: /etc/systemd/journald.conf.d/60-cis-hardening.conf
+    section: Journal
+    option: "{{ item.key }}"
+    value: "{{ item.value }}"
+    no_extra_spaces: true
+    create: true
+    mode: "0644"
+  loop: "{{ _lg_jtodo | default([]) | rejectattr('ok') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.key }}={{ item.value }} (was {{ item.have }})"
+  when: not _cis_check
+  register: _lg_j
+  ignore_errors: true
+
+- name: logging | Restart journald
+  ansible.builtin.systemd:
+    name: systemd-journald
+    state: restarted
+  when: _lg_j is changed and not _cis_check
+
+# ------------------------------------------------------------- rsyslog
+- name: logging | rsyslog creates log files with mode 0640
+  ansible.builtin.copy:
+    dest: /etc/rsyslog.d/60-cis-hardening.conf
+    content: |
+      # Managed by Ansible - CIS rsyslog file creation mode
+      $FileCreateMode 0640
+    mode: "0640"
+  when: cis_run.rsyslog | default([]) | selectattr('args.setting', 'equalto', 'filecreatemode') | list | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _lg_fcm
+
+- name: logging | Weaker FileCreateMode values elsewhere
+  ansible.builtin.replace:
+    path: /etc/rsyslog.conf
+    regexp: '^(\s*\$FileCreateMode\s+)0?6[4-7][0-7]'
+    replace: '\g<1>0640'
+  when: cis_run.rsyslog | default([]) | selectattr('args.setting', 'equalto', 'filecreatemode') | list | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _lg_fcm2
+  failed_when: false
+
+- name: logging | Files that load rsyslog network inputs
+  ansible.builtin.shell: grep -lsE '^\s*[^#]*(imtcp|imudp|InputTCPServerRun|UDPServerRun)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf || true
+  changed_when: false
+  check_mode: false
+  register: _lg_inputs
+  when: cis_run.rsyslog | default([]) | selectattr('args.setting', 'equalto', 'no_receive') | list | length > 0
+
+- name: logging | rsyslog does not accept remote logs
+  ansible.builtin.replace:
+    path: "{{ item }}"
+    regexp: '^(\s*(?:\$ModLoad\s+im(?:tcp|udp)|\$InputTCPServerRun|\$UDPServerRun|module\(load="im(?:tcp|udp)"|input\(type="im(?:tcp|udp)").*)$'
+    replace: '# \1  # disabled by CIS hardening'
+  loop: "{{ _lg_inputs.stdout_lines | default([]) }}"
+  when:
+    - cis_run.rsyslog | default([]) | selectattr('args.setting', 'equalto', 'no_receive') | list | length > 0
+    - not (cis_rsyslog_is_log_server | bool)
+  check_mode: "{{ _cis_check }}"
+  register: _lg_nr
+  failed_when: false
+
+- name: logging | Forward logs to the remote host (cis_rsyslog_remote_host)
+  ansible.builtin.copy:
+    dest: /etc/rsyslog.d/61-cis-remote.conf
+    content: |
+      # Managed by Ansible - CIS remote logging
+      *.* action(type="omfwd" target="{{ cis_rsyslog_remote_host }}" port="{{ cis_rsyslog_remote_port }}"
+                 protocol="{{ cis_rsyslog_remote_protocol }}" action.resumeRetryCount="100"
+                 queue.type="LinkedList" queue.size="1000")
+    mode: "0640"
+  when:
+    - cis_rsyslog_remote_host | length > 0
+    - cis_run.rsyslog | default([]) | selectattr('args.setting', 'equalto', 'remote') | list | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _lg_rem
+
+- name: logging | Check the rsyslog configuration
+  ansible.builtin.command: rsyslogd -N1
+  when: not _cis_check and (_lg_fcm is changed or _lg_fcm2 is changed or _lg_nr is changed or _lg_rem is changed)
+  changed_when: false
+  register: _lg_check
+  failed_when: false
+
+- name: logging | Restart rsyslog
+  ansible.builtin.systemd:
+    name: rsyslog
+    state: restarted
+  when: not _cis_check and (_lg_check.rc | default(1)) == 0
+
+# ------------------------------------------------------------- /var/log files
+- name: logging | Log files with permissions wider than CIS allows
+  ansible.builtin.shell: |
+    find /var/log -xdev -type f \( -name 'lastlog*' -o -name 'wtmp*' -o -name 'btmp*' -o -name 'utmp*' \) -perm /0113 -print
+    find /var/log -xdev -type f ! \( -name 'lastlog*' -o -name 'wtmp*' -o -name 'btmp*' -o -name 'utmp*' \) -perm /0137 -print
+  changed_when: false
+  check_mode: false
+  register: _lg_files
+  when: cis_run.logfiles is defined
+
+- name: logging | Tighten log file permissions
+  ansible.builtin.shell: |
+    find /var/log -xdev -type f \( -name 'lastlog*' -o -name 'wtmp*' -o -name 'btmp*' -o -name 'utmp*' \) -perm /0113 -exec chmod ug-x,o-wx {} +
+    find /var/log -xdev -type f ! \( -name 'lastlog*' -o -name 'wtmp*' -o -name 'btmp*' -o -name 'utmp*' \) -perm /0137 -exec chmod u-x,g-wx,o-rwx {} +
+  when: cis_run.logfiles is defined and _lg_files.stdout_lines | default([]) | length > 0 and not _cis_check
+  changed_when: true
+
+- name: logging | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set fixed = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- for c in cis_run.rsyslog | default([]) -%}
+        {%- set s = c.args.setting -%}
+        {%- if s == 'filecreatemode' -%}
+          {%- set _ = d.update({c.id: {'status': fixed if (_lg_fcm is changed or _lg_fcm2 is changed) else 'PASS', 'detail': '$FileCreateMode 0640'}}) -%}
+        {%- elif s == 'no_receive' -%}
+          {%- if cis_rsyslog_is_log_server | bool -%}
+            {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'this host is a log server (cis_rsyslog_is_log_server)'}}) -%}
+          {%- else -%}
+            {%- set _ = d.update({c.id: {'status': fixed if _lg_nr is changed else 'PASS', 'detail': 'remote input modules disabled'}}) -%}
+          {%- endif -%}
+        {%- elif s == 'remote' -%}
+          {%- if cis_rsyslog_remote_host | length > 0 -%}
+            {%- set _ = d.update({c.id: {'status': fixed if _lg_rem is changed else 'PASS', 'detail': 'forwarding to ' ~ cis_rsyslog_remote_host}}) -%}
+          {%- else -%}
+            {%- set _ = d.update({c.id: {'status': 'MANUAL', 'detail': 'set cis_rsyslog_remote_host (or use the cloud log agent as compensating control, cloud rule remote-logging)'}}) -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for c in cis_run.logfiles | default([]) -%}
+        {%- set n = _lg_files.stdout_lines | default([]) | length -%}
+        {%- set _ = d.update({c.id: {'status': (fixed if n else 'PASS'), 'detail': (n ~ ' files tightened: ' ~ _lg_files.stdout_lines[:5] | join(', ')) if n else ''}}) -%}
+      {%- endfor -%}
+      {%- if _lg_check.rc | default(0) != 0 -%}
+        {%- for c in cis_run.rsyslog | default([]) -%}{%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': 'rsyslogd -N1 failed: ' ~ _lg_check.stderr | default('') | truncate(200)}}) -%}{%- endfor -%}
+      {%- endif -%}
+      {%- for j in _lg_jtodo | default([]) -%}
+        {%- set _ = d.update({j.id: {'status': 'PASS' if j.ok else ('FAIL' if _cis_check else 'FIXED'), 'detail': j.key ~ '=' ~ (j.value if not _cis_check else j.have)}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) | combine(_lg_j | cis_loop_status(cis_mode) | dict2items | selectattr('value.status', 'equalto', 'ERROR') | items2dict) }}

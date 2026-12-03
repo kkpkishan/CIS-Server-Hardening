@@ -1,0 +1,2044 @@
+{
+ "1.1.3": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /tmp\ntmpfs on /tmp type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.4": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /tmp\ntmpfs on /tmp type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.5": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /tmp\ntmpfs on /tmp type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.8": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/tmp\ntmpfs on /var/tmp type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.9": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/tmp\ntmpfs on /var/tmp type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.10": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /var/tmp\ntmpfs on /var/tmp type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.14": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /home\n/dev/xvdf1 on /home type ext4 (rw,nodev,relatime,data=ordered)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.15": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /dev/shm\ntmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.16": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /dev/shm\ntmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.17": [
+  {
+   "t": "cmd",
+   "c": "mount | grep /dev/shm\ntmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.18": [
+  {
+   "t": "cmd",
+   "c": "mount",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.19": [
+  {
+   "t": "cmd",
+   "c": "mount",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.20": [
+  {
+   "t": "cmd",
+   "c": "mount",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.21": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -type d \\( -perm -0002 -a ! -perm -1000 \\) 2>/dev/null",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.1.22": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list autofs\nautofs                    0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.2.1": [
+  {
+   "t": "cmd",
+   "c": "zypper repos",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.2.2": [
+  {
+   "t": "cmd",
+   "c": "rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\\n'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q aide\naide-<version>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.3.2": [
+  {
+   "t": "cmd",
+   "c": "crontab -u root -l | grep aide",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -r aide /etc/cron.* /etc/crontab",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.1": [
+  {
+   "t": "cmd",
+   "c": "stat /boot/grub/menu.lst\nAccess: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.3": [
+  {
+   "t": "cmd",
+   "c": "grep \"~~:S:respawn\" /etc/inittab\n~~:S:respawn:/sbin/sulogin",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.2": [
+  {
+   "t": "cmd",
+   "c": "dmesg | grep NX\nNX (Execute Disable) protection: active",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.4": [
+  {
+   "t": "cmd",
+   "c": "rpm -q prelink\npackage prelink is not installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1.1": [
+  {
+   "t": "cmd",
+   "c": "grep \"^\\s*kernel\" /boot/grub/menu.lst",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1.4": [
+  {
+   "t": "cmd",
+   "c": "rpm -q setroubleshoot\npackage setroubleshoot is not installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1.5": [
+  {
+   "t": "cmd",
+   "c": "rpm -q mcstrans\npackage mcstrans is not installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1.6": [
+  {
+   "t": "cmd",
+   "c": "ps -eZ | egrep \"initrc\" | egrep -vw \"tr|ps|egrep|bash|awk\" | tr ':' ' ' | awk '{ print $NF }'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.2.1": [
+  {
+   "t": "cmd",
+   "c": "grep \"^\\s*kernel\" /boot/grub/menu.lst",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.3": [
+  {
+   "t": "cmd",
+   "c": "rpm -q libselinux1",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "rpm -q libapparmor1 apparmor-utils",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.1.1": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/motd",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "egrep '(\\\\v|\\\\r|\\\\m|\\\\s)' /etc/motd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.1.2": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/issue",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "egrep &#039;(\\\\v|\\\\r|\\\\m|\\\\s)&#039; /etc/issue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.1.3": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/issue.net",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "egrep &#039;(\\\\v|\\\\r|\\\\m|\\\\s)&#039; /etc/issue.net",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.1.4": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/motd\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.1.5": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/issue\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.1.6": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/issue.net\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8": [
+  {
+   "t": "cmd",
+   "c": "zypper list-updates",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.1": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        chargen:  off\n        chargen-udp: off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.2": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        daytime:  off\n        daytime-udp: off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.3": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        discard:  off\n        discard-udp: off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.4": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        echo:     off\n        echo-udp: off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.5": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        time:     off\n        time-udp: off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.6": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        rexec:          off\n        rlogin:         off\n        rsh:            off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.7": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        talk:           off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.8": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        telnet:         off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.9": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        tftp:           off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.10": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list\nxinetd based services:\n        rsync:          off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.11": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list xinetd\nxinetd                    0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.1.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q ntp",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "rpm -q chrony",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep \"^(server|pool)\" /etc/ntp.conf\nserver <remote-server>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "grep \"^NTPD_OPTIONS\" /etc/sysconfig/ntp\nNTPD_OPTIONS=\"-u ntp:ntp\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.2": [
+  {
+   "t": "cmd",
+   "c": "rpm -qa xorg-x11*",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.3": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list avahi-daemon\navahi-daemon              0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.4": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list cups\ncups                      0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.5": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list dhcpd\ndhcpd                     0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.6": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list ldap\nldap                      0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.7": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list nfs\nnfs                       0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "chkconfig --list rpcbind\nrpcbind                   0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.8": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list named\nnamed                     0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.9": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list vsftpd\nvsftpd                    0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.10": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list apache2\napache2                   0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.11": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list cyrus\ncyrus                     0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.12": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list smb\nsmb                       0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.13": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list squid\nsquid                     0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.14": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list snmpd\nsnmpd                     0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.15": [
+  {
+   "t": "cmd",
+   "c": "netstat -an | grep LIST | grep \":25[[:space:]]\"\ntcp 0 0 127.0.0.1:25 0.0.0.0:* LISTEN",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.16": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list ypserv\nypserv                    0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.17": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list rsyncd\nrsyncd                    0:off  1:off  2:off  3:off  4:off  5:off  6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q ypbind",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.2": [
+  {
+   "t": "cmd",
+   "c": "rpm -q rsh",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.3": [
+  {
+   "t": "cmd",
+   "c": "rpm -q talk",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.4": [
+  {
+   "t": "cmd",
+   "c": "rpm -q telnet",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.5": [
+  {
+   "t": "cmd",
+   "c": "rpm -q openldap2-client",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.3.3": [
+  {
+   "t": "cmd",
+   "c": "grep \"^\\s*kernel\" /boot/grub/menu.lst",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.4.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q tcpd\ntcpd-<version>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "3.4.2": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/hosts.allow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.4.3": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/hosts.deny\nALL: ALL",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.4.4": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/hosts.allow\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.4.5": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/hosts.deny\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.6.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -q iptables\niptables-<version>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "3.6.4": [
+  {
+   "t": "cmd",
+   "c": "iptables -L -v -n",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.6.5": [
+  {
+   "t": "cmd",
+   "c": "netstat -ln\nActive Internet connections (only servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State\ntcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "iptables -L INPUT -v -n\nChain INPUT (policy DROP 0 packets, 0 bytes)\n pkts bytes target     prot opt in     out     source destination\n    0     0 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0\n    0     0 DROP       all  --  *      *       127.0.0.0/8          0.0.0.0/0\n    0     0 ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0 tcp dpt:22 state NEW",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.7": [
+  {
+   "t": "cmd",
+   "c": "iwconfig",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ip link show up",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.2": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list auditd\nauditd                    0:off  1:off  2:on   3:on   4:on   5:on   6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep \"^\\s*kernel\" /boot/grub/menu.lst",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.4": [
+  {
+   "t": "cmd",
+   "c": "grep time-change /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep time-change",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -k time-change",
+      "-a always,exit -F arch=b32 -S clock_settime -k time-change",
+      "-w /etc/localtime -p wa -k time-change"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep time-change /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep time-change",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S adjtimex -S settimeofday -k time-change",
+      "-a always,exit -F arch=b32 -S adjtimex -S settimeofday -S stime -k time-change",
+      "-a always,exit -F arch=b64 -S clock_settime -k time-change",
+      "-a always,exit -F arch=b32 -S clock_settime -k time-change",
+      "-w /etc/localtime -p wa -k time-change"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.5": [
+  {
+   "t": "cmd",
+   "c": "grep identity /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep identity",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/group -p wa -k identity",
+      "-w /etc/passwd -p wa -k identity",
+      "-w /etc/gshadow -p wa -k identity",
+      "-w /etc/shadow -p wa -k identity",
+      "-w /etc/security/opasswd -p wa -k identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.6": [
+  {
+   "t": "cmd",
+   "c": "grep system-locale /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep system-locale",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b32 -S sethostname -S setdomainname -k system-locale -w /etc/issue -p wa -k system-locale",
+      "-w /etc/issue.net -p wa -k system-locale",
+      "-w /etc/hosts -p wa -k system-locale",
+      "-w /etc/sysconfig/network/ -p wa -k system-locale"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep system-locale /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep system-locale",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S sethostname -S setdomainname -k system-locale -a always,exit -F arch=b32 -S sethostname -S setdomainname -k system-locale -w /etc/issue -p wa -k system-locale",
+      "-w /etc/issue.net -p wa -k system-locale",
+      "-w /etc/hosts -p wa -k system-locale",
+      "-w /etc/sysconfig/network/ -p wa -k system-locale"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.7": [
+  {
+   "t": "cmd",
+   "c": "grep MAC-policy /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep MAC-policy",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/selinux/ -p wa -k MAC-policy",
+      "-w /usr/share/selinux/ -p wa -k MAC-policy"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep MAC-policy /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep MAC-policy",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/apparmor/ -p wa -k MAC-policy",
+      "-w /etc/apparmor.d/ -p wa -k MAC-policy"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.8": [
+  {
+   "t": "cmd",
+   "c": "grep logins /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep logins",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/log/faillog -p wa -k logins",
+      "-w /var/log/lastlog -p wa -k logins",
+      "-w /var/log/tallylog -p wa -k logins"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.9": [
+  {
+   "t": "cmd",
+   "c": "grep session /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep session",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/run/utmp -p wa -k session"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep logins /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep logins",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/log/wtmp -p wa -k logins",
+      "-w /var/log/btmp -p wa -k logins"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.10": [
+  {
+   "t": "cmd",
+   "c": "grep perm_mod /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep perm_mod",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b32 -S chmod -S fchmod -S fchmodat -F auid>=500 -F auid!=4294967295 -k perm_mod",
+      "-a always,exit -F arch=b32 -S chown -S fchown -S fchownat -S lchown -F auid>=500 -F auid!=4294967295 -k perm_mod",
+      "-a always,exit -F arch=b32 -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F auid>=500 -F auid!=4294967295 -k perm_mod"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep perm_mod /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep perm_mod",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S chmod -S fchmod -S fchmodat -F auid>=500 -F auid!=4294967295 -k perm_mod",
+      "-a always,exit -F arch=b32 -S chmod -S fchmod -S fchmodat -F auid>=500 -F auid!=4294967295 -k perm_mod",
+      "-a always,exit -F arch=b64 -S chown -S fchown -S fchownat -S lchown -F auid>=500 -F auid!=4294967295 -k perm_mod",
+      "-a always,exit -F arch=b32 -S chown -S fchown -S fchownat -S lchown -F auid>=500 -F auid!=4294967295 -k perm_mod",
+      "-a always,exit -F arch=b64 -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F auid>=500 -F auid!=4294967295 -k perm_mod",
+      "-a always,exit -F arch=b32 -S setxattr -S lsetxattr -S fsetxattr -S removexattr -S lremovexattr -S fremovexattr -F auid>=500 -F auid!=4294967295 -k perm_mod"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.11": [
+  {
+   "t": "cmd",
+   "c": "grep access /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep access",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b32 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EACCES -F auid>=500 -F auid!=4294967295 -k access",
+      "-a always,exit -F arch=b32 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EPERM -F auid>=500 -F auid!=4294967295 -k access"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep access /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep access",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EACCES -F auid>=500 -F auid!=4294967295 -k access",
+      "-a always,exit -F arch=b32 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EACCES -F auid>=500 -F auid!=4294967295 -k access",
+      "-a always,exit -F arch=b64 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EPERM -F auid>=500 -F auid!=4294967295 -k access",
+      "-a always,exit -F arch=b32 -S creat -S open -S openat -S truncate -S ftruncate -F exit=-EPERM -F auid>=500 -F auid!=4294967295 -k access"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.12": [
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev \\( -perm -4000 -o -perm -2000 \\) -type f | awk '{print \\\n\"-a always,exit -F path=\" $1 \" -F perm=x -F auid>=500 -F auid!=4294967295 \\ -k privileged\" }'",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.13": [
+  {
+   "t": "cmd",
+   "c": "grep mounts /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep mounts",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=4294967295 -k mounts"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep mounts /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep mounts",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S mount -F auid>=500 -F auid!=4294967295 -k mounts",
+      "-a always,exit -F arch=b32 -S mount -F auid>=500 -F auid!=4294967295 -k mounts"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.14": [
+  {
+   "t": "cmd",
+   "c": "grep delete /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep delete",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b32 -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=4294967295 -k delete"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep delete /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep delete",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=4294967295 -k delete",
+      "-a always,exit -F arch=b32 -S unlink -S unlinkat -S rename -S renameat -F auid>=500 -F auid!=4294967295 -k delete"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.15": [
+  {
+   "t": "cmd",
+   "c": "grep scope /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep scope",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/sudoers -p wa -k scope",
+      "-w /etc/sudoers.d/ -p wa -k scope"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.16": [
+  {
+   "t": "cmd",
+   "c": "grep actions /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep actions",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/log/sudo.log -p wa -k actions"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.17": [
+  {
+   "t": "cmd",
+   "c": "grep modules /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep modules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /sbin/insmod -p x -k modules",
+      "-w /sbin/rmmod -p x -k modules",
+      "-w /sbin/modprobe -p x -k modules",
+      "-a always,exit -F arch=b32 -S init_module -S delete_module -k modules"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep modules /etc/audit/audit.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | grep modules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /sbin/insmod -p x -k modules",
+      "-w /sbin/rmmod -p x -k modules",
+      "-w /sbin/modprobe -p x -k modules",
+      "-a always,exit -F arch=b64 -S init_module -S delete_module -k modules"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.1": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list syslog\nsyslog                    0:off  1:off  2:on   3:on   4:on   5:on   6:off",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep ^SYSLOG_DAEMON /etc/sysconfig/syslog\nSYSLOG_DAEMON=\"rsyslogd\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.1.2": [
+  {
+   "t": "cmd",
+   "c": "ls -l /var/log/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep ^\\$FileCreateMode /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.1.5": [
+  {
+   "t": "cmd",
+   "c": "grep '$ModLoad imtcp' /etc/rsyslog.conf /etc/rsyslog.d/*.conf\n$ModLoad imtcp",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep '$InputTCPServerRun' /etc/rsyslog.conf /etc/rsyslog.d/*.conf $InputTCPServerRun 514",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.2.1": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list syslog\nsyslog                    0:off  1:off  2:on   3:on   4:on   5:on   6:off",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep ^SYSLOG_DAEMON /etc/sysconfig/syslog\nSYSLOG_DAEMON=\"syslog-ng\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.2.2": [
+  {
+   "t": "cmd",
+   "c": "ls -l /var/log/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.2.3": [
+  {
+   "t": "cmd",
+   "c": "grep ^options /etc/syslog-ng/syslog-ng.conf\noptions { chain_hostnames(off); flush_lines(0); perm(0640); stats_freq(3600); threaded(yes); };",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.3": [
+  {
+   "t": "cmd",
+   "c": "rpm -q rsyslog",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "rpm -q syslog-ng",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.4": [
+  {
+   "t": "cmd",
+   "c": "find /var/log -type f -ls",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.1": [
+  {
+   "t": "cmd",
+   "c": "chkconfig --list cron\ncron                      0:off  1:off  2:on   3:on   4:on   5:on   6:off",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.2": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/crontab\nAccess: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.3": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.hourly\nAccess: (0700/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.4": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.daily\nAccess: (0700/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.5": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.weekly\nAccess: (0700/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.6": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.monthly\nAccess: (0700/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.7": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.d\nAccess: (0700/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.8": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.deny\nstat: cannot stat `/etc/cron.deny': No such file or directory",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "stat /etc/at.deny\nstat: cannot stat` /etc/at.deny': No such file or directory",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.allow\nAccess: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "stat /etc/at.allow\nAccess: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.1": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/ssh/sshd_config\nAccess: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.7": [
+  {
+   "t": "cmd",
+   "c": "grep \"^HostbasedAuthentication\" /etc/ssh/sshd_config HostbasedAuthentication no",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.12": [
+  {
+   "t": "cmd",
+   "c": "grep \"^ClientAliveInterval\" /etc/ssh/sshd_config\nClientAliveInterval 300",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep \"^ClientAliveCountMax\" /etc/ssh/sshd_config\nClientAliveCountMax 0",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.1": [
+  {
+   "t": "cmd",
+   "c": "grep pam_cracklib.so /etc/pam.d/common-password\npassword requisite pam_cracklib.so try_first_pass retry=3 minlen=14 dcredit=-1 ucredit=-1 ocredit=-1 lcredit=-1",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.2": [
+  {
+   "t": "cmd",
+   "c": "grep pam_tally2\\.so /etc/pam.d/common-auth\nauth required pam_tally2.so onerr=fail audit silent deny=5 unlock_time=900",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep pam_tally2\\.so /etc/pam.d/common-account\naccount required pam_tally2.so",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.3": [
+  {
+   "t": "cmd",
+   "c": "egrep '^password\\s+required\\s+pam_pwhistory.so' /etc/pam.d/common-password password required pam_pwhistory.so remember=5",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.4": [
+  {
+   "t": "cmd",
+   "c": "egrep '^password\\s+required\\s+pam_unix.so' /etc/pam.d/common-password password required pam_unix.so sha512",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.1.1": [
+  {
+   "t": "cmd",
+   "c": "grep PASS_MAX_DAYS /etc/login.defs\nPASS_MAX_DAYS 90",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "egrep ^[^:]+:[^\\!*] /etc/shadow | cut -d: -f1\n<list of users>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "chage --list <user>\nMaximum number of days between password change          : 90",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.4.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep PASS_MIN_DAYS /etc/login.defs\nPASS_MIN_DAYS 7",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "egrep ^[^:]+:[^\\!*] /etc/shadow | cut -d: -f1\n<list of users>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "chage --list <user>\nMinimum number of days between password change          : 7",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.4.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep PASS_WARN_AGE /etc/login.defs\nPASS_WARN_AGE 7",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "egrep ^[^:]+:[^\\!*] /etc/shadow | cut -d: -f1\n<list of users>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "chage --list <user>\nNumber of days of warning before password expires       : 7",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.4.1.4": [
+  {
+   "t": "cmd",
+   "c": "useradd -D | grep INACTIVE\nINACTIVE=30",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  },
+  {
+   "t": "cmd",
+   "c": "egrep ^[^:]+:[^\\!*] /etc/shadow | cut -d: -f1\n<list of users>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "chage --list <user>\nPassword inactive                                       : <date>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.4.1.5": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/shadow | cut -d: -f1\n<list of users>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "chage --list <user>\nLast Change                                             : <date>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.5": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/securetty",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.1": [
+  {
+   "t": "cmd",
+   "c": "rpm -Va --nomtime --nosize --nomd5 --nolinkto > <filename>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.2": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/passwd\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.3": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/shadow\nAccess: (0640/-rw-r-----)  Uid: (    0/    root)   Gid: (   15/  shadow)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.4": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/group\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.5": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/passwd.old\nAccess: (0644/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.6": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/shadow.old\nAccess: (0640/-rw-r-----)  Uid: (    0/    root)   Gid: (    15/  shadow)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.7": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/group.old\nAccess: (0644/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.8": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {&#039;if (NR!=1) print $6&#039;} | xargs -I &#039;{}&#039; find &#039;{}&#039; -xdev -type f -perm -0002",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -type f -perm -0002",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.9": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -nouser",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -nouser",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.10": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -nogroup",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -nogroup",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.11": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -type f -perm -4000",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -type f -perm -4000",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.12": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -type f -perm -2000",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -type f -perm -2000",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.2.1": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/shadow | awk -F: '($2 == \"\" ) { print $1 \" does not have a password \"}'",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.2": [
+  {
+   "t": "cmd",
+   "c": "grep '^\\+:' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.3": [
+  {
+   "t": "cmd",
+   "c": "grep '^\\+:' /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.4": [
+  {
+   "t": "cmd",
+   "c": "grep '^\\+:' /etc/group",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.6": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\nif [ \" `echo $PATH | grep ::` \" != \"\" ]; then\n    echo \"Empty Directory in PATH (::)\"\nfi\n\nif [ \" `echo $PATH | grep :$` \"  != \"\" ]; then\n  echo \"Trailing : in PATH\"\nfi\n\np= `echo $PATH | sed -e 's/::/:/' -e 's/:$//' -e 's/:/ /g'`\nset -- $p\nwhile [ \"$1\" != \"\" ]; do\n  if [ \"$1\" = \".\" ]; then\n    echo \"PATH contains .\"\n    shift\n    continue\n  fi\n  if [ -d $1 ]; then\n    dirperm= `ls -ldH $1 | cut -f1 -d\" \"`\n    if [ `echo $dirperm | cut -c6`  != \"-\" ]; then\n      echo \"Group Write permission set on directory $1\"\n    fi\n    if [ `echo $dirperm | cut -c9`  != \"-\" ]; then\n      echo \"Other Write permission set on directory $1\"\n    fi\n    dirown= `ls -ldH $1 | awk '{print $3}'`\n    if [ \"$dirown\" != \"root\" ] ; then\n      echo $1 is not owned by root\n    fi\n  else\n    echo $1 is not a directory\n  fi\n  shift\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.7": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.8": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  else\n    dirperm=`ls -ld $dir | cut -f1 -d\" \"`\n    if [ `echo $dirperm | cut -c6` != \"-\" ]; then\n      echo \"Group Write permission set on the home directory ($dir) of user $user\"\n    fi\n    if [ `echo $dirperm | cut -c8` != \"-\" ]; then\n      echo \"Other Read permission set on the home directory ($dir) of user $user\"\n    fi\n    if [ `echo $dirperm | cut -c9` != \"-\" ]; then\n      echo \"Other Write permission set on the home directory ($dir) of user $user\"\n    fi\n    if [ `echo $dirperm | cut -c10` != \"-\" ]; then\n      echo \"Other Execute permission set on the home directory ($dir) of user $user\"\n    fi\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.9": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  else\n   owner=$(stat -L -c \"%U\" \"$dir\")\n   if [ \"$owner\" != \"$user\" ]; then\n     echo \"The home directory ($dir) of user $user is owned by $owner.\"\n   fi\n fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.10": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  else\n    for file in $dir/.[A-Za-z0-9]*; do\n      if [ ! -h \"$file\" -a -f \"$file\" ]; then\n        fileperm=`ls -ld $file | cut -f1 -d\" \"`\n\n        if [ `echo $fileperm | cut -c6`  != \"-\" ]; then\n          echo \"Group Write permission set on file $file\"\n        fi\n        if [ `echo $fileperm | cut -c9`  != \"-\" ]; then\n          echo \"Other Write permission set on file $file\"\n        fi\n      fi\n    done\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.11": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  else\n    if [ ! -h \"$dir/.forward\" -a -f \"$dir/.forward\" ]; then\n      echo \".forward file $dir/.forward exists\"\n    fi\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.12": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  else\n    if [ ! -h \"$dir/.netrc\" -a -f \"$dir/.netrc\" ]; then\n      echo \".netrc file $dir/.netrc exists\"\n    fi\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.13": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  else\n    for file in $dir/.netrc; do\n      if [ ! -h \"$file\" -a -f \"$file\" ]; then\n        fileperm=`ls -ld $file | cut -f1 -d\" \"`\n        if [ `echo $fileperm | cut -c5`  != \"-\" ]; then\n          echo \"Group Read set on $file\"\n        fi\n        if [ `echo $fileperm | cut -c6`  != \"-\" ]; then\n          echo \"Group Write set on $file\"\n        fi\n        if [ `echo $fileperm | cut -c7`  != \"-\" ]; then\n          echo \"Group Execute set on $file\"\n        fi\n        if [ `echo $fileperm | cut -c8`  != \"-\" ]; then\n          echo \"Other Read set on $file\"\n        fi\n        if [ `echo $fileperm | cut -c9`  != \"-\" ]; then\n          echo \"Other Write set on $file\"\n        fi\n        if [ `echo $fileperm | cut -c10`  != \"-\" ]; then\n          echo \"Other Execute set on $file\"\n        fi\n      fi\n    done\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.14": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | egrep -v '^(root|halt|sync|shutdown)' | awk -F: '($7 != \"/sbin/nologin\" && $7 != \"/bin/false\") { print $1 \" \" $6 }' | while read user dir; do\n  if [ ! -d \"$dir\" ]; then\n    echo \"The home directory ($dir) of user $user does not exist.\"\n  else\n    for file in $dir/.rhosts; do\n      if [ ! -h \"$file\" -a -f \"$file\" ]; then\n        echo \".rhosts file in $dir\"\n      fi\n    done\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.15": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\nfor i in $(cut -s -d: -f4 /etc/passwd | sort -u ); do\n  grep -q -P \"^.*?:[^:]*:$i:\" /etc/group\n  if [ $? -ne 0 ]; then\n    echo \"Group $i is referenced by /etc/passwd but does not exist in /etc/group\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.16": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | cut -f3 -d\":\" | sort -n | uniq -c | while read x ; do\n  [ -z \"${x}\" ] && break\n  set - $x\n  if [ $1 -gt 1 ]; then\n    users= `awk -F: '($3 == n) { print $1 }' n=$2 /etc/passwd | xargs`\n    echo \"Duplicate UID ($2): ${users}\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.17": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/group | cut -f3 -d\":\" | sort -n | uniq -c | while read x ; do\n  [ -z \"${x}\" ] && break\n  set - $x\n  if [ $1 -gt 1 ]; then\n    groups= `awk -F: '($3 == n) { print $1 }' n=$2 /etc/group | xargs`\n    echo \"Duplicate GID ($2): ${groups}\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.18": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/passwd | cut -f1 -d\":\" | sort -n | uniq -c | while read x ; do\n  [ -z \"${x}\" ] && break\n  set - $x\n  if [ $1 -gt 1 ]; then\n    uids= `awk -F: '($1 == n) { print $3 }' n=$2 /etc/passwd | xargs`\n    echo \"Duplicate User Name ($2): ${uids}\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.19": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncat /etc/group | cut -f1 -d\":\" | sort -n | uniq -c | while read x ; do\n  [ -z \"${x}\" ] && break\n  set - $x\n  if [ $1 -gt 1 ]; then\n    gids= `gawk -F: '($1 == n) { print $3 }' n=$2 /etc/group | xargs`\n    echo \"Duplicate Group Name ($2): ${gids}\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.20": [
+  {
+   "t": "cmd",
+   "c": "grep ^shadow:[^:]*:[^:]*:[^:]+ /etc/group",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '($4 == \"<shadow-gid>\") { print }' /etc/passwd",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ]
+}

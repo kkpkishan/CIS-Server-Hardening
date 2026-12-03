@@ -1,0 +1,22 @@
+---
+# Apply the CIS Benchmark.
+#   ansible-playbook playbooks/harden.yml -l web1            (asks questions)
+#   ansible-playbook playbooks/harden.yml -e cis_level=2
+# Read docs/RUNNING.md first. Run playbooks/scan.yml before and after.
+
+- name: CIS hardening | Linux
+  hosts: "{{ cis_hosts | default('linux') }}"
+  become: true
+  gather_facts: true
+  vars:
+    cis_mode: apply
+  roles:
+    - role: cis_linux
+
+- name: CIS hardening | Windows
+  hosts: "{{ cis_windows_hosts | default('windows') }}"
+  gather_facts: true
+  vars:
+    cis_mode: apply
+  roles:
+    - role: cis_windows

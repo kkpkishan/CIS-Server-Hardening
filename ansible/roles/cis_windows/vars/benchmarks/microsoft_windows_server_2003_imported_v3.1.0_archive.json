@@ -1,0 +1,4434 @@
+{
+ "cis_benchmark": {
+  "slug": "microsoft_windows_server_2003_imported_v3.1.0_archive",
+  "folder": "CIS_Microsoft_Windows_Server_2003_Benchmark_imported_v3.1.0_ARCHIVE",
+  "os": "Microsoft-Windows-Server",
+  "title": "CIS Microsoft Windows Server 2003 Benchmark [imported] v3.1.0",
+  "family": "Windows",
+  "match": {
+   "version": "2003",
+   "edition": "domain"
+  },
+  "archive": true,
+  "stig": false,
+  "version": [
+   3,
+   1,
+   0
+  ],
+  "controls": 220
+ },
+ "cis_controls": [
+  {
+   "id": "1.1.1.1.1.1",
+   "title": "Configure 'Maximum lifetime for service ticket'",
+   "auto": false,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Kerberos Policy",
+    "key": "MaxServiceAge",
+    "value": 600,
+    "cmp": "le_nonzero"
+   }
+  },
+  {
+   "id": "1.1.1.1.1.2",
+   "title": "Configure 'Enforce user logon restrictions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Kerberos Policy",
+    "key": "TicketValidateClient",
+    "value": 1,
+    "cmp": "eq"
+   }
+  },
+  {
+   "id": "1.1.1.1.1.3",
+   "title": "Configure 'Maximum lifetime for user ticket'",
+   "auto": false,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Kerberos Policy",
+    "key": "MaxTicketAge",
+    "value": 10,
+    "cmp": "le_nonzero"
+   }
+  },
+  {
+   "id": "1.1.1.1.1.4",
+   "title": "Configure 'Maximum tolerance for computer clock synchronization'",
+   "auto": false,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Kerberos Policy",
+    "key": "MaxClockSkew",
+    "value": 5,
+    "cmp": "le"
+   }
+  },
+  {
+   "id": "1.1.1.1.1.5",
+   "title": "Configure 'Maximum lifetime for user ticket renewal'",
+   "auto": false,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Kerberos Policy",
+    "key": "MaxTicketAge",
+    "value": 10,
+    "cmp": "le_nonzero"
+   }
+  },
+  {
+   "id": "1.1.1.1.2.1",
+   "title": "Set 'Reset account lockout counter after' to '15' or more",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "ResetLockoutCount",
+    "value": 15,
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "1.1.1.1.2.2",
+   "title": "Set 'Account lockout duration' to '15' or greater",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "LockoutDuration",
+    "value": 15,
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "1.1.1.1.2.3",
+   "title": "Set 'Account lockout threshold' is set to '6' or fewer",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "LockoutBadCount",
+    "value": 6,
+    "cmp": "le_nonzero"
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "win-lockout"
+   ]
+  },
+  {
+   "id": "1.1.1.1.3.1",
+   "title": "Set 'Maximum password age' to '60' or less",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "MaximumPasswordAge",
+    "value": 60,
+    "cmp": "le_nonzero"
+   }
+  },
+  {
+   "id": "1.1.1.1.3.2",
+   "title": "Set 'Enforce password history' to '24' or more",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "PasswordHistorySize",
+    "value": 24,
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "1.1.1.1.3.3",
+   "title": "Set 'Store passwords using reversible encryption' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "ClearTextPassword",
+    "value": 0,
+    "cmp": "eq"
+   }
+  },
+  {
+   "id": "1.1.1.1.3.4",
+   "title": "Set 'Minimum password age' to '1' or more",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "MinimumPasswordAge",
+    "value": 1,
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "1.1.1.1.3.5",
+   "title": "Set 'Password must meet complexity requirements' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "PasswordComplexity",
+    "value": 1,
+    "cmp": "eq"
+   }
+  },
+  {
+   "id": "1.1.1.1.3.6",
+   "title": "Set 'Minimum password length' to '14' or more",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "MinimumPasswordLength",
+    "value": 14,
+    "cmp": "ge"
+   }
+  },
+  {
+   "id": "1.1.1.2.1.1",
+   "title": "Set 'Domain controller: Allow server operators to schedule tasks' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "SubmitControl",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.2",
+   "title": "Set 'Accounts: Guest account status' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "EnableGuestAccount",
+    "value": 0,
+    "cmp": "eq"
+   }
+  },
+  {
+   "id": "1.1.1.2.1.3",
+   "title": "Set 'Accounts: Limit local account use of blank passwords to console logon only' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "LimitBlankPasswordUse",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.4",
+   "title": "Set 'Domain controller: Refuse machine account password changes' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Netlogon\\Parameters",
+      "name": "RefusePasswordChange",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.5",
+   "title": "Set 'Accounts: Administrator account status' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "guard": "admin_disable",
+    "section": "System Access",
+    "key": "EnableAdminAccount",
+    "value": 0,
+    "cmp": "eq"
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "APPLY"
+   },
+   "cloud_rules": [
+    "win-admin-disabled"
+   ],
+   "skip_when": [
+    "not_domain_joined"
+   ]
+  },
+  {
+   "id": "1.1.1.2.1.6",
+   "title": "Set 'System objects: Default owner for objects created by members of the Administrators group' to 'Object creator'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "nodefaultadminowner"
+     }
+    ],
+    "expected": "Object creator",
+    "reason": "Registry data for 'Object creator' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.7",
+   "title": "Set 'Network access: Shares that can be accessed anonymously' to 'None'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "NullSessionShares",
+      "type": "multistring",
+      "data": "that is blank i.e",
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.8",
+   "title": "Set 'Interactive logon: Smart card removal behavior' to 'Lock Workstation'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "scremoveoption",
+      "type": "string",
+      "data": "1, 2, or 3",
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.9",
+   "title": "Set 'Network security: Minimum session security for NTLM SSP based (including secure RPC) clients' to 'Require message integrity,Require message confidentiality,Require NTLMv2 session security,Require 128-bit encryption'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
+      "name": "NTLMMinClientSec",
+      "type": "dword",
+      "data": 537395200,
+      "cmp": "eq",
+      "src": "table"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.10",
+   "title": "Set 'Devices: Prevent users from installing printer drivers' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Print\\Providers\\LanMan Print Services\\Servers",
+      "name": "AddPrinterDrivers",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.11",
+   "title": "Set 'Devices: Unsigned driver installation behavior' to 'Warn but allow installation'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Driver Signing",
+      "name": "Policy"
+     }
+    ],
+    "expected": "Warn but allow installation",
+    "reason": "Registry data for 'Warn but allow installation' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.12",
+   "title": "Set 'Recovery console: Allow floppy copy and access to all drives and all folders' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Setup\\RecoveryConsole",
+      "name": "setcommand",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.13",
+   "title": "Set 'MSS: (DisableSavePassword) Prevent the dial- up password from being saved (recommended)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\RasMan\\Parameters",
+      "name": "DisableSavePassword"
+     }
+    ],
+    "expected": "Enabled",
+    "reason": "Registry data for 'Enabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.14",
+   "title": "Set 'Network access: Restrict anonymous access to Named Pipes and Shares' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "restrictnullsessaccess"
+     }
+    ],
+    "expected": "Enabled",
+    "reason": "Registry data for 'Enabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.15",
+   "title": "Set 'MSS: (WarningLevel) Percentage threshold for the security event log at which the system will generate a warning' to '90'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Eventlog\\Security",
+      "name": "WarningLevel"
+     }
+    ],
+    "expected": "90",
+    "reason": "Registry data for '90' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.16",
+   "title": "Set 'MSS: (SynAttackProtect) Syn attack protection level (protects against DoS)' to 'Connections time out sooner if a SYN attack is detected'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters",
+      "name": "SynAttackProtect"
+     }
+    ],
+    "expected": "Connections time out sooner if a SYN attack is detected",
+    "reason": "Registry data for 'Connections time out sooner if a SYN attack is detected' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.17",
+   "title": "Set 'System settings: Use Certificate Rules on Windows Executables for Software Restriction Policies' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Safer\\CodeIdentifiers",
+      "name": "AuthenticodeEnabled",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.18",
+   "title": "Set 'MSS: (AutoShareServer) Enable Administrative Shares (recommended except for highly secure environments)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanmanServer\\Parameters",
+      "name": "AutoShareServer",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.19",
+   "title": "Set 'Shutdown: Clear virtual memory pagefile' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+      "name": "ClearPageFileAtShutdown",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.20",
+   "title": "Set 'Domain member: Disable machine account password changes' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Netlogon\\Parameters",
+      "name": "disablepasswordchange",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.21",
+   "title": "Set 'Microsoft network server: Amount of idle time required before suspending session' to '15'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "autodisconnect",
+      "type": "dword",
+      "data": 15,
+      "cmp": "eq",
+      "src": "number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.22",
+   "title": "Set 'MSS: (NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Netbt\\ Parameters\\ registry key. The entry appears as MSS",
+      "name": "(NoNameReleaseOnDemand) Allow the computer to ignore NetBIOS name release requests except from WINS servers in the SCE. NetBIOS over TCP/IP is a network protocol that among other things provides a way to easily resolve NetBIOS names that are registered on Windowsbased systems to the IP addresses that are configured on those systems. This setting determines whether the computer releases its NetBIOS name when it receives a name-release request"
+     }
+    ],
+    "expected": "Enabled",
+    "reason": "Registry data for 'Enabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.23",
+   "title": "Configure 'Devices: Restrict CD-ROM access to locally logged-on user only'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "AllocateCDRoms"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.24",
+   "title": "Set 'MSS: (KeepAliveTime) How often keep-alive packets are sent in milliseconds' to '300000 or 5 minutes (recommended)'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters",
+      "name": "KeepAliveTime"
+     }
+    ],
+    "expected": "300000 or 5 minutes (recommended)",
+    "reason": "Registry data for '300000 or 5 minutes (recommended)' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.25",
+   "title": "Set 'Shutdown: Allow system to be shut down without having to log on' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "name": "ShutdownWithoutLogon",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.26",
+   "title": "Set 'Interactive logon: Do not display last user name' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "name": "DontDisplayLastUserName",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.27",
+   "title": "Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "LmCompatibilityLevel",
+      "type": "dword",
+      "data": 5,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.28",
+   "title": "Configure 'DCOM: Machine Access Restrictions in Security Descriptor Definition Language (SDDL) syntax'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\policies\\Microsoft\\windows NT\\DCOM",
+      "name": "MachineAccessRestriction"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.29",
+   "title": "Configure 'MSS: (Hidden) Hide Computer From the Browse List (not recommended except for highly secure environments)'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Lanmanserver\\Parameters",
+      "name": "Hidden"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.30",
+   "title": "Set 'MSS: (AutoAdminLogon) Enable Automatic Logon (not recommended)' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\ registry key. The entry appears as MSS",
+      "name": "(AutoAdminLogon) Enable Automatic Logon (not recommended) in the Security Configuration Editor. This setting is separate from the Welcome screen feature in Windows XP and Windows Vista; if that feature is disabled, this setting is not disabled. If you configure a computer for automatic logon, anyone who can physically gain access to the computer can also gain access to everything that is on the computer, including any network or networks to which the computer is connected. Also, if you enable automatic logon, the password is stored in the registry in plaintext, and the specific registry key that stores this value is remotely readable by the Authenticated Users group. For additional information, see the Knowledge Base article 315231, How to turn on automatic logon in Windows XP"
+     }
+    ],
+    "expected": "Disabled",
+    "reason": "Registry data for 'Disabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.31",
+   "title": "Set 'Network security: Minimum session security for NTLM SSP based (including secure RPC) servers' to 'Require message integrity,Require message confidentiality,Require NTLMv2 session security,Require 128-bit encryption'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa\\MSV1_0",
+      "name": "NTLMMinServerSec",
+      "type": "dword",
+      "data": 537395200,
+      "cmp": "eq",
+      "src": "table"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.32",
+   "title": "Set 'System objects: Require case insensitivity for non-Windows subsystems' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Session Manager\\Kernel",
+      "name": "ObCaseInsensitive",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.33",
+   "title": "Configure 'DCOM: Machine Launch Restrictions in Security Descriptor Definition Language (SDDL) syntax'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\policies\\Microsoft\\windows NT\\DCOM",
+      "name": "MachineLaunchRestriction"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.34",
+   "title": "Set 'System settings: Optional subsystems' to ''",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Session Manager\\SubSystems",
+      "name": "optional"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.35",
+   "title": "Set 'Devices: Allowed to format and eject removable media' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "AllocateDASD",
+      "type": "string",
+      "data": "0",
+      "cmp": "eq",
+      "src": "table"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "win-no-hardware"
+   ]
+  },
+  {
+   "id": "1.1.1.2.1.36",
+   "title": "Set 'Microsoft network client: Digitally sign communications (always)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+      "name": "RequireSecuritySignature",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.37",
+   "title": "Set 'Interactive logon: Prompt user to change password before expiration' to '14'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "passwordexpirywarning",
+      "type": "dword",
+      "data": 14,
+      "cmp": "eq",
+      "src": "number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.38",
+   "title": "Set 'Domain member: Maximum machine account password age' to '30'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Security option without a registry value in the CIS text."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.39",
+   "title": "Set 'MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\ registry key. The entry appears as MSS: (SafeDllSearchMode) Enable Safe DLL search mode (recommended) in the SCE. The DLL search order can be configured to search for DLLs that are requested by running processes in one of two ways",
+      "name": ". Search folders specified in the system path first, and then search the current working folder. . Search current working folder first, and then search the folders specified in the system path. When enabled, the registry value is set to 1. With a setting of 1, the system first searches the folders that are specified in the system path and then searches the current working folder. When disabled the registry value is set to 0 and the system first searches the current working folder and then searches the folders that are specified in the system path"
+     }
+    ],
+    "expected": "Enabled",
+    "reason": "Registry data for 'Enabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.40",
+   "title": "Configure 'Interactive logon: Display user information when the session is locked'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "name": "DontDisplayLockedUserId"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.41",
+   "title": "Set 'MSS: (TcpMaxDataRetransmissions) How many times unacknowledged data is retransmitted (3 recommended, 5 is default)' to '3'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters",
+      "name": "TcpMaxDataRetransmissions"
+     }
+    ],
+    "expected": "3",
+    "reason": "Registry data for '3' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.42",
+   "title": "Set 'Domain member: Digitally sign secure channel data (when possible)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Netlogon\\Parameters",
+      "name": "signsecurechannel",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.43",
+   "title": "Set 'Domain member: Digitally encrypt secure channel data (when possible)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Netlogon\\Parameters",
+      "name": "sealsecurechannel",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.44",
+   "title": "Configure 'Domain controller: LDAP server signing requirements'",
+   "auto": false,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\NTDS\\Parameters",
+      "name": "ldapserverintegrity"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.45",
+   "title": "Set 'Microsoft network client: Send unencrypted password to third-party SMB servers' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+      "name": "EnablePlainTextPassword",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.46",
+   "title": "Set 'Interactive logon: Do not require CTRL+ALT+DEL' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "name": "DisableCAD",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.47",
+   "title": "Configure 'Interactive logon: Message title for users attempting to log on'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "banner",
+   "args": {
+    "part": "title"
+   }
+  },
+  {
+   "id": "1.1.1.2.1.48",
+   "title": "Configure 'Interactive logon: Message text for users attempting to log on'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "banner",
+   "args": {
+    "part": "text"
+   }
+  },
+  {
+   "id": "1.1.1.2.1.49",
+   "title": "Set 'MSS: (ScreenSaverGracePeriod) The time in seconds before the screen saver grace period expires (0 recommended)' to '0'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "ScreenSaverGracePeriod"
+     }
+    ],
+    "expected": "0",
+    "reason": "Registry data for '0' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.50",
+   "title": "Set 'Microsoft network client: Digitally sign communications (if server agrees)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+      "name": "EnableSecuritySignature",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.51",
+   "title": "Set 'Domain member: Digitally encrypt or sign secure channel data (always)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Netlogon\\Parameters",
+      "name": "requiresignorseal",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.52",
+   "title": "Set 'System objects: Strengthen default permissions of internal system objects (e.g. Symbolic Links)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Session Manager",
+      "name": "ProtectionMode",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.53",
+   "title": "Set 'Network security: Do not store LAN Manager hash value on next password change' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "NoLMHash",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.54",
+   "title": "Set 'Network access: Remotely accessible registry paths and sub-paths' to 'System\\CurrentControlSet\\Control\\Print\\Printers System\\CurrentControlSet\\Services\\Eventlog Software\\Microsoft\\OLAP Server Software\\Microsoft\\Windows NT\\CurrentVersion\\Print Sof",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\SecurePipeServers\\Winreg\\AllowedPaths",
+      "name": "Machine"
+     }
+    ],
+    "expected": "System\\CurrentControlSet\\Control\\Print\\Printers System\\CurrentControlSet\\Services\\Eventlog Software\\Microsoft\\OLAP Server Software\\Microsoft\\Windows NT\\CurrentVersion\\Print Sof",
+    "reason": "Registry data for 'System\\CurrentControlSet\\Control\\Print\\Printers System\\CurrentControlSet\\Service' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.55",
+   "title": "Configure 'System cryptography: Force strong key protection for user keys stored on the computer'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Cryptography",
+      "name": "ForceKeyProtection"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.56",
+   "title": "Set 'MSS: (DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing)' to 'Highest protection, source routing is completely disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\\ registry key. The entry appears as MSS",
+      "name": "(DisableIPSourceRouting) IP source routing protection level (protects against packet spoofing) in the SCE. IP source routing is a mechanism that allows the sender to determine the IP route that a datagram should take through the network. It is recommended to configure this setting to Not Defined for enterprise environments and to Highest Protection for high security environments to completely disable source routing"
+     }
+    ],
+    "expected": "Highest protection, source routing is completely disabled",
+    "reason": "Registry data for 'Highest protection, source routing is completely disabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.57",
+   "title": "Set 'MSS: (PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses (could lead to DoS)' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\\ registry key. The entry appears as MSS",
+      "name": "(PerformRouterDiscovery) Allow IRDP to detect and configure Default Gateway addresses (could lead to DoS) in the SCE. This setting is used to enable or disable the Internet Router Discovery Protocol (IRDP), which allows the system to detect and configure default gateway addresses automatically as described in RFC 1256 on a per-interface basis"
+     }
+    ],
+    "expected": "Disabled",
+    "reason": "Registry data for 'Disabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.58",
+   "title": "Set 'MSS: (TcpMaxConnectResponseRetransmissions) SYN-ACK retransmissions when a connection request is not acknowledged' to '3 & 6 seconds, half-open connections dropped after 21 seconds'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters",
+      "name": "TcpMaxConnectResponseRetransmissions",
+      "type": "dword",
+      "data": 3,
+      "cmp": "eq",
+      "src": "number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.59",
+   "title": "Set 'Microsoft network server: Disconnect clients when logon hours expire' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "enableforcedlogoff",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.60",
+   "title": "Set 'Network access: Let Everyone permissions apply to anonymous users' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "EveryoneIncludesAnonymous",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.61",
+   "title": "Set 'Microsoft network server: Digitally sign communications (always)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "requiresecuritysignature",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.62",
+   "title": "Set 'Network security: LDAP client signing requirements' to 'Negotiate signing' or better",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LDAP",
+      "name": "LDAPClientIntegrity",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.63",
+   "title": "Set 'Devices: Allow undock without having to log on' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "name": "undockwithoutlogon",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.64",
+   "title": "Set 'Audit: Audit the access of global system objects' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "AuditBaseObjects",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.65",
+   "title": "Set 'MSS: (AutoReboot) Allow Windows to automatically restart after a system crash (recommended except for highly secure environments)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+      "name": "AutoReboot"
+     }
+    ],
+    "expected": "Enabled",
+    "reason": "Registry data for 'Enabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.66",
+   "title": "Set 'Interactive logon: Require smart card' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "name": "scforceoption",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.67",
+   "title": "Configure 'Devices: Restrict floppy access to locally logged-on user only'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "AllocateFloppies"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.68",
+   "title": "Set 'Network access: Allow anonymous SID/Name translation' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "System Access",
+    "key": "LSAAnonymousNameLookup",
+    "value": 0,
+    "cmp": "eq"
+   }
+  },
+  {
+   "id": "1.1.1.2.1.69",
+   "title": "Set 'Domain member: Require strong (Windows 2000 or later) session key' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Netlogon\\Parameters",
+      "name": "requirestrongkey",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.70",
+   "title": "Set 'Network access: Remotely accessible registry paths' to 'System\\CurrentControlSet\\Control\\ProductOptions System\\CurrentControlSet\\Control\\Server Applications Software\\Microsoft\\Windows NT\\CurrentVersion'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\SecurePipeServers\\Winreg\\AllowedExactPaths",
+      "name": "Machine"
+     }
+    ],
+    "expected": "System\\CurrentControlSet\\Control\\ProductOptions System\\CurrentControlSet\\Control\\Server Applications Software\\Microsoft\\Windows NT\\CurrentVersion",
+    "reason": "Registry data for 'System\\CurrentControlSet\\Control\\ProductOptions System\\CurrentControlSet\\Control' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.71",
+   "title": "Set 'Interactive logon: Number of previous logons to cache (in case domain controller is not available)' to '0'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "cachedlogonscount",
+      "type": "string",
+      "data": "0",
+      "cmp": "eq",
+      "src": "number"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.72",
+   "title": "Configure 'Network access: Named Pipes that can be accessed anonymously'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "NullSessionPipes"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.73",
+   "title": "Set 'Network access: Do not allow anonymous enumeration of SAM accounts and shares' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "RestrictAnonymous",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.74",
+   "title": "Set 'Recovery console: Allow automatic administrative logon' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Setup\\RecoveryConsole",
+      "name": "securitylevel",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.75",
+   "title": "Set 'Audit: Shut down system immediately if unable to log security audits' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "crashonauditfail",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.76",
+   "title": "Set 'Microsoft network server: Digitally sign communications (if client agrees)' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+      "name": "enablesecuritysignature",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.77",
+   "title": "Set 'Network access: Sharing and security model for local accounts' to 'Classic - local users authenticate as themselves'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "ForceGuest",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.78",
+   "title": "Set 'Network access: Do not allow anonymous enumeration of SAM accounts' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "RestrictAnonymousSAM",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.79",
+   "title": "Set 'Interactive logon: Require Domain Controller authentication to unlock workstation' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon",
+      "name": "ForceUnlockLogon",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.80",
+   "title": "Set 'Network access: Do not allow storage of credentials or .NET Passports for network authentication' to 'Enabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "DisableDomainCreds",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.81",
+   "title": "Set 'MSS: (EnableDeadGWDetect) Allow automatic detection of dead network gateways (could lead to DoS)' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters",
+      "name": "EnableDeadGWDetect",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.82",
+   "title": "Set 'System cryptography: Use FIPS compliant algorithms for encryption, hashing, and signing' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "FIPSAlgorithmPolicy"
+     }
+    ],
+    "expected": "Disabled",
+    "reason": "Registry data for 'Disabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.83",
+   "title": "Set 'Audit: Audit the use of Backup and Restore privilege' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Control\\Lsa",
+      "name": "fullprivilegeauditing",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "inferred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.1.1.2.1.84",
+   "title": "Set 'MSS: (EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\\ registry key. The entry appears as MSS",
+      "name": "(EnableICMPRedirect) Allow ICMP redirects to override OSPF generated routes in the SCE. Internet Control Message Protocol (ICMP) redirects cause the stack to plumb host routes. These routes override the Open Shortest Path First (OSPF)generated routes. It is recommended to configure this setting to Not Defined for enterprise environments and to Disabled for high security environments"
+     }
+    ],
+    "expected": "Disabled",
+    "reason": "Registry data for 'Disabled' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.1.85",
+   "title": "Set 'MSS: (NoDefaultExempt) Configure IPSec exemptions for various types of network traffic.' to 'Only ISAKMP is exempt (recommended for Windows Server 2003)'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\System\\CurrentControlSet\\Services\\IPSEC",
+      "name": "NoDefaultExempt"
+     }
+    ],
+    "expected": "Only ISAKMP is exempt (recommended for Windows Server 2003)",
+    "reason": "Registry data for 'Only ISAKMP is exempt (recommended for Windows Server 2003)' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.1.1.2.2.1",
+   "title": "Set 'Audit directory service access' to 'Failure'",
+   "auto": true,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditDSAccess",
+    "value": 2,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.2",
+   "title": "Set 'Audit account logon events' to 'Success, Failure'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditAccountLogon",
+    "value": 3,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.3",
+   "title": "Set 'Audit logon events' to 'Success, Failure'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditLogonEvents",
+    "value": 3,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.4",
+   "title": "Set 'Audit process tracking' to 'No Auditing'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditProcessTracking",
+    "value": 0,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.5",
+   "title": "Set 'Audit account management' to 'Success, Failure'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditAccountManage",
+    "value": 3,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.6",
+   "title": "Set 'Audit policy change' to 'Success' (minimum) or 'Success and Failure'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditPolicyChange",
+    "value": 3,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.7",
+   "title": "Set 'Audit system events' to 'Success' (minimum) or 'Success and Failure'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditSystemEvents",
+    "value": 3,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.8",
+   "title": "Set 'Audit privilege use' to 'Failure' (minimum) or 'Success and Failure'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditPrivilegeUse",
+    "value": 3,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.2.9",
+   "title": "Configure 'Audit object access'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "secpol",
+   "args": {
+    "section": "Event Audit",
+    "key": "AuditObjectAccess",
+    "value": 0,
+    "cmp": "bits"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.1",
+   "title": "Set 'Allow log on through Terminal Services' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeRemoteInteractiveLogonRight",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.2",
+   "title": "Set 'Allow log on through Terminal Services' to 'Administrators, Remote desktop Users'",
+   "auto": true,
+   "profiles": [
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeRemoteInteractiveLogonRight",
+    "sids": [
+     "*S-1-5-32-544",
+     "*S-1-5-32-555"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.3",
+   "title": "Set 'Take ownership of files or other objects' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeTakeOwnershipPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.4",
+   "title": "Set 'Enable computer and user accounts to be trusted for delegation' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeEnableDelegationPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.5",
+   "title": "Configure 'Enable computer and user accounts to be trusted for delegation'",
+   "auto": false,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeEnableDelegationPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.6",
+   "title": "Set 'Remove computer from docking station' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeUndockPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.7",
+   "title": "Configure 'Create permanent shared objects'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeCreatePermanentPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.8",
+   "title": "Set 'Debug programs' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeDebugPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.9",
+   "title": "Configure 'Load and unload device drivers'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeLoadDriverPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.10",
+   "title": "Set 'Adjust memory quotas for a process' to 'Administrators, LOCAL SERVICE, NETWORK SERVICE'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeIncreaseQuotaPrivilege",
+    "sids": [
+     "*S-1-5-32-544",
+     "*S-1-5-19",
+     "*S-1-5-20"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.11",
+   "title": "Configure 'Generate security audits'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeAuditPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.12",
+   "title": "Set 'Shut down the system' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeShutdownPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.13",
+   "title": "Configure 'Increase scheduling priority'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeIncreaseBasePriorityPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.14",
+   "title": "Set 'Replace a process level token' to 'LOCAL SERVICE, NETWORK SERVICE'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeAssignPrimaryTokenPrivilege",
+    "sids": [
+     "*S-1-5-19",
+     "*S-1-5-20"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.15",
+   "title": "Configure 'Add workstations to domain'",
+   "auto": false,
+   "profiles": [
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeMachineAccountPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.16",
+   "title": "Configure 'Change the system time'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeSystemtimePrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.17",
+   "title": "Configure 'Restore files and directories'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeRestorePrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.18",
+   "title": "Configure 'Create a token object'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeCreateTokenPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.19",
+   "title": "Configure 'Synchronize directory service data'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeSyncAgentPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.20",
+   "title": "Set 'Profile system performance' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeSystemProfilePrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.21",
+   "title": "Configure 'Access this computer from the network'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeNetworkLogonRight",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.22",
+   "title": "Set 'Profile single process' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeProfileSingleProcessPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.23",
+   "title": "Configure 'Impersonate a client after authentication'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeImpersonatePrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.24",
+   "title": "Set 'Create a pagefile' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeCreatePagefilePrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.25",
+   "title": "Set 'Deny log on as a batch job' to 'Guests'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeDenyBatchLogonRight",
+    "sids": [
+     "*S-1-5-32-546"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.26",
+   "title": "Set 'Deny log on through Terminal Services' to 'Guests'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "guard": "deny_rdp_local",
+    "right": "SeDenyRemoteInteractiveLogonRight",
+    "sids": [
+     "*S-1-5-32-546"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.27",
+   "title": "Configure 'Act as part of the operating system'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeTcbPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.28",
+   "title": "Configure 'Back up files and directories'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeBackupPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.29",
+   "title": "Set 'Log on as a service' to 'NETWORK SERVICE'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeServiceLogonRight",
+    "sids": [
+     "*S-1-5-20"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.30",
+   "title": "Set 'Deny access to this computer from the network' to 'ANONYMOUS LOGON, Guests'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "guard": "deny_network_local",
+    "right": "SeDenyNetworkLogonRight",
+    "sids": [
+     "*S-1-5-7",
+     "*S-1-5-32-546"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.31",
+   "title": "Configure 'Perform volume maintenance tasks'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeManageVolumePrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.32",
+   "title": "Configure 'Deny log on locally'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeDenyInteractiveLogonRight",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.33",
+   "title": "Set 'Allow log on locally' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeInteractiveLogonRight",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.34",
+   "title": "Configure 'Create global objects'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeCreateGlobalPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.35",
+   "title": "Configure 'Bypass traverse checking'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeChangeNotifyPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.36",
+   "title": "Configure 'Deny log on as a service'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeDenyServiceLogonRight",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.37",
+   "title": "Set 'Manage auditing and security log' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeSecurityPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.38",
+   "title": "Configure 'Lock pages in memory'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeLockMemoryPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.39",
+   "title": "Configure 'Force shutdown from a remote system'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeRemoteShutdownPrivilege",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.40",
+   "title": "Set 'Modify firmware environment values' to 'Administrators'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "user_right",
+   "args": {
+    "right": "SeSystemEnvironmentPrivilege",
+    "sids": [
+     "*S-1-5-32-544"
+    ],
+    "action": "set"
+   }
+  },
+  {
+   "id": "1.1.1.2.3.41",
+   "title": "Configure 'Log on as a batch job'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "right": "SeBatchLogonRight",
+    "reason": "Principals not mapped: (none)"
+   }
+  },
+  {
+   "id": "1.1.1.3.1",
+   "title": "Set 'Retention method for system log' to 'Overwrites events as needed'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No automatic remediation; reported for review."
+   }
+  },
+  {
+   "id": "1.1.1.3.2",
+   "title": "Set 'Maximum application log size' to '16384'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No automatic remediation; reported for review."
+   }
+  },
+  {
+   "id": "1.1.1.3.3",
+   "title": "Set 'Retention method for security log' to 'Overwrites events as needed'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No automatic remediation; reported for review."
+   }
+  },
+  {
+   "id": "1.1.1.3.4",
+   "title": "Set 'Maximum system log size' to '16384'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No automatic remediation; reported for review."
+   }
+  },
+  {
+   "id": "1.1.1.3.5",
+   "title": "Set 'Maximum security log size' to '81920'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No automatic remediation; reported for review."
+   }
+  },
+  {
+   "id": "1.1.1.3.6",
+   "title": "Set 'Retention method for application log' to 'Overwrites events as needed'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No automatic remediation; reported for review."
+   }
+  },
+  {
+   "id": "1.1.1.3.7",
+   "title": "Configure 'Retain system log'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.1.1.3.8",
+   "title": "Configure 'Retain security log'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.1.1.3.9",
+   "title": "Configure 'Retain application log'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.2.1.1.1.1.1",
+   "title": "Configure 'Windows Firewall: Allow ICMP exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\IcmpSettings",
+      "name": "AllowOutboundParameterProblem"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.2",
+   "title": "Configure 'Windows Firewall: Define inbound port exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\GloballyOpenPorts",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.3",
+   "title": "Configure 'Windows Firewall: Prohibit unicast response to multicast or broadcast requests'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile",
+      "name": "DisableUnicastResponsesToMulticastBroadcast"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.4",
+   "title": "Configure 'Windows Firewall: Allow local program exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\AuthorizedApplications",
+      "name": "AllowUserPrefMerge"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.5",
+   "title": "Configure 'Windows Firewall: Allow inbound remote administration exception'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\RemoteAdminSettings",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.6",
+   "title": "Configure 'Windows Firewall: Allow inbound Remote Desktop exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\Services\\RemoteDesktop",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.7",
+   "title": "Configure 'Windows Firewall: Allow inbound UPnP framework exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\Services\\UPnPFramework",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.8",
+   "title": "Configure 'Windows Firewall: Allow inbound file and printer sharing exception'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\Services\\FileAndPrint",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.9",
+   "title": "Configure 'Windows Firewall: Define inbound program exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\AuthorizedApplications",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.10",
+   "title": "Configure 'Windows Firewall: Allow local port exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile\\GloballyOpenPorts",
+      "name": "AllowUserPrefMerge"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.11",
+   "title": "Configure 'Windows Firewall: Prohibit notifications'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile",
+      "name": "DisableNotifications"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.12",
+   "title": "Configure 'Windows Firewall: Do not allow exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile",
+      "name": "DoNotAllowExceptions"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.1.13",
+   "title": "Configure 'Windows Firewall: Protect all network connections'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\StandardProfile",
+      "name": "EnableFirewall"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.1",
+   "title": "Configure 'Windows Firewall: Allow inbound UPnP framework exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\Services\\UPnPFramework",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.2",
+   "title": "Configure 'Windows Firewall: Do not allow exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile",
+      "name": "DoNotAllowExceptions"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.3",
+   "title": "Configure 'Windows Firewall: Allow local program exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\AuthorizedApplications",
+      "name": "AllowUserPrefMerge"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.4",
+   "title": "Configure 'Windows Firewall: Allow local port exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\GloballyOpenPorts",
+      "name": "AllowUserPrefMerge"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.5",
+   "title": "Configure 'Windows Firewall: Allow inbound remote administration exception'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\RemoteAdminSettings",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.6",
+   "title": "Configure 'Windows Firewall: Allow inbound file and printer sharing exception'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\Services\\FileAndPrint",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.7",
+   "title": "Configure 'Windows Firewall: Allow ICMP exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\IcmpSettings",
+      "name": "AllowInboundRouterRequest"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.8",
+   "title": "Configure 'Windows Firewall: Prohibit notifications'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile",
+      "name": "DisableNotifications"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.9",
+   "title": "Configure 'Windows Firewall: Define inbound port exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\GloballyOpenPorts",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.10",
+   "title": "Configure 'Windows Firewall: Protect all network connections'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile",
+      "name": "EnableFirewall"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.11",
+   "title": "Configure 'Windows Firewall: Prohibit unicast response to multicast or broadcast requests'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile",
+      "name": "DisableUnicastResponsesToMulticastBroadcast"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.12",
+   "title": "Configure 'Windows Firewall: Define inbound program exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\AuthorizedApplications",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.1.1.1.2.13",
+   "title": "Configure 'Windows Firewall: Allow inbound Remote Desktop exceptions'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile\\Services\\RemoteDesktop",
+      "name": "Enabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.1.1",
+   "title": "Configure 'Offer Remote Assistance'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\policies\\Microsoft\\Windows NT\\Terminal Services",
+      "name": "fAllowUnsolicited"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.1.2",
+   "title": "Configure 'Solicited Remote Assistance'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\policies\\Microsoft\\Windows NT\\Terminal Services",
+      "name": "fAllowToGetHelp"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.2.1.1",
+   "title": "Configure 'Turn off Windows Update device driver searching'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\DriverSearching",
+      "name": "DontSearchWindowsUpdate"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.2.1.2",
+   "title": "Configure 'Turn off Search Companion content file updates'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\SearchCompanion",
+      "name": "DisableContentFileUpdates"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.2.1.3",
+   "title": "Configure 'Turn off Internet download for Web publishing and online ordering wizards'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "name": "NoWebServices"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.2.1.4",
+   "title": "Configure 'Turn off the Windows Messenger Customer Experience Improvement Program'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Messenger\\Client",
+      "name": "CEIP"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.2.1.5",
+   "title": "Configure 'Turn off printing over HTTP'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows NT\\Printers",
+      "name": "DisableHTTPPrinting"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.2.1.6",
+   "title": "Configure 'Turn off the \"Publish to Web\" task for files and folders'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "name": "NoPublishingWizard"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.2.1.7",
+   "title": "Configure 'Turn off downloading of print drivers over HTTP'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows NT\\Printers",
+      "name": "DisableWebPnPDownload"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.3.1",
+   "title": "Configure 'Registry policy processing'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Group Policy\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}",
+      "name": "NoBackgroundPolicy"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.3.2",
+   "title": "Configure 'Do not apply during periodic background processing'",
+   "auto": false,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Group Policy\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}",
+      "name": "NoBackgroundPolicy"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.3.3",
+   "title": "Configure 'Process even if the Group Policy objects have not changed'",
+   "auto": false,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Group Policy\\{35378EAC-683F-11D2-A89A-00C04FBBCFA2}",
+      "name": "NoBackgroundPolicy"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.4.1",
+   "title": "Set 'RPC Endpoint Mapper Client Authentication' to 'Enabled'",
+   "auto": false,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows NT\\Rpc",
+      "name": "EnableAuthEpResolution",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.2.2.4.2",
+   "title": "Set 'Restrictions for Unauthenticated RPC clients' to 'Enabled:Authenticated'",
+   "auto": true,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows NT\\Rpc",
+      "name": "RestrictRemoteClients",
+      "type": "dword",
+      "data": 1,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.2.2.5.1",
+   "title": "Configure 'Do not process the legacy run list'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "name": "DisableLocalMachineRun"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.2.5.2",
+   "title": "Configure 'Do not process the run once list'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "name": "DisableLocalMachineRunOnce"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.1.1",
+   "title": "Set 'Turn off Autoplay' to 'Enabled:All drives'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+      "name": "NoDriveTypeAutoRun",
+      "type": "dword",
+      "data": 255,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.2.3.2.1",
+   "title": "Configure 'Configure Automatic Updates'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "name": "NoAutoUpdate"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "win-updates"
+   ]
+  },
+  {
+   "id": "1.2.3.2.2",
+   "title": "Configure 'Specify intranet Microsoft update service location'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "name": "WUServer"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.2.3",
+   "title": "Configure 'Set the intranet statistics server'",
+   "auto": false,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "name": "WUServer"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.2.4",
+   "title": "Configure 'Set the intranet update service for detecting updates'",
+   "auto": false,
+   "profiles": [
+    "L1DC",
+    "L1MS"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+      "name": "WUServer"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.2.5",
+   "title": "Configure 'No auto-restart with logged on users for scheduled automatic updates installations'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "name": "NoAutoRebootWithLoggedOnUsers"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "win-updates"
+   ]
+  },
+  {
+   "id": "1.2.3.2.6",
+   "title": "Configure 'Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "name": "NoAUShutdownOption"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.2.7",
+   "title": "Configure 'Do not adjust default option to 'Install Updates and Shut Down' in Shut Down Windows dialog box'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "name": "NoAUAsDefaultShutdownOption"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.2.8",
+   "title": "Configure 'Reschedule Automatic Updates scheduled installations'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+      "name": "RescheduleWaitTimeEnabled"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "win-updates"
+   ]
+  },
+  {
+   "id": "1.2.3.3.1",
+   "title": "Configure 'Do not allow Windows Messenger to be run'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Messenger\\Client",
+      "name": "PreventRun"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.4.1.1",
+   "title": "Configure 'Do not allow passwords to be saved'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+      "name": "DisablePasswordSaving"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.4.2.1.1",
+   "title": "Configure 'Do not allow drive redirection'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+      "name": "fDisableCdm"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.4.2.2.1",
+   "title": "Configure 'Allow users to connect remotely using Remote Desktop Services'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+      "name": "Not Configured"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "win-rdp-off"
+   ],
+   "skip_when": [
+    "rdp_needed"
+   ]
+  },
+  {
+   "id": "1.2.3.4.2.3.1",
+   "title": "Configure 'Set client connection encryption level'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+      "name": "MinEncryptionLevel"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.4.2.3.2",
+   "title": "Configure 'Always prompt for password upon connection'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+      "name": "fPromptForPassword"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.5.1.1",
+   "title": "Configure 'Report operating system errors'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\PCHealth\\ErrorReporting",
+      "name": "IncludeKernelFaults"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.5.2",
+   "title": "Configure 'Display Error Notification'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\PCHealth\\ErrorReporting",
+      "name": "ShowUI"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  },
+  {
+   "id": "1.2.3.6.1",
+   "title": "Configure 'Disable remote Desktop Sharing'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\",
+      "name": "Not Configured"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "win-rdp-off"
+   ],
+   "skip_when": [
+    "rdp_needed"
+   ]
+  },
+  {
+   "id": "1.2.3.7.1",
+   "title": "Set 'Always install with elevated privileges' to 'Disabled'",
+   "auto": true,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "registry",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\Software\\Policies\\Microsoft\\Windows\\Installer",
+      "name": "AlwaysInstallElevated",
+      "type": "dword",
+      "data": 0,
+      "cmp": "eq",
+      "src": "cis-other-benchmark"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.2.3.8.1",
+   "title": "Configure 'Require trusted path for credential entry.'",
+   "auto": false,
+   "profiles": [
+    "L1MS",
+    "L1DC"
+   ],
+   "section": "Computer Configuration",
+   "kind": "audit_only",
+   "args": {
+    "values": [
+     {
+      "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\CredUI",
+      "name": "EnableSecureCredentialPrompting"
+     }
+    ],
+    "expected": "",
+    "reason": "Registry data for '' is not stated by CIS; current value is reported."
+   }
+  }
+ ],
+ "generated_by": "tools/ansible_gen/generate.py"
+}

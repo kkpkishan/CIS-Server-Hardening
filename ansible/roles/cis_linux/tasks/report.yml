@@ -1,0 +1,48 @@
+---
+# Combine the Ansible result of every control with the CIS audit command
+# result and write the report on the control node (cis_report role).
+
+- name: report | Build the rows
+  ansible.builtin.set_fact:
+    _rp_rows: >-
+      {%- set out = [] -%}
+      {%- set ar = cis_audit_results | default({}) -%}
+      {%- for c in cis_plan_all | default(cis_controls) -%}
+        {%- set r = cis_results.get(c.id) -%}
+        {%- set a = ar.get(c.id, {}) -%}
+        {%- if r -%}
+          {%- set st, det = r.status, r.detail -%}
+        {%- elif c.kind == 'audit_only' -%}
+          {%- set st = {'PASS': 'PASS', 'FAIL': 'FAIL'}.get(a.result | default(''), 'MANUAL') -%}
+          {%- set det = (c.args.reason | default('')) ~ ' (CIS audit: ' ~ (a.result | default('not run')) ~ ')' -%}
+        {%- elif c.kind == 'manual' -%}
+          {%- set st, det = 'MANUAL', c.args.reason | default('CIS marks this Manual; review the evidence') -%}
+        {%- else -%}
+          {%- set st, det = ('ERROR' if c.run else 'SKIPPED'), ('no result recorded (run interrupted?)' if c.run else c.why) -%}
+        {%- endif -%}
+        {%- set fail_step = (a.steps | default([]) | selectattr('ok', 'equalto', false) | list | first) | default({}) -%}
+        {%- set _ = out.append({
+            'id': c.id, 'title': c.title, 'section': c.section | default(''), 'profiles': c.profiles | default([]) | join(','),
+            'kind': c.kind, 'status': st, 'detail': det | default('') | string,
+            'cloud': (c.cloud | default({})).get(_cis_platform, 'APPLY') if _cis_platform != 'onprem' else '',
+            'cloud_rules': c.cloud_rules | default([]) | join(','),
+            'cis_audit': a.result | default(''),
+            'evidence': ((fail_step.cmd | default('')) ~ ' => ' ~ (fail_step.out | default('') | truncate(300))) if fail_step else ''}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: report | Write the report files
+  ansible.builtin.include_role:
+    name: cis_report
+  vars:
+    cis_report_rows: "{{ _rp_rows }}"
+    cis_report_meta:
+      host: "{{ inventory_hostname }}"
+      os: "{{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }} ({{ ansible_facts.architecture }})"
+      benchmark: "{{ _cis_bench.title }}"
+      slug: "{{ _cis_bench.slug }}"
+      mode: "{{ cis_mode }}"
+      level: "{{ cis_level }} {{ cis_profile }}"
+      platform: "{{ _cis_platform }}"
+      conditions: "{{ _cis_conditions | default({}) | dict2items | selectattr('value') | map(attribute='key') | join(', ') }}"
+      timestamp: "{{ _cis_ts }}"

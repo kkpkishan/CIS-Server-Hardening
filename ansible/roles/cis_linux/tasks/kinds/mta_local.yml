@@ -1,0 +1,52 @@
+---
+# The mail transfer agent listens on loopback only (unless cis_mta_is_relay).
+
+- name: mta_local | Find MTAs listening on non-loopback addresses
+  ansible.builtin.shell: >-
+    ss -plntu 2>/dev/null | awk '$5 ~ /:(25|465|587)$/ && $5 !~ /^(127\.0\.0\.1|\[?::1\]?)[:%]/ {print $5}' | sort -u
+  changed_when: false
+  check_mode: false
+  register: _mt_listen
+
+- name: mta_local | Postfix on loopback only
+  ansible.builtin.lineinfile:
+    path: /etc/postfix/main.cf
+    regexp: '^\s*inet_interfaces\s*='
+    line: inet_interfaces = loopback-only
+  when: "'postfix' in _cis_pkgs and not (cis_mta_is_relay | bool)"
+  check_mode: "{{ _cis_check }}"
+  register: _mt_pf
+  ignore_errors: true
+
+- name: mta_local | Exim on loopback only
+  ansible.builtin.lineinfile:
+    path: /etc/exim4/update-exim4.conf.conf
+    regexp: '^\s*dc_local_interfaces='
+    line: "dc_local_interfaces='127.0.0.1 ; ::1'"
+  when: "('exim4' in _cis_pkgs or 'exim4-daemon-light' in _cis_pkgs) and not (cis_mta_is_relay | bool)"
+  check_mode: "{{ _cis_check }}"
+  register: _mt_ex
+  ignore_errors: true
+
+- name: mta_local | Restart postfix
+  ansible.builtin.service:
+    name: postfix
+    state: restarted
+  when: _mt_pf is changed and not _cis_check
+
+- name: mta_local | Restart exim
+  ansible.builtin.shell: update-exim4.conf && systemctl restart exim4
+  when: _mt_ex is changed and not _cis_check
+  changed_when: true
+
+- name: mta_local | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set ch = _mt_pf is changed or _mt_ex is changed -%}
+      {%- set listen = _mt_listen.stdout_lines | default([]) -%}
+      {%- if cis_mta_is_relay | bool and listen -%}{%- set st, det = 'FAIL', 'mail relay by policy (cis_mta_is_relay): ' ~ listen | join(', ') -%}
+      {%- elif ch -%}{%- set st, det = ('FIXED' if not _cis_check else 'FAIL'), 'MTA set to loopback only' -%}
+      {%- elif listen -%}{%- set st, det = 'FAIL', 'listening on ' ~ listen | join(', ') ~ ' (MTA not postfix/exim: configure it for local-only)' -%}
+      {%- else -%}{%- set st, det = 'PASS', 'no MTA listening on non-loopback addresses' -%}
+      {%- endif -%}
+      {{ cis_results | combine(cis_run.mta_local | map(attribute='id') | list | cis_status_map(st, det)) }}

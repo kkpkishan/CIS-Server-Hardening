@@ -1,0 +1,993 @@
+{
+ "cis_benchmark_index": [
+  {
+   "slug": "amazon_linux_2014.09_2015.03_v1.1.0_archive",
+   "folder": "CIS_Amazon_Linux_2014.09-2015.03_Benchmark_v1.1.0_ARCHIVE",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux 2014.09-2015.03 v1.1.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2018|2017|2016|2015|2014"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    1,
+    0
+   ],
+   "controls": 202
+  },
+  {
+   "slug": "amazon_linux_2014.09_v1.0.0",
+   "folder": "CIS_Amazon_Linux_2014.09_Benchmark_v1.0.0",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux 2014.09 Benchmark v1.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2018|2017|2016|2015|2014"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 202
+  },
+  {
+   "slug": "amazon_linux_2023_v2.0.0",
+   "folder": "CIS_Amazon_Linux_2023_Benchmark_v2.0.0",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux 2023 Benchmark v2.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2023"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 342
+  },
+  {
+   "slug": "amazon_linux_2_v4.0.0",
+   "folder": "CIS_Amazon_Linux_2_Benchmark_v4.0.0",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux 2 Benchmark v4.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    4,
+    0,
+    0
+   ],
+   "controls": 287
+  },
+  {
+   "slug": "amazon_linux_2_stig_v2.0.0",
+   "folder": "CIS_Amazon_Linux_2_STIG_Benchmark_v2.0.0",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux 2 STIG Benchmark v2.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 380
+  },
+  {
+   "slug": "amazon_linux_2_stig_v2.0.1",
+   "folder": "CIS_Amazon_Linux_2_STIG_Benchmark_v2.0.1",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux 2 STIG Benchmark v2.0.1",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    2,
+    0,
+    1
+   ],
+   "controls": 380
+  },
+  {
+   "slug": "amazon_linux_v2.0.0_archive",
+   "folder": "CIS_Amazon_Linux_Benchmark_v2.0.0_ARCHIVE",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux Benchmark v2.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2018|2017|2016|2015|2014"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 215
+  },
+  {
+   "slug": "amazon_linux_v2.1.0_archive",
+   "folder": "CIS_Amazon_Linux_Benchmark_v2.1.0_ARCHIVE",
+   "os": "Amazon-Linux",
+   "title": "CIS Amazon Linux Benchmark v2.1.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Amazon"
+    ],
+    "major": "2018|2017|2016|2015|2014"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    1,
+    0
+   ],
+   "controls": 216
+  },
+  {
+   "slug": "bottlerocket_v1.0.0_pdf",
+   "folder": "CIS_BottleRocket_Benchmark_V1.0.0_PDF",
+   "os": "Bottlerocket",
+   "title": "CIS Bottlerocket Benchmark v1.0.0",
+   "family": "Bottlerocket",
+   "match": {
+    "dist": [
+     "Bottlerocket"
+    ],
+    "major": ".*"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 28
+  },
+  {
+   "slug": "debian_linux_10_v1.0.0_archive",
+   "folder": "CIS_Debian_Linux_10_Benchmark_v1.0.0_ARCHIVE",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 10 Benchmark v1.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "10"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 235
+  },
+  {
+   "slug": "debian_linux_10_v2.0.0_archive",
+   "folder": "CIS_Debian_Linux_10_Benchmark_v2.0.0_ARCHIVE",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 10 Benchmark v2.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "10"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 285
+  },
+  {
+   "slug": "debian_linux_11_v1.0.0_archive",
+   "folder": "CIS_Debian_Linux_11_Benchmark_v1.0.0_ARCHIVE",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 11 Benchmark v1.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "11"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 279
+  },
+  {
+   "slug": "debian_linux_11_v2.0.0",
+   "folder": "CIS_Debian_Linux_11_Benchmark_v2.0.0",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 11 Benchmark v2.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "11"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 300
+  },
+  {
+   "slug": "debian_linux_11_stig_v1.0.0_final_update",
+   "folder": "CIS_Debian_Linux_11_STIG_Benchmark_v1.0.0_FINAL_UPDATE",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 11 STIG Benchmark v1.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "11"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 387
+  },
+  {
+   "slug": "debian_linux_12_v2.0.0",
+   "folder": "CIS_Debian_Linux_12_Benchmark_v2.0.0",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 12 Benchmark v2.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "12"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 333
+  },
+  {
+   "slug": "debian_linux_13_v1.1.0",
+   "folder": "CIS_Debian_Linux_13_Benchmark_v1.1.0",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 13 Benchmark v1.1.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "13"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    1,
+    0
+   ],
+   "controls": 350
+  },
+  {
+   "slug": "debian_linux_9_v1.0.1_archive",
+   "folder": "CIS_Debian_Linux_9_Benchmark_v1.0.1_ARCHIVE",
+   "os": "Debian-Linux",
+   "title": "CIS Debian Linux 9 Benchmark v1.0.1",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Debian"
+    ],
+    "major": "9"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    1
+   ],
+   "controls": 218
+  },
+  {
+   "slug": "red_hat_enterprise_linux_10_v1.0.1",
+   "folder": "CIS_Red_Hat_Enterprise_Linux_10_Benchmark_v1.0.1",
+   "os": "Red-Hat-Enterprise-Linux",
+   "title": "CIS Red Hat Enterprise Linux 10 Benchmark v1.0.1",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "RedHat"
+    ],
+    "major": "10",
+    "family_fallback": true
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    1
+   ],
+   "controls": 328
+  },
+  {
+   "slug": "red_hat_enterprise_linux_8_v4.0.0",
+   "folder": "CIS_Red_Hat_Enterprise_Linux_8_Benchmark_v4.0.0",
+   "os": "Red-Hat-Enterprise-Linux",
+   "title": "CIS Red Hat Enterprise Linux 8 Benchmark v4.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "RedHat"
+    ],
+    "major": "8",
+    "family_fallback": true
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    4,
+    0,
+    0
+   ],
+   "controls": 322
+  },
+  {
+   "slug": "red_hat_enterprise_linux_8_stig_v2.0.0",
+   "folder": "CIS_Red_Hat_Enterprise_Linux_8_STIG_Benchmark_v2.0.0",
+   "os": "Red-Hat-Enterprise-Linux",
+   "title": "CIS Red Hat Enterprise Linux 8 STIG Benchmark v2.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "RedHat"
+    ],
+    "major": "8",
+    "family_fallback": true
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 556
+  },
+  {
+   "slug": "red_hat_enterprise_linux_9_v3.0.0",
+   "folder": "CIS_Red_Hat_Enterprise_Linux_9_Benchmark_v3.0.0",
+   "os": "Red-Hat-Enterprise-Linux",
+   "title": "CIS Red Hat Enterprise Linux 9 Benchmark v3.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "RedHat"
+    ],
+    "major": "9",
+    "family_fallback": true
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 352
+  },
+  {
+   "slug": "red_hat_enterprise_linux_9_stig_v1.0.0",
+   "folder": "CIS_Red_Hat_Enterprise_Linux_9_STIG_Benchmark_v1.0.0",
+   "os": "Red-Hat-Enterprise-Linux",
+   "title": "CIS Red Hat Enterprise Linux 9 STIG Benchmark v1.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "RedHat"
+    ],
+    "major": "9",
+    "family_fallback": true
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 452
+  },
+  {
+   "slug": "rocky_linux_10_v1.0.0",
+   "folder": "CIS_Rocky_Linux_10_Benchmark_v1.0.0",
+   "os": "Rocky-Linux",
+   "title": "CIS Rocky Linux 10 Benchmark v1.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Rocky"
+    ],
+    "major": "10"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 328
+  },
+  {
+   "slug": "rocky_linux_8_v3.0.0",
+   "folder": "CIS_Rocky_Linux_8_Benchmark_v3.0.0",
+   "os": "Rocky-Linux",
+   "title": "CIS Rocky Linux 8 Benchmark v3.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Rocky"
+    ],
+    "major": "8"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 322
+  },
+  {
+   "slug": "rocky_linux_9_v3.0.0",
+   "folder": "CIS_Rocky_Linux_9_Benchmark_v3.0.0",
+   "os": "Rocky-Linux",
+   "title": "CIS Rocky Linux 9 Benchmark v3.0.0",
+   "family": "RedHat",
+   "match": {
+    "dist": [
+     "Rocky"
+    ],
+    "major": "9"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 352
+  },
+  {
+   "slug": "suse_linux_enterprise_11_v2.1.1",
+   "folder": "CIS_SUSE_Linux_Enterprise_11_Benchmark_v2.1.1",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 11 Benchmark v2.1.1",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "11"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    1,
+    1
+   ],
+   "controls": 222
+  },
+  {
+   "slug": "suse_linux_enterprise_12_v2.0.0",
+   "folder": "CIS_SUSE_Linux_Enterprise_12_Benchmark_v2.0.0",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 12 Benchmark v2.0.0",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "12"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 221
+  },
+  {
+   "slug": "suse_linux_enterprise_12_v3.0.0_archive",
+   "folder": "CIS_SUSE_Linux_Enterprise_12_Benchmark_v3.0.0_ARCHIVE",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 12 Benchmark v3.0.0",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "12"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 214
+  },
+  {
+   "slug": "suse_linux_enterprise_12_v3.1.0_archive",
+   "folder": "CIS_SUSE_Linux_Enterprise_12_Benchmark_v3.1.0_ARCHIVE",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 12 Benchmark v3.1.0",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "12"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    3,
+    1,
+    0
+   ],
+   "controls": 214
+  },
+  {
+   "slug": "suse_linux_enterprise_12_v3.2.0",
+   "folder": "CIS_SUSE_Linux_Enterprise_12_Benchmark_v3.2.0",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 12 Benchmark v3.2.0",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "12"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    2,
+    0
+   ],
+   "controls": 214
+  },
+  {
+   "slug": "suse_linux_enterprise_12_v3.2.1",
+   "folder": "CIS_SUSE_Linux_Enterprise_12_Benchmark_v3.2.1",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 12 Benchmark v3.2.1",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "12"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    2,
+    1
+   ],
+   "controls": 214
+  },
+  {
+   "slug": "suse_linux_enterprise_15_v3.0.0",
+   "folder": "CIS_SUSE_Linux_Enterprise_15_Benchmark_v3.0.0",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 15 Benchmark v3.0.0",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "15"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 325
+  },
+  {
+   "slug": "suse_linux_enterprise_16_v1.0.0",
+   "folder": "CIS_SUSE_Linux_Enterprise_16_Benchmark_v1.0.0",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise 16 Benchmark v1.0.0",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "16"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 336
+  },
+  {
+   "slug": "suse_linux_enterprise_server_12_v1.0.0_archive",
+   "folder": "CIS_SUSE_Linux_Enterprise_Server_12_Benchmark_v1.0.0_ARCHIVE",
+   "os": "SUSE-Linux-Enterprise-Server",
+   "title": "CIS SUSE Linux Enterprise Server 12 v1.0.0",
+   "family": "Suse",
+   "match": {
+    "dist": [
+     "SLES",
+     "SLES_SAP",
+     "SUSE"
+    ],
+    "major": "12"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 193
+  },
+  {
+   "slug": "ubuntu_12.04_server_v1.1.0_archive",
+   "folder": "CIS_Ubuntu_12.04_LTS_Server_Benchmark_v1.1.0_ARCHIVE",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu 12.04 LTS Server Benchmark v1.1.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "12.04"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    1,
+    1,
+    0
+   ],
+   "controls": 182
+  },
+  {
+   "slug": "ubuntu_linux_14.04_v2.1.0_archive",
+   "folder": "CIS_Ubuntu_Linux_14.04_LTS_Benchmark_v2.1.0_ARCHIVE",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 14.04 LTS Benchmark v2.1.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "14.04"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    1,
+    0
+   ],
+   "controls": 220
+  },
+  {
+   "slug": "ubuntu_linux_16.04_v2.0.0_archive",
+   "folder": "CIS_Ubuntu_Linux_16.04_LTS_Benchmark_v2.0.0_ARCHIVE",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 16.04 LTS Benchmark v2.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "16.04"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 243
+  },
+  {
+   "slug": "ubuntu_linux_18.04_v2.0.1_archive",
+   "folder": "CIS_Ubuntu_Linux_18.04_LTS_Benchmark_v2.0.1_ARCHIVE",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 18.04 LTS Benchmark v2.0.1",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "18.04"
+   },
+   "archive": true,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    1
+   ],
+   "controls": 241
+  },
+  {
+   "slug": "ubuntu_linux_18.04_v2.2.0",
+   "folder": "CIS_Ubuntu_Linux_18.04_LTS_Benchmark_v2.2.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 18.04 LTS Benchmark v2.2.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "18.04"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    2,
+    0
+   ],
+   "controls": 282
+  },
+  {
+   "slug": "ubuntu_linux_20.04_v3.0.0",
+   "folder": "CIS_Ubuntu_Linux_20.04_LTS_Benchmark_v3.0.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 20.04 LTS Benchmark v3.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "20.04"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 313
+  },
+  {
+   "slug": "ubuntu_linux_20.04_stig_v2.0.0",
+   "folder": "CIS_Ubuntu_Linux_20.04_LTS_STIG_Benchmark_v2.0.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 20.04 LTS STIG Benchmark v2.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "20.04"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 389
+  },
+  {
+   "slug": "ubuntu_linux_22.04_v3.0.0",
+   "folder": "CIS_Ubuntu_Linux_22.04_LTS_Benchmark_v3.0.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 22.04 LTS Benchmark v3.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "22.04"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    3,
+    0,
+    0
+   ],
+   "controls": 306
+  },
+  {
+   "slug": "ubuntu_linux_22.04_stig_v1.0.0",
+   "folder": "CIS_Ubuntu_Linux_22.04_LTS_STIG_Benchmark_v1.0.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 22.04 LTS STIG Benchmark v1.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "22.04"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 179
+  },
+  {
+   "slug": "ubuntu_linux_24.04_v2.0.0",
+   "folder": "CIS_Ubuntu_Linux_24.04_LTS_Benchmark_v2.0.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 24.04 LTS Benchmark v2.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "24.04"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    2,
+    0,
+    0
+   ],
+   "controls": 332
+  },
+  {
+   "slug": "ubuntu_linux_24.04_stig_v1.0.0",
+   "folder": "CIS_Ubuntu_Linux_24.04_LTS_STIG_Benchmark_v1.0.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 24.04 LTS STIG Benchmark v1.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "24.04"
+   },
+   "archive": false,
+   "stig": true,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 188
+  },
+  {
+   "slug": "ubuntu_linux_26.04_v1.0.0",
+   "folder": "CIS_Ubuntu_Linux_26.04_LTS_Benchmark_v1.0.0",
+   "os": "Ubuntu-Linux",
+   "title": "CIS Ubuntu Linux 26.04 LTS Benchmark v1.0.0",
+   "family": "Debian",
+   "match": {
+    "dist": [
+     "Ubuntu"
+    ],
+    "version": "26.04"
+   },
+   "archive": false,
+   "stig": false,
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "controls": 350
+  }
+ ]
+}

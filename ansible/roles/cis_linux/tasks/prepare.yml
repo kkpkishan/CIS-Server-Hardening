@@ -1,0 +1,230 @@
+---
+# Load the benchmark for this OS and collect the facts every kind needs.
+
+- name: prepare | Check the run mode
+  ansible.builtin.assert:
+    that:
+      - cis_mode in ['apply', 'audit']
+      - cis_level | int in [1, 2]
+      - cis_profile in ['server', 'workstation']
+    fail_msg: "cis_mode must be apply|audit, cis_level 1|2, cis_profile server|workstation"
+    quiet: true
+
+- name: prepare | Set run flags
+  ansible.builtin.set_fact:
+    _cis_check: "{{ cis_mode != 'apply' }}"
+    _cis_ts: "{{ now(utc=true, fmt='%Y%m%dT%H%M%SZ') }}"
+
+- name: prepare | Load the benchmark index
+  ansible.builtin.include_vars:
+    file: benchmarks/index.json
+
+- name: prepare | Pick the CIS benchmark for this OS
+  ansible.builtin.set_fact:
+    _cis_bench: >-
+      {{ (cis_benchmark_index | selectattr('slug', 'equalto', cis_benchmark) | list | first)
+         if cis_benchmark != 'auto' else
+         (cis_benchmark_index | cis_pick_benchmark(ansible_facts.distribution, ansible_facts.distribution_version,
+            ansible_facts.distribution_major_version, ansible_facts.os_family, cis_use_stig_benchmark | bool)) }}
+
+- name: prepare | Stop when no benchmark matches
+  ansible.builtin.fail:
+    msg: >-
+      No CIS benchmark matches {{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}.
+      Set cis_benchmark to one of:
+      {{ cis_benchmark_index | rejectattr('family', 'equalto', 'Windows') | map(attribute='slug') | join(', ') }}
+  when: not _cis_bench
+
+- name: prepare | Bottlerocket is hardened through its own settings
+  ansible.builtin.fail:
+    msg: "Bottlerocket has no package manager or shell for Ansible. Use docs/BOTTLEROCKET.md (settings + 'apiclient report cis')."
+  when: _cis_bench.family == 'Bottlerocket'
+
+- name: prepare | Load the benchmark controls
+  ansible.builtin.include_vars:
+    file: "benchmarks/{{ _cis_bench.slug }}.json"
+
+# ------------------------------------------------------------------ host facts
+- name: prepare | Read installed packages
+  ansible.builtin.package_facts:
+    manager: auto
+  register: _cis_pkgfacts
+  failed_when: false
+
+- name: prepare | Read installed packages (no python apt/rpm bindings)
+  ansible.builtin.shell: >-
+    if command -v dpkg-query >/dev/null; then dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' | awk '$1 ~ /^.i/ {print $2}';
+    else rpm -qa --qf '%{NAME}\n'; fi
+  changed_when: false
+  check_mode: false
+  register: _cis_pkglist
+  when: _cis_pkgfacts.failed | default(false) or ansible_facts.packages is not defined
+
+- name: prepare | Find the user Ansible logs in as
+  ansible.builtin.command: id -un
+  become: false
+  changed_when: false
+  check_mode: false
+  register: _cis_login
+
+- name: prepare | List systemd unit files
+  ansible.builtin.command: systemctl list-unit-files --no-legend --no-pager --type=service,socket,timer,mount
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _cis_unit_files
+
+- name: prepare | List active systemd units
+  ansible.builtin.command: systemctl list-units --all --no-legend --no-pager --plain --type=service,socket
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _cis_units_active
+
+- name: prepare | Read a few kernel and firmware facts
+  ansible.builtin.shell: |
+    set -o pipefail 2>/dev/null || true
+    printf 'ip_forward=%s\n' "$(cat /proc/sys/net/ipv4/ip_forward 2>/dev/null)"
+    printf 'efi=%s\n' "$([ -d /sys/firmware/efi ] && echo 1 || echo 0)"
+    printf 'uid_min=%s\n' "$(awk '/^\s*UID_MIN/{print $2}' /etc/login.defs 2>/dev/null)"
+    printf 'login_hash=%s\n' "$(getent shadow '{{ _cis_login.stdout }}' 2>/dev/null | cut -d: -f2 | cut -c1-3)"
+    printf 'docker_sock=%s\n' "$([ -S /var/run/docker.sock ] || [ -S /run/containerd/containerd.sock ] && echo 1 || echo 0)"
+    printf 'sshd=%s\n' "$(command -v sshd 2>/dev/null || ls /usr/sbin/sshd 2>/dev/null)"
+    printf 'grubby=%s\n' "$(command -v grubby 2>/dev/null)"
+    printf 'update_grub=%s\n' "$(command -v update-grub 2>/dev/null)"
+    printf 'grub2_mkconfig=%s\n' "$(command -v grub2-mkconfig 2>/dev/null)"
+    printf 'authselect=%s\n' "$(a=$(authselect current --raw 2>/dev/null) && echo "$a" | head -1)"
+    printf 'crypto_policy=%s\n' "$(update-crypto-policies --show 2>/dev/null)"
+    printf 'selinux=%s\n' "$(getenforce 2>/dev/null)"
+    printf 'oslogin=%s\n' "$(grep -lis 'google_authorized_keys\|oslogin' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null | head -1)"
+    printf 'aadlogin=%s\n' "$(grep -lis 'aad_certhandler' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null | head -1)"
+    printf 'nic_count=%s\n' "$(ls /sys/class/net 2>/dev/null | grep -Ev '^(lo|docker|veth|br-|cni|flannel|cali|virbr|tun|tap|vxlan|kube|weave|lxc|cilium|bond|dummy)' | wc -l)"
+    printf 'azure_tag=%s\n' "$(cat /sys/class/dmi/id/chassis_asset_tag 2>/dev/null)"
+    printf 'board_vendor=%s\n' "$(cat /sys/class/dmi/id/board_vendor 2>/dev/null)"
+    printf 'hypervisor_uuid=%s\n' "$(head -c 3 /sys/hypervisor/uuid 2>/dev/null)"
+  args:
+    executable: /bin/bash
+  changed_when: false
+  check_mode: false
+  register: _cis_probe
+
+- name: prepare | Read mounts (findmnt sees tmpfs/shm mounts that facts skip)
+  ansible.builtin.command: findmnt -rn -o TARGET,SOURCE,FSTYPE,OPTIONS
+  changed_when: false
+  check_mode: false
+  register: _cis_findmnt
+
+- name: prepare | Refresh the apt package index (apply mode)
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: cis_mode == 'apply' and ansible_facts.os_family == 'Debian'
+  failed_when: false
+
+- name: prepare | Parse host facts
+  ansible.builtin.set_fact:
+    _cis_login_user: "{{ _cis_login.stdout | trim }}"
+    _cis_probe_kv: "{{ _cis_probe.stdout | cis_kv(sep='=') }}"
+    _cis_unit_state: "{{ _cis_unit_files.stdout_lines | default([]) | cis_columns(0, 1) }}"
+    _cis_unit_active: "{{ _cis_units_active.stdout_lines | default([]) | cis_columns(0, 2) }}"
+    _cis_pkgs: >-
+      {{ ansible_facts.packages if ansible_facts.packages is defined
+         else dict(_cis_pkglist.stdout_lines | default([]) | zip(_cis_pkglist.stdout_lines | default([]) | map('regex_replace', '.*', '[]'))) }}
+    _cis_mounts: >-
+      {%- set out = [] -%}
+      {%- for l in _cis_findmnt.stdout_lines | default([]) -%}
+        {%- set f = l.split(' ') -%}
+        {%- if f | length >= 4 -%}
+          {%- set _ = out.append({'mount': f[0] | regex_replace('\\x20', ' '), 'device': f[1], 'fstype': f[2], 'options': f[3]}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: prepare | Detect the platform (cloud provider or on-prem)
+  ansible.builtin.set_fact:
+    _cis_detected_platform: >-
+      {%- set v = (ansible_facts.system_vendor | default('') ~ ' ' ~ ansible_facts.product_name | default('') ~ ' '
+                  ~ ansible_facts.bios_vendor | default('') ~ ' ' ~ ansible_facts.bios_version | default('') ~ ' '
+                  ~ _cis_probe_kv.board_vendor | default('')) | lower -%}
+      {%- if 'amazon' in v or _cis_probe_kv.hypervisor_uuid | default('') == 'ec2' -%}aws
+      {%- elif _cis_probe_kv.azure_tag | default('') == '7783-7084-3265-9085-8269-3286-77' -%}azure
+      {%- elif 'google' in v -%}gcp
+      {%- else -%}onprem{%- endif -%}
+
+- name: prepare | Detect workload conditions
+  ansible.builtin.set_fact:
+    _cis_detected:
+      container_host: >-
+        {{ (['docker-ce', 'docker.io', 'docker', 'moby-engine', 'containerd', 'containerd.io', 'podman',
+             'cri-o', 'kubelet', 'kubernetes', 'k3s', 'rke2-server', 'rke2-agent'] | intersect(_cis_pkgs.keys() | list) | length > 0)
+           or (['docker.service', 'containerd.service', 'kubelet.service', 'crio.service', 'k3s.service']
+               | intersect(_cis_unit_state.keys() | list) | length > 0)
+           or _cis_probe_kv.docker_sock | default('0') == '1' }}
+      multi_nic: "{{ _cis_probe_kv.nic_count | default('1') | int > 1 }}"
+      ipv6_enabled: >-
+        {{ ansible_facts.all_ipv6_addresses | default([]) | reject('match', '^(fe80|::1)') | list | length > 0 }}
+      uefi_boot: "{{ _cis_probe_kv.efi | default('0') == '1' }}"
+      uses_snaps: "{{ _cis_mounts | selectattr('fstype', 'equalto', 'squashfs') | list | length > 0 }}"
+      uses_nfs: "{{ _cis_mounts | selectattr('fstype', 'match', '^nfs') | list | length > 0 }}"
+      key_only_admins: "{{ not (_cis_probe_kv.login_hash | default('') is match('^\\$')) }}"
+
+- name: prepare | Detect the logging, time and firewall tools
+  ansible.builtin.set_fact:
+    _cis_logging_method: >-
+      {{ cis_logging_method if cis_logging_method != 'auto' else
+         ('rsyslog' if 'rsyslog' in _cis_pkgs else 'journald') }}
+    _cis_time_daemon: >-
+      {{ cis_time_daemon if cis_time_daemon != 'auto' else
+         ('chrony' if ('chrony' in _cis_pkgs)
+          else 'timesyncd' if ('systemd-timesyncd.service' in _cis_unit_state and ansible_facts.os_family == 'Debian')
+          else 'ntp' if ('ntp' in _cis_pkgs and 'ntpsec' not in _cis_pkgs and ansible_facts.os_family != 'Debian' and false)
+          else 'chrony') }}
+    _cis_firewall_tool: >-
+      {{ cis_firewall_tool if cis_firewall_tool != 'auto' else
+         ('ufw' if (ansible_facts.distribution == 'Ubuntu' or 'ufw' in _cis_pkgs)
+          else 'nftables' if ansible_facts.os_family == 'Debian'
+          else 'firewalld') }}
+    _cis_gdm_installed: "{{ ('gdm' in _cis_pkgs) or ('gdm3' in _cis_pkgs) }}"
+    _cis_sshd_bin: "{{ _cis_probe_kv.sshd | default('') }}"
+    _cis_uid_min: "{{ _cis_probe_kv.uid_min | default('1000', true) | int }}"
+    _cis_ssh_service: "{{ 'ssh' if ansible_facts.os_family == 'Debian' else 'sshd' }}"
+
+- name: prepare | Read local accounts
+  ansible.builtin.command: getent passwd
+  changed_when: false
+  check_mode: false
+  register: _cis_getent_passwd
+
+- name: prepare | Read password states (no hashes are read)
+  ansible.builtin.shell: >-
+    getent shadow | awk -F: '{ s=$2; st=(s=="")?"empty":(s ~ /^\$/)?"hash":(s ~ /^!/)?"locked":"none";
+    print $1":"st":"$3":"$4":"$5":"$6":"$7":"$8 }'
+  changed_when: false
+  check_mode: false
+  register: _cis_getent_shadow
+
+- name: prepare | Read local groups
+  ansible.builtin.command: getent group
+  changed_when: false
+  check_mode: false
+  register: _cis_getent_group
+
+- name: prepare | Read valid login shells
+  ansible.builtin.command: cat /etc/shells
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _cis_shells
+
+- name: prepare | Parse accounts
+  ansible.builtin.set_fact:
+    _cis_passwd: "{{ _cis_getent_passwd.stdout | cis_passwd }}"
+    _cis_shadow: "{{ _cis_getent_shadow.stdout | cis_shadow }}"
+    _cis_groups: "{{ _cis_getent_group.stdout | cis_group }}"
+    _cis_valid_shells: "{{ _cis_shells.stdout_lines | default([]) | reject('match', '^\\s*#') | reject('search', 'nologin|/false$') | map('trim') | select | list }}"
+
+- name: prepare | Interactive users (valid shell, UID >= UID_MIN)
+  ansible.builtin.set_fact:
+    _cis_interactive_users: >-
+      {{ _cis_passwd | selectattr('uid', 'ge', _cis_uid_min | int) | rejectattr('uid', 'eq', 65534)
+         | selectattr('shell', 'in', _cis_valid_shells) | list }}

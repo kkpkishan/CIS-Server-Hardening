@@ -1,0 +1,50 @@
+---
+# cis_windows: apply or audit one CIS Benchmark on Windows Server.
+# prepare -> questions/plan -> registry, security policy, user rights,
+# audit policy -> read-only checks -> report
+
+- name: CIS | Prepare
+  ansible.builtin.import_tasks: prepare.yml
+  tags: [always]
+
+- name: CIS | Questions and plan
+  ansible.builtin.import_tasks: questions.yml
+  tags: [always]
+
+- name: CIS | Show what this run does
+  ansible.builtin.debug:
+    msg:
+      - "Benchmark : {{ _cis_bench.title }} ({{ _cis_bench.slug }})"
+      - "Mode      : {{ cis_mode }}, level {{ cis_level }}, role {{ _cis_role }}, platform {{ _cis_platform }}"
+      - "Controls  : {{ cis_plan_all | selectattr('run') | list | length }} run / {{ cis_plan_all | length }} total"
+      - "Adjusted  : {{ cis_plan_all | selectattr('adjusted', 'defined') | map(attribute='id') | join(', ') or 'none' }}"
+  tags: [always]
+
+- name: CIS | Run the controls
+  block:
+    - name: CIS | Registry settings (incl. logon banner)
+      ansible.builtin.include_tasks: kinds/registry.yml
+      when: cis_run.registry is defined or cis_run.banner is defined
+
+    - name: CIS | Security policy (accounts, lockout, renames)
+      ansible.builtin.include_tasks: kinds/secpol.yml
+      when: cis_run.secpol is defined or cis_run.account_rename is defined
+
+    - name: CIS | User rights
+      ansible.builtin.include_tasks: kinds/user_right.yml
+      when: cis_run.user_right is defined
+
+    - name: CIS | Advanced audit policy
+      ansible.builtin.include_tasks: kinds/auditpol.yml
+      when: cis_run.auditpol is defined
+
+    - name: CIS | Read-only checks
+      ansible.builtin.include_tasks: kinds/audit_only.yml
+      when: cis_run.audit_only is defined
+  rescue:
+    - name: CIS | A step failed - it is recorded and the report is written
+      ansible.builtin.set_fact:
+        _cis_run_error: "{{ ansible_failed_result.msg | default('failed') | string | truncate(300) }}"
+  always:
+    - name: CIS | Write the report
+      ansible.builtin.include_tasks: report.yml

@@ -1,0 +1,81 @@
+---
+- name: prepare | Check the run mode
+  ansible.builtin.assert:
+    that:
+      - cis_mode in ['apply', 'audit']
+      - cis_level | int in [1, 2]
+    fail_msg: "cis_mode must be apply|audit and cis_level 1|2"
+    quiet: true
+
+- name: prepare | Set run flags
+  ansible.builtin.set_fact:
+    _cis_check: "{{ cis_mode != 'apply' }}"
+    _cis_ts: "{{ now(utc=true, fmt='%Y%m%dT%H%M%SZ') }}"
+
+- name: prepare | Read the server and the account Ansible uses
+  ansible.windows.win_shell: |
+    $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+    $cs = Get-CimInstance -ClassName Win32_ComputerSystem
+    $os = Get-CimInstance -ClassName Win32_OperatingSystem
+    $bios = Get-CimInstance -ClassName Win32_BIOS
+    $enc = Get-CimInstance -ClassName Win32_SystemEnclosure
+    $isAdmin = ([Security.Principal.WindowsPrincipal]$id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    [ordered]@{
+      user = $id.Name
+      sid = $id.User.Value
+      rid500 = ($id.User.Value -match '-500$')
+      local_account = ($id.Name.Split([char]92)[0] -ieq $env:COMPUTERNAME)
+      is_admin = $isAdmin
+      domain_role = [int]$cs.DomainRole
+      part_of_domain = [bool]$cs.PartOfDomain
+      build = [int]$os.BuildNumber
+      caption = $os.Caption
+      product_type = [int]$os.ProductType
+      manufacturer = "$($cs.Manufacturer)"
+      model = "$($cs.Model)"
+      bios = "$($bios.Manufacturer) $($bios.SMBIOSBIOSVersion)"
+      asset_tag = "$($enc.SMBIOSAssetTag)"
+    } | ConvertTo-Json -Compress
+  register: _cis_probe_raw
+  changed_when: false
+  check_mode: false
+
+- name: prepare | Parse the server facts
+  ansible.builtin.set_fact:
+    _cis_probe: "{{ _cis_probe_raw.stdout | trim | from_json }}"
+
+- name: prepare | Server role and platform
+  ansible.builtin.set_fact:
+    _cis_role: "{{ 'dc' if _cis_probe.domain_role | int >= 4 else ('member' if _cis_probe.domain_role | int in [1, 3] else 'standalone') }}"
+    _cis_win_version: "{{ _cis_probe.build | cis_win_version }}"
+    _cis_detected_platform: >-
+      {%- set v = (_cis_probe.manufacturer ~ ' ' ~ _cis_probe.model ~ ' ' ~ _cis_probe.bios) | lower -%}
+      {%- if 'amazon' in v or 'ec2' in v -%}aws
+      {%- elif _cis_probe.asset_tag == '7783-7084-3265-9085-8269-3286-77' -%}azure
+      {%- elif 'google' in v -%}gcp
+      {%- else -%}onprem{%- endif -%}
+
+- name: prepare | Stop when Ansible is not an administrator here
+  ansible.builtin.fail:
+    msg: "{{ _cis_probe.user }} is not an administrator in this session (UAC remote restrictions?). Use the built-in Administrator, a domain admin, or become: runas."
+  when: not (_cis_probe.is_admin | bool)
+
+- name: prepare | Load the benchmark index
+  ansible.builtin.include_vars:
+    file: benchmarks/index.json
+
+- name: prepare | Pick the CIS benchmark
+  ansible.builtin.set_fact:
+    _cis_bench: >-
+      {{ (cis_benchmark_index | selectattr('slug', 'equalto', cis_benchmark) | list | first)
+         if cis_benchmark != 'auto' else
+         (cis_benchmark_index | cis_win_pick_benchmark(_cis_win_version, _cis_role, cis_windows_edition, cis_use_stig_benchmark | bool)) }}
+
+- name: prepare | Stop when no benchmark matches
+  ansible.builtin.fail:
+    msg: "No CIS benchmark for {{ _cis_probe.caption }} (build {{ _cis_probe.build }}). Set cis_benchmark to one of: {{ cis_benchmark_index | map(attribute='slug') | join(', ') }}"
+  when: not _cis_bench
+
+- name: prepare | Load the benchmark controls
+  ansible.builtin.include_vars:
+    file: "benchmarks/{{ _cis_bench.slug }}.json"

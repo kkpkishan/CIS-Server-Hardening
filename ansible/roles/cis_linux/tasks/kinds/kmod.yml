@@ -1,0 +1,72 @@
+---
+# Kernel modules that must not be loadable: modprobe.d "install <mod>
+# /bin/false" (+ blacklist), then unload when loaded and not in use.
+# A module backing a mounted filesystem (vfat on /boot/efi, squashfs for
+# snaps, overlay for containers) is never touched.
+
+- name: kmod | Read loaded modules
+  ansible.builtin.command: cat /proc/modules
+  changed_when: false
+  check_mode: false
+  register: _km_loaded
+
+- name: kmod | Split modules that are in use by a mounted filesystem
+  ansible.builtin.set_fact:
+    _km_in_use: "{{ _cis_mounts | map(attribute='fstype') | map('regex_replace', '^(squashfs|vfat|overlay|udf|cramfs|hfs|hfsplus|jffs2|freevxfs)$', '\\1') | unique | list }}"
+    _km_loaded_names: "{{ _km_loaded.stdout_lines | map('split') | map('first') | list }}"
+
+- name: kmod | Modules kept because a mounted filesystem uses them
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {{ cis_results | combine(cis_run.kmod | selectattr('args.mod', 'in', _km_in_use) | map(attribute='id') | list
+         | cis_status_map('SKIPPED', 'a mounted filesystem uses this module; disabling it would break the mount')) }}
+    _km: "{{ cis_run.kmod | rejectattr('args.mod', 'in', _km_in_use) | list }}"
+
+- name: kmod | Write the modprobe configuration
+  ansible.builtin.copy:
+    dest: "/etc/modprobe.d/cis-{{ item.args.mod }}.conf"
+    content: |
+      # Managed by Ansible - CIS {{ item.id }} {{ item.title }}
+      install {{ item.args.mod }} {{ item.args.cmd }}
+      {% if item.args.blacklist %}
+      blacklist {{ item.args.mod }}
+      {% endif %}
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ _km }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.args.mod }}"
+  check_mode: "{{ _cis_check }}"
+  register: _km_conf
+  ignore_errors: true
+
+- name: kmod | Unload modules that are loaded
+  ansible.builtin.command: "modprobe -r {{ item.args.mod }}"
+  loop: "{{ _km | selectattr('args.mod', 'in', _km_loaded_names | map('regex_replace', '_', '-') | list + _km_loaded_names) | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.args.mod }}"
+  when: not _cis_check
+  register: _km_unload
+  changed_when: _km_unload.rc == 0
+  failed_when: false
+
+- name: kmod | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set r = [_km_conf, _km_unload] | cis_loop_status(cis_mode) -%}
+      {%- set loaded = _km_loaded_names + (_km_loaded_names | map('regex_replace', '_', '-') | list) -%}
+      {%- set extra = {} -%}
+      {%- for c in _km -%}
+        {%- if c.args.mod in loaded -%}
+          {%- if _cis_check -%}
+            {%- set _ = extra.update({c.id: {'status': 'FAIL', 'detail': 'module is loaded'}}) -%}
+          {%- else -%}
+            {%- set u = (_km_unload.results | default([]) | selectattr('item.id', 'equalto', c.id) | list | first) | default({}) -%}
+            {%- if u.rc | default(1) != 0 -%}
+              {%- set _ = extra.update({c.id: {'status': 'REBOOT', 'detail': 'disabled; still loaded (in use) until reboot'}}) -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(r) | combine(extra) }}

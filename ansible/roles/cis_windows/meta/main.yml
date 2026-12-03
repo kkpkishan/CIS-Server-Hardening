@@ -1,0 +1,9 @@
+---
+galaxy_info:
+  author: CIS-Server-Hardening
+  description: Apply or audit a CIS Benchmark on Windows Server (2008 to 2025, domain/member/stand-alone), cloud aware.
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - {name: Windows, versions: [all]}
+dependencies: []

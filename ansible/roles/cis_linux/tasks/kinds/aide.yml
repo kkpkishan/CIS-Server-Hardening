@@ -1,0 +1,127 @@
+---
+# AIDE: installed, database initialised (after first boot, with cloud agent
+# and container paths excluded), checked daily, and covering the audit tools.
+
+- name: aide | Paths
+  ansible.builtin.set_fact:
+    _ai_conf: "{{ '/etc/aide/aide.conf' if ansible_facts.os_family == 'Debian' else '/etc/aide.conf' }}"
+    _ai_db: "{{ '/var/lib/aide/aide.db' if ansible_facts.os_family == 'Debian' else '/var/lib/aide/aide.db.gz' }}"
+    _ai_bin: "{{ '/usr/bin/aide' if ansible_facts.os_family == 'Debian' else '/usr/sbin/aide' }}"
+
+- name: aide | Install AIDE
+  ansible.builtin.package:
+    name: "{{ ['aide', 'aide-common'] if ansible_facts.os_family == 'Debian' else ['aide'] }}"
+    state: present
+  when: not _cis_check
+  register: _ai_pkg
+  ignore_errors: true
+
+- name: aide | Exclude cloud agent and container paths
+  ansible.builtin.blockinfile:
+    path: "{{ _ai_conf }}"
+    marker: "# {mark} CIS hardening excludes (Ansible)"
+    block: |
+      {% for p in cis_aide_excludes %}
+      !{{ p }}
+      {% endfor %}
+  when: not _cis_check
+  failed_when: false
+  register: _ai_ex
+
+- name: aide | Protect the audit tools
+  ansible.builtin.blockinfile:
+    path: "{{ _ai_conf }}"
+    marker: "# {mark} CIS audit tools (Ansible)"
+    block: |
+      {% for t in ['auditctl', 'auditd', 'ausearch', 'aureport', 'autrace', 'augenrules'] %}
+      {{ '/usr/sbin' if ansible_facts.os_family == 'Debian' else '/sbin' }}/{{ t }} p+i+n+u+g+s+b+acl+xattrs+sha512
+      {% endfor %}
+  when: cis_run.aide | selectattr('args.part', 'equalto', 'audit_tools') | list | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _ai_tools
+  failed_when: false
+
+- name: aide | Is there a database?
+  ansible.builtin.stat:
+    path: "{{ _ai_db }}"
+  register: _ai_db_stat
+
+- name: aide | Initialise the database (can take several minutes)
+  ansible.builtin.shell: |
+    {% if ansible_facts.os_family == 'Debian' %}
+    aideinit -y -f
+    {% else %}
+    {{ _ai_bin }} --init && mv -f /var/lib/aide/aide.db.new.gz {{ _ai_db }}
+    {% endif %}
+  when: not _ai_db_stat.stat.exists and cis_aide_init | bool and not _cis_check
+  async: 7200
+  poll: 30
+  register: _ai_init
+  changed_when: true
+  failed_when: false
+
+- name: aide | Daily check (systemd timer)
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/{{ item.name }}"
+    content: "{{ item.content }}"
+    mode: "0644"
+  loop:
+    - name: cis-aidecheck.service
+      content: |
+        [Unit]
+        Description=AIDE integrity check (CIS)
+        [Service]
+        Type=simple
+        ExecStart={{ _ai_bin }} --check {{ '--config ' ~ _ai_conf if ansible_facts.os_family == 'Debian' else '' }}
+    - name: cis-aidecheck.timer
+      content: |
+        [Unit]
+        Description=Daily AIDE integrity check (CIS)
+        [Timer]
+        OnCalendar=*-*-* {{ '%02d' | format(cis_aide_hour | int) }}:00:00
+        Persistent=true
+        RandomizedDelaySec=30min
+        [Install]
+        WantedBy=timers.target
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - cis_run.aide | selectattr('args.part', 'equalto', 'schedule') | list | length > 0
+    - ansible_facts.service_mgr == 'systemd'
+    - "'dailyaidecheck.timer' not in _cis_unit_state"
+  check_mode: "{{ _cis_check }}"
+  register: _ai_timer
+
+- name: aide | Enable the daily check
+  ansible.builtin.systemd:
+    name: "{{ 'dailyaidecheck.timer' if 'dailyaidecheck.timer' in _cis_unit_state else 'cis-aidecheck.timer' }}"
+    enabled: true
+    state: started
+    daemon_reload: true
+  when:
+    - cis_run.aide | selectattr('args.part', 'equalto', 'schedule') | list | length > 0
+    - ansible_facts.service_mgr == 'systemd'
+    - not _cis_check
+  register: _ai_timer_on
+  ignore_errors: true
+
+- name: aide | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set fixed = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- for c in cis_run.aide -%}
+        {%- set p = c.args.part -%}
+        {%- if p == 'install' -%}
+          {%- if _ai_pkg is failed -%}{%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': _ai_pkg.msg | default('') | truncate(200)}}) -%}
+          {%- elif _cis_check and 'aide' not in _cis_pkgs -%}{%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'AIDE is not installed'}}) -%}
+          {%- elif not _ai_db_stat.stat.exists and (_cis_check or (_ai_init.rc | default(1)) != 0) -%}{%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'AIDE database not initialised' ~ ((': ' ~ _ai_init.stderr | default('') | truncate(150)) if _ai_init.rc is defined else '')}}) -%}
+          {%- else -%}{%- set _ = d.update({c.id: {'status': fixed if (_ai_pkg is changed or _ai_init is changed) else 'PASS', 'detail': 'database ' ~ _ai_db}}) -%}
+          {%- endif -%}
+        {%- elif p == 'schedule' -%}
+          {%- set _ = d.update({c.id: {'status': fixed if (_ai_timer is changed or _ai_timer_on is changed) else 'PASS', 'detail': 'daily check at ' ~ cis_aide_hour ~ ':00'}}) -%}
+        {%- elif p == 'audit_tools' -%}
+          {%- set _ = d.update({c.id: {'status': fixed if _ai_tools is changed else 'PASS', 'detail': 'audit tools in ' ~ _ai_conf}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

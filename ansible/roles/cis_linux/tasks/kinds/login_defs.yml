@@ -1,0 +1,188 @@
+---
+# /etc/login.defs values, existing users' password aging, useradd INACTIVE,
+# umask, shell timeout, /etc/shells.
+# Users that have no password hash (SSH-key users, locked accounts) are not
+# given an expiry. On cloud their aging is cleared (cloud rule
+# password-aging) so an unused password never blocks a key login.
+
+- name: login_defs | Values to set
+  ansible.builtin.set_fact:
+    _ld_values:
+      PASS_MAX_DAYS: "{{ cis_pass_max_days }}"
+      PASS_MIN_DAYS: "{{ cis_pass_min_days }}"
+      PASS_WARN_AGE: "{{ cis_pass_warn_age }}"
+      UMASK: "{{ cis_umask }}"
+    _ld_users_hash: "{{ _cis_shadow | selectattr('state', 'equalto', 'hash') | list }}"
+
+- name: login_defs | Read /etc/login.defs
+  ansible.builtin.command: cat /etc/login.defs
+  changed_when: false
+  check_mode: false
+  register: _ld_cur
+
+- name: login_defs | Settings that need a change
+  ansible.builtin.set_fact:
+    _ld_items: >-
+      {%- set cur = _ld_cur.stdout | cis_kv -%}
+      {%- set out = [] -%}
+      {%- for c in cis_run.login_defs | default([]) -%}
+        {%- set k = c.args.key -%}
+        {%- set want = _ld_values[k] | default(c.args.value) | string -%}
+        {%- if k == 'ENCRYPT_METHOD' -%}
+          {%- set want = (cis_encrypt_method if cis_encrypt_method != 'auto' else (c.args.value | upper if c.args.value | upper in ['SHA512', 'YESCRYPT'] else 'SHA512')) -%}
+        {%- endif -%}
+        {%- set have = cur.get(k | lower) -%}
+        {%- set ok = have is not none and (have | cis_cmp(want, c.args.cmp)) -%}
+        {%- set _ = out.append({'id': c.id, 'key': k, 'want': want, 'have': have, 'ok': ok}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: login_defs | Set /etc/login.defs values
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    regexp: '^\s*#?\s*{{ item.key }}\s'
+    line: "{{ item.key }}\t{{ item.want }}"
+  loop: "{{ _ld_items | rejectattr('ok') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.key }} {{ item.want }}"
+  check_mode: "{{ _cis_check }}"
+  register: _ld_r
+  ignore_errors: true
+
+- name: login_defs | Users whose password aging must change
+  ansible.builtin.set_fact:
+    _ld_chage: >-
+      {%- set out = [] -%}
+      {%- for i in _ld_items -%}
+        {%- for u in _ld_users_hash -%}
+          {%- if i.key == 'PASS_MAX_DAYS' and (u.max is none or u.max > i.want | int or u.max < 1) -%}
+            {%- set _ = out.append({'id': i.id, 'user': u.name, 'arg': '--maxdays ' ~ i.want, 'lastchg': u.lastchg}) -%}
+          {%- elif i.key == 'PASS_MIN_DAYS' and (u.min is none or u.min < i.want | int) -%}
+            {%- set _ = out.append({'id': i.id, 'user': u.name, 'arg': '--mindays ' ~ i.want, 'lastchg': u.lastchg}) -%}
+          {%- elif i.key == 'PASS_WARN_AGE' and (u.warn is none or u.warn < i.want | int) -%}
+            {%- set _ = out.append({'id': i.id, 'user': u.name, 'arg': '--warndays ' ~ i.want, 'lastchg': u.lastchg}) -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- for c in cis_run.useradd_inactive | default([]) -%}
+        {%- for u in _ld_users_hash if u.inactive is none or u.inactive < 0 or u.inactive > cis_inactive_days | int -%}
+          {%- set _ = out.append({'id': c.id, 'user': u.name, 'arg': '--inactive ' ~ cis_inactive_days, 'lastchg': u.lastchg}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: login_defs | Apply the aging to users with a password (skips users with no last-change date)
+  ansible.builtin.command: "chage {{ item.arg }} {{ item.user }}"
+  loop: "{{ _ld_chage | selectattr('lastchg', 'ne', none) | rejectattr('lastchg', 'equalto', 0) | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.user }} {{ item.arg }}"
+  when: not _cis_check
+  register: _ld_chage_r
+  ignore_errors: true
+
+- name: login_defs | Default inactivity lock for new users
+  ansible.builtin.command: "useradd -D -f {{ cis_inactive_days }}"
+  when:
+    - cis_run.useradd_inactive is defined
+    - not _cis_check
+  register: _ld_inact
+  changed_when: true
+  ignore_errors: true
+
+- name: login_defs | Read useradd defaults
+  ansible.builtin.command: useradd -D
+  changed_when: false
+  check_mode: false
+  register: _ld_useradd
+  when: cis_run.useradd_inactive is defined
+
+- name: login_defs | Clear aging for SSH-key users on cloud
+  ansible.builtin.command: "chage -M 99999 -I -1 {{ item.name }}"
+  loop: >-
+    {{ _cis_shadow | selectattr('state', 'in', ['locked', 'none', 'empty']) | selectattr('name', 'in', _cis_interactive_users | map(attribute='name') | list)
+       | rejectattr('max', 'in', [none, 99999, -1]) | list }}
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - _cis_cloud | bool
+    - cis_keyonly_users_no_aging in [true, 'auto'] or cis_keyonly_users_no_aging | string | lower == 'true'
+    - not _cis_check
+  changed_when: true
+  failed_when: false
+
+# ------------------------------------------------------------- umask / TMOUT / shells
+- name: login_defs | Default umask for login shells
+  ansible.builtin.copy:
+    dest: /etc/profile.d/50-cis-umask.sh
+    content: |
+      # Managed by Ansible - CIS default user umask
+      umask {{ cis_umask }}
+    mode: "0644"
+  when: cis_run.umask | default([]) | selectattr('args.scope', 'equalto', 'users') | list | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _ld_umask
+
+- name: login_defs | Replace weaker umask lines
+  ansible.builtin.replace:
+    path: "{{ item }}"
+    regexp: '^(\s*umask\s+)0?0[0-2][0-6]\b'
+    replace: '\g<1>{{ cis_umask }}'
+  loop: [/etc/profile, /etc/bash.bashrc, /etc/bashrc, /root/.bash_profile, /root/.bashrc, /root/.profile]
+  when: cis_run.umask is defined
+  check_mode: "{{ _cis_check }}"
+  register: _ld_umask2
+  failed_when: false
+
+- name: login_defs | Shell idle timeout
+  ansible.builtin.copy:
+    dest: /etc/profile.d/50-cis-tmout.sh
+    content: |
+      # Managed by Ansible - CIS shell timeout
+      TMOUT={{ cis_shell_timeout }}
+      readonly TMOUT
+      export TMOUT
+    mode: "0644"
+  when: cis_run.shell_timeout is defined
+  check_mode: "{{ _cis_check }}"
+  register: _ld_tmout
+
+- name: login_defs | nologin is not a valid shell
+  ansible.builtin.lineinfile:
+    path: /etc/shells
+    regexp: '/nologin\s*$'
+    state: absent
+  when: cis_run.shells is defined
+  check_mode: "{{ _cis_check }}"
+  register: _ld_shells
+
+- name: login_defs | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for i in _ld_items -%}
+        {%- set users = _ld_chage | selectattr('id', 'equalto', i.id) | map(attribute='user') | list -%}
+        {%- set skipped = _ld_chage | selectattr('id', 'equalto', i.id) | selectattr('lastchg', 'in', [none, 0]) | map(attribute='user') | list -%}
+        {%- if i.ok and not users -%}
+          {%- set _ = d.update({i.id: {'status': 'PASS', 'detail': i.key ~ ' ' ~ i.have}}) -%}
+        {%- else -%}
+          {%- set det = i.key ~ ' ' ~ (i.have | default('unset')) ~ ' -> ' ~ i.want ~ ((' ; users: ' ~ users | join(', ')) if users else '') ~ ((' ; NOT changed (no last-change date, would expire now): ' ~ skipped | join(', ')) if skipped else '') -%}
+          {%- set _ = d.update({i.id: {'status': ('FAIL' if (_cis_check or skipped) else 'FIXED'), 'detail': det}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for c in cis_run.useradd_inactive | default([]) -%}
+        {%- set dflt = (_ld_useradd.stdout | default('') | cis_kv(sep='=')).get('inactive', '-1') | int -%}
+        {%- set users = _ld_chage | selectattr('id', 'equalto', c.id) | map(attribute='user') | list -%}
+        {%- set ok = dflt >= 0 and dflt <= cis_inactive_days | int and not users -%}
+        {%- set _ = d.update({c.id: {'status': 'PASS' if ok else ('FAIL' if _cis_check else 'FIXED'), 'detail': 'INACTIVE ' ~ dflt ~ ((' ; users: ' ~ users | join(', ')) if users else '')}}) -%}
+      {%- endfor -%}
+      {%- for c in cis_run.umask | default([]) -%}
+        {%- set ch = (_ld_umask is changed and c.args.scope == 'users') or (_ld_umask2.results | default([]) | selectattr('changed') | list | length > 0) -%}
+        {%- set _ = d.update({c.id: {'status': ('FIXED' if not _cis_check else 'FAIL') if ch else 'PASS', 'detail': 'umask ' ~ cis_umask}}) -%}
+      {%- endfor -%}
+      {%- for c in cis_run.shell_timeout | default([]) -%}
+        {%- set _ = d.update({c.id: {'status': ('FIXED' if not _cis_check else 'FAIL') if _ld_tmout is changed else 'PASS', 'detail': 'TMOUT=' ~ cis_shell_timeout}}) -%}
+      {%- endfor -%}
+      {%- for c in cis_run.shells | default([]) -%}
+        {%- set _ = d.update({c.id: {'status': ('FIXED' if not _cis_check else 'FAIL') if _ld_shells is changed else 'PASS', 'detail': ''}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) | combine(_ld_r | cis_loop_status(cis_mode)) | combine(d) }}

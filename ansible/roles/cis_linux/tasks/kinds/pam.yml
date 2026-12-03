@@ -1,0 +1,298 @@
+---
+# PAM: settings files (faillock.conf, pwquality.conf, pwhistory.conf) and
+# the module stack.
+# - Debian/Ubuntu: pam-auth-update profiles (CIS content) in /usr/share/pam-configs
+# - RHEL 8+/Rocky/Alma/AL2023: authselect features (with-faillock,
+#   with-pwhistory, without-nullok)
+# - older systems without either tool: checked and reported; PAM files are
+#   not edited by hand (a broken PAM stack locks everybody out).
+# The safety net (backup of /etc/pam.d) is armed around this file.
+
+- name: pam | Setting values from the role variables
+  ansible.builtin.set_fact:
+    _pm_var:
+      faillock: {deny: "{{ cis_faillock_deny }}", unlock_time: "{{ cis_faillock_unlock_time }}"}
+      pwquality: {minlen: "{{ cis_pwquality_minlen }}", minclass: "{{ cis_pwquality_minclass }}"}
+      pwhistory: {remember: "{{ cis_pwhistory_remember }}"}
+    _pm_items: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.pam_conf | default([]) -%}
+        {%- set _ = out.append({'id': c.id, 'file': c.args.file, 'key': c.args.key, 'value': c.args.value, 'cmp': c.args.cmp}) -%}
+      {%- endfor -%}
+      {%- for c in cis_run.pam_conf_multi | default([]) -%}
+        {%- for k, v in c.args.settings.items() -%}
+          {%- set _ = out.append({'id': c.id, 'file': c.args.file, 'key': k, 'value': v, 'cmp': 'unlock' if k == 'unlock_time' else ('le_nonzero' if k == 'deny' else 'ge')}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: pam | Read the settings files
+  ansible.builtin.shell: |
+    for f in faillock pwquality pwhistory; do
+      p=/etc/security/$f.conf
+      if [ -f "$p" ]; then echo "##FILE $f"; grep -vE '^\s*(#|$)' "$p"; cat /etc/security/$f.conf.d/*.conf 2>/dev/null | grep -vE '^\s*(#|$)'; else echo "##MISSING $f"; fi
+    done
+    true
+  changed_when: false
+  check_mode: false
+  register: _pm_files
+
+- name: pam | Parse the settings
+  ansible.builtin.set_fact:
+    _pm_cur: >-
+      {%- set d = {} -%}{%- set cur = namespace(f='') -%}
+      {%- for l in _pm_files.stdout_lines -%}
+        {%- if l.startswith('##FILE ') -%}{%- set cur.f = l[7:] -%}{%- set _ = d.update({cur.f: {}}) -%}
+        {%- elif l.startswith('##MISSING ') -%}{%- set cur.f = '' -%}
+        {%- elif cur.f -%}
+          {%- set kv = l.split('=', 1) -%}
+          {%- set _ = d[cur.f].update({kv[0] | trim: (kv[1] | trim) if kv | length > 1 else ''}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ d }}
+
+- name: pam | Settings that need a change
+  ansible.builtin.set_fact:
+    _pm_todo: >-
+      {%- set out = [] -%}
+      {%- for i in _pm_items -%}
+        {%- set want = (_pm_var[i.file][i.key] | default(i.value)) | string -%}
+        {%- set exists = i.file in _pm_cur -%}
+        {%- set dflt = {'faillock': {'deny': '3', 'unlock_time': '600'},
+                        'pwquality': {'difok': '1', 'minlen': '8', 'minclass': '0', 'maxrepeat': '0', 'maxsequence': '0', 'dictcheck': '1', 'enforcing': '1'},
+                        'pwhistory': {'remember': '10'}} -%}
+        {%- set have = _pm_cur.get(i.file, {}).get(i.key) -%}
+        {%- set eff = have if have is not none else dflt.get(i.file, {}).get(i.key) -%}
+        {%- set ok = exists and eff is not none and (i.cmp == 'flag' and have is not none or (i.cmp != 'flag' and (eff | cis_cmp(want, i.cmp)))) -%}
+        {%- set _ = out.append(i | combine({'want': want, 'have': have, 'ok': ok, 'exists': exists or i.file == 'pwquality'})) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: pam | Write the settings
+  ansible.builtin.lineinfile:
+    path: "/etc/security/{{ item.file }}.conf"
+    regexp: '^\s*#?\s*{{ item.key }}\s*(=|$)'
+    line: "{{ item.key if item.cmp == 'flag' else item.key ~ ' = ' ~ item.want }}"
+    create: "{{ item.file == 'pwquality' }}"
+    mode: "0644"
+  loop: "{{ _pm_todo | rejectattr('ok') | selectattr('exists') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.file }}.conf {{ item.key }}"
+  check_mode: "{{ _cis_check }}"
+  register: _pm_set
+  ignore_errors: true
+
+# ------------------------------------------------------------- module stack
+- name: pam | Read the PAM stack
+  ansible.builtin.shell: |
+    echo "##TOOL $(command -v pam-auth-update >/dev/null && echo pam-auth-update || (command -v authselect >/dev/null && echo authselect) || echo none)"
+    a=$(authselect current --raw 2>/dev/null) || a=""
+    echo "##AUTHSELECT $(echo "$a" | head -1)"
+    cat /etc/pam.d/common-auth /etc/pam.d/common-account /etc/pam.d/common-password /etc/pam.d/system-auth /etc/pam.d/password-auth 2>/dev/null | grep -vE '^\s*#'
+  changed_when: false
+  check_mode: false
+  register: _pm_stack
+  when: cis_run.pam_stack is defined
+
+- name: pam | Work out the stack changes
+  ansible.builtin.set_fact:
+    _pm_tool: "{{ (_pm_stack.stdout_lines | select('match', '^##TOOL ') | first)[7:] }}"
+    _pm_as: "{{ (_pm_stack.stdout_lines | select('match', '^##AUTHSELECT') | first)[12:] | trim }}"
+    _pm_text: "{{ _pm_stack.stdout_lines | reject('match', '^##') | join('\n') }}"
+  when: cis_run.pam_stack is defined
+
+- name: pam | Check each feature
+  ansible.builtin.set_fact:
+    _pm_feat: >-
+      {%- set t = _pm_text -%}
+      {%- set unix_pw = t | regex_findall('(?m)^password\s.*pam_unix\.so.*$') | join(' ') -%}
+      {%- set ok = {
+          'unix': 'pam_unix.so' in t,
+          'faillock': 'pam_faillock.so' in t and t is search('pam_faillock\.so\s+preauth'),
+          'pwquality': 'pam_pwquality.so' in t or 'pam_cracklib.so' in t,
+          'pwhistory': 'pam_pwhistory.so' in t,
+          'pwhistory_use_authtok': t is search('pam_pwhistory\.so.*use_authtok'),
+          'unix_no_nullok': not (t is search('pam_unix\.so.*\snullok')),
+          'unix_no_remember': not (t is search('pam_unix\.so.*\sremember=')),
+          'unix_hash': unix_pw is search('sha512|yescrypt') or (_pm_tool == 'authselect'),
+          'unix_use_authtok': unix_pw is search('use_authtok'),
+          'authselect': _pm_as | length > 0} -%}
+      {{ ok }}
+  when: cis_run.pam_stack is defined
+
+# ---- Debian / Ubuntu: pam-auth-update profiles
+- name: pam | pam-auth-update profiles (CIS content)
+  ansible.builtin.copy:
+    dest: "/usr/share/pam-configs/{{ item.name }}"
+    content: "{{ item.content }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - name: faillock
+      need: faillock
+      content: |
+        Name: Enable pam_faillock to deny access
+        Default: yes
+        Priority: 0
+        Auth-Type: Primary
+        Auth:
+            [default=die] pam_faillock.so authfail
+    - name: faillock_notify
+      need: faillock
+      content: |
+        Name: Notify of failed login attempts and reset count upon success
+        Default: yes
+        Priority: 1024
+        Auth-Type: Primary
+        Auth:
+            requisite pam_faillock.so preauth
+        Account-Type: Primary
+        Account:
+            required pam_faillock.so
+    - name: pwhistory
+      need: pwhistory
+      content: |
+        Name: pwhistory password history checking
+        Default: yes
+        Priority: 1024
+        Password-Type: Primary
+        Password:
+            requisite pam_pwhistory.so remember={{ cis_pwhistory_remember }} enforce_for_root try_first_pass use_authtok
+  loop_control:
+    label: "{{ item.name }}"
+  when:
+    - cis_run.pam_stack is defined
+    - _pm_tool == 'pam-auth-update'
+    - item.need in (cis_run.pam_stack | map(attribute='args.feature') | list) or (item.need == 'pwhistory' and 'pwhistory_use_authtok' in (cis_run.pam_stack | map(attribute='args.feature') | list))
+    - not _pm_feat[item.need]
+  check_mode: "{{ _cis_check }}"
+  register: _pm_prof
+
+- name: pam | Remove nullok / remember from the unix profile
+  ansible.builtin.replace:
+    path: /usr/share/pam-configs/unix
+    regexp: '\s+(nullok|remember=\d+)\b'
+    replace: ''
+  when:
+    - cis_run.pam_stack is defined
+    - _pm_tool == 'pam-auth-update'
+    - (not _pm_feat.unix_no_nullok and 'unix_no_nullok' in (cis_run.pam_stack | map(attribute='args.feature') | list))
+      or (not _pm_feat.unix_no_remember and 'unix_no_remember' in (cis_run.pam_stack | map(attribute='args.feature') | list))
+  check_mode: "{{ _cis_check }}"
+  register: _pm_unix
+
+- name: pam | Apply the profiles
+  ansible.builtin.command: >-
+    pam-auth-update --enable unix
+    {{ 'faillock faillock_notify' if 'faillock' in (cis_run.pam_stack | map(attribute='args.feature') | list) else '' }}
+    {{ 'pwquality' if 'pwquality' in (cis_run.pam_stack | map(attribute='args.feature') | list) else '' }}
+    {{ 'pwhistory' if (cis_run.pam_stack | map(attribute='args.feature') | select('match', '^pwhistory') | list) else '' }}
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+  when:
+    - cis_run.pam_stack is defined
+    - _pm_tool == 'pam-auth-update'
+    - not _cis_check
+    - _pm_prof is changed or _pm_unix is changed or not (_pm_feat.pwquality and _pm_feat.unix)
+  changed_when: true
+  register: _pm_pau
+  ignore_errors: true
+
+# ---- RHEL family: authselect
+- name: pam | Select an authselect profile (cis_authselect_force)
+  ansible.builtin.shell: |
+    p=$(authselect list 2>/dev/null | awk '$2=="local"{print "local"}' | head -1)
+    authselect select ${p:-sssd} --force
+  when:
+    - cis_run.pam_stack is defined
+    - _pm_tool == 'authselect'
+    - _pm_as | length == 0
+    - cis_authselect_force | bool
+    - not _cis_check
+  changed_when: true
+  register: _pm_as_sel
+
+- name: pam | authselect features
+  ansible.builtin.command: "authselect enable-feature {{ item.f }}"
+  loop:
+    - {need: faillock, f: with-faillock}
+    - {need: pwhistory, f: with-pwhistory}
+    - {need: unix_no_nullok, f: without-nullok}
+  loop_control:
+    label: "{{ item.f }}"
+  when:
+    - cis_run.pam_stack is defined
+    - _pm_tool == 'authselect'
+    - _pm_as | length > 0 or _pm_as_sel is changed
+    - item.need in (cis_run.pam_stack | map(attribute='args.feature') | list)
+    - not _pm_feat[item.need]
+    - not _cis_check
+  changed_when: true
+  register: _pm_as_feat
+  failed_when: false
+
+- name: pam | authselect apply-changes
+  ansible.builtin.command: authselect apply-changes
+  when: _pm_as_feat is changed and not _cis_check
+  changed_when: true
+  failed_when: false
+
+- name: pam | Re-read the PAM stack
+  ansible.builtin.shell: cat /etc/pam.d/common-auth /etc/pam.d/common-account /etc/pam.d/common-password /etc/pam.d/system-auth /etc/pam.d/password-auth 2>/dev/null | grep -vE '^\s*#'
+  changed_when: false
+  check_mode: false
+  register: _pm_stack2
+  when: cis_run.pam_stack is defined and not _cis_check
+
+- name: pam | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set fixed = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- for i in _pm_todo -%}
+        {%- set stack = _pm_stack2.stdout | default(_pm_text | default('')) -%}
+        {%- set modline = stack | regex_findall('(?m)^.*pam_' ~ i.file ~ '\.so.*$') | join(' ') -%}
+        {%- set argval = (modline | regex_findall(i.key ~ '=(\\S+)') | first | default(none)) if i.cmp != 'flag' else (i.key if (' ' ~ i.key) in modline else none) -%}
+        {%- if not i.exists and argval and (i.cmp == 'flag' or (argval | cis_cmp(i.want, i.cmp))) -%}
+          {%- set _ = d.update({i.id: {'status': 'PASS', 'detail': i.key ~ ' set as a pam_' ~ i.file ~ ' module argument'}}) -%}
+        {%- elif not i.exists -%}
+          {%- set _ = d.update({i.id: {'status': 'FAIL', 'detail': '/etc/security/' ~ i.file ~ '.conf does not exist; set ' ~ i.key ~ ' as a pam_' ~ i.file ~ ' module argument per the CIS remediation'}}) -%}
+        {%- elif i.ok -%}
+          {%- if d.get(i.id, {}).get('status') not in ['FIXED', 'FAIL', 'ERROR'] -%}{%- set _ = d.update({i.id: {'status': 'PASS', 'detail': i.key ~ ' ' ~ (i.have | default(''))}}) -%}{%- endif -%}
+        {%- else -%}
+          {%- set _ = d.update({i.id: {'status': fixed, 'detail': i.key ~ ' ' ~ (i.have | default('unset', true)) ~ ' -> ' ~ i.want}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if cis_run.pam_stack is defined -%}
+        {%- set t = _pm_stack2.stdout | default(_pm_text) -%}
+        {%- set unix_pw = t | regex_findall('(?m)^password\s.*pam_unix\.so.*$') | join(' ') -%}
+        {%- set now = {
+            'unix': 'pam_unix.so' in t,
+            'faillock': 'pam_faillock.so' in t and t is search('pam_faillock\.so\s+preauth'),
+            'pwquality': 'pam_pwquality.so' in t or 'pam_cracklib.so' in t,
+            'pwhistory': 'pam_pwhistory.so' in t,
+            'pwhistory_use_authtok': t is search('pam_pwhistory\.so.*use_authtok'),
+            'unix_no_nullok': not (t is search('pam_unix\.so.*\snullok')),
+            'unix_no_remember': not (t is search('pam_unix\.so.*\sremember=')),
+            'unix_hash': unix_pw is search('sha512|yescrypt') or (_pm_tool == 'authselect'),
+            'unix_use_authtok': unix_pw is search('use_authtok'),
+            'authselect': _pm_as | length > 0 or _pm_as_sel is changed} -%}
+        {%- for c in cis_run.pam_stack -%}
+          {%- set f = c.args.feature -%}
+          {%- if _pm_tool == 'none' and not _pm_feat[f] -%}
+            {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'no pam-auth-update/authselect on this system: configure ' ~ f ~ ' per the CIS remediation (PAM files are not edited automatically)'}}) -%}
+          {%- elif f == 'authselect' and not now.authselect -%}
+            {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'no active authselect profile; review PAM, then set cis_authselect_force: true'}}) -%}
+          {%- elif _pm_feat[f] -%}
+            {%- set _ = d.update({c.id: {'status': 'PASS', 'detail': ''}}) -%}
+          {%- elif _cis_check -%}
+            {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': f ~ ' not configured'}}) -%}
+          {%- else -%}
+            {%- set why = ' could not be enabled: no active authselect profile (review PAM, then set cis_authselect_force: true)' if (_pm_tool == 'authselect' and not now.authselect)
+                      else ' could not be enabled automatically (authselect feature missing; use a custom profile per the CIS remediation)' -%}
+            {%- set _ = d.update({c.id: {'status': 'FIXED' if now[f] else 'FAIL', 'detail': f ~ (' enabled' if now[f] else why)}}) -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {{ cis_results | combine(d) | combine(_pm_set | cis_loop_status(cis_mode) | dict2items | selectattr('value.status', 'equalto', 'ERROR') | items2dict) }}

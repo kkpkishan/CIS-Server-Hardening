@@ -1,0 +1,103 @@
+---
+# sudo Defaults in /etc/sudoers.d/99-cis-hardening (read last, validated
+# with visudo). NOPASSWD / !authenticate are only removed with
+# cis_sudo_require_password (cloud users and Ansible usually have no sudo
+# password: removing them locks out administration). su is limited to the
+# empty group cis_su_group (admins use sudo).
+
+- name: sudo | Read the sudoers files
+  ansible.builtin.shell: cat /etc/sudoers /etc/sudoers.d/* 2>/dev/null | grep -vE '^\s*#' || true
+  changed_when: false
+  check_mode: false
+  register: _su_all
+
+- name: sudo | Defaults to write
+  ansible.builtin.set_fact:
+    _su_defaults: >-
+      {%- set m = {'use_pty': 'Defaults use_pty', 'logfile': 'Defaults logfile="' ~ cis_sudo_logfile ~ '"',
+                   'timestamp_timeout': 'Defaults timestamp_timeout=' ~ cis_sudo_timeout, 'pwfeedback': 'Defaults !pwfeedback',
+                   'visiblepw': 'Defaults !visiblepw', 'timestamp_type': 'Defaults timestamp_type=tty'} -%}
+      {{ cis_run.sudo | default([]) | map(attribute='args.setting') | select('in', m) | map('extract', m) | unique | list }}
+    _su_nopasswd_files: []
+
+- name: sudo | Write /etc/sudoers.d/99-cis-hardening
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/99-cis-hardening
+    content: |
+      # Managed by Ansible - CIS sudo settings (read last, so these win)
+      {% for l in _su_defaults %}
+      {{ l }}
+      {% endfor %}
+    owner: root
+    group: root
+    mode: "0440"
+    validate: visudo -cf %s
+  when: _su_defaults | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _su_w
+  ignore_errors: true
+
+- name: sudo | Files with NOPASSWD or !authenticate
+  ansible.builtin.shell: grep -lsE '^[^#]*(NOPASSWD|!authenticate)' /etc/sudoers /etc/sudoers.d/* || true
+  changed_when: false
+  check_mode: false
+  register: _su_np
+  when: cis_run.sudo | default([]) | selectattr('args.setting', 'in', ['nopasswd', 'authenticate']) | list | length > 0
+
+- name: sudo | Remove NOPASSWD / !authenticate (cis_sudo_require_password)
+  ansible.builtin.replace:
+    path: "{{ item }}"
+    regexp: '^([^#].*?)(NOPASSWD:\s*|!authenticate,?\s*)(.*)$'
+    replace: '\1\3'
+    validate: visudo -cf %s
+  loop: "{{ _su_np.stdout_lines | default([]) }}"
+  when: cis_sudo_require_password | bool
+  check_mode: "{{ _cis_check }}"
+  register: _su_np_fix
+  ignore_errors: true
+
+- name: sudo | Empty group for su
+  ansible.builtin.group:
+    name: "{{ cis_su_group }}"
+    state: present
+  when: cis_run.su_restrict is defined
+  check_mode: "{{ _cis_check }}"
+  register: _su_grp
+
+- name: sudo | Only members of the su group may use su
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/su
+    regexp: '^\s*auth\s+required\s+pam_wheel\.so'
+    line: "auth       required   pam_wheel.so use_uid group={{ cis_su_group }}"
+    insertafter: '^\s*auth\s+sufficient\s+pam_rootok\.so'
+  when: cis_run.su_restrict is defined
+  check_mode: "{{ _cis_check }}"
+  register: _su_pam
+  ignore_errors: true
+
+- name: sudo | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set all = _su_all.stdout | default('') -%}
+      {%- set fixed = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- for c in cis_run.sudo | default([]) -%}
+        {%- set s = c.args.setting -%}
+        {%- if s in ['nopasswd', 'authenticate'] -%}
+          {%- set files = _su_np.stdout_lines | default([]) -%}
+          {%- if not files -%}{%- set _ = d.update({c.id: {'status': 'PASS', 'detail': ''}}) -%}
+          {%- elif cis_sudo_require_password | bool -%}{%- set _ = d.update({c.id: {'status': fixed if _su_np_fix is changed else 'FAIL', 'detail': files | join(', ')}}) -%}
+          {%- else -%}{%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'kept (no sudo passwords' ~ (' - cloud default users' if _cis_cloud else '') ~ '): ' ~ files | join(', ') ~ '. Give admins passwords, set ansible_become_password and cis_sudo_require_password: true'}}) -%}
+          {%- endif -%}
+        {%- elif _su_w is failed -%}
+          {%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': _su_w.msg | default('') | truncate(200)}}) -%}
+        {%- else -%}
+          {%- set conflict = (s == 'use_pty' and '!use_pty' in all) or (s == 'timestamp_timeout' and all is search('timestamp_timeout=(-1|[2-9]\d|1[6-9]|\d{3,})')) -%}
+          {%- set _ = d.update({c.id: {'status': (fixed if _su_w is changed else 'PASS') if not conflict else 'FAIL', 'detail': ('conflicting value in another sudoers file' if conflict else '')}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for c in cis_run.su_restrict | default([]) -%}
+        {%- set members = (_cis_groups | selectattr('name', 'equalto', cis_su_group) | map(attribute='members') | first) | default([]) -%}
+        {%- set _ = d.update({c.id: {'status': (fixed if (_su_grp is changed or _su_pam is changed) else 'PASS'), 'detail': 'group ' ~ cis_su_group ~ (' members: ' ~ members | join(',') if members else ' (empty)')}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

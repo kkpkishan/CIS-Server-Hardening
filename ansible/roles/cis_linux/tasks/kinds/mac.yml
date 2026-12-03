@@ -1,0 +1,153 @@
+---
+# AppArmor (Debian/Ubuntu/SUSE) and SELinux (RHEL family).
+# SELinux is never switched straight from disabled to enforcing: disabled ->
+# permissive + relabel at the next boot; permissive -> enforcing only when no
+# AVC denial was logged (cis_selinux_enforce: auto).
+
+- name: mac | AppArmor status
+  ansible.builtin.shell: aa-status 2>/dev/null || apparmor_status 2>/dev/null || true
+  changed_when: false
+  check_mode: false
+  register: _mc_aa
+  when: cis_run.mac | selectattr('args.setting', 'match', '^apparmor') | list | length > 0
+
+- name: mac | AppArmor service enabled
+  ansible.builtin.systemd:
+    name: apparmor
+    enabled: true
+    state: started
+  when: cis_run.mac | selectattr('args.setting', 'match', '^apparmor') | list | length > 0 and 'apparmor.service' in _cis_unit_state
+  check_mode: "{{ _cis_check }}"
+  register: _mc_aa_svc
+  ignore_errors: true
+
+- name: mac | All AppArmor profiles enforcing (cis_apparmor_enforce_all)
+  ansible.builtin.shell: aa-enforce /etc/apparmor.d/* 2>&1 | tail -5
+  when:
+    - cis_run.mac | selectattr('args.setting', 'equalto', 'apparmor_enforce') | list | length > 0
+    - cis_apparmor_enforce_all | bool
+    - not _cis_check
+    - "'complain mode' in _mc_aa.stdout | default('') and not (_mc_aa.stdout | default('') is search('0 profiles are in complain mode'))"
+  changed_when: true
+  register: _mc_aa_enf
+  failed_when: false
+
+- name: mac | SELinux configuration
+  ansible.builtin.command: cat /etc/selinux/config
+  register: _mc_se_cfg_probe
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  when: cis_run.mac | selectattr('args.setting', 'match', '^selinux') | list | length > 0
+
+- name: mac | SELinux configuration (content)
+  ansible.builtin.command: cat /etc/selinux/config
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _mc_se_cfg
+  when: cis_run.mac | selectattr('args.setting', 'match', '^selinux') | list | length > 0 and _mc_se_cfg_probe.rc | default(1) == 0
+
+- name: mac | AVC denials logged recently
+  ansible.builtin.shell: ausearch -m avc -ts this-week 2>/dev/null | grep -c 'type=AVC' || true
+  changed_when: false
+  check_mode: false
+  register: _mc_avc
+  when: cis_run.mac | selectattr('args.setting', 'equalto', 'selinux_enforcing') | list | length > 0
+
+- name: mac | SELinux policy targeted
+  ansible.builtin.lineinfile:
+    path: /etc/selinux/config
+    regexp: '^\s*SELINUXTYPE='
+    line: SELINUXTYPE=targeted
+  when:
+    - cis_run.mac | selectattr('args.setting', 'equalto', 'selinux_policy') | list | length > 0
+    - _mc_se_cfg_probe.rc | default(1) == 0
+    - (_mc_se_cfg.stdout | default('') | cis_kv(sep='=')).get('selinuxtype', '') not in ['targeted', 'mls']
+  check_mode: "{{ _cis_check }}"
+  register: _mc_se_pol
+
+- name: mac | SELinux mode
+  ansible.builtin.set_fact:
+    _mc_se_mode: "{{ (_mc_se_cfg.stdout | default('') | cis_kv(sep='=')).get('selinux', 'disabled') | lower }}"
+    _mc_se_live: "{{ _cis_probe_kv.selinux | default('Disabled') | lower }}"
+  when: cis_run.mac | selectattr('args.setting', 'match', '^selinux') | list | length > 0
+
+- name: mac | SELinux from disabled to permissive (relabel at next boot)
+  when:
+    - cis_run.mac | selectattr('args.setting', 'in', ['selinux_not_disabled', 'selinux_enforcing']) | list | length > 0
+    - _mc_se_mode == 'disabled' or _mc_se_live == 'disabled'
+    - _mc_se_cfg_probe.rc | default(1) == 0
+    - not _cis_check
+  block:
+    - name: mac | SELINUX=permissive
+      ansible.builtin.lineinfile:
+        path: /etc/selinux/config
+        regexp: '^\s*SELINUX='
+        line: SELINUX=permissive
+      register: _mc_se_perm
+
+    - name: mac | Relabel the filesystem at the next boot
+      ansible.builtin.file:
+        path: /.autorelabel
+        state: touch
+        mode: "0644"
+        modification_time: preserve
+        access_time: preserve
+
+- name: mac | SELinux enforcing (no recent denials)
+  when:
+    - cis_run.mac | selectattr('args.setting', 'equalto', 'selinux_enforcing') | list | length > 0
+    - _mc_se_live == 'permissive'
+    - _mc_se_cfg_probe.rc | default(1) == 0
+    - cis_selinux_enforce == true or (cis_selinux_enforce == 'auto' and (_mc_avc.stdout | default('1') | int) == 0)
+    - not _cis_check
+  block:
+    - name: mac | SELINUX=enforcing
+      ansible.builtin.lineinfile:
+        path: /etc/selinux/config
+        regexp: '^\s*SELINUX='
+        line: SELINUX=enforcing
+      register: _mc_se_enf
+
+    - name: mac | setenforce 1
+      ansible.builtin.command: setenforce 1
+      changed_when: true
+
+- name: mac | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set aa = _mc_aa.stdout | default('') -%}
+      {%- set fixed = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- for c in cis_run.mac -%}
+        {%- set s = c.args.setting -%}
+        {%- if s is match('^selinux') and _mc_se_cfg_probe.rc | default(1) != 0 -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'SELinux policy is not installed (/etc/selinux/config missing): install selinux-policy-targeted'}}) -%}
+        {%- elif s == 'apparmor_loaded' -%}
+          {%- set bad = aa is search('[1-9][0-9]* processes are unconfined but have a profile defined') or not aa -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL' if bad else ('PASS' if _mc_aa_svc is not changed else fixed), 'detail': (aa | regex_findall('\d+ profiles are in \w+ mode') | join('; ')) or 'AppArmor not running'}}) -%}
+        {%- elif s == 'apparmor_enforce' -%}
+          {%- set complain = aa is search('[1-9][0-9]* profiles are in complain mode') -%}
+          {%- if not complain -%}{%- set _ = d.update({c.id: {'status': 'PASS', 'detail': 'no profile in complain mode'}}) -%}
+          {%- elif _mc_aa_enf is changed -%}{%- set _ = d.update({c.id: {'status': 'FIXED', 'detail': 'all profiles set to enforce'}}) -%}
+          {%- else -%}{%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'profiles in complain mode; set cis_apparmor_enforce_all: true after testing the applications'}}) -%}
+          {%- endif -%}
+        {%- elif s == 'selinux_policy' -%}
+          {%- set _ = d.update({c.id: {'status': fixed if _mc_se_pol is changed else 'PASS', 'detail': 'SELINUXTYPE'}}) -%}
+        {%- elif s == 'selinux_not_disabled' -%}
+          {%- if _mc_se_mode | default('') == 'disabled' or _mc_se_live | default('') == 'disabled' -%}
+            {%- set _ = d.update({c.id: {'status': 'REBOOT' if _mc_se_perm is changed else 'FAIL', 'detail': 'SELinux was disabled; permissive + relabel after reboot'}}) -%}
+          {%- else -%}{%- set _ = d.update({c.id: {'status': 'PASS', 'detail': _mc_se_live | default('')}}) -%}
+          {%- endif -%}
+        {%- elif s == 'selinux_enforcing' -%}
+          {%- if _mc_se_live | default('') == 'enforcing' and _mc_se_mode | default('') == 'enforcing' -%}
+            {%- set _ = d.update({c.id: {'status': 'PASS', 'detail': 'enforcing'}}) -%}
+          {%- elif _mc_se_enf is changed -%}
+            {%- set _ = d.update({c.id: {'status': 'FIXED', 'detail': 'set to enforcing'}}) -%}
+          {%- else -%}
+            {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'not enforcing (' ~ _mc_se_live | default('') ~ '); ' ~ (_mc_avc.stdout | default('?')) ~ ' AVC denials this week - fix them, then set cis_selinux_enforce: true'}}) -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

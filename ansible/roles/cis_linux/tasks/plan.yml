@@ -1,0 +1,88 @@
+---
+# Work out, for this host, which controls run and how.
+
+- name: plan | Resolve workload conditions (auto = detected)
+  ansible.builtin.set_fact:
+    _cis_conditions:
+      container_host: "{{ _cis_detected.container_host | bool if cis_container_host == 'auto' else cis_container_host | bool }}"
+      routes_traffic: >-
+        {{ (_cis_probe_kv.ip_forward | default('0') == '1' and not (_cis_detected.container_host | bool))
+           if cis_routes_traffic == 'auto' else cis_routes_traffic | bool }}
+      multi_nic: "{{ _cis_detected.multi_nic | bool if cis_multi_nic == 'auto' else cis_multi_nic | bool }}"
+      ipv6_enabled: "{{ _cis_detected.ipv6_enabled | bool if cis_ipv6_enabled == 'auto' else cis_ipv6_enabled | bool }}"
+      uefi_boot: "{{ _cis_detected.uefi_boot | bool if cis_uefi_boot == 'auto' else cis_uefi_boot | bool }}"
+      uses_snaps: "{{ _cis_detected.uses_snaps | bool if cis_uses_snaps == 'auto' else cis_uses_snaps | bool }}"
+      uses_nfs: "{{ _cis_detected.uses_nfs | bool if cis_uses_nfs == 'auto' else cis_uses_nfs | bool }}"
+      ssh_forwarding: "{{ cis_ssh_forwarding | bool }}"
+      key_only_admins: "{{ _cis_detected.key_only_admins | bool if cis_key_only_admins == 'auto' else cis_key_only_admins | bool }}"
+
+- name: plan | Decide which controls run on this host
+  ansible.builtin.set_fact:
+    cis_plan_all: >-
+      {{ cis_controls | cis_plan({
+           'level': cis_level, 'profile': cis_profile, 'stig': _cis_bench.stig,
+           'platform': _cis_platform, 'conditions': _cis_conditions,
+           'only': cis_only_controls, 'skip': cis_skip_controls,
+           'logging_method': _cis_logging_method, 'firewall_tool': _cis_firewall_tool,
+           'firewall_enabled': cis_firewall | bool, 'time_daemon': _cis_time_daemon,
+           'gdm_installed': _cis_gdm_installed }) }}
+
+- name: plan | Group the controls by kind
+  ansible.builtin.set_fact:
+    cis_run: "{{ cis_plan_all | cis_by_kind }}"
+    cis_results: "{{ cis_plan_all | cis_initial_results }}"
+    _cis_cloud: "{{ _cis_platform in ['aws', 'azure', 'gcp'] }}"
+
+# ---------------------------------------------------------------- partitions
+- name: plan | Find missing separate partitions
+  ansible.builtin.set_fact:
+    _cis_part_missing: >-
+      {{ cis_run.partition | default([]) | map(attribute='args.path')
+         | reject('in', _cis_mounts | map(attribute='mount') | list)
+         | reject('in', ['/tmp', '/dev/shm']) | unique | list }}
+    _cis_tmp_missing: >-
+      {{ (cis_run.partition | default([]) | map(attribute='args.path') | select('equalto', '/tmp') | list | length > 0)
+         and ('/tmp' not in (_cis_mounts | map(attribute='mount') | list)) }}
+
+- name: plan | Find empty disks that could hold them
+  ansible.builtin.set_fact:
+    _cis_empty_disks: >-
+      {%- set used = _cis_mounts | map(attribute='device') | map('regex_replace', '^/dev/', '') | list -%}
+      {%- set out = [] -%}
+      {%- for name, d in (ansible_facts.devices | default({})).items() -%}
+        {%- if not (name is match('^(loop|ram|sr|zram|dm-|md|fd|nbd)'))
+              and (d.partitions | default({}) | length == 0)
+              and (d.holders | default([]) | length == 0)
+              and (d.removable | default('0') == '0')
+              and (used | select('match', '^' ~ name) | list | length == 0)
+              and ((d.sectors | default(0) | int) * (d.sectorsize | default(512) | int) > 1073741824) -%}
+          {%- set _ = out.append('/dev/' ~ name ~ ' (' ~ d.size | default('?') ~ ')') -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ out }}
+    _cis_partition_devices: "{{ cis_partition_devices | default({}) }}"
+    _cis_partition_lvm_disk: "{{ cis_partition_lvm_disk | default('') }}"
+
+# ---------------------------------------------------------------- services
+- name: plan | Running services that CIS says should not be in use
+  ansible.builtin.set_fact:
+    _cis_running_off: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.svc_off | default([]) -%}
+        {%- for s in c.args.svcs | default([]) -%}
+          {%- set u = s if '.' in s else s ~ '.service' -%}
+          {%- if _cis_unit_active.get(u) == 'active' and u not in out
+                and (u | regex_replace('\.(service|socket)$', '')) not in cis_allowed_services -%}
+            {%- set _ = out.append(u) -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+
+# ---------------------------------------------------------------- ssh users
+- name: plan | Users that keep SSH access (AllowUsers)
+  ansible.builtin.set_fact:
+    _cis_ssh_allow_users: >-
+      {{ (cis_sshd_allow_users if cis_sshd_allow_users | length > 0 else
+          ([_cis_login_user] + (_cis_interactive_users | map(attribute='name') | list) + cis_sshd_allow_users_extra))
+         | unique | list }}

@@ -1,0 +1,123 @@
+---
+# Kernel parameters. A parameter is compliant when the running value AND the
+# value applied at boot (sysctl.d files in systemd order, last one wins) are
+# the CIS value. Only non-compliant parameters are written, to
+# /etc/sysctl.d/99-zz-cis-hardening.conf (sorts after the distribution and
+# cloud files, so it wins at boot), and set now. Lines in other /etc files
+# that set a different value are commented out.
+# Parameters this kernel does not have (IPv6 disabled, no Yama) are N/A.
+
+- name: sysctl | Running values
+  ansible.builtin.command: sysctl -a
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _sc_all
+
+- name: sysctl | Values applied at boot
+  ansible.builtin.shell: |
+    declare -A files
+    for d in /lib/sysctl.d /usr/lib/sysctl.d /usr/local/lib/sysctl.d /run/sysctl.d /etc/sysctl.d; do
+      for f in "$d"/*.conf; do [ -e "$f" ] && files[$(basename "$f")]="$f"; done
+    done
+    for k in $(printf '%s\n' "${!files[@]}" | sort); do
+      grep -HE '^\s*[^#;[:space:]]+\s*=' "${files[$k]}" 2>/dev/null
+    done
+    [ -f /etc/sysctl.conf ] && grep -HE '^\s*[^#;[:space:]]+\s*=' /etc/sysctl.conf
+    true
+  args:
+    executable: /bin/bash
+  changed_when: false
+  check_mode: false
+  register: _sc_boot
+
+- name: sysctl | Compare with CIS
+  ansible.builtin.set_fact:
+    _sc_items: >-
+      {%- set run = {} -%}
+      {%- for l in _sc_all.stdout_lines -%}
+        {%- set kv = l.split('=', 1) -%}
+        {%- if kv | length == 2 -%}{%- set _ = run.update({kv[0] | trim: kv[1] | trim | regex_replace('\s+', ' ')}) -%}{%- endif -%}
+      {%- endfor -%}
+      {%- set boot = {} -%}{%- set where = {} -%}
+      {%- for l in _sc_boot.stdout_lines -%}
+        {%- set fk = l.split(':', 1) -%}
+        {%- if fk | length == 2 -%}
+          {%- set kv = fk[1].split('=', 1) -%}
+          {%- set k = kv[0] | trim | regex_replace('/', '.') -%}
+          {%- set _ = boot.update({k: kv[1] | trim | regex_replace('\s+', ' ')}) -%}
+          {%- set _ = where.update({k: fk[0]}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- set out = [] -%}
+      {%- for c in cis_run.sysctl -%}
+        {%- for k, v in c.args.params.items() -%}
+          {%- set want = (cis_sysctl_overrides | default({})).get(k, v) | string -%}
+          {%- set _ = out.append({'id': c.id, 'key': k, 'value': want, 'exists': k in run,
+                                  'run': run.get(k), 'boot': boot.get(k), 'file': where.get(k, ''),
+                                  'ok': run.get(k) == want and boot.get(k) == want}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: sysctl | /etc/sysctl.d exists
+  ansible.builtin.file:
+    path: /etc/sysctl.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  when: not _cis_check
+
+- name: sysctl | Set the parameters that are not compliant
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/99-zz-cis-hardening.conf
+    sysctl_set: true
+    reload: false
+    state: present
+  loop: "{{ _sc_items | selectattr('exists') | rejectattr('ok') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.key }}={{ item.value }} (now {{ item.run }}, boot {{ item.boot | default('unset', true) }})"
+  when: not _cis_check
+  register: _sc_r
+  ignore_errors: true
+
+- name: sysctl | Comment out conflicting values in other /etc files
+  ansible.builtin.replace:
+    path: "{{ item.file }}"
+    regexp: '^(\s*{{ item.key | regex_escape }}\s*=\s*(?!{{ item.value | regex_escape }}\s*$).*)$'
+    replace: '# \1  # disabled by CIS hardening, see /etc/sysctl.d/99-zz-cis-hardening.conf'
+  loop: >-
+    {{ _sc_items | selectattr('exists') | rejectattr('ok') | selectattr('file', 'match', '^/etc/')
+       | rejectattr('file', 'equalto', '/etc/sysctl.d/99-zz-cis-hardening.conf') | list }}
+  loop_control:
+    label: "{{ item.file }} {{ item.key }}"
+  when: not _cis_check
+  register: _sc_conf
+  ignore_errors: true
+
+- name: sysctl | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set order = ['ERROR', 'FAIL', 'FIXED', 'PASS', 'NA'] -%}
+      {%- for i in _sc_items -%}
+        {%- if not i.exists -%}
+          {%- set st = {'status': 'NA', 'detail': i.key ~ ' does not exist in this kernel (feature disabled)'} -%}
+        {%- elif i.ok -%}
+          {%- set st = {'status': 'PASS', 'detail': i.key ~ ' = ' ~ i.value} -%}
+        {%- elif _cis_check -%}
+          {%- set st = {'status': 'FAIL', 'detail': i.key ~ ': running ' ~ i.run ~ ', at boot ' ~ (i.boot | default('unset', true)) ~ ((' (' ~ i.file ~ ')') if i.file else '') ~ ', CIS ' ~ i.value} -%}
+        {%- else -%}
+          {%- set r = (_sc_r.results | default([]) | selectattr('item.key', 'defined') | selectattr('item.key', 'equalto', i.key) | list | first) | default({}) -%}
+          {%- set st = {'status': 'ERROR' if r.failed | default(false) else 'FIXED',
+                        'detail': (r.msg | default('') | truncate(200)) if r.failed | default(false) else i.key ~ ' = ' ~ i.value ~ ' (was ' ~ i.run ~ ')'} -%}
+        {%- endif -%}
+        {%- set prev = d.get(i.id) -%}
+        {%- if prev is none or order.index(st.status) < order.index(prev.status) or (prev.status == 'NA') -%}
+          {%- set _ = d.update({i.id: st}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

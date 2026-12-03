@@ -1,0 +1,267 @@
+---
+# cis_linux: apply or audit one CIS Benchmark on a Linux host.
+#
+# Flow: prepare (benchmark + facts) -> questions (platform, partitions,
+# services, confirmation) -> kinds in a safe order -> access-critical kinds
+# (sshd, sudo, PAM, firewall) inside the safety net -> CIS audit commands ->
+# report.  Each kind records a status per control in cis_results.
+
+- name: CIS | Prepare
+  ansible.builtin.import_tasks: prepare.yml
+  tags: [always]
+
+- name: CIS | Questions and plan
+  ansible.builtin.import_tasks: questions.yml
+  tags: [always]
+
+- name: CIS | Show what this run does
+  ansible.builtin.debug:
+    msg:
+      - "Benchmark : {{ _cis_bench.title }} ({{ _cis_bench.slug }})"
+      - "Mode      : {{ cis_mode }}, level {{ cis_level }} {{ cis_profile }}, platform {{ _cis_platform }}"
+      - "Controls  : {{ cis_plan_all | selectattr('run') | list | length }} run / {{ cis_plan_all | length }} total"
+      - "Kinds     : {{ cis_run.keys() | sort | join(', ') }}"
+  tags: [always]
+
+- name: CIS | Run the controls
+  block:
+    - name: CIS | Packages that later controls need
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: pkg_present
+        _kinds: ['pkg_present']
+      when: cis_run.pkg_present is defined
+
+    - name: CIS | Partitions and mount options
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: partitions
+        _kinds: ['mount_opt', 'partition']
+      when: cis_run.partition is defined or cis_run.mount_opt is defined
+
+    - name: CIS | Kernel modules
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: kmod
+        _kinds: ['kmod']
+      when: cis_run.kmod is defined
+
+    - name: CIS | Kernel parameters
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: sysctl
+        _kinds: ['sysctl']
+      when: cis_run.sysctl is defined
+
+    - name: CIS | Core dumps
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: coredump
+        _kinds: ['coredump']
+      when: cis_run.coredump is defined
+
+    - name: CIS | Package manager settings
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: pkg_repo
+        _kinds: ['pkg_repo']
+      when: cis_run.pkg_repo is defined
+
+    - name: CIS | Services not in use
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: svc_off
+        _kinds: ['svc_off']
+      when: cis_run.svc_off is defined
+
+    - name: CIS | Packages not installed
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: pkg_absent
+        _kinds: ['pkg_absent']
+      when: cis_run.pkg_absent is defined
+
+    - name: CIS | Services enabled
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: svc_on
+        _kinds: ['svc_on']
+      when: cis_run.svc_on is defined
+
+    - name: CIS | Time synchronization
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: timesync
+        _kinds: ['timesync']
+      when: cis_run.timesync is defined
+
+    - name: CIS | Login banners
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: banner
+        _kinds: ['banner']
+      when: cis_run.banner is defined
+
+    - name: CIS | GNOME display manager
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: gdm
+        _kinds: ['gdm']
+      when: cis_run.gdm is defined
+
+    - name: CIS | Password and account policy
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: login_defs
+        _kinds: ['login_defs', 'shell_timeout', 'shells', 'umask', 'useradd_inactive']
+      when: cis_run.login_defs is defined or cis_run.useradd_inactive is defined or cis_run.umask is defined
+            or cis_run.shell_timeout is defined or cis_run.shells is defined
+
+    - name: CIS | Local accounts
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: accounts
+        _kinds: ['accounts', 'dot_files', 'home_dirs']
+      when: cis_run.accounts is defined or cis_run.home_dirs is defined or cis_run.dot_files is defined
+
+    - name: CIS | cron and at access
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: cron_access
+        _kinds: ['cron_access']
+      when: cis_run.cron_access is defined
+
+    - name: CIS | Mail transfer agent
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: mta_local
+        _kinds: ['mta_local']
+      when: cis_run.mta_local is defined
+
+    - name: CIS | Wireless interfaces
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: wireless
+        _kinds: ['wireless']
+      when: cis_run.wireless is defined
+
+    - name: CIS | journald and rsyslog
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: logging
+        _kinds: ['journald', 'logfiles', 'rsyslog']
+      when: cis_run.journald is defined or cis_run.rsyslog is defined or cis_run.logfiles is defined
+
+    - name: CIS | auditd configuration and rules
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: auditd
+        _kinds: ['audit_priv', 'audit_rules', 'auditd_conf']
+      when: cis_run.auditd_conf is defined or cis_run.audit_rules is defined or cis_run.audit_priv is defined
+
+    - name: CIS | Bootloader
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: grub
+        _kinds: ['grub_args', 'grub_password']
+      when: cis_run.grub_args is defined or cis_run.grub_password is defined
+
+    - name: CIS | AppArmor / SELinux
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: mac
+        _kinds: ['mac']
+      when: cis_run.mac is defined
+
+    - name: CIS | File permissions
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: perm
+        _kinds: ['perm', 'perm_special']
+      when: cis_run.perm is defined or cis_run.perm_special is defined
+
+    - name: CIS | AIDE
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: aide
+        _kinds: ['aide']
+      when: cis_run.aide is defined
+
+    # -------------------------------------------- access-critical changes
+    - name: CIS | Arm the rollback job
+      when:
+        - cis_mode == 'apply'
+        - cis_safety_net | bool
+      block:
+        - name: CIS | Arm the rollback job
+          ansible.builtin.include_tasks: safety/arm.yml
+      rescue:
+        - name: CIS | Safety net could not be armed - access changes are skipped
+          ansible.builtin.set_fact:
+            _cis_no_access_changes: "{{ ansible_failed_result.msg | default('failed') | string | truncate(200) }}"
+            cis_results: >-
+              {%- set d = {} -%}
+              {%- for k in ['crypto_policy', 'sshd', 'sshd_access', 'sudo', 'su_restrict', 'pam_conf', 'pam_conf_multi', 'pam_stack', 'firewall'] -%}
+                {%- for c in cis_run[k] | default([]) -%}
+                  {%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': 'not changed: the rollback safety net could not be armed (' ~ (ansible_failed_result.msg | default('') | string | truncate(150)) ~ ')'}}) -%}
+                {%- endfor -%}
+              {%- endfor -%}
+              {{ cis_results | combine(d) }}
+
+    - name: CIS | System-wide crypto policy
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: crypto_policy
+        _kinds: ['crypto_policy']
+      when: cis_run.crypto_policy is defined and _cis_no_access_changes is not defined
+
+    - name: CIS | SSH server
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: sshd
+        _kinds: ['sshd', 'sshd_access']
+      when: (cis_run.sshd is defined or cis_run.sshd_access is defined) and _cis_sshd_bin | length > 0 and _cis_no_access_changes is not defined
+
+    - name: CIS | sudo and su
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: sudo
+        _kinds: ['su_restrict', 'sudo']
+      when: (cis_run.sudo is defined or cis_run.su_restrict is defined) and _cis_no_access_changes is not defined
+
+    - name: CIS | PAM
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: pam
+        _kinds: ['pam_conf', 'pam_conf_multi', 'pam_stack']
+      when: (cis_run.pam_conf is defined or cis_run.pam_conf_multi is defined or cis_run.pam_stack is defined) and _cis_no_access_changes is not defined
+
+    - name: CIS | Host firewall
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: firewall
+        _kinds: ['firewall']
+      when: cis_run.firewall is defined and _cis_no_access_changes is not defined
+
+    - name: CIS | Check that Ansible can still log in, then disarm the rollback
+      ansible.builtin.include_tasks: safety/disarm.yml
+      when:
+        - cis_mode == 'apply'
+        - cis_safety_net | bool
+        - _cis_no_access_changes is not defined
+
+    # -------------------------------------------- slow scans
+    - name: CIS | Filesystem scans
+      ansible.builtin.include_tasks: run_kind.yml
+      vars:
+        _kind_file: fs_scan
+        _kinds: ['fs_scan']
+      when: cis_run.fs_scan is defined and cis_fs_scan | bool
+
+  always:
+    - name: CIS | Run the benchmark's own audit commands
+      ansible.builtin.include_tasks: audit_runner.yml
+      when: cis_run_cis_audit | bool
+
+    - name: CIS | Write the report
+      ansible.builtin.include_tasks: report.yml

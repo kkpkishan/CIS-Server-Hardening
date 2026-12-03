@@ -1,0 +1,10 @@
+---
+# Example: this server has two extra EBS volumes for the CIS partitions.
+# Use the stable /dev/disk/by-id path on AWS (NVMe names can change).
+# The disks must be EMPTY - they are formatted.
+# cis_partition_devices:
+#   /var/log: /dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_vol0123456789abcdef0
+#   /var/log/audit: /dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_vol0fedcba9876543210
+#
+# Or one disk split with LVM for every missing partition:
+# cis_partition_lvm_disk: /dev/nvme1n1

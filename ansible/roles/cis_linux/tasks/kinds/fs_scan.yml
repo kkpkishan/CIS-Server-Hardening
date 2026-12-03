@@ -1,0 +1,64 @@
+---
+# Filesystem scans on local filesystems: world-writable files and
+# directories, files without owner/group, SUID/SGID programs.
+# World-writable directories get the sticky bit (safe). Files are only
+# changed with cis_fix_world_writable_files; the rest is reported.
+
+- name: fs_scan | Scan local filesystems (can take a few minutes)
+  ansible.builtin.shell: |
+    excl='-path /proc -prune -o -path /sys -prune -o -path /run -prune -o -path /var/lib/docker -prune -o -path /var/lib/containerd -prune -o -path /var/lib/kubelet/pods -prune -o -path /snap -prune'
+    for m in $(findmnt -Dkerno fstype,target | awk '$1 !~ /^(nfs|nfs4|cifs|smb3|proc|sysfs|tmpfs|devtmpfs|cgroup|cgroup2|overlay|squashfs|autofs|fuse.*|ceph|glusterfs|9p|iso9660|udf|vfat)$/ {print $2}'); do
+      find "$m" -xdev \( $excl \) -o -type d -perm -0002 ! -perm -1000 -print 2>/dev/null | sed 's/^/WWDIR /'
+      find "$m" -xdev \( $excl \) -o -type f -perm -0002 -print 2>/dev/null | sed 's/^/WWFILE /'
+      find "$m" -xdev \( $excl \) -o \( -nouser -o -nogroup \) -print 2>/dev/null | sed 's/^/UNOWNED /'
+      find "$m" -xdev \( $excl \) -o -type f -perm /6000 -print 2>/dev/null | sed 's/^/SUID /'
+    done | sort -u
+  args:
+    executable: /bin/bash
+  changed_when: false
+  check_mode: false
+  register: _fs
+  async: "{{ cis_fs_scan_timeout | int }}"
+  poll: 15
+  failed_when: false
+
+- name: fs_scan | Sticky bit on world-writable directories
+  ansible.builtin.command: "chmod +t {{ item[6:] | quote }}"
+  loop: "{{ _fs.stdout_lines | default([]) | select('match', '^WWDIR ') | list }}"
+  when: not _cis_check
+  changed_when: true
+  failed_when: false
+
+- name: fs_scan | Remove world write from files (cis_fix_world_writable_files)
+  ansible.builtin.command: "chmod o-w {{ item[7:] | quote }}"
+  loop: "{{ _fs.stdout_lines | default([]) | select('match', '^WWFILE ') | list }}"
+  when: cis_fix_world_writable_files | bool and not _cis_check
+  changed_when: true
+  failed_when: false
+
+- name: fs_scan | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set L = _fs.stdout_lines | default([]) -%}
+      {%- set ww_dirs = L | select('match', '^WWDIR ') | map('regex_replace', '^WWDIR ', '') | list -%}
+      {%- set ww_files = L | select('match', '^WWFILE ') | map('regex_replace', '^WWFILE ', '') | list -%}
+      {%- set unowned = L | select('match', '^UNOWNED ') | map('regex_replace', '^UNOWNED ', '') | list -%}
+      {%- set suid = L | select('match', '^SUID ') | map('regex_replace', '^SUID ', '') | list -%}
+      {%- set d = {} -%}
+      {%- for c in cis_run.fs_scan -%}
+        {%- set k = c.args.check -%}
+        {%- if _fs.rc | default(0) != 0 and not L -%}
+          {%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': 'scan failed or timed out (cis_fs_scan_timeout)'}}) -%}
+        {%- elif k in ['world_writable', 'sticky'] -%}
+          {%- set files_left = ww_files if not (cis_fix_world_writable_files | bool) or _cis_check else [] -%}
+          {%- if not ww_dirs and not ww_files -%}{%- set _ = d.update({c.id: {'status': 'PASS', 'detail': ''}}) -%}
+          {%- elif (k == 'sticky' or not files_left) and not _cis_check -%}{%- set _ = d.update({c.id: {'status': 'FIXED', 'detail': (ww_dirs | length) ~ ' directories got the sticky bit' ~ ((', ' ~ ww_files | length ~ ' files fixed') if ww_files and k == 'world_writable' else '')}}) -%}
+          {%- else -%}{%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': ((ww_dirs | length) ~ ' dirs without sticky bit; ' if ww_dirs else '') ~ (ww_files | length) ~ ' world-writable files: ' ~ ww_files[:10] | join(', ')}}) -%}
+          {%- endif -%}
+        {%- elif k == 'unowned' -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL' if unowned else 'PASS', 'detail': (unowned | length ~ ' found: ' ~ unowned[:10] | join(', ')) if unowned else ''}}) -%}
+        {%- elif k == 'suid' -%}
+          {%- set _ = d.update({c.id: {'status': 'MANUAL', 'detail': (suid | length) ~ ' SUID/SGID programs - review: ' ~ suid[:15] | join(', ')}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

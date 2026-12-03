@@ -1,0 +1,11 @@
+---
+# Copy to vault.yml, fill in, then encrypt:
+#   ansible-vault encrypt inventories/<name>/group_vars/all/vault.yml
+# Run playbooks with --ask-vault-pass (or vault_password_file outside the repo).
+
+vault_onprem_ssh_password: "change-me"
+vault_onprem_become_password: "change-me"
+vault_windows_admin_password: "change-me"
+
+# GRUB bootloader password hash (grub-mkpasswd-pbkdf2 / grub2-setpassword output):
+# cis_grub_password_hash: "grub.pbkdf2.sha512.600000.ABC...DEF"

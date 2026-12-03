@@ -1,0 +1,6265 @@
+{
+ "cis_benchmark": {
+  "slug": "red_hat_enterprise_linux_9_stig_v1.0.0",
+  "folder": "CIS_Red_Hat_Enterprise_Linux_9_STIG_Benchmark_v1.0.0",
+  "os": "Red-Hat-Enterprise-Linux",
+  "title": "CIS Red Hat Enterprise Linux 9 STIG Benchmark v1.0.0",
+  "family": "RedHat",
+  "match": {
+   "dist": [
+    "RedHat"
+   ],
+   "major": "9",
+   "family_fallback": true
+  },
+  "archive": false,
+  "stig": true,
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "controls": 452
+ },
+ "cis_controls": [
+  {
+   "id": "1.1",
+   "title": "RHEL-09-171011 - RHEL 9 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a graphical user logon.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.2",
+   "title": "RHEL-09-211010 - RHEL 9 must be a vendor-supported release.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.3",
+   "title": "RHEL-09-211015 - RHEL 9 vendor packaged system security patches and updates must be installed and up to date.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.4",
+   "title": "RHEL-09-211020 - RHEL 9 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a command line user logon.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.5",
+   "title": "RHEL-09-211030 - The graphical display manager must not be the default target on RHEL 9 unless approved.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.6",
+   "title": "RHEL-09-211035 - RHEL 9 must enable the hardware random number generator entropy gatherer service.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.7",
+   "title": "RHEL-09-211040 - RHEL 9 systemd-journald service must be enabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.8",
+   "title": "RHEL-09-211045 - The systemd Ctrl-Alt-Delete burst key sequence in RHEL 9 must be disabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.9",
+   "title": "RHEL-09-211050 - The x86 Ctrl-Alt-Delete key sequence must be disabled on RHEL 9.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.10",
+   "title": "RHEL-09-211055 - RHEL 9 debug-shell systemd service must be disabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.11",
+   "title": "RHEL-09-212010 - RHEL 9 must require a boot loader superuser password.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "root-recovery"
+   ]
+  },
+  {
+   "id": "1.12",
+   "title": "RHEL-09-212015 - RHEL 9 must disable the ability of systemd to spawn an interactive boot process.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "Checked only (systemd.confirm_spawn must not be enabled)."
+   }
+  },
+  {
+   "id": "1.13",
+   "title": "RHEL-09-212020 - RHEL 9 must require a unique superusers name upon booting into single-user and maintenance modes.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "root-recovery"
+   ]
+  },
+  {
+   "id": "1.14",
+   "title": "RHEL-09-212025 - RHEL 9 /boot/grub2/grub.cfg file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.15",
+   "title": "RHEL-09-212030 - RHEL 9 /boot/grub2/grub.cfg file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.16",
+   "title": "RHEL-09-212035 - RHEL 9 must disable virtual system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.17",
+   "title": "RHEL-09-212040 - RHEL 9 must clear the page allocator to prevent use-after-free attacks.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.18",
+   "title": "RHEL-09-212045 - RHEL 9 must clear memory when it is freed to prevent use-after-free attacks.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.19",
+   "title": "RHEL-09-212050 - RHEL 9 must enable mitigations against processor-based vulnerabilities.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.20",
+   "title": "RHEL-09-212055 - RHEL 9 must enable auditing of processes that start prior to the audit daemon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "kernel-cmdline"
+   ]
+  },
+  {
+   "id": "1.21",
+   "title": "RHEL-09-213010 - RHEL 9 must restrict access to the kernel message buffer.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.dmesg_restrict": "1"
+    }
+   }
+  },
+  {
+   "id": "1.22",
+   "title": "RHEL-09-213015 - RHEL 9 must prevent kernel profiling by nonprivileged users.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.perf_event_paranoid": "2"
+    }
+   }
+  },
+  {
+   "id": "1.23",
+   "title": "RHEL-09-213020 - RHEL 9 must prevent the loading of a new kernel for later execution.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.kexec_load_disabled": "1"
+    }
+   }
+  },
+  {
+   "id": "1.24",
+   "title": "RHEL-09-213025 - RHEL 9 must restrict exposed kernel pointer addresses access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.kptr_restrict": "1"
+    }
+   }
+  },
+  {
+   "id": "1.25",
+   "title": "RHEL-09-213030 - RHEL 9 must enable kernel parameters to enforce discretionary access control on hardlinks.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "fs.protected_hardlinks": "1"
+    }
+   }
+  },
+  {
+   "id": "1.26",
+   "title": "RHEL-09-213035 - RHEL 9 must enable kernel parameters to enforce discretionary access control on symlinks.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "fs.protected_symlinks": "1"
+    }
+   }
+  },
+  {
+   "id": "1.27",
+   "title": "RHEL-09-213040 - RHEL 9 must disable the kernel.core_pattern.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.28",
+   "title": "RHEL-09-213045 - RHEL 9 must be configured to disable the Asynchronous Transfer Mode kernel module.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.29",
+   "title": "RHEL-09-213050 - RHEL 9 must be configured to disable the Controller Area Network kernel module.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.30",
+   "title": "RHEL-09-213055 - RHEL 9 must be configured to disable the FireWire kernel module.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.31",
+   "title": "RHEL-09-213060 - RHEL 9 must disable the Stream Control Transmission Protocol (SCTP) kernel module.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.32",
+   "title": "RHEL-09-213065 - RHEL 9 must disable the Transparent Inter Process Communication (TIPC) kernel module.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.33",
+   "title": "RHEL-09-213070 - RHEL 9 must implement address space layout randomization (ASLR) to protect its memory from unauthorized code execution.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.randomize_va_space": "2"
+    }
+   }
+  },
+  {
+   "id": "1.34",
+   "title": "RHEL-09-213075 - RHEL 9 must disable access to network bpf system call from nonprivileged processes.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.unprivileged_bpf_disabled": "1"
+    }
+   }
+  },
+  {
+   "id": "1.35",
+   "title": "RHEL-09-213080 - RHEL 9 must restrict usage of ptrace to descendant processes.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "kernel.yama.ptrace_scope": "1"
+    }
+   }
+  },
+  {
+   "id": "1.36",
+   "title": "RHEL-09-213085 - RHEL 9 must disable core dump backtraces.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.37",
+   "title": "RHEL-09-213090 - RHEL 9 must disable storing core dumps.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.38",
+   "title": "RHEL-09-213095 - RHEL 9 must disable core dumps for all users.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.39",
+   "title": "RHEL-09-213100 - RHEL 9 must disable acquiring, saving, and processing core dumps.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.40",
+   "title": "RHEL-09-213105 - RHEL 9 must disable the use of user namespaces.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "user.max_user_namespaces": "0"
+    }
+   }
+  },
+  {
+   "id": "1.41",
+   "title": "RHEL-09-213110 - RHEL 9 must implement nonexecutable data to protect its memory from unauthorized code execution.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.42",
+   "title": "RHEL-09-213115 - The kdump service on RHEL 9 must be disabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.43",
+   "title": "RHEL-09-214010 - RHEL 9 must ensure cryptographic verification of vendor software packages.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.44",
+   "title": "RHEL-09-214015 - RHEL 9 must check the GPG signature of software packages originating from external software repositories before installation.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.45",
+   "title": "RHEL-09-214020 - RHEL 9 must check the GPG signature of locally installed software packages before installation.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.46",
+   "title": "RHEL-09-214025 - RHEL 9 must have GPG signature verification enabled for all software repositories.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.47",
+   "title": "RHEL-09-214030 - RHEL 9 must be configured so that the cryptographic hashes of system files match vendor values.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.48",
+   "title": "RHEL-09-214035 - RHEL 9 must remove all software components after updated versions have been installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.49",
+   "title": "RHEL-09-215010 - RHEL 9 subscription-manager package must be installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "subscription-manager"
+    ]
+   }
+  },
+  {
+   "id": "1.50",
+   "title": "RHEL-09-215015 - RHEL 9 must not have a File Transfer Protocol (FTP) server package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "vsftpd"
+    ]
+   }
+  },
+  {
+   "id": "1.51",
+   "title": "RHEL-09-215020 - RHEL 9 must not have the sendmail package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "sendmail"
+    ]
+   }
+  },
+  {
+   "id": "1.52",
+   "title": "RHEL-09-215025 - RHEL 9 must not have the nfs-utils package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "nfs-utils"
+    ]
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "nfs-client"
+   ],
+   "skip_when": [
+    "uses_nfs"
+   ]
+  },
+  {
+   "id": "1.53",
+   "title": "RHEL-09-215030 - RHEL 9 must not have the ypserv package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "ypserv"
+    ]
+   }
+  },
+  {
+   "id": "1.54",
+   "title": "RHEL-09-215035 - RHEL 9 must not have the rsh-server package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "rsh-server"
+    ]
+   }
+  },
+  {
+   "id": "1.55",
+   "title": "RHEL-09-215040 - RHEL 9 must not have the telnet-server package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "telnet-server"
+    ]
+   }
+  },
+  {
+   "id": "1.56",
+   "title": "RHEL-09-215045 - RHEL 9 must not have the gssproxy package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "gssproxy"
+    ]
+   }
+  },
+  {
+   "id": "1.57",
+   "title": "RHEL-09-215050 - RHEL 9 must not have the iprutils package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "iprutils"
+    ]
+   }
+  },
+  {
+   "id": "1.58",
+   "title": "RHEL-09-215055 - RHEL 9 must not have the tuned package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "tuned"
+    ]
+   }
+  },
+  {
+   "id": "1.59",
+   "title": "RHEL-09-215060 - RHEL 9 must not have a Trivial File Transfer Protocol (TFTP) server package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "tftp-server"
+    ]
+   }
+  },
+  {
+   "id": "1.60",
+   "title": "RHEL-09-215065 - RHEL 9 must not have the quagga package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_absent",
+   "args": {
+    "pkgs": [
+     "quagga"
+    ]
+   }
+  },
+  {
+   "id": "1.61",
+   "title": "RHEL-09-215070 - A graphical display manager must not be installed on RHEL 9 unless approved.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.62",
+   "title": "RHEL-09-215075 - RHEL 9 must have the openssl-pkcs11 package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "openssl-pkcs11"
+    ]
+   }
+  },
+  {
+   "id": "1.63",
+   "title": "RHEL-09-215080 - RHEL 9 must have the gnutls-utils package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "gnutls-utils"
+    ]
+   }
+  },
+  {
+   "id": "1.64",
+   "title": "RHEL-09-215085 - RHEL 9 must have the nss-tools package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "nss-tools"
+    ]
+   }
+  },
+  {
+   "id": "1.65",
+   "title": "RHEL-09-215090 - RHEL 9 must have the rng-tools package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "rng-tools"
+    ]
+   }
+  },
+  {
+   "id": "1.66",
+   "title": "RHEL-09-215095 - RHEL 9 must have the s-nail package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "s-nail"
+    ]
+   }
+  },
+  {
+   "id": "1.67",
+   "title": "RHEL-09-215100 - RHEL 9 must have the crypto-policies package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "crypto-policies"
+    ]
+   }
+  },
+  {
+   "id": "1.68",
+   "title": "RHEL-09-215101 - RHEL 9 must have the Postfix package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "postfix"
+    ]
+   }
+  },
+  {
+   "id": "1.69",
+   "title": "RHEL-09-215105 - RHEL 9 must implement a FIPS 140-3 compliant systemwide cryptographic policy.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.70",
+   "title": "RHEL-09-231010 - A separate RHEL 9 file system must be used for user home directories (such as /home or an equivalent).",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.71",
+   "title": "RHEL-09-231015 - RHEL 9 must use a separate file system for /tmp.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.72",
+   "title": "RHEL-09-231020 - RHEL 9 must use a separate file system for /var.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.73",
+   "title": "RHEL-09-231025 - RHEL 9 must use a separate file system for /var/log.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.74",
+   "title": "RHEL-09-231030 - RHEL 9 must use a separate file system for the system audit data path.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.75",
+   "title": "RHEL-09-231035 - RHEL 9 must use a separate file system for /var/tmp.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.76",
+   "title": "RHEL-09-231040 - RHEL 9 file system automount function must be disabled unless required.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.77",
+   "title": "RHEL-09-231045 - RHEL 9 must prevent device files from being interpreted on file systems that contain user home directories.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.78",
+   "title": "RHEL-09-231050 - RHEL 9 must prevent files with the setuid and setgid bit set from being executed on file systems that contain user home directories.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.79",
+   "title": "RHEL-09-231055 - RHEL 9 must prevent code from being executed on file systems that contain user home directories.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.80",
+   "title": "RHEL-09-231065 - RHEL 9 must prevent special devices on file systems that are imported via Network File System (NFS).",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.81",
+   "title": "RHEL-09-231070 - RHEL 9 must prevent code from being executed on file systems that are imported via Network File System (NFS).",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.82",
+   "title": "RHEL-09-231075 - RHEL 9 must prevent files with the setuid and setgid bit set from being executed on file systems that are imported via Network File System (NFS).",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.83",
+   "title": "RHEL-09-231080 - RHEL 9 must prevent code from being executed on file systems that are used with removable media.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.84",
+   "title": "RHEL-09-231085 - RHEL 9 must prevent special devices on file systems that are used with removable media.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.85",
+   "title": "RHEL-09-231090 - RHEL 9 must prevent files with the setuid and setgid bit set from being executed on file systems that are used with removable media.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.86",
+   "title": "RHEL-09-231095 - RHEL 9 must mount /boot with the nodev option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.87",
+   "title": "RHEL-09-231100 - RHEL 9 must prevent files with the setuid and setgid bit set from being executed on the /boot directory.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.88",
+   "title": "RHEL-09-231105 - RHEL 9 must prevent files with the setuid and setgid bit set from being executed on the /boot/efi directory.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.89",
+   "title": "RHEL-09-231110 - RHEL 9 must mount /dev/shm with the nodev option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.90",
+   "title": "RHEL-09-231115 - RHEL 9 must mount /dev/shm with the noexec option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.91",
+   "title": "RHEL-09-231120 - RHEL 9 must mount /dev/shm with the nosuid option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.92",
+   "title": "RHEL-09-231125 - RHEL 9 must mount /tmp with the nodev option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.93",
+   "title": "RHEL-09-231130 - RHEL 9 must mount /tmp with the noexec option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.94",
+   "title": "RHEL-09-231135 - RHEL 9 must mount /tmp with the nosuid option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "tmp-shm-mount"
+   ]
+  },
+  {
+   "id": "1.95",
+   "title": "RHEL-09-231140 - RHEL 9 must mount /var with the nodev option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.96",
+   "title": "RHEL-09-231145 - RHEL 9 must mount /var/log with the nodev option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.97",
+   "title": "RHEL-09-231150 - RHEL 9 must mount /var/log with the noexec option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.98",
+   "title": "RHEL-09-231155 - RHEL 9 must mount /var/log with the nosuid option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.99",
+   "title": "RHEL-09-231160 - RHEL 9 must mount /var/log/audit with the nodev option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.100",
+   "title": "RHEL-09-231165 - RHEL 9 must mount /var/log/audit with the noexec option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.101",
+   "title": "RHEL-09-231170 - RHEL 9 must mount /var/log/audit with the nosuid option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.102",
+   "title": "RHEL-09-231175 - RHEL 9 must mount /var/tmp with the nodev option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.103",
+   "title": "RHEL-09-231180 - RHEL 9 must mount /var/tmp with the noexec option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.104",
+   "title": "RHEL-09-231185 - RHEL 9 must mount /var/tmp with the nosuid option.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.105",
+   "title": "RHEL-09-231190 - RHEL 9 local disk partitions must implement cryptographic mechanisms to prevent unauthorized disclosure or modification of all information that requires at rest protection.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.106",
+   "title": "RHEL-09-231195 - RHEL 9 must disable mounting of cramfs.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.107",
+   "title": "RHEL-09-231200 - RHEL 9 must prevent special devices on non-root local partitions.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "separate-volumes"
+   ]
+  },
+  {
+   "id": "1.108",
+   "title": "RHEL-09-232010 - RHEL 9 system commands must have mode 755 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.109",
+   "title": "RHEL-09-232015 - RHEL 9 library directories must have mode 755 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.110",
+   "title": "RHEL-09-232020 - RHEL 9 library files must have mode 755 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.111",
+   "title": "RHEL-09-232025 - RHEL 9 /var/log directory must have mode 0755 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.112",
+   "title": "RHEL-09-232030 - RHEL 9 /var/log/messages file must have mode 0640 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.113",
+   "title": "RHEL-09-232035 - RHEL 9 audit tools must have a mode of 0755 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.114",
+   "title": "RHEL-09-232040 - RHEL 9 permissions of cron configuration files and directories must not be modified from the operating system defaults.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.115",
+   "title": "RHEL-09-232045 - All RHEL 9 local initialization files must have mode 0740 or less permissive.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.116",
+   "title": "RHEL-09-232050 - All RHEL 9 local interactive user home directories must have mode 0750 or less permissive.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "home_dirs",
+   "args": {}
+  },
+  {
+   "id": "1.117",
+   "title": "RHEL-09-232055 - RHEL 9 /etc/group file must have mode 0644 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.118",
+   "title": "RHEL-09-232060 - RHEL 9 /etc/group- file must have mode 0644 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.119",
+   "title": "RHEL-09-232065 - RHEL 9 /etc/gshadow file must have mode 0000 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.120",
+   "title": "RHEL-09-232070 - RHEL 9 /etc/gshadow- file must have mode 0000 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.121",
+   "title": "RHEL-09-232075 - RHEL 9 /etc/passwd file must have mode 0644 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.122",
+   "title": "RHEL-09-232080 - RHEL 9 /etc/passwd- file must have mode 0644 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.123",
+   "title": "RHEL-09-232085 - RHEL 9 /etc/shadow- file must have mode 0000 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.124",
+   "title": "RHEL-09-232090 - RHEL 9 /etc/group file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.125",
+   "title": "RHEL-09-232095 - RHEL 9 /etc/group file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.126",
+   "title": "RHEL-09-232100 - RHEL 9 /etc/group- file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.127",
+   "title": "RHEL-09-232103 - RHEL 9 \"/etc/audit/\" must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.128",
+   "title": "RHEL-09-232104 - RHEL 9 \"/etc/audit/\" must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.129",
+   "title": "RHEL-09-232105 - RHEL 9 /etc/group- file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.130",
+   "title": "RHEL-09-232110 - RHEL 9 /etc/gshadow file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.131",
+   "title": "RHEL-09-232115 - RHEL 9 /etc/gshadow file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.132",
+   "title": "RHEL-09-232120 - RHEL 9 /etc/gshadow- file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.133",
+   "title": "RHEL-09-232125 - RHEL 9 /etc/gshadow- file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.134",
+   "title": "RHEL-09-232130 - RHEL 9 /etc/passwd file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.135",
+   "title": "RHEL-09-232135 - RHEL 9 /etc/passwd file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.136",
+   "title": "RHEL-09-232140 - RHEL 9 /etc/passwd- file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.137",
+   "title": "RHEL-09-232145 - RHEL 9 /etc/passwd- file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.138",
+   "title": "RHEL-09-232150 - RHEL 9 /etc/shadow file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.139",
+   "title": "RHEL-09-232155 - RHEL 9 /etc/shadow file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.140",
+   "title": "RHEL-09-232160 - RHEL 9 /etc/shadow- file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.141",
+   "title": "RHEL-09-232165 - RHEL 9 /etc/shadow- file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.142",
+   "title": "RHEL-09-232170 - RHEL 9 /var/log directory must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.143",
+   "title": "RHEL-09-232175 - RHEL 9 /var/log directory must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.144",
+   "title": "RHEL-09-232180 - RHEL 9 /var/log/messages file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.145",
+   "title": "RHEL-09-232185 - RHEL 9 /var/log/messages file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.146",
+   "title": "RHEL-09-232190 - RHEL 9 system commands must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.147",
+   "title": "RHEL-09-232195 - RHEL 9 system commands must be group-owned by root or a system account.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.148",
+   "title": "RHEL-09-232200 - RHEL 9 library files must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.149",
+   "title": "RHEL-09-232205 - RHEL 9 library files must be group-owned by root or a system account.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.150",
+   "title": "RHEL-09-232210 - RHEL 9 library directories must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.151",
+   "title": "RHEL-09-232215 - RHEL 9 library directories must be group-owned by root or a system account.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.152",
+   "title": "RHEL-09-232220 - RHEL 9 audit tools must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.153",
+   "title": "RHEL-09-232225 - RHEL 9 audit tools must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.154",
+   "title": "RHEL-09-232230 - RHEL 9 cron configuration files directory must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.155",
+   "title": "RHEL-09-232235 - RHEL 9 cron configuration files directory must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.156",
+   "title": "RHEL-09-232240 - All RHEL 9 world-writable directories must be owned by root, sys, bin, or an application user.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.157",
+   "title": "RHEL-09-232245 - A sticky bit must be set on all RHEL 9 public directories.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.158",
+   "title": "RHEL-09-232250 - All RHEL 9 local files and directories must have a valid group owner.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.159",
+   "title": "RHEL-09-232255 - All RHEL 9 local files and directories must have a valid owner.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.160",
+   "title": "RHEL-09-232260 - RHEL 9 must be configured so that all system device files are correctly labeled to prevent unauthorized modification.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.161",
+   "title": "RHEL-09-232270 - RHEL 9 /etc/shadow file must have mode 0000 to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.162",
+   "title": "RHEL-09-251010 - RHEL 9 must have the firewalld package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "setting": "audit"
+   }
+  },
+  {
+   "id": "1.163",
+   "title": "RHEL-09-251015 - The firewalld service on RHEL 9 must be active.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "firewall",
+   "args": {
+    "tool": "firewalld",
+    "setting": "audit"
+   }
+  },
+  {
+   "id": "1.164",
+   "title": "RHEL-09-251020 - A RHEL 9 firewall must employ a deny-all, allow-by-exception policy for allowing connections to other systems.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "host-firewall"
+   ]
+  },
+  {
+   "id": "1.165",
+   "title": "RHEL-09-251030 - RHEL 9 must protect against or limit the effects of denial-of-service (DoS) attacks by ensuring rate-limiting measures on impacted network interfaces are implemented.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.166",
+   "title": "RHEL-09-251035 - RHEL 9 must be configured to prohibit or restrict the use of functions, ports, protocols, and/or services, as defined in the Ports, Protocols, and Services Management (PPSM) Category Assignments List ",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.167",
+   "title": "RHEL-09-251040 - RHEL 9 network interfaces must not be in promiscuous mode.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.168",
+   "title": "RHEL-09-251045 - RHEL 9 must enable hardening for the Berkeley Packet Filter just-in-time compiler.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.core.bpf_jit_harden": "2"
+    }
+   }
+  },
+  {
+   "id": "1.169",
+   "title": "RHEL-09-252010 - RHEL 9 must have the chrony package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "chrony"
+    ]
+   }
+  },
+  {
+   "id": "1.170",
+   "title": "RHEL-09-252015 - RHEL 9 chronyd service must be enabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.171",
+   "title": "RHEL-09-252020 - RHEL 9 must securely compare internal information system clocks at least every 24 hours.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "time-sync"
+   ]
+  },
+  {
+   "id": "1.172",
+   "title": "RHEL-09-252025 - RHEL 9 must disable the chrony daemon from acting as a server.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.173",
+   "title": "RHEL-09-252030 - RHEL 9 must disable network management of the chrony daemon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.174",
+   "title": "RHEL-09-252035 - RHEL 9 systems using Domain Name Servers (DNS) resolution must have at least two name servers configured.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "cis-cloud-na"
+   ],
+   "cis_cloud_note": "Note: If the system is running in a cloud platform and the cloud provider gives a single, highly available IP address for DNS configuration, this control is Not Applicable."
+  },
+  {
+   "id": "1.175",
+   "title": "RHEL-09-252040 - RHEL 9 must configure a DNS processing mode in Network Manager.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.176",
+   "title": "RHEL-09-252045 - RHEL 9 must not have unauthorized IP tunnels configured.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.177",
+   "title": "RHEL-09-252050 - RHEL 9 must be configured to prevent unrestricted mail relaying.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.178",
+   "title": "RHEL-09-252060 - RHEL 9 must forward mail from postmaster to the root account using a postfix alias.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.179",
+   "title": "RHEL-09-252065 - RHEL 9 libreswan package must be installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "libreswan"
+    ]
+   }
+  },
+  {
+   "id": "1.180",
+   "title": "RHEL-09-252070 - There must be no shosts.equiv files on RHEL 9.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.181",
+   "title": "RHEL-09-252075 - There must be no .shosts files on RHEL 9.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.182",
+   "title": "RHEL-09-253010 - RHEL 9 must be configured to use TCP syncookies.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.tcp_syncookies": "1"
+    }
+   }
+  },
+  {
+   "id": "1.183",
+   "title": "RHEL-09-253015 - RHEL 9 must ignore Internet Protocol version 4 (IPv4) Internet Control Message Protocol (ICMP) redirect messages.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "1.184",
+   "title": "RHEL-09-253020 - RHEL 9 must not forward Internet Protocol version 4 (IPv4) source-routed packets.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "1.185",
+   "title": "RHEL-09-253025 - RHEL 9 must log IPv4 packets with impossible addresses.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.log_martians": "1"
+    }
+   }
+  },
+  {
+   "id": "1.186",
+   "title": "RHEL-09-253030 - RHEL 9 must log IPv4 packets with impossible addresses by default.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.log_martians": "1"
+    }
+   }
+  },
+  {
+   "id": "1.187",
+   "title": "RHEL-09-253035 - RHEL 9 must use reverse path filtering on all IPv4 interfaces.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.rp_filter": "1"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "rp-filter"
+   ],
+   "skip_when": [
+    "container_host",
+    "multi_nic"
+   ]
+  },
+  {
+   "id": "1.188",
+   "title": "RHEL-09-253040 - RHEL 9 must prevent IPv4 Internet Control Message Protocol (ICMP) redirect messages from being accepted.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "1.189",
+   "title": "RHEL-09-253045 - RHEL 9 must not forward IPv4 source-routed packets by default.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "1.190",
+   "title": "RHEL-09-253050 - RHEL 9 must use a reverse-path filter for IPv4 network traffic when possible by default.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.rp_filter": "1"
+    }
+   }
+  },
+  {
+   "id": "1.191",
+   "title": "RHEL-09-253055 - RHEL 9 must not respond to Internet Control Message Protocol (ICMP) echoes sent to a broadcast address.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.icmp_echo_ignore_broadcasts": "1"
+    }
+   }
+  },
+  {
+   "id": "1.192",
+   "title": "RHEL-09-253060 - RHEL 9 must limit the number of bogus Internet Control Message Protocol (ICMP) response errors logs.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.icmp_ignore_bogus_error_responses": "1",
+     "net.ipv4.icmp_ignore_bogus_error_response": "1"
+    }
+   }
+  },
+  {
+   "id": "1.193",
+   "title": "RHEL-09-253065 - RHEL 9 must not send Internet Control Message Protocol (ICMP) redirects.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.send_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "1.194",
+   "title": "RHEL-09-253070 - RHEL 9 must not allow interfaces to perform Internet Control Message Protocol (ICMP) redirects by default.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.default.send_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "1.195",
+   "title": "RHEL-09-253075 - RHEL 9 must not enable IPv4 packet forwarding unless the system is a router.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv4.conf.all.forwarding": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "1.196",
+   "title": "RHEL-09-254010 - RHEL 9 must not accept router advertisements on all IPv6 interfaces.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.accept_ra": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ipv6-ra"
+   ],
+   "skip_when": [
+    "ipv6_enabled"
+   ]
+  },
+  {
+   "id": "1.197",
+   "title": "RHEL-09-254015 - RHEL 9 must ignore IPv6 Internet Control Message Protocol (ICMP) redirect messages.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "1.198",
+   "title": "RHEL-09-254020 - RHEL 9 must not forward IPv6 source-routed packets.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "1.199",
+   "title": "RHEL-09-254025 - RHEL 9 must not enable IPv6 packet forwarding unless the system is a router.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.all.forwarding": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ip-forwarding"
+   ],
+   "skip_when": [
+    "container_host",
+    "routes_traffic"
+   ]
+  },
+  {
+   "id": "1.200",
+   "title": "RHEL-09-254030 - RHEL 9 must not accept router advertisements on all IPv6 interfaces by default.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.default.accept_ra": "0"
+    }
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "ipv6-ra"
+   ],
+   "skip_when": [
+    "ipv6_enabled"
+   ]
+  },
+  {
+   "id": "1.201",
+   "title": "RHEL-09-254035 - RHEL 9 must prevent IPv6 Internet Control Message Protocol (ICMP) redirect messages from being accepted.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.default.accept_redirects": "0"
+    }
+   }
+  },
+  {
+   "id": "1.202",
+   "title": "RHEL-09-254040 - RHEL 9 must not forward IPv6 source-routed packets by default.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sysctl",
+   "args": {
+    "params": {
+     "net.ipv6.conf.default.accept_source_route": "0"
+    }
+   }
+  },
+  {
+   "id": "1.203",
+   "title": "RHEL-09-255010 - All RHEL 9 networked systems must have SSH installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "openssh-server"
+    ]
+   }
+  },
+  {
+   "id": "1.204",
+   "title": "RHEL-09-255015 - All RHEL 9 networked systems must have and implement SSH to protect the confidentiality and integrity of transmitted and received information, as well as information during preparation for transmissio",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.205",
+   "title": "RHEL-09-255020 - RHEL 9 must have the openssh-clients package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "openssh-clients"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.206",
+   "title": "RHEL-09-255025 - RHEL 9 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a SSH logon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.207",
+   "title": "RHEL-09-255030 - RHEL 9 must log SSH connection attempts and failures to the server.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.208",
+   "title": "RHEL-09-255035 - RHEL 9 SSHD must accept public key authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.209",
+   "title": "RHEL-09-255040 - RHEL 9 SSHD must not allow blank passwords.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.210",
+   "title": "RHEL-09-255045 - RHEL 9 must not permit direct logons to the root account using remote access via SSH.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.211",
+   "title": "RHEL-09-255050 - RHEL 9 must enable the Pluggable Authentication Module (PAM) interface for SSHD.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.212",
+   "title": "RHEL-09-255055 - RHEL 9 SSH daemon must be configured to use system-wide crypto policies",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.213",
+   "title": "RHEL-09-255060 - RHEL 9 must implement DOD-approved encryption ciphers to protect the confidentiality of SSH connections.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Ciphers",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.214",
+   "title": "RHEL-09-255064 - The RHEL 9 SSH client must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH client connectio",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Ciphers",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.215",
+   "title": "RHEL-09-255065 - The RHEL 9 SSH server must be configured to use only DOD-approved encryption ciphers employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server connectio",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Ciphers",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.216",
+   "title": "RHEL-09-255070 - The RHEL 9 SSH client must be configured to use only DOD-approved Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "MACs",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.217",
+   "title": "RHEL-09-255075 - The RHEL 9 SSH server must be configured to use only Message Authentication Codes (MACs) employing FIPS 140-3 validated cryptographic hash algorithms to protect the confidentiality of SSH server conne",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "MACs",
+      "value": "strong",
+      "cmp": "noweak"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.218",
+   "title": "RHEL-09-255080 - RHEL 9 must not allow a noncertificate trusted host SSH logon to the system.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.219",
+   "title": "RHEL-09-255085 - RHEL 9 must not allow users to override SSH environment variables.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.220",
+   "title": "RHEL-09-255090 - RHEL 9 must force a frequent session key renegotiation for SSH connections to the server.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.221",
+   "title": "RHEL-09-255095 - RHEL 9 must be configured so that all network connections associated with SSH traffic terminate after becoming unresponsive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.222",
+   "title": "RHEL-09-255100 - RHEL 9 must be configured so that all network connections associated with SSH traffic are terminated after 10 minutes of becoming unresponsive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.223",
+   "title": "RHEL-09-255105 - RHEL 9 SSH server configuration file must be group-owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.224",
+   "title": "RHEL-09-255110 - RHEL 9 SSH server configuration file must be owned by root.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.225",
+   "title": "RHEL-09-255115 - RHEL 9 SSH server configuration files' permissions must not be modified.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.226",
+   "title": "RHEL-09-255120 - RHEL 9 SSH private host key files must have mode 0640 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "ssh-host-keys"
+   ]
+  },
+  {
+   "id": "1.227",
+   "title": "RHEL-09-255125 - RHEL 9 SSH public host key files must have mode 0644 or less permissive.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "ssh-host-keys"
+   ]
+  },
+  {
+   "id": "1.228",
+   "title": "RHEL-09-255130 - RHEL 9 SSH daemon must not allow compression or must only allow compression after successful authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "sshd",
+   "args": {
+    "opts": [
+     {
+      "key": "Compression",
+      "value": "no",
+      "cmp": "in:no,delayed"
+     }
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.229",
+   "title": "RHEL-09-255135 - RHEL 9 SSH daemon must not allow GSSAPI authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.230",
+   "title": "RHEL-09-255140 - RHEL 9 SSH daemon must not allow Kerberos authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.231",
+   "title": "RHEL-09-255145 - RHEL 9 SSH daemon must not allow rhosts authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.232",
+   "title": "RHEL-09-255150 - RHEL 9 SSH daemon must not allow known hosts authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.233",
+   "title": "RHEL-09-255155 - RHEL 9 SSH daemon must disable remote X connections for interactive users.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.234",
+   "title": "RHEL-09-255160 - RHEL 9 SSH daemon must perform strict mode checking of home directory configuration files.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.235",
+   "title": "RHEL-09-255165 - RHEL 9 SSH daemon must display the date and time of the last successful account logon upon an SSH logon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.236",
+   "title": "RHEL-09-255175 - RHEL 9 SSH daemon must prevent remote hosts from connecting to the proxy display.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "sshd-config"
+   ]
+  },
+  {
+   "id": "1.237",
+   "title": "RHEL-09-271010 - RHEL 9 must display the Standard Mandatory DOD Notice and Consent Banner before granting local or remote access to the system via a graphical user logon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.238",
+   "title": "RHEL-09-271015 - RHEL 9 must prevent a user from overriding the banner-message-enable setting for the graphical user interface.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.239",
+   "title": "RHEL-09-271020 - RHEL 9 must disable the graphical user interface automount function unless required.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.240",
+   "title": "RHEL-09-271025 - RHEL 9 must prevent a user from overriding the disabling of the graphical user interface automount function.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.241",
+   "title": "RHEL-09-271030 - RHEL 9 must disable the graphical user interface autorun function unless required.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.242",
+   "title": "RHEL-09-271035 - RHEL 9 must prevent a user from overriding the disabling of the graphical user interface autorun function.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.243",
+   "title": "RHEL-09-271040 - RHEL 9 must not allow unattended or automatic logon via the graphical user interface.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.244",
+   "title": "RHEL-09-271045 - RHEL 9 must be able to initiate directly a session lock for all connection types using smart card when the smart card is removed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "mfa-smartcard"
+   ]
+  },
+  {
+   "id": "1.245",
+   "title": "RHEL-09-271050 - RHEL 9 must prevent a user from overriding the disabling of the graphical user smart card removal action.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "mfa-smartcard"
+   ]
+  },
+  {
+   "id": "1.246",
+   "title": "RHEL-09-271055 - RHEL 9 must enable a user session lock until that user re-establishes access using established identification and authentication procedures for graphical user sessions.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.247",
+   "title": "RHEL-09-271060 - RHEL 9 must prevent a user from overriding the screensaver lock-enabled setting for the graphical user interface.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.248",
+   "title": "RHEL-09-271065 - RHEL 9 must automatically lock graphical user sessions after 15 minutes of inactivity.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.249",
+   "title": "RHEL-09-271070 - RHEL 9 must prevent a user from overriding the session idle-delay setting for the graphical user interface.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.250",
+   "title": "RHEL-09-271075 - RHEL 9 must initiate a session lock for graphical user interfaces when the screensaver is activated.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.251",
+   "title": "RHEL-09-271080 - RHEL 9 must prevent a user from overriding the session lock-delay setting for the graphical user interface.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.252",
+   "title": "RHEL-09-271085 - RHEL 9 must conceal, via the session lock, information previously visible on the display with a publicly viewable image.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.253",
+   "title": "RHEL-09-271090 - RHEL 9 effective dconf policy must match the policy keyfiles.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.254",
+   "title": "RHEL-09-271095 - RHEL 9 must disable the ability of a user to restart the system from the login screen.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.255",
+   "title": "RHEL-09-271100 - RHEL 9 must prevent a user from overriding the disable-restart-buttons setting for the graphical user interface.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.256",
+   "title": "RHEL-09-271105 - RHEL 9 must disable the ability of a user to accidentally press Ctrl-Alt-Del and cause a system to shut down or reboot.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.257",
+   "title": "RHEL-09-271110 - RHEL 9 must prevent a user from overriding the Ctrl-Alt-Del sequence settings for the graphical user interface.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.258",
+   "title": "RHEL-09-271115 - RHEL 9 must disable the user list at logon for graphical user interfaces.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.259",
+   "title": "RHEL-09-291010 - RHEL 9 must be configured to disable USB mass storage.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.260",
+   "title": "RHEL-09-291015 - RHEL 9 must have the USBGuard package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "usbguard"
+    ]
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.261",
+   "title": "RHEL-09-291020 - RHEL 9 must have the USBGuard package enabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.262",
+   "title": "RHEL-09-291025 - RHEL 9 must enable Linux audit logging for the USBGuard daemon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.263",
+   "title": "RHEL-09-291030 - RHEL 9 must block unauthorized peripherals before establishing a connection.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.264",
+   "title": "RHEL-09-291035 - RHEL 9 Bluetooth must be disabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "svc_off",
+   "args": {
+    "pkgs": [
+     "bluez"
+    ],
+    "svcs": [
+     "bluetooth.service"
+    ]
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.265",
+   "title": "RHEL-09-291040 - RHEL 9 wireless network adapters must be disabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "NOT_RELEVANT",
+    "azure": "NOT_RELEVANT",
+    "gcp": "NOT_RELEVANT"
+   },
+   "cloud_rules": [
+    "no-hardware"
+   ]
+  },
+  {
+   "id": "1.266",
+   "title": "RHEL-09-411010 - RHEL 9 user account passwords for new users or password changes must have a 60-day maximum password lifetime restriction in /etc/login.defs.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "password-aging"
+   ]
+  },
+  {
+   "id": "1.267",
+   "title": "RHEL-09-411015 - RHEL 9 user account passwords must have a 60-day maximum password lifetime restriction.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "password-aging"
+   ]
+  },
+  {
+   "id": "1.268",
+   "title": "RHEL-09-411020 - All RHEL 9 local interactive user accounts must be assigned a home directory upon creation.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.269",
+   "title": "RHEL-09-411025 - RHEL 9 must set the umask value to 077 for all local interactive user accounts.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.270",
+   "title": "RHEL-09-411030 - RHEL 9 duplicate User IDs (UIDs) must not exist for interactive users.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.271",
+   "title": "RHEL-09-411035 - RHEL 9 system accounts must not have an interactive login shell.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.272",
+   "title": "RHEL-09-411040 - RHEL 9 must automatically expire temporary accounts within 72 hours.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.273",
+   "title": "RHEL-09-411045 - All RHEL 9 interactive users must have a primary group that exists.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.274",
+   "title": "RHEL-09-411050 - RHEL 9 must disable account identifiers (individuals, groups, roles, and devices) after 35 days of inactivity.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "password-aging"
+   ]
+  },
+  {
+   "id": "1.275",
+   "title": "RHEL-09-411055 - Executable search paths within the initialization files of all local interactive RHEL 9 users must only contain paths that resolve to the system default or the users home directory.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.276",
+   "title": "RHEL-09-411060 - All RHEL 9 local interactive users must have a home directory assigned in the /etc/passwd file.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.277",
+   "title": "RHEL-09-411065 - All RHEL 9 local interactive user home directories defined in the /etc/passwd file must exist.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "home_dirs",
+   "args": {}
+  },
+  {
+   "id": "1.278",
+   "title": "RHEL-09-411070 - All RHEL 9 local interactive user home directories must be group-owned by the home directory owner's primary group.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "home_dirs",
+   "args": {}
+  },
+  {
+   "id": "1.279",
+   "title": "RHEL-09-411075 - RHEL 9 must automatically lock an account when three unsuccessful logon attempts occur.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.280",
+   "title": "RHEL-09-411080 - RHEL 9 must automatically lock the root account until the root account is released by an administrator when three unsuccessful logon attempts occur during a 15-minute time period.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.281",
+   "title": "RHEL-09-411085 - RHEL 9 must automatically lock an account when three unsuccessful logon attempts occur during a 15-minute time period.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.282",
+   "title": "RHEL-09-411090 - RHEL 9 must maintain an account lock until the locked account is released by an administrator.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.283",
+   "title": "RHEL-09-411095 - RHEL 9 must not have unauthorized accounts.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.284",
+   "title": "RHEL-09-411100 - The root account must be the only account having unrestricted access to RHEL 9 system.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.285",
+   "title": "RHEL-09-411105 - RHEL 9 must ensure account lockouts persist.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.286",
+   "title": "RHEL-09-411110 - RHEL 9 groups must have unique Group ID (GID).",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.287",
+   "title": "RHEL-09-411115 - Local RHEL 9 initialization files must not execute world-writable programs.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.288",
+   "title": "RHEL-09-412035 - RHEL 9 must automatically exit interactive command shell user sessions after 10 minutes of inactivity.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.289",
+   "title": "RHEL-09-412040 - RHEL 9 must limit the number of concurrent sessions to ten for all accounts and/or account types.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.290",
+   "title": "RHEL-09-412045 - RHEL 9 must log username information when unsuccessful logon attempts occur.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.291",
+   "title": "RHEL-09-412050 - RHEL 9 must enforce a delay of at least four seconds between logon prompts following a failed logon attempt.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.292",
+   "title": "RHEL-09-412055 - RHEL 9 must define default permissions for the bash shell.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.293",
+   "title": "RHEL-09-412060 - RHEL 9 must define default permissions for the c shell.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.294",
+   "title": "RHEL-09-412065 - RHEL 9 must define default permissions for all authenticated users in such a way that the user can only read and modify their own files.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.295",
+   "title": "RHEL-09-412070 - RHEL 9 must define default permissions for the system default profile.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.296",
+   "title": "RHEL-09-412075 - RHEL 9 must display the date and time of the last successful account logon upon logon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.297",
+   "title": "RHEL-09-412080 - RHEL 9 must terminate idle user sessions.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.298",
+   "title": "RHEL-09-431010 - RHEL 9 must use a Linux Security Module configured to enforce limits on system services.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.299",
+   "title": "RHEL-09-431015 - RHEL 9 must enable the SELinux targeted policy.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.300",
+   "title": "RHEL-09-431016 - RHEL 9 must elevate the SELinux context when an administrator calls the sudo command.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.301",
+   "title": "RHEL-09-431020 - RHEL 9 must configure SELinux context type to allow the use of a nondefault faillock tally directory.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.302",
+   "title": "RHEL-09-431025 - RHEL 9 must have policycoreutils package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "policycoreutils"
+    ]
+   }
+  },
+  {
+   "id": "1.303",
+   "title": "RHEL-09-431030 - RHEL 9 policycoreutils-python-utils package must be installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "policycoreutils-python-utils"
+    ]
+   }
+  },
+  {
+   "id": "1.304",
+   "title": "RHEL-09-432010 - RHEL 9 must have the sudo package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "sudo"
+    ]
+   }
+  },
+  {
+   "id": "1.305",
+   "title": "RHEL-09-432015 - RHEL 9 must require reauthentication when using the \"sudo\" command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.306",
+   "title": "RHEL-09-432020 - RHEL 9 must use the invoking user's password for privilege escalation when using \"sudo\".",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "sudo-password"
+   ],
+   "skip_when": [
+    "key_only_admins"
+   ]
+  },
+  {
+   "id": "1.307",
+   "title": "RHEL-09-432025 - RHEL 9 must require users to reauthenticate for privilege escalation.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "sudo-password"
+   ],
+   "skip_when": [
+    "key_only_admins"
+   ]
+  },
+  {
+   "id": "1.308",
+   "title": "RHEL-09-432030 - RHEL 9 must restrict privilege elevation to authorized personnel.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.309",
+   "title": "RHEL-09-432035 - RHEL 9 must restrict the use of the \"su\" command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.310",
+   "title": "RHEL-09-433010 - RHEL 9 fapolicy module must be installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "fapolicyd"
+    ]
+   }
+  },
+  {
+   "id": "1.311",
+   "title": "RHEL-09-433015 - RHEL 9 fapolicy module must be enabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.312",
+   "title": "RHEL-09-433016 - The RHEL 9 fapolicy module must be configured to employ a deny-all, permit-by-exception policy to allow the execution of authorized software programs.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.313",
+   "title": "RHEL-09-611010 - RHEL 9 must ensure the password complexity module in the system-auth file is configured for three retries or less.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.314",
+   "title": "RHEL-09-611025 - RHEL 9 must not allow blank or null passwords.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.315",
+   "title": "RHEL-09-611030 - RHEL 9 must configure the use of the pam_faillock.so module in the /etc/pam.d/system-auth file.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.316",
+   "title": "RHEL-09-611035 - RHEL 9 must configure the use of the pam_faillock.so module in the /etc/pam.d/password-auth file.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.317",
+   "title": "RHEL-09-611040 - RHEL 9 must ensure the password complexity module is enabled in the password-auth file.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.318",
+   "title": "RHEL-09-611045 - RHEL 9 must ensure the password complexity module is enabled in the system-auth file.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.319",
+   "title": "RHEL-09-611050 - RHEL 9 password-auth must be configured to use a sufficient number of hashing rounds.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.320",
+   "title": "RHEL-09-611055 - RHEL 9 system-auth must be configured to use a sufficient number of hashing rounds.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.321",
+   "title": "RHEL-09-611060 - RHEL 9 must enforce password complexity rules for the root account.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.322",
+   "title": "RHEL-09-611065 - RHEL 9 must enforce password complexity by requiring that at least one lowercase character be used.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.323",
+   "title": "RHEL-09-611070 - RHEL 9 must enforce password complexity by requiring that at least one numeric character be used.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.324",
+   "title": "RHEL-09-611075 - RHEL 9 passwords for new users or password changes must have a 24 hours minimum password lifetime restriction in /etc/login.defs.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.325",
+   "title": "RHEL-09-611080 - RHEL 9 passwords must have a 24 hours minimum password lifetime restriction in /etc/shadow.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.326",
+   "title": "RHEL-09-611085 - RHEL 9 must require users to provide a password for privilege escalation.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "CONDITIONAL",
+    "azure": "CONDITIONAL",
+    "gcp": "CONDITIONAL"
+   },
+   "cloud_rules": [
+    "sudo-password"
+   ],
+   "skip_when": [
+    "key_only_admins"
+   ]
+  },
+  {
+   "id": "1.327",
+   "title": "RHEL-09-611090 - RHEL 9 passwords must be created with a minimum of 15 characters.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.328",
+   "title": "RHEL-09-611100 - RHEL 9 must enforce password complexity by requiring that at least one special character be used.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.329",
+   "title": "RHEL-09-611105 - RHEL 9 must prevent the use of dictionary words for passwords.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.330",
+   "title": "RHEL-09-611110 - RHEL 9 must enforce password complexity by requiring that at least one uppercase character be used.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.331",
+   "title": "RHEL-09-611115 - RHEL 9 must require the change of at least eight characters when passwords are changed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.332",
+   "title": "RHEL-09-611120 - RHEL 9 must require the maximum number of repeating characters of the same character class be limited to four when passwords are changed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.333",
+   "title": "RHEL-09-611125 - RHEL 9 must require the maximum number of repeating characters be limited to three when passwords are changed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.334",
+   "title": "RHEL-09-611130 - RHEL 9 must require the change of at least four character classes when passwords are changed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.335",
+   "title": "RHEL-09-611135 - RHEL 9 must be configured so that user and group account administration utilities are configured to store only encrypted representations of passwords.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.336",
+   "title": "RHEL-09-611140 - RHEL 9 must be configured to use the shadow file to store only encrypted representations of passwords.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.337",
+   "title": "RHEL-09-611145 - RHEL 9 must not be configured to bypass password requirements for privilege escalation.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.338",
+   "title": "RHEL-09-611155 - RHEL 9 must not have accounts configured with blank or null passwords.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.339",
+   "title": "RHEL-09-611160 - RHEL 9 must use the common access card (CAC) smart card driver.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "mfa-smartcard"
+   ]
+  },
+  {
+   "id": "1.340",
+   "title": "RHEL-09-611165 - RHEL 9 must enable certificate based smart card authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "mfa-smartcard"
+   ]
+  },
+  {
+   "id": "1.341",
+   "title": "RHEL-09-611170 - RHEL 9 must implement certificate status checking for multifactor authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "mfa-smartcard"
+   ]
+  },
+  {
+   "id": "1.342",
+   "title": "RHEL-09-611175 - RHEL 9 must have the pcsc-lite package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "pcsc-lite"
+    ]
+   }
+  },
+  {
+   "id": "1.343",
+   "title": "RHEL-09-611180 - The pcscd service on RHEL 9 must be active.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.344",
+   "title": "RHEL-09-611185 - RHEL 9 must have the opensc package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "opensc"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "mfa-smartcard"
+   ]
+  },
+  {
+   "id": "1.345",
+   "title": "RHEL-09-611190 - RHEL 9, for PKI-based authentication, must enforce authorized access to the corresponding private key.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.346",
+   "title": "RHEL-09-611195 - RHEL 9 must require authentication to access emergency mode.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "root-recovery"
+   ]
+  },
+  {
+   "id": "1.347",
+   "title": "RHEL-09-611200 - RHEL 9 must require authentication to access single-user mode.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "root-recovery"
+   ]
+  },
+  {
+   "id": "1.348",
+   "title": "RHEL-09-631010 - RHEL 9, for PKI-based authentication, must validate certificates by constructing a certification path (which includes status information) to an accepted trust anchor.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.349",
+   "title": "RHEL-09-631015 - RHEL 9 must map the authenticated identity to the user or group account for PKI-based authentication.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.350",
+   "title": "RHEL-09-631020 - RHEL 9 must prohibit the use of cached authenticators after one day.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.351",
+   "title": "RHEL-09-651010 - RHEL 9 must have the AIDE package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "aide"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "1.352",
+   "title": "RHEL-09-651015 - RHEL 9 must routinely check the baseline configuration for unauthorized changes and notify the system administrator when anomalies in the operation of any security functions are discovered.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.353",
+   "title": "RHEL-09-651020 - RHEL 9 must use a file integrity tool that is configured to use FIPS 140-3-approved cryptographic hashes for validating file contents and directories.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "1.354",
+   "title": "RHEL-09-651025 - RHEL 9 must use cryptographic mechanisms to protect the integrity of audit tools.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "1.355",
+   "title": "RHEL-09-651030 - RHEL 9 must be configured so that the file integrity tool verifies Access Control Lists (ACLs).",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "1.356",
+   "title": "RHEL-09-651035 - RHEL 9 must be configured so that the file integrity tool verifies extended attributes.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "aide"
+   ]
+  },
+  {
+   "id": "1.357",
+   "title": "RHEL-09-652010 - RHEL 9 must have the rsyslog package installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "rsyslogd"
+    ]
+   }
+  },
+  {
+   "id": "1.358",
+   "title": "RHEL-09-652015 - RHEL 9 must have the packages required for encrypting offloaded audit logs installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "rsyslog-gnutls"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "1.359",
+   "title": "RHEL-09-652020 - The rsyslog service on RHEL 9 must be active.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.360",
+   "title": "RHEL-09-652025 - RHEL 9 must be configured so that the rsyslog daemon does not accept log messages from other servers unless the server is being used for log aggregation.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.361",
+   "title": "RHEL-09-652030 - All RHEL 9 remote access methods must be monitored.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.362",
+   "title": "RHEL-09-652040 - RHEL 9 must authenticate the remote logging server for offloading audit logs via rsyslog.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "1.363",
+   "title": "RHEL-09-652045 - RHEL 9 must encrypt the transfer of audit records offloaded onto a different system or media from the system being audited via rsyslog.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "1.364",
+   "title": "RHEL-09-652050 - RHEL 9 must encrypt via the gtls driver the transfer of audit records offloaded onto a different system or media from the system being audited via rsyslog.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "1.365",
+   "title": "RHEL-09-652055 - RHEL 9 must be configured to forward audit records via TCP to a different system or media from the system being audited via rsyslog.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "1.366",
+   "title": "RHEL-09-652060 - RHEL 9 must use cron logging.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.367",
+   "title": "RHEL-09-653010 - RHEL 9 audit package must be installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "audit"
+    ]
+   }
+  },
+  {
+   "id": "1.368",
+   "title": "RHEL-09-653015 - RHEL 9 audit service must be enabled.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.369",
+   "title": "RHEL-09-653020 - RHEL 9 audit system must take appropriate action when an error writing to the audit storage volume occurs.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.370",
+   "title": "RHEL-09-653025 - RHEL 9 audit system must take appropriate action when the audit storage volume is full.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.371",
+   "title": "RHEL-09-653030 - RHEL 9 must allocate audit record storage capacity to store at least one week's worth of audit records.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.372",
+   "title": "RHEL-09-653035 - RHEL 9 must take action when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.373",
+   "title": "RHEL-09-653040 - RHEL 9 must notify the system administrator (SA) and information system security officer (ISSO) (at a minimum) when allocated audit record storage volume 75 percent utilization.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.374",
+   "title": "RHEL-09-653045 - RHEL 9 must take action when allocated audit record storage volume reaches 95 percent of the audit record storage capacity.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.375",
+   "title": "RHEL-09-653050 - RHEL 9 must take action when allocated audit record storage volume reaches 95 percent of the repository maximum audit record storage capacity.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.376",
+   "title": "RHEL-09-653055 - RHEL 9 audit system must take appropriate action when the audit files have reached maximum size.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.377",
+   "title": "RHEL-09-653060 - RHEL 9 must label all offloaded audit logs before sending them to the central log server.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "remote-logging"
+   ]
+  },
+  {
+   "id": "1.378",
+   "title": "RHEL-09-653065 - RHEL 9 must take appropriate action when the internal event queue is full.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.379",
+   "title": "RHEL-09-653070 - RHEL 9 System Administrator (SA) and/or information system security officer (ISSO) (at a minimum) must be alerted of an audit processing failure event.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.380",
+   "title": "RHEL-09-653075 - RHEL 9 audit system must audit local events.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.381",
+   "title": "RHEL-09-653080 - RHEL 9 audit logs must be group-owned by root or by a restricted logging group to prevent unauthorized read access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.382",
+   "title": "RHEL-09-653085 - RHEL 9 audit log directory must be owned by root to prevent unauthorized read access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.383",
+   "title": "RHEL-09-653090 - RHEL 9 audit logs file must have mode 0600 or less permissive to prevent unauthorized access to the audit log.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "perm",
+   "args": {
+    "items": [
+     {
+      "path": "/var/log/audit/[audit_log_file]",
+      "max": "600",
+      "mode": "u-x,g-rwx,o-rwx",
+      "type": "any"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1.384",
+   "title": "RHEL-09-653095 - RHEL 9 must periodically flush audit records to disk to prevent the loss of audit records.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.385",
+   "title": "RHEL-09-653100 - RHEL 9 must produce audit records containing information to establish the identity of any individual or process associated with the event.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.386",
+   "title": "RHEL-09-653105 - RHEL 9 must write audit records to disk.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.387",
+   "title": "RHEL-09-653110 - RHEL 9 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.388",
+   "title": "RHEL-09-653115 - RHEL 9 /etc/audit/auditd.conf file must have 0640 or less permissive to prevent unauthorized access.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.389",
+   "title": "RHEL-09-653120 - RHEL 9 must allocate an audit_backlog_limit of sufficient size to capture processes that start prior to the audit daemon.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "kernel-cmdline"
+   ]
+  },
+  {
+   "id": "1.390",
+   "title": "RHEL-09-653125 - RHEL 9 must have mail aliases to notify the information system security officer (ISSO) and system administrator (SA) (at a minimum) in the event of an audit processing failure.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {},
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.391",
+   "title": "RHEL-09-653130 - RHEL 9 audispd-plugins package must be installed.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "pkg_present",
+   "args": {
+    "pkgs": [
+     "audispd-plugins"
+    ]
+   }
+  },
+  {
+   "id": "1.392",
+   "title": "RHEL-09-654010 - RHEL 9 must audit uses of the \"execve\" system call.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -F key=execpriv -a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -F key=execpriv -a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -F key=execpriv -a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -F key=execpriv",
+     "-a always,exit -F arch=b32 -S execve -C uid!=euid -F euid=0 -k execpriv",
+     "-a always,exit -F arch=b64 -S execve -C uid!=euid -F euid=0 -k execpriv",
+     "-a always,exit -F arch=b32 -S execve -C gid!=egid -F egid=0 -k execpriv",
+     "-a always,exit -F arch=b64 -S execve -C gid!=egid -F egid=0 -k execpriv"
+    ]
+   }
+  },
+  {
+   "id": "1.393",
+   "title": "RHEL-09-654015 - RHEL 9 must audit all uses of the chmod, fchmod, and fchmodat system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_mod",
+     "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "1.394",
+   "title": "RHEL-09-654020 - RHEL 9 must audit all uses of the chown, fchown, fchownat, and lchown system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F arch=b32 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_mod",
+     "-a always,exit -F arch=b64 -S chown,fchown,fchownat,lchown -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "1.395",
+   "title": "RHEL-09-654025 - RHEL 9 must audit all uses of the setxattr, fsetxattr, lsetxattr, removexattr, fremovexattr, and lremovexattr system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod",
+     "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid=0 -F key=perm_mod",
+     "-a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod",
+     "-a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid>=1000 -F auid!=unset -k perm_mod",
+     "-a always,exit -F arch=b32 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod",
+     "-a always,exit -F arch=b64 -S setxattr,fsetxattr,lsetxattr,removexattr,fremovexattr,lremovexattr -F auid=0 -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "1.396",
+   "title": "RHEL-09-654030 - RHEL 9 must audit all uses of umount system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-mount",
+     "-a always,exit -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=unset -k privileged-mount"
+    ]
+   }
+  },
+  {
+   "id": "1.397",
+   "title": "RHEL-09-654035 - RHEL 9 must audit all uses of the chacl command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "1.398",
+   "title": "RHEL-09-654040 - RHEL 9 must audit all uses of the setfacl command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "1.399",
+   "title": "RHEL-09-654045 - RHEL 9 must audit all uses of the chcon command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+     "-a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_mod"
+    ]
+   }
+  },
+  {
+   "id": "1.400",
+   "title": "RHEL-09-654050 - RHEL 9 must audit all uses of the semanage command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+     "-a always,exit -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+    ]
+   }
+  },
+  {
+   "id": "1.401",
+   "title": "RHEL-09-654055 - RHEL 9 must audit all uses of the setfiles command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+     "-a always,exit -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+    ]
+   }
+  },
+  {
+   "id": "1.402",
+   "title": "RHEL-09-654060 - RHEL 9 must audit all uses of the setsebool command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged",
+     "-a always,exit -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged"
+    ]
+   }
+  },
+  {
+   "id": "1.403",
+   "title": "RHEL-09-654065 - RHEL 9 must audit all uses of the rename, unlink, rmdir, renameat, and unlinkat system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S unlink,rename,rmdir,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete",
+     "-a always,exit -F arch=b64 -S rename,rmdir,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete",
+     "-a always,exit -F arch=b32 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete",
+     "-a always,exit -F arch=b64 -S rename,unlink,rmdir,renameat,unlinkat -F auid>=1000 -F auid!=unset -k delete"
+    ]
+   }
+  },
+  {
+   "id": "1.404",
+   "title": "RHEL-09-654070 - RHEL 9 must audit all uses of the truncate, ftruncate, creat, open, openat, and open_by_handle_at system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access",
+     "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=perm_access",
+     "-a always,exit -F arch=b32 -S open,creat,truncate,ftruncate,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access",
+     "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=perm_access",
+     "-a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access",
+     "-a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EPERM -F auid>=1000 -F auid!=unset -k perm_access",
+     "-a always,exit -F arch=b32 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access",
+     "-a always,exit -F arch=b64 -S truncate,ftruncate,creat,open,openat,open_by_handle_at -F exit=-EACCES -F auid>=1000 -F auid!=unset -k perm_access"
+    ]
+   }
+  },
+  {
+   "id": "1.405",
+   "title": "RHEL-09-654075 - RHEL 9 must audit all uses of the delete_module system call.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng",
+     "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=-1 -F key=module_chng",
+     "-a always,exit -F arch=b32 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng",
+     "-a always,exit -F arch=b64 -S delete_module -F auid>=1000 -F auid!=unset -k module_chng"
+    ]
+   }
+  },
+  {
+   "id": "1.406",
+   "title": "RHEL-09-654080 - RHEL 9 must audit all uses of the init_module and finit_module system calls.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng",
+     "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=-1 -F key=module_chng",
+     "-a always,exit -F arch=b32 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng",
+     "-a always,exit -F arch=b64 -S init_module,finit_module -F auid>=1000 -F auid!=unset -k module_chng"
+    ]
+   }
+  },
+  {
+   "id": "1.407",
+   "title": "RHEL-09-654085 - RHEL 9 must audit all uses of the chage command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-chage",
+     "-a always,exit -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -k privileged-chage"
+    ]
+   }
+  },
+  {
+   "id": "1.408",
+   "title": "RHEL-09-654090 - RHEL 9 must audit all uses of the chsh command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+     "-a always,exit -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+    ]
+   }
+  },
+  {
+   "id": "1.409",
+   "title": "RHEL-09-654095 - RHEL 9 must audit all uses of the crontab command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-crontab",
+     "-a always,exit -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=unset -k privileged-crontab"
+    ]
+   }
+  },
+  {
+   "id": "1.410",
+   "title": "RHEL-09-654100 - RHEL 9 must audit all uses of the gpasswd command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/gpasswd -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-gpasswd",
+     "-a always,exit -F path=/usr/bin/gpasswd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-gpasswd"
+    ]
+   }
+  },
+  {
+   "id": "1.411",
+   "title": "RHEL-09-654105 - RHEL 9 must audit all uses of the kmod command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=-1 -F key=modules",
+     "-a always,exit -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset -k modules"
+    ]
+   }
+  },
+  {
+   "id": "1.412",
+   "title": "RHEL-09-654110 - RHEL 9 must audit all uses of the newgrp command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+     "-a always,exit -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+    ]
+   }
+  },
+  {
+   "id": "1.413",
+   "title": "RHEL-09-654115 - RHEL 9 must audit all uses of the pam_timestamp_check command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-pam_timestamp_check",
+     "-a always,exit -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=unset -k privileged-pam_timestamp_check"
+    ]
+   }
+  },
+  {
+   "id": "1.414",
+   "title": "RHEL-09-654120 - RHEL 9 must audit all uses of the passwd command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/passwd -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-passwd",
+     "-a always,exit -F path=/usr/bin/passwd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-passwd"
+    ]
+   }
+  },
+  {
+   "id": "1.415",
+   "title": "RHEL-09-654125 - RHEL 9 must audit all uses of the postdrop command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+     "-a always,exit -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+    ]
+   }
+  },
+  {
+   "id": "1.416",
+   "title": "RHEL-09-654130 - RHEL 9 must audit all uses of the postqueue command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+     "-a always,exit -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+    ]
+   }
+  },
+  {
+   "id": "1.417",
+   "title": "RHEL-09-654135 - RHEL 9 must audit all uses of the ssh-agent command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-ssh",
+     "-a always,exit -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh"
+    ]
+   }
+  },
+  {
+   "id": "1.418",
+   "title": "RHEL-09-654140 - RHEL 9 must audit all uses of the ssh-keysign command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-ssh",
+     "-a always,exit -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=unset -k privileged-ssh"
+    ]
+   }
+  },
+  {
+   "id": "1.419",
+   "title": "RHEL-09-654145 - RHEL 9 must audit all uses of the su command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-priv_change",
+     "-a always,exit -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=unset -k privileged-priv_change"
+    ]
+   }
+  },
+  {
+   "id": "1.420",
+   "title": "RHEL-09-654150 - RHEL 9 must audit all uses of the sudo command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+     "-a always,exit -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+    ]
+   }
+  },
+  {
+   "id": "1.421",
+   "title": "RHEL-09-654155 - RHEL 9 must audit all uses of the sudoedit command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/sudoedit -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd",
+     "-a always,exit -F path=/usr/bin/sudoedit -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+    ]
+   }
+  },
+  {
+   "id": "1.422",
+   "title": "RHEL-09-654160 - RHEL 9 must audit all uses of the unix_chkpwd command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/unix_chkpwd -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+     "-a always,exit -F path=/usr/sbin/unix_chkpwd -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+    ]
+   }
+  },
+  {
+   "id": "1.423",
+   "title": "RHEL-09-654165 - RHEL 9 must audit all uses of the unix_update command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+     "-a always,exit -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+    ]
+   }
+  },
+  {
+   "id": "1.424",
+   "title": "RHEL-09-654170 - RHEL 9 must audit all uses of the userhelper command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/userhelper -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-unix-update",
+     "-a always,exit -F path=/usr/sbin/userhelper -F perm=x -F auid>=1000 -F auid!=unset -k privileged-unix-update"
+    ]
+   }
+  },
+  {
+   "id": "1.425",
+   "title": "RHEL-09-654175 - RHEL 9 must audit all uses of the usermod command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-usermod",
+     "-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -k privileged-usermod"
+    ]
+   }
+  },
+  {
+   "id": "1.426",
+   "title": "RHEL-09-654180 - RHEL 9 must audit all uses of the mount command.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/bin/mount -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-mount",
+     "-a always,exit -F path=/usr/bin/mount -F perm=x -F auid>=1000 -F auid!=unset -k privileged-mount"
+    ]
+   }
+  },
+  {
+   "id": "1.427",
+   "title": "RHEL-09-654185 - Successful/unsuccessful uses of the init command in RHEL 9 must generate an audit record.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/init -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-init",
+     "-a always,exit -F path=/usr/sbin/init -F perm=x -F auid>=1000 -F auid!=unset -k privileged-init"
+    ]
+   }
+  },
+  {
+   "id": "1.428",
+   "title": "RHEL-09-654190 - Successful/unsuccessful uses of the poweroff command in RHEL 9 must generate an audit record.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/poweroff -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-poweroff",
+     "-a always,exit -F path=/usr/sbin/poweroff -F perm=x -F auid>=1000 -F auid!=unset -k privileged-poweroff"
+    ]
+   }
+  },
+  {
+   "id": "1.429",
+   "title": "RHEL-09-654195 - Successful/unsuccessful uses of the reboot command in RHEL 9 must generate an audit record.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/reboot -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-reboot",
+     "-a always,exit -F path=/usr/sbin/reboot -F perm=x -F auid>=1000 -F auid!=unset -k privileged-reboot"
+    ]
+   }
+  },
+  {
+   "id": "1.430",
+   "title": "RHEL-09-654200 - Successful/unsuccessful uses of the shutdown command in RHEL 9 must generate an audit record.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -S all -F path=/usr/sbin/shutdown -F perm=x -F auid>=1000 -F auid!=-1 -F key=privileged-shutdown",
+     "-a always,exit -F path=/usr/sbin/shutdown -F perm=x -F auid>=1000 -F auid!=unset -k privileged-shutdown"
+    ]
+   }
+  },
+  {
+   "id": "1.431",
+   "title": "RHEL-09-654205 - Successful/unsuccessful uses of the umount system call in RHEL 9 must generate an audit record.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b32 -S umount -F auid>=1000 -F auid!=-1 -F key=privileged-umount",
+     "-a always,exit -F arch=b32 -S umount -F auid>=1000 -F auid!=unset -k privileged-umount"
+    ]
+   }
+  },
+  {
+   "id": "1.432",
+   "title": "RHEL-09-654210 - Successful/unsuccessful uses of the umount2 system call in RHEL 9 must generate an audit record.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount",
+     "-a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=-1 -F key=privileged-umount",
+     "-a always,exit -F arch=b32 -S umount2 -F auid>=1000 -F auid!=unset -k privileged-umount",
+     "-a always,exit -F arch=b64 -S umount2 -F auid>=1000 -F auid!=unset -k privileged-umount"
+    ]
+   }
+  },
+  {
+   "id": "1.433",
+   "title": "RHEL-09-654215 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /etc/sudoers -p wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "1.434",
+   "title": "RHEL-09-654220 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers.d/ directory.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /etc/sudoers.d -p wa -k actions",
+     "-w /etc/sudoers.d/ -p wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "1.435",
+   "title": "RHEL-09-654225 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/group.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /etc/group -p wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "1.436",
+   "title": "RHEL-09-654230 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/gshadow.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /etc/gshadow -p wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "1.437",
+   "title": "RHEL-09-654235 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/opasswd.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /etc/security/opasswd -p wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "1.438",
+   "title": "RHEL-09-654240 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/passwd.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /etc/passwd -p wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "1.439",
+   "title": "RHEL-09-654245 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/shadow.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /etc/shadow -p wa -k identity"
+    ]
+   }
+  },
+  {
+   "id": "1.440",
+   "title": "RHEL-09-654250 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/faillock.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /var/log/faillock -p wa -k logins"
+    ]
+   }
+  },
+  {
+   "id": "1.441",
+   "title": "RHEL-09-654255 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/lastlog.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /var/log/lastlog -p wa -k logins"
+    ]
+   }
+  },
+  {
+   "id": "1.442",
+   "title": "RHEL-09-654260 - RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/tallylog.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-w /var/log/tallylog -p wa -k logins"
+    ]
+   }
+  },
+  {
+   "id": "1.443",
+   "title": "RHEL-09-654265 - RHEL 9 must take appropriate action when a critical audit processing failure occurs.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-f 2"
+    ]
+   },
+   "cloud": {
+    "aws": "ADJUST",
+    "azure": "ADJUST",
+    "gcp": "ADJUST"
+   },
+   "cloud_rules": [
+    "audit-disk-full"
+   ]
+  },
+  {
+   "id": "1.444",
+   "title": "RHEL-09-654270 - RHEL 9 audit system must protect logon UIDs from unauthorized change.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "--loginuid-immutable"
+    ]
+   }
+  },
+  {
+   "id": "1.445",
+   "title": "RHEL-09-654275 - RHEL 9 audit system must protect auditing rules from unauthorized change.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_rules",
+   "args": {
+    "rules": [
+     "-e 2"
+    ],
+    "file": "99-finalize.rules"
+   }
+  },
+  {
+   "id": "1.446",
+   "title": "RHEL-09-671010 - RHEL 9 must enable FIPS mode.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   },
+   "cloud": {
+    "aws": "IMAGE",
+    "azure": "IMAGE",
+    "gcp": "IMAGE"
+   },
+   "cloud_rules": [
+    "fips"
+   ]
+  },
+  {
+   "id": "1.447",
+   "title": "RHEL-09-671015 - RHEL 9 must employ FIPS 140-3 approved cryptographic hashing algorithms for all stored passwords.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.448",
+   "title": "RHEL-09-671020 - RHEL 9 IP tunnels must use FIPS 140-3 approved cryptographic algorithms.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.449",
+   "title": "RHEL-09-671025 - RHEL 9 pam_unix.so module must be configured in the password-auth file to use a FIPS 140-3 approved cryptographic hashing algorithm for system authentication.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  },
+  {
+   "id": "1.450",
+   "title": "RHEL-09-672020 - RHEL 9 cryptographic policy must not be overridden.",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.451",
+   "title": "RHEL-09-672025 - RHEL 9 must use mechanisms meeting the requirements of applicable federal laws, executive orders, directives, policies, regulations, standards, and guidance for authentication to a cryptographic modul",
+   "auto": false,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "manual",
+   "args": {}
+  },
+  {
+   "id": "1.452",
+   "title": "RHEL-09-672050 - RHEL 9 must implement DOD-approved encryption in the bind package.",
+   "auto": true,
+   "profiles": [],
+   "section": "STIG RULES",
+   "kind": "audit_only",
+   "args": {
+    "reason": "No safe automatic remediation; checked with the CIS audit commands."
+   }
+  }
+ ],
+ "generated_by": "tools/ansible_gen/generate.py"
+}

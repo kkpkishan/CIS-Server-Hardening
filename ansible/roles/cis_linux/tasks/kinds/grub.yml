@@ -1,0 +1,161 @@
+---
+# Kernel command line arguments (audit=1, audit_backlog_limit, apparmor) and
+# the GRUB superuser password. Changes are active after the next reboot.
+# RHEL family uses grubby; Debian/Ubuntu a /etc/default/grub.d drop-in that
+# loads after the cloud image's 50-cloudimg-settings.cfg; others edit
+# /etc/default/grub and run grub2-mkconfig.
+
+- name: grub | Arguments to add and remove
+  ansible.builtin.set_fact:
+    _gb_add: "{{ cis_run.grub_args | default([]) | map(attribute='args.add') | flatten | map('regex_replace', '^audit_backlog_limit=.*$', 'audit_backlog_limit=' ~ cis_audit_backlog_limit) | unique | list }}"
+    _gb_remove: "{{ cis_run.grub_args | default([]) | map(attribute='args.remove') | flatten | unique | list }}"
+    _gb_tool: >-
+      {{ 'grubby' if _cis_probe_kv.grubby | default('') and ansible_facts.os_family == 'RedHat'
+         else 'update-grub' if _cis_probe_kv.update_grub | default('')
+         else 'grub2-mkconfig' if _cis_probe_kv.grub2_mkconfig | default('') else 'none' }}
+
+- name: grub | Read the configured kernel arguments
+  ansible.builtin.shell: |
+    {% if _gb_tool == 'grubby' %}
+    grubby --info=ALL 2>/dev/null | awk -F'"' '/^args=/{print $2}'
+    {% else %}
+    cat /boot/grub/grub.cfg /boot/grub2/grub.cfg 2>/dev/null | grep -E '^\s*linux' || true
+    {% endif %}
+  changed_when: false
+  check_mode: false
+  register: _gb_cfg
+  when: _gb_tool != 'none'
+
+- name: grub | Read the running kernel arguments
+  ansible.builtin.command: cat /proc/cmdline
+  changed_when: false
+  check_mode: false
+  register: _gb_proc
+
+- name: grub | Missing arguments
+  ansible.builtin.set_fact:
+    _gb_missing: >-
+      {%- set lines = _gb_cfg.stdout_lines | default([]) -%}
+      {{ _gb_add | reject('in', (lines | map('split') | flatten | list)) | list if lines else _gb_add }}
+    _gb_present_bad: "{{ _gb_remove | select('in', _gb_cfg.stdout | default('') | split) | list }}"
+
+- name: grub | grubby - add arguments to every kernel
+  ansible.builtin.command: "grubby --update-kernel=ALL --args='{{ _gb_missing | join(' ') }}'"
+  when: _gb_tool == 'grubby' and _gb_missing | length > 0 and not _cis_check
+  changed_when: true
+  register: _gb_g1
+
+- name: grub | grubby - remove arguments
+  ansible.builtin.command: "grubby --update-kernel=ALL --remove-args='{{ _gb_present_bad | join(' ') }}'"
+  when: _gb_tool == 'grubby' and _gb_present_bad | length > 0 and not _cis_check
+  changed_when: true
+
+- name: grub | Keep the arguments for future kernels (/etc/default/grub)
+  ansible.builtin.lineinfile:
+    path: /etc/default/grub
+    regexp: '^GRUB_CMDLINE_LINUX="(.*)"$'
+    line: 'GRUB_CMDLINE_LINUX="\1{{ (" " ~ _gb_missing | join(" ")) if _gb_missing else "" }}"'
+    backrefs: true
+  when: _gb_tool in ['grubby', 'grub2-mkconfig'] and _gb_missing | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _gb_def
+
+- name: grub | Debian/Ubuntu drop-in (loads after the cloud image settings)
+  ansible.builtin.copy:
+    dest: /etc/default/grub.d/99-cis-hardening.cfg
+    content: |
+      # Managed by Ansible - CIS kernel arguments
+      GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX {{ _gb_add | join(' ') }}"
+    mode: "0644"
+  when: _gb_tool == 'update-grub' and _gb_add | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _gb_drop
+
+- name: grub | Remove disallowed arguments from the GRUB defaults
+  ansible.builtin.replace:
+    path: "{{ item.0 }}"
+    regexp: '(\s|"){{ item.1 | regex_escape }}(?=[\s"])'
+    replace: '\1'
+  loop: "{{ ['/etc/default/grub'] | product(_gb_remove) | list }}"
+  when: _gb_tool != 'grubby' and _gb_remove | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _gb_rm
+  failed_when: false
+
+- name: grub | Regenerate grub.cfg
+  ansible.builtin.command: "{{ 'update-grub' if _gb_tool == 'update-grub' else 'grub2-mkconfig -o /boot/grub2/grub.cfg' }}"
+  when:
+    - not _cis_check
+    - _gb_tool in ['update-grub', 'grub2-mkconfig']
+    - _gb_drop is changed or _gb_def is changed or _gb_rm is changed or _gb_pw_changed | default(false)
+  changed_when: true
+  register: _gb_regen
+  failed_when: false
+
+# ------------------------------------------------------------- password
+- name: grub | Superuser password (Debian/Ubuntu/SUSE), boot stays unrestricted
+  ansible.builtin.copy:
+    dest: /etc/grub.d/01_cis_password
+    content: |
+      #!/bin/sh
+      # Managed by Ansible - CIS bootloader password
+      cat <<'EOT'
+      set superusers="{{ cis_grub_user }}"
+      password_pbkdf2 {{ cis_grub_user }} {{ cis_grub_password_hash }}
+      EOT
+    mode: "0700"
+  when: cis_run.grub_password is defined and cis_grub_password_hash | length > 0 and _gb_tool != 'grubby'
+  check_mode: "{{ _cis_check }}"
+  no_log: true
+  register: _gb_pw1
+
+- name: grub | Normal boot does not ask for the password (--unrestricted)
+  ansible.builtin.replace:
+    path: /etc/grub.d/10_linux
+    regexp: '^(CLASS="--class gnu-linux --class gnu --class os)(")'
+    replace: '\1 --unrestricted\2'
+  when: _gb_pw1 is changed
+  check_mode: "{{ _cis_check }}"
+
+- name: grub | Superuser password (RHEL family user.cfg)
+  ansible.builtin.copy:
+    dest: /boot/grub2/user.cfg
+    content: "GRUB2_PASSWORD={{ cis_grub_password_hash }}\n"
+    mode: "0600"
+  when: cis_run.grub_password is defined and cis_grub_password_hash | length > 0 and _gb_tool == 'grubby'
+  check_mode: "{{ _cis_check }}"
+  no_log: true
+  register: _gb_pw2
+
+- name: grub | Regenerate grub.cfg for the password
+  ansible.builtin.command: update-grub
+  when: _gb_pw1 is changed and not _cis_check and _gb_tool == 'update-grub'
+  changed_when: true
+
+- name: grub | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set proc = _gb_proc.stdout | split -%}
+      {%- for c in cis_run.grub_args | default([]) -%}
+        {%- set want = c.args.add | map('regex_replace', '^audit_backlog_limit=.*$', 'audit_backlog_limit=' ~ cis_audit_backlog_limit) | list -%}
+        {%- set running_ok = want | reject('in', proc) | list | length == 0 and (c.args.remove | select('in', proc) | list | length == 0) -%}
+        {%- set conf_missing = want | select('in', _gb_missing) | list -%}
+        {%- if _gb_tool == 'none' -%}
+          {%- set _ = d.update({c.id: {'status': 'NA' if running_ok else 'FAIL', 'detail': 'no GRUB tool found (container or non-GRUB boot)'}}) -%}
+        {%- elif running_ok and not conf_missing -%}
+          {%- set _ = d.update({c.id: {'status': 'PASS', 'detail': want | join(' ')}}) -%}
+        {%- elif _cis_check -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'missing from ' ~ ('configuration' if conf_missing else 'running kernel (reboot pending)')}}) -%}
+        {%- else -%}
+          {%- set _ = d.update({c.id: {'status': 'REBOOT', 'detail': (want | join(' ')) ~ ' configured; active after reboot'}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for c in cis_run.grub_password | default([]) -%}
+        {%- if cis_grub_password_hash | length == 0 -%}
+          {%- set _ = d.update({c.id: {'status': 'MANUAL', 'detail': 'set cis_grub_password_hash (grub-mkpasswd-pbkdf2) in Ansible Vault to enforce; keep it in your secrets manager for console recovery'}}) -%}
+        {%- else -%}
+          {%- set _ = d.update({c.id: {'status': ('FIXED' if not _cis_check else 'FAIL') if (_gb_pw1 is changed or _gb_pw2 is changed) else 'PASS', 'detail': 'GRUB superuser ' ~ cis_grub_user}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

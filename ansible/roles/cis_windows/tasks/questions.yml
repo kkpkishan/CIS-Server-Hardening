@@ -1,0 +1,107 @@
+---
+- name: questions | Use the platform from the inventory or the detection
+  ansible.builtin.set_fact:
+    _cis_platform: "{{ cis_platform | default(_cis_detected_platform) | lower }}"
+    _cis_platform_asked: "{{ cis_platform is not defined }}"
+
+- name: questions | Is each server on AWS, Azure, Google Cloud or on-prem?
+  ansible.builtin.pause:
+    prompt: |
+
+      ================ Where do these Windows servers run? ================
+      {% for h in ansible_play_hosts if hostvars[h]._cis_platform_asked | default(false) %}
+        {{ '%-30s' | format(h) }} detected: {{ hostvars[h]._cis_detected_platform }}  ({{ hostvars[h]._cis_probe.caption }}, {{ hostvars[h]._cis_role }})
+      {% endfor %}
+
+      Press Enter to accept, or type one value for all hosts
+      (aws | azure | gcp | onprem), or per host: win1=aws win2=onprem
+  register: _cis_platform_answer
+  run_once: true
+  when:
+    - cis_interactive | bool
+    - ansible_play_hosts | map('extract', hostvars, '_cis_platform_asked') | select | list | length > 0
+
+- name: questions | Apply the platform answer
+  ansible.builtin.set_fact:
+    _cis_platform: >-
+      {%- set t = _cis_platform_answer.user_input | default('') | trim -%}
+      {%- set d = {} -%}
+      {%- for p in t.split() -%}
+        {%- if '=' in p -%}{%- set _ = d.update({p.split('=')[0]: p.split('=')[1] | lower}) -%}
+        {%- elif p | lower in ['aws', 'azure', 'gcp', 'onprem'] -%}{%- set _ = d.update({inventory_hostname: p | lower}) -%}{%- endif -%}
+      {%- endfor -%}
+      {{ d.get(inventory_hostname, _cis_platform) }}
+  when: _cis_platform_answer.user_input is defined and _cis_platform_asked
+
+- name: questions | Check the platform value
+  ansible.builtin.assert:
+    that: _cis_platform in ['aws', 'azure', 'gcp', 'onprem']
+    fail_msg: "cis_platform must be aws, azure, gcp or onprem (got {{ _cis_platform }})"
+    quiet: true
+
+- name: questions | Plan the controls
+  ansible.builtin.set_fact:
+    _cis_cloud: "{{ _cis_platform in ['aws', 'azure', 'gcp'] }}"
+    _cis_conditions:
+      not_domain_joined: "{{ (not (_cis_probe.part_of_domain | bool)) if cis_not_domain_joined == 'auto' else cis_not_domain_joined | bool }}"
+      ansible_winrm: "{{ (ansible_connection | default('winrm') in ['winrm', 'psrp']) if cis_ansible_winrm == 'auto' else cis_ansible_winrm | bool }}"
+      rdp_needed: "{{ cis_rdp_needed | bool }}"
+      stored_net_creds: "{{ cis_stored_net_creds | bool }}"
+
+- name: questions | Decide which controls run on this server
+  ansible.builtin.set_fact:
+    cis_plan_all: >-
+      {{ cis_controls
+         | cis_win_plan({'level': cis_level, 'role': _cis_role, 'stig': _cis_bench.stig,
+                         'ng': cis_windows_next_generation | bool, 'bitlocker': cis_windows_bitlocker | bool,
+                         'platform': _cis_platform, 'conditions': _cis_conditions,
+                         'only': cis_only_controls, 'skip': cis_skip_controls})
+         | cis_win_guard({'keep_access': cis_windows_keep_ansible_access | bool,
+                          'local_account': _cis_probe.local_account | bool, 'rid500': _cis_probe.rid500 | bool,
+                          'connection': ansible_connection | default('winrm'),
+                          'transport': ansible_winrm_transport | default('ntlm'),
+                          'scheme': ansible_winrm_scheme | default('https'),
+                          'rdp_needed': cis_windows_rdp_needed | bool,
+                          'firewall_gpo_rules': cis_windows_firewall_gpo_rules | bool}) }}
+
+- name: questions | Group the controls by kind
+  ansible.builtin.set_fact:
+    cis_run: >-
+      {%- set d = {} -%}
+      {%- for c in cis_plan_all if c.run -%}{%- set _ = d.update({c.kind: d.get(c.kind, []) + [c]}) -%}{%- endfor -%}
+      {{ d }}
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for c in cis_plan_all if not c.run -%}
+        {%- set _ = d.update({c.id: {'status': 'ADJUSTED' if c.adjusted is defined else ('NA' if c.na else 'SKIPPED'), 'detail': c.why}}) -%}
+      {%- endfor -%}
+      {{ d }}
+
+- name: questions | Final confirmation
+  ansible.builtin.pause:
+    prompt: |
+
+      ===================== CIS hardening plan (Windows) =====================
+      {% for h in ansible_play_hosts %}{% set v = hostvars[h] %}
+      {{ h }}
+        benchmark : {{ v._cis_bench.title }} (level {{ cis_level }}, {{ v._cis_role }})
+        platform  : {{ v._cis_platform }}
+        Ansible   : {{ v._cis_probe.user }}{{ ' (built-in Administrator)' if v._cis_probe.rid500 else '' }}
+        controls  : {{ v.cis_plan_all | selectattr('run') | list | length }} run, {{ v.cis_plan_all | rejectattr('run') | list | length }} skipped / not applicable
+        adjusted  : {{ v.cis_plan_all | selectattr('adjusted', 'defined') | map(attribute='id') | join(', ') or 'none' }}
+      {% endfor %}
+      Adjusted controls keep WinRM/RDP access for Ansible and you; see the report.
+      Type 'yes' to apply:
+  register: _cis_confirm_answer
+  run_once: true
+  when:
+    - cis_mode == 'apply'
+    - cis_interactive | bool
+    - cis_confirm | bool
+
+- name: questions | Stop when not confirmed
+  ansible.builtin.fail:
+    msg: "Cancelled: the answer was not 'yes'. Nothing was changed."
+  when:
+    - _cis_confirm_answer.user_input is defined
+    - _cis_confirm_answer.user_input | trim | lower not in ['yes', 'y']

@@ -1,0 +1,34 @@
+---
+# User Rights Assignment with well-known SIDs (language independent).
+# "set" makes the list exact; "add" (CIS "to include") only adds.
+
+- name: user_right | Set the user rights
+  ansible.windows.win_user_right:
+    name: "{{ item.args.right }}"
+    users: "{{ item.args.sids | map('regex_replace', '^\\*', '') | list }}"
+    action: "{{ item.args.action }}"
+  loop: "{{ cis_run.user_right }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.args.right }} {{ item.args.action }} {{ item.args.sids | join(',') }}"
+  check_mode: "{{ _cis_check }}"
+  register: _ur
+  ignore_errors: true
+
+- name: user_right | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for r in _ur.results | default([]) if not r.skipped | default(false) -%}
+        {%- if r.failed | default(false) -%}
+          {%- set st = {'status': 'ERROR', 'detail': r.msg | default('') | string | truncate(250)} -%}
+        {%- elif r.changed | default(false) -%}
+          {%- set st = {'status': 'FIXED' if not _cis_check else 'FAIL', 'detail': 'had: ' ~ (r.added | default([]) | length) ~ ' to add, ' ~ (r.removed | default([]) | length) ~ ' to remove'} -%}
+        {%- else -%}
+          {%- set st = {'status': 'PASS', 'detail': ''} -%}
+        {%- endif -%}
+        {%- if r.item.adjusted is defined and st.status != 'ERROR' -%}
+          {%- set st = {'status': 'ADJUSTED', 'detail': r.item.adjusted} -%}
+        {%- endif -%}
+        {%- set _ = d.update({r.item.id: st}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

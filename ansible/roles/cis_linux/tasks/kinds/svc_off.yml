@@ -1,0 +1,78 @@
+---
+# "<service> services are not in use": compliant when the package is not
+# installed, or its units are not enabled and not active. Installed units are
+# stopped and masked. RUNNING units are only stopped when you said so
+# (question, cis_stop_running_services); cis_allowed_services are kept.
+
+- name: svc_off | Work out each control
+  ansible.builtin.set_fact:
+    _so: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.svc_off -%}
+        {%- set units = [] -%}
+        {%- for s in c.args.svcs | default([]) -%}
+          {%- set u = s if (s is search('\.(service|socket|timer|path|mount)$')) else s ~ '.service' -%}
+          {%- if u in _cis_unit_state and u not in units -%}{%- set _ = units.append(u) -%}{%- endif -%}
+        {%- endfor -%}
+        {%- set pk = c.args.pkgs | default([]) | select('in', _cis_pkgs) | list -%}
+        {%- set allowed = units | map('regex_replace', '\.(service|socket|timer|path|mount)$', '') | select('in', cis_allowed_services) | list
+                          + (pk | select('in', cis_allowed_services) | list) -%}
+        {%- set running = units | select('in', _cis_unit_active.keys() | list) | list | map('extract', _cis_unit_active) | list -%}
+        {%- set active_units = [] -%}
+        {%- for u in units if _cis_unit_active.get(u) == 'active' -%}{%- set _ = active_units.append(u) -%}{%- endfor -%}
+        {%- set bad = [] -%}
+        {%- for u in units if _cis_unit_state.get(u) in ['enabled', 'enabled-runtime', 'static', 'indirect', 'alias', 'generated'] or _cis_unit_active.get(u) == 'active' -%}
+          {%- if not (_cis_unit_state.get(u) == 'static' and _cis_unit_active.get(u) != 'active') -%}{%- set _ = bad.append(u) -%}{%- endif -%}
+        {%- endfor -%}
+        {%- set keep = active_units | reject('in', _cis_stop_units | default([])) | list -%}
+        {%- set _ = out.append({'id': c.id, 'units': units, 'pkgs': pk, 'bad': bad, 'active': active_units,
+                                'keep': keep, 'allowed': allowed}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: svc_off | Stop and mask units (installed, not needed)
+  ansible.builtin.systemd:
+    name: "{{ item.1 }}"
+    state: stopped
+    enabled: false
+    masked: true
+  loop: "{{ _so | rejectattr('allowed') | subelements('bad') }}"
+  loop_control:
+    label: "{{ item.0.id }} {{ item.1 }}"
+  when:
+    - item.1 not in item.0.keep
+    - ansible_facts.service_mgr == 'systemd'
+  check_mode: "{{ _cis_check }}"
+  register: _so_r
+  ignore_errors: true
+
+- name: svc_off | Remove the packages too (cis_remove_unused_packages)
+  ansible.builtin.package:
+    name: "{{ item.pkgs | reject('in', cis_keep_packages) | list }}"
+    state: absent
+  loop: "{{ _so | rejectattr('allowed') | rejectattr('keep') | selectattr('pkgs') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.pkgs | join(' ') }}"
+  when: cis_remove_unused_packages | bool and not _cis_check
+  register: _so_pkg
+  ignore_errors: true
+
+- name: svc_off | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set r = [_so_r, _so_pkg] | cis_loop_status(cis_mode) -%}
+      {%- set d = {} -%}
+      {%- for s in _so -%}
+        {%- if s.allowed -%}
+          {%- set _ = d.update({s.id: {'status': 'FAIL', 'detail': 'kept by cis_allowed_services: ' ~ s.allowed | join(', ')}}) -%}
+        {%- elif s.keep -%}
+          {%- set _ = d.update({s.id: {'status': 'FAIL', 'detail': 'running and left running: ' ~ s.keep | join(', ') ~ ' (answer the services question, or set cis_stop_running_services / cis_allowed_services)'}}) -%}
+        {%- elif not s.pkgs and not s.units -%}
+          {%- set _ = d.update({s.id: {'status': 'PASS', 'detail': 'not installed'}}) -%}
+        {%- elif not s.bad -%}
+          {%- set _ = d.update({s.id: {'status': 'PASS', 'detail': 'installed, not enabled or active' if s.units else 'package installed, no units'}}) -%}
+        {%- elif s.id not in r -%}
+          {%- set _ = d.update({s.id: {'status': 'FAIL', 'detail': 'enabled/active: ' ~ s.bad | join(', ')}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(r) | combine(d) }}

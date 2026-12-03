@@ -1,0 +1,3513 @@
+{
+ "1.1.1.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"cramfs\" # set module name\n   # Check if the module exists on the system\n   if [ -z \"$(modprobe -n -v \"$l_mname\" 2>&1 | grep -Pi -- \"\\h*modprobe:\\h+FATAL:\\h+Module\\h+$l_mname\\h+not\\h+found\\h+in\\h+directory\")\" ]; then\n      # Check how module will be loaded\n      l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n      [ \"$(wc -l <<< \"$l_loadable\")\" -gt \"1\" ] && l_loadable=\"$(grep -P -- \"(^\\h*install|\\b$l_mname)\\b\" <<< \"$l_loadable\")\"\n      if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n      fi\n      # Check is the module currently loaded\n      if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n      fi\n      # Check if the module is deny listed\n      if modprobe --showconfig | grep -Pq -- \"^\\h*blacklist\\h+$l_mname\\b\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n      fi\n   else\n      l_output=\"$l_output\\n - Module \\\"$l_mname\\\" doesn't exist on the system\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.1.1.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"squashfs\" # set module name\n   # Check if the module exists on the system\n   if [ -z \"$(modprobe -n -v \"$l_mname\" 2>&1 | grep -Pi -- \"\\h*modprobe:\\h+FATAL:\\h+Module\\h+$l_mname\\h+not\\h+found\\h+in\\h+directory\")\" ]; then\n      # Check how module will be loaded\n      l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n      [ \"$(wc -l <<< \"$l_loadable\")\" -gt \"1\" ] && l_loadable=\"$(grep -P -- \"(^\\h*install|\\b$l_mname)\\b\" <<< \"$l_loadable\")\"\n      if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n      fi\n      # Check is the module currently loaded\n      if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n      fi\n      # Check if the module is deny listed\n      if modprobe --showconfig | grep -Pq -- \"^\\h*blacklist\\h+$l_mname\\b\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n      fi\n   else\n      l_output=\"$l_output\\n - Module \\\"$l_mname\\\" doesn't exist on the system\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.1.1.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"udf\" # set module name\n   # Check if the module exists on the system\n   if [ -z \"$(modprobe -n -v \"$l_mname\" 2>&1 | grep -Pi -- \"\\h*modprobe:\\h+FATAL:\\h+Module\\h+$l_mname\\h+not\\h+found\\h+in\\h+directory\")\" ]; then\n      # Check how module will be loaded\n      l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n      [ \"$(wc -l <<< \"$l_loadable\")\" -gt \"1\" ] && l_loadable=\"$(grep -P -- \"(^\\h*install|\\b$l_mname)\\b\" <<< \"$l_loadable\")\"\n      if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n      fi\n      # Check is the module currently loaded\n      if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n      fi\n      # Check if the module is deny listed\n      if modprobe --showconfig | grep -Pq -- \"^\\h*blacklist\\h+$l_mname\\b\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n      fi\n   else\n      l_output=\"$l_output\\n - Module \\\"$l_mname\\\" doesn't exist on the system\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.1.2.1": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled tmp.mount\n\nenabled",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /tmp | grep nodev\n\n/tmp   tmpfs  tmpfs  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /tmp | grep noexec\n\n/tmp   tmpfs  tmpfs  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.2.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /tmp | grep nosuid\n\n/tmp   tmpfs  tmpfs  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.3.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var\n\n/var   /dev/sdb ext4  rw,nosuid,nodev,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.3.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var\n\n/var   /dev/sdb ext4  rw,nosuid,nodev,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.4.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/tmp\n\n/var/tmp   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.4.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/tmp\n\n/var/tmp   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.4.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/tmp\n\n/var/tmp   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.5.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/log\n\n/var/log   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.5.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/log\n\n/var/log   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.5.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/log\n\n/var/log   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.6.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/log/audit\n\n/var/log/audit   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.6.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/log/audit\n\n/var/log/audit   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.6.4": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /var/log/audit\n\n/var/log/audit   /dev/sdb ext4  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.7.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /home\n\n/home   /dev/sdb ext4  rw,nosuid,nodev,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.7.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /home\n\n/home   /dev/sdb ext4  rw,nosuid,nodev,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.8.1": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /dev/shm | grep nodev",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.8.2": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /dev/shm | grep noexec\n\n/dev/shm   tmpfs  tmpfs  rw,nosuid,nodev,noexec,relatime,seclabel",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.8.3": [
+  {
+   "t": "cmd",
+   "c": "findmnt --kernel /dev/shm | grep nosuid",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.9": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled autofs\n\nFailed to get unit file state for autofs.service: No such file or directory",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled autofs\n\ndisabled",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.1.10": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"usb-storage\" # set module name\n   # Check how module will be loaded\n   l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n   if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n      l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n   else\n      l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n   fi\n   # Check is the module currently loaded\n   if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n      l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n   else\n      l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n   fi\n   # Check if the module is deny listed\n   if grep -Pq -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*; then\n      l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n   else\n      l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.2.1": [
+  {
+   "t": "cmd",
+   "c": "apt-cache policy",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.2.2": [
+  {
+   "t": "cmd",
+   "c": "apt-key list",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' aide aide-common\n\naide    install ok installed    installed\naide-common     install ok installed    installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.3.2": [
+  {
+   "t": "cmd",
+   "c": "grep -Prs '^([^#\\n\\r]+\\h+)?(\\/usr\\/s?bin\\/|^\\h*)aide(\\.wrapper)?\\h+(--check|([^#\\n\\r]+\\h+)?\\$AIDEARGS)\\b' /etc/cron.* /etc/crontab /var/spool/cron/",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled aidecheck.service",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled aidecheck.timer",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl status aidecheck.timer",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.2": [
+  {
+   "t": "cmd",
+   "c": "stat /boot/grub/grub.cfg\n\nAccess: (0400/-r--------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.4.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Eq '^root:\\$[0-9]' /etc/shadow || echo \"root is locked\"",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.5.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   krp=\"\" pafile=\"\" fafile=\"\"\n   kpname=\"kernel.randomize_va_space\"\n   kpvalue=\"2\"\n   searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf\"\n   krp=\"$(sysctl \"$kpname\" | awk -F= '{print $2}' | xargs)\"\n   pafile=\"$(grep -Psl -- \"^\\h*$kpname\\h*=\\h*$kpvalue\\b\\h*(#.*)?$\" $searchloc)\"\n   fafile=\"$(grep -s -- \"^\\s*$kpname\" $searchloc | grep -Pv -- \"\\h*=\\h*$kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n   if [ \"$krp\" = \"$kpvalue\" ] && [ -n \"$pafile\" ] && [ -z \"$fafile\" ]; then\n      echo -e \"\\nPASS:\\n\\\"$kpname\\\" is set to \\\"$kpvalue\\\" in the running configuration and in \\\"$pafile\\\"\"\n   else\n      echo -e \"\\nFAIL: \"\n      [ \"$krp\" != \"$kpvalue\" ] && echo -e \"\\\"$kpname\\\" is set to \\\"$krp\\\" in the running configuration\\n\"\n      [ -n \"$fafile\" ] && echo -e \"\\n\\\"$kpname\\\" is set incorrectly in \\\"$fafile\\\"\"\n      [ -z \"$pafile\" ] && echo -e \"\\n\\\"$kpname = $kpvalue\\\" is not set in a kernel parameter configuration file\\n\"\n   fi\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.2": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' prelink\n\nprelink     unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.5.3": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -s apport > /dev/null 2>&1 && grep -Psi -- '^\\h*enabled\\h*=\\h*[^0]\\b' /etc/default/apport",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active apport.service | grep '^active'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.5.4": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled coredump.service",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' apparmor apparmor-utils\n\napparmor        install ok installed    installed\napparmor-utils  install ok installed    installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep \"^\\s*linux\" /boot/grub/grub.cfg | grep -v \"apparmor=1\"",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep \"^\\s*linux\" /boot/grub/grub.cfg | grep -v \"security=apparmor\"",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "1.6.1.3": [
+  {
+   "t": "cmd",
+   "c": "apparmor_status | grep profiles",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "apparmor_status | grep processes",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.6.1.4": [
+  {
+   "t": "cmd",
+   "c": "apparmor_status | grep profiles",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "apparmor_status | grep processes",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Eis \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/motd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.2": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/issue",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/issue",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.3": [
+  {
+   "t": "cmd",
+   "c": "cat /etc/issue.net",
+   "e": {
+    "k": "empty"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -E -i \"(\\\\\\v|\\\\\\r|\\\\\\m|\\\\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/\"//g'))\" /etc/issue.net",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.4": [
+  {
+   "t": "cmd",
+   "c": "stat -L /etc/motd\n\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)\n  OR\nstat: cannot stat '/etc/motd': No such file or directory",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.5": [
+  {
+   "t": "cmd",
+   "c": "stat -L /etc/issue\n\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.7.6": [
+  {
+   "t": "cmd",
+   "c": "stat -L /etc/issue.net\n\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' gdm3\n\ngdm3       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "1.8.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_pkgoutput=\"\"\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   l_pcl=\"gdm gdm3\" # Space seporated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n   done\n   if [ -n \"$l_pkgoutput\" ]; then\n      l_output=\"\" l_output2=\"\"\n      echo -e \"$l_pkgoutput\"\n      # Look for existing settings and set variables if they exist\n      l_gdmfile=\"$(grep -Prils '^\\h*banner-message-enable\\b' /etc/dconf/db/*.d)\"\n      if [ -n \"$l_gdmfile\" ]; then\n         # Set profile name based on dconf db directory ({PROFILE_NAME}.d)\n         l_gdmprofile=\"$(awk -F\\/ '{split($(NF-1),a,\".\");print a[1]}' <<< \"$l_gdmfile\")\"\n         # Check if banner message is enabled\n         if grep -Pisq '^\\h*banner-message-enable=true\\b' \"$l_gdmfile\"; then\n            l_output=\"$l_output\\n - The \\\"banner-message-enable\\\" option is enabled in \\\"$l_gdmfile\\\"\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"banner-message-enable\\\" option is not enabled\"\n         fi\n         l_lsbt=\"$(grep -Pios '^\\h*banner-message-text=.*$' \"$l_gdmfile\")\"\n         if [ -n \"$l_lsbt\" ]; then\n            l_output=\"$l_output\\n - The \\\"banner-message-text\\\" option is set in \\\"$l_gdmfile\\\"\\n  - banner-message-text is set to:\\n  - \\\"$l_lsbt\\\"\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"banner-message-text\\\" option is not set\"\n         fi\n         if grep -Pq \"^\\h*system-db:$l_gdmprofile\" /etc/dconf/profile/\"$l_gdmprofile\"; then\n            l_output=\"$l_output\\n - The \\\"$l_gdmprofile\\\" profile exists\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"$l_gdmprofile\\\" profile doesn't exist\"\n         fi\n         if [ -f \"/etc/dconf/db/$l_gdmprofile\" ]; then\n            l_output=\"$l_output\\n - The \\\"$l_gdmprofile\\\" profile exists in the dconf database\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"$l_gdmprofile\\\" profile doesn't exist in the dconf database\"\n         fi\n      else\n         l_output2=\"$l_output2\\n - The \\\"banner-message-enable\\\" option isn't configured\"\n      fi\n   else\n      echo -e \"\\n\\n - GNOME Desktop Manager isn't installed\\n - Recommendation is Not Applicable\\n- Audit result:\\n  *** PASS ***\\n\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.8.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_pkgoutput=\"\"\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   l_pcl=\"gdm gdm3\" # Space seporated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n   done\n   if [ -n \"$l_pkgoutput\" ]; then\n      output=\"\" output2=\"\"\n      l_gdmfile=\"$(grep -Pril '^\\h*disable-user-list\\h*=\\h*true\\b' /etc/dconf/db)\"\n      if [ -n \"$l_gdmfile\" ]; then\n         output=\"$output\\n - The \\\"disable-user-list\\\" option is enabled in \\\"$l_gdmfile\\\"\"\n         l_gdmprofile=\"$(awk -F\\/ '{split($(NF-1),a,\".\");print a[1]}' <<< \"$l_gdmfile\")\"\n         if grep -Pq \"^\\h*system-db:$l_gdmprofile\" /etc/dconf/profile/\"$l_gdmprofile\"; then\n            output=\"$output\\n - The \\\"$l_gdmprofile\\\" exists\"\n         else\n            output2=\"$output2\\n - The \\\"$l_gdmprofile\\\" doesn't exist\"\n         fi\n         if [ -f \"/etc/dconf/db/$l_gdmprofile\" ]; then\n            output=\"$output\\n - The \\\"$l_gdmprofile\\\" profile exists in the dconf database\"\n         else\n            output2=\"$output2\\n - The \\\"$l_gdmprofile\\\" profile doesn't exist in the dconf database\"\n         fi\n      else\n         output2=\"$output2\\n - The \\\"disable-user-list\\\" option is not enabled\"\n      fi\n      if [ -z \"$output2\" ]; then\n         echo -e \"$l_pkgoutput\\n- Audit result:\\n   *** PASS: ***\\n$output\\n\"\n      else\n         echo -e \"$l_pkgoutput\\n- Audit Result:\\n   *** FAIL: ***\\n$output2\\n\"\n         [ -n \"$output\" ] && echo -e \"$output\\n\"\n      fi\n   else\n      echo -e \"\\n\\n - GNOME Desktop Manager isn't installed\\n - Recommendation is Not Applicable\\n- Audit result:\\n  *** PASS ***\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.8.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   # Check if GNMOE Desktop Manager is installed.  If package isn't installed, recommendation is Not Applicable\\n\n   # determine system's package manager\n   l_pkgoutput=\"\"\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   # Check if GDM is installed\n   l_pcl=\"gdm gdm3\" # Space seporated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n   done\n   # Check configuration (If applicable)\n   if [ -n \"$l_pkgoutput\" ]; then\n      l_output=\"\" l_output2=\"\"\n      l_idmv=\"900\" # Set for max value for idle-delay in seconds\n      l_ldmv=\"5\" # Set for max value for lock-delay in seconds\n      # Look for idle-delay to determine profile in use, needed for remaining tests\n      l_kfile=\"$(grep -Psril '^\\h*idle-delay\\h*=\\h*uint32\\h+\\d+\\b' /etc/dconf/db/*/)\" # Determine file containing idle-delay key\n      if [ -n \"$l_kfile\" ]; then\n         # set profile name (This is the name of a dconf database)\n         l_profile=\"$(awk -F'/' '{split($(NF-1),a,\".\");print a[1]}' <<< \"$l_kfile\")\" #Set the key profile name\n         l_pdbdir=\"/etc/dconf/db/$l_profile.d\" # Set the key file dconf db directory\n         # Confirm that idle-delay exists, includes unit32, and value is between 1 and max value for idle-delay\n         l_idv=\"$(awk -F 'uint32' '/idle-delay/{print $2}' \"$l_kfile\" | xargs)\"\n         if [ -n \"$l_idv\" ]; then\n            [ \"$l_idv\" -gt \"0\" -a \"$l_idv\" -le \"$l_idmv\" ] && l_output=\"$l_output\\n - The \\\"idle-delay\\\" option is set to \\\"$l_idv\\\" seconds in \\\"$l_kfile\\\"\"\n            [ \"$l_idv\" = \"0\" ] && l_output2=\"$l_output2\\n - The \\\"idle-delay\\\" option is set to \\\"$l_idv\\\" (disabled) in \\\"$l_kfile\\\"\"\n            [ \"$l_idv\" -gt \"$l_idmv\" ] && l_output2=\"$l_output2\\n - The \\\"idle-delay\\\" option is set to \\\"$l_idv\\\" seconds (greater than $l_idmv) in \\\"$l_kfile\\\"\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"idle-delay\\\" option is not set in \\\"$l_kfile\\\"\"\n         fi\n         # Confirm that lock-delay exists, includes unit32, and value is between 0 and max value for lock-delay\n         l_ldv=\"$(awk -F 'uint32' '/lock-delay/{print $2}' \"$l_kfile\" | xargs)\"\n         if [ -n \"$l_ldv\" ]; then\n            [ \"$l_ldv\" -ge \"0\" -a \"$l_ldv\" -le \"$l_ldmv\" ] && l_output=\"$l_output\\n - The \\\"lock-delay\\\" option is set to \\\"$l_ldv\\\" seconds in \\\"$l_kfile\\\"\"\n            [ \"$l_ldv\" -gt \"$l_ldmv\" ] && l_output2=\"$l_output2\\n - The \\\"lock-delay\\\" option is set to \\\"$l_ldv\\\" seconds (greater than $l_ldmv) in \\\"$l_kfile\\\"\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"lock-delay\\\" option is not set in \\\"$l_kfile\\\"\"\n         fi\n         # Confirm that dconf profile exists\n         if grep -Psq \"^\\h*system-db:$l_profile\" /etc/dconf/profile/*; then\n            l_output=\"$l_output\\n - The \\\"$l_profile\\\" profile exists\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"$l_profile\\\" doesn't exist\"\n         fi\n         # Confirm that dconf profile database file exists\n         if [ -f \"/etc/dconf/db/$l_profile\" ]; then\n            l_output=\"$l_output\\n - The \\\"$l_profile\\\" profile exists in the dconf database\"\n         else\n            l_output2=\"$l_output2\\n - The \\\"$l_profile\\\" profile doesn't exist in the dconf database\"\n         fi\n      else\n         l_output2=\"$l_output2\\n - The \\\"idle-delay\\\" option doesn't exist, remaining tests skipped\"\n      fi\n   else\n      l_output=\"$l_output\\n - GNOME Desktop Manager package is not installed on the system\\n  - Recommendation is not applicable\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   [ -n \"$l_pkgoutput\" ] && echo -e \"\\n$l_pkgoutput\"\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.8.5": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   # Check if GNOME Desktop Manager is installed.  If package isn't installed, recommendation is Not Applicable\\n\n   # determine system's package manager\n   l_pkgoutput=\"\"\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   # Check if GDM is installed\n   l_pcl=\"gdm gdm3\" # Space seporated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n   done\n   # Check configuration (If applicable)\n   if [ -n \"$l_pkgoutput\" ]; then\n      l_output=\"\" l_output2=\"\"\n      # Look for idle-delay to determine profile in use, needed for remaining tests\n      l_kfd=\"/etc/dconf/db/$(grep -Psril '^\\h*idle-delay\\h*=\\h*uint32\\h+\\d+\\b' /etc/dconf/db/*/ | awk -F'/' '{split($(NF-1),a,\".\");print a[1]}').d\" #set directory of key file to be locked\n      l_kfd2=\"/etc/dconf/db/$(grep -Psril '^\\h*lock-delay\\h*=\\h*uint32\\h+\\d+\\b' /etc/dconf/db/*/ | awk -F'/' '{split($(NF-1),a,\".\");print a[1]}').d\" #set directory of key file to be locked\n      if [ -d \"$l_kfd\" ]; then # If key file directory doesn't exist, options can't be locked\n         if grep -Prilq '\\/org\\/gnome\\/desktop\\/session\\/idle-delay\\b' \"$l_kfd\"; then\n            l_output=\"$l_output\\n - \\\"idle-delay\\\" is locked in \\\"$(grep -Pril '\\/org\\/gnome\\/desktop\\/session\\/idle-delay\\b' \"$l_kfd\")\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"idle-delay\\\" is not locked\"\n         fi\n      else\n         l_output2=\"$l_output2\\n - \\\"idle-delay\\\" is not set so it can not be locked\"\n      fi\n      if [ -d \"$l_kfd2\" ]; then # If key file directory doesn't exist, options can't be locked\n         if grep -Prilq '\\/org\\/gnome\\/desktop\\/screensaver\\/lock-delay\\b' \"$l_kfd2\"; then\n            l_output=\"$l_output\\n - \\\"lock-delay\\\" is locked in \\\"$(grep -Pril '\\/org\\/gnome\\/desktop\\/screensaver\\/lock-delay\\b' \"$l_kfd2\")\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"lock-delay\\\" is not locked\"\n         fi\n      else\n         l_output2=\"$l_output2\\n - \\\"lock-delay\\\" is not set so it can not be locked\"\n      fi\n   else\n      l_output=\"$l_output\\n - GNOME Desktop Manager package is not installed on the system\\n  - Recommendation is not applicable\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n\n        [ -n \"$l_pkgoutput\" ] && echo -e \"\\n$l_pkgoutput\"\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.8.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_pkgoutput=\"\" l_output=\"\" l_output2=\"\"\n   # Check if GNOME Desktop Manager is installed.  If package isn't installed, recommendation is Not Applicable\\n\n   # determine system's package manager\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   # Check if GDM is installed\n   l_pcl=\"gdm gdm3\" # Space seporated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n   done\n   # Check configuration (If applicable)\n   if [ -n \"$l_pkgoutput\" ]; then\n      echo -e \"$l_pkgoutput\"\n      # Look for existing settings and set variables if they exist\n      l_kfile=\"$(grep -Prils -- '^\\h*automount\\b' /etc/dconf/db/*.d)\"\n      l_kfile2=\"$(grep -Prils -- '^\\h*automount-open\\b' /etc/dconf/db/*.d)\"\n      # Set profile name based on dconf db directory ({PROFILE_NAME}.d)\n      if [ -f \"$l_kfile\" ]; then\n         l_gpname=\"$(awk -F\\/ '{split($(NF-1),a,\".\");print a[1]}' <<< \"$l_kfile\")\"\n      elif [ -f \"$l_kfile2\" ]; then\n         l_gpname=\"$(awk -F\\/ '{split($(NF-1),a,\".\");print a[1]}' <<< \"$l_kfile2\")\"\n      fi\n      # If the profile name exist, continue checks\n      if [ -n \"$l_gpname\" ]; then\n         l_gpdir=\"/etc/dconf/db/$l_gpname.d\"\n         # Check if profile file exists\n         if grep -Pq -- \"^\\h*system-db:$l_gpname\\b\" /etc/dconf/profile/*; then\n            l_output=\"$l_output\\n - dconf database profile file \\\"$(grep -Pl -- \"^\\h*system-db:$l_gpname\\b\" /etc/dconf/profile/*)\\\" exists\"\n         else\n            l_output2=\"$l_output2\\n - dconf database profile isn't set\"\n         fi\n         # Check if the dconf database file exists\n         if [ -f \"/etc/dconf/db/$l_gpname\" ]; then\n            l_output=\"$l_output\\n - The dconf database \\\"$l_gpname\\\" exists\"\n         else\n            l_output2=\"$l_output2\\n - The dconf database \\\"$l_gpname\\\" doesn't exist\"\n         fi\n         # check if the dconf database directory exists\n         if [ -d \"$l_gpdir\" ]; then\n            l_output=\"$l_output\\n - The dconf directory \\\"$l_gpdir\\\" exitst\"\n         else\n            l_output2=\"$l_output2\\n - The dconf directory \\\"$l_gpdir\\\" doesn't exist\"\n         fi\n         # check automount setting\n         if grep -Pqrs -- '^\\h*automount\\h*=\\h*false\\b' \"$l_kfile\"; then\n            l_output=\"$l_output\\n - \\\"automount\\\" is set to false in: \\\"$l_kfile\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"automount\\\" is not set correctly\"\n         fi\n         # check automount-open setting\n         if grep -Pqs -- '^\\h*automount-open\\h*=\\h*false\\b' \"$l_kfile2\"; then\n            l_output=\"$l_output\\n - \\\"automount-open\\\" is set to false in: \\\"$l_kfile2\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"automount-open\\\" is not set correctly\"\n         fi\n      else\n         # Setings don't exist. Nothing further to check\n         l_output2=\"$l_output2\\n - neither \\\"automount\\\" or \\\"automount-open\\\" is set\"\n      fi\n   else\n      l_output=\"$l_output\\n - GNOME Desktop Manager package is not installed on the system\\n  - Recommendation is not applicable\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.8.7": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   # Check if GNOME Desktop Manager is installed.  If package isn't installed, recommendation is Not Applicable\\n\n   # determine system's package manager\n   l_pkgoutput=\"\"\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   # Check if GDM is installed\n   l_pcl=\"gdm gdm3\" # Space seporated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n   done\n   # Check configuration (If applicable)\n   if [ -n \"$l_pkgoutput\" ]; then\n      l_output=\"\" l_output2=\"\"\n      # Look for idle-delay to determine profile in use, needed for remaining tests\n      l_kfd=\"/etc/dconf/db/$(grep -Psril '^\\h*automount\\b' /etc/dconf/db/*/ | awk -F'/' '{split($(NF-1),a,\".\");print a[1]}').d\" #set directory of key file to be locked\n      l_kfd2=\"/etc/dconf/db/$(grep -Psril '^\\h*automount-open\\b' /etc/dconf/db/*/ | awk -F'/' '{split($(NF-1),a,\".\");print a[1]}').d\" #set directory of key file to be locked\n      if [ -d \"$l_kfd\" ]; then # If key file directory doesn't exist, options can't be locked\n         if grep -Piq '^\\h*\\/org/gnome\\/desktop\\/media-handling\\/automount\\b' \"$l_kfd\"; then\n            l_output=\"$l_output\\n - \\\"automount\\\" is locked in \\\"$(grep -Pil '^\\h*\\/org/gnome\\/desktop\\/media-handling\\/automount\\b' \"$l_kfd\")\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"automount\\\" is not locked\"\n         fi\n      else\n         l_output2=\"$l_output2\\n - \\\"automount\\\" is not set so it can not be locked\"\n      fi\n      if [ -d \"$l_kfd2\" ]; then # If key file directory doesn't exist, options can't be locked\n         if grep -Piq '^\\h*\\/org/gnome\\/desktop\\/media-handling\\/automount-open\\b' \"$l_kfd2\"; then\n            l_output=\"$l_output\\n - \\\"lautomount-open\\\" is locked in \\\"$(grep -Pril '^\\h*\\/org/gnome\\/desktop\\/media-handling\\/automount-open\\b' \"$l_kfd2\")\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"automount-open\\\" is not locked\"\n         fi\n      else\n         l_output2=\"$l_output2\\n - \\\"automount-open\\\" is not set so it can not be locked\"\n      fi\n   else\n      l_output=\"$l_output\\n - GNOME Desktop Manager package is not installed on the system\\n  - Recommendation is not applicable\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n\n        [ -n \"$l_pkgoutput\" ] && echo -e \"\\n$l_pkgoutput\"\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.8.8": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_pkgoutput=\"\" l_output=\"\" l_output2=\"\"\n   # Check if GNOME Desktop Manager is installed.  If package isn't installed, recommendation is Not Applicable\\n\n   # determine system's package manager\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   # Check if GDM is installed\n   l_pcl=\"gdm gdm3\" # Space separated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n      echo -e \"$l_pkgoutput\"\n   done\n   # Check configuration (If applicable)\n   if [ -n \"$l_pkgoutput\" ]; then\n      echo -e \"$l_pkgoutput\"\n      # Look for existing settings and set variables if they exist\n      l_kfile=\"$(grep -Prils -- '^\\h*autorun-never\\b' /etc/dconf/db/*.d)\"\n      # Set profile name based on dconf db directory ({PROFILE_NAME}.d)\n      if [ -f \"$l_kfile\" ]; then\n         l_gpname=\"$(awk -F\\/ '{split($(NF-1),a,\".\");print a[1]}' <<< \"$l_kfile\")\"\n      fi\n      # If the profile name exist, continue checks\n      if [ -n \"$l_gpname\" ]; then\n         l_gpdir=\"/etc/dconf/db/$l_gpname.d\"\n         # Check if profile file exists\n         if grep -Pq -- \"^\\h*system-db:$l_gpname\\b\" /etc/dconf/profile/*; then\n            l_output=\"$l_output\\n - dconf database profile file \\\"$(grep -Pl -- \"^\\h*system-db:$l_gpname\\b\" /etc/dconf/profile/*)\\\" exists\"\n         else\n            l_output2=\"$l_output2\\n - dconf database profile isn't set\"\n         fi\n         # Check if the dconf database file exists\n         if [ -f \"/etc/dconf/db/$l_gpname\" ]; then\n            l_output=\"$l_output\\n - The dconf database \\\"$l_gpname\\\" exists\"\n         else\n            l_output2=\"$l_output2\\n - The dconf database \\\"$l_gpname\\\" doesn't exist\"\n         fi\n         # check if the dconf database directory exists\n         if [ -d \"$l_gpdir\" ]; then\n            l_output=\"$l_output\\n - The dconf directory \\\"$l_gpdir\\\" exitst\"\n         else\n            l_output2=\"$l_output2\\n - The dconf directory \\\"$l_gpdir\\\" doesn't exist\"\n         fi\n         # check autorun-never setting\n         if grep -Pqrs -- '^\\h*autorun-never\\h*=\\h*true\\b' \"$l_kfile\"; then\n            l_output=\"$l_output\\n - \\\"autorun-never\\\" is set to true in: \\\"$l_kfile\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"autorun-never\\\" is not set correctly\"\n         fi\n      else\n         # Settings don't exist. Nothing further to check\n         l_output2=\"$l_output2\\n - \\\"autorun-never\\\" is not set\"\n      fi\n   else\n      l_output=\"$l_output\\n - GNOME Desktop Manager package is not installed on the system\\n  - Recommendation is not applicable\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "1.8.9": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   # Check if GNOME Desktop Manager is installed.  If package isn't installed, recommendation is Not Applicable\\n\n   # determine system's package manager\n   l_pkgoutput=\"\"\n   if command -v dpkg-query > /dev/null 2>&1; then\n      l_pq=\"dpkg-query -W\"\n   elif command -v rpm > /dev/null 2>&1; then\n      l_pq=\"rpm -q\"\n   fi\n   # Check if GDM is installed\n   l_pcl=\"gdm gdm3\" # Space separated list of packages to check\n   for l_pn in $l_pcl; do\n      $l_pq \"$l_pn\" > /dev/null 2>&1 && l_pkgoutput=\"$l_pkgoutput\\n - Package: \\\"$l_pn\\\" exists on the system\\n - checking configuration\"\n   done\n   # Check configuration (If applicable)\n   if [ -n \"$l_pkgoutput\" ]; then\n      l_output=\"\" l_output2=\"\"\n      # Look for idle-delay to determine profile in use, needed for remaining tests\n      l_kfd=\"/etc/dconf/db/$(grep -Psril '^\\h*autorun-never\\b' /etc/dconf/db/*/ | awk -F'/' '{split($(NF-1),a,\".\");print a[1]}').d\" #set directory of key file to be locked\n      if [ -d \"$l_kfd\" ]; then # If key file directory doesn't exist, options can't be locked\n         if grep -Piq '^\\h*\\/org/gnome\\/desktop\\/media-handling\\/autorun-never\\b' \"$l_kfd\"; then\n            l_output=\"$l_output\\n - \\\"autorun-never\\\" is locked in \\\"$(grep -Pil '^\\h*\\/org/gnome\\/desktop\\/media-handling\\/autorun-never\\b' \"$l_kfd\")\\\"\"\n         else\n            l_output2=\"$l_output2\\n - \\\"autorun-never\\\" is not locked\"\n         fi\n      else\n         l_output2=\"$l_output2\\n - \\\"autorun-never\\\" is not set so it can not be locked\"\n      fi\n   else\n      l_output=\"$l_output\\n - GNOME Desktop Manager package is not installed on the system\\n  - Recommendation is not applicable\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n\n        [ -n \"$l_pkgoutput\" ] && echo -e \"\\n$l_pkgoutput\"\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "1.9": [
+  {
+   "t": "cmd",
+   "c": "apt -s upgrade",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "2.1.1.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\" l_tsd=\"\" l_sdtd=\"\" chrony=\"\" l_ntp=\"\"\n   dpkg-query -W chrony > /dev/null 2>&1 && l_chrony=\"y\"\n   dpkg-query -W ntp > /dev/null 2>&1 && l_ntp=\"y\" || l_ntp=\"\"\n   systemctl list-units --all --type=service | grep -q 'systemd-timesyncd.service' && systemctl is-enabled systemd-timesyncd.service | grep -q 'enabled' && l_sdtd=\"y\"\n#   ! systemctl is-enabled systemd-timesyncd.service | grep -q 'enabled' && l_nsdtd=\"y\" || l_nsdtd=\"\"\n   if [[ \"$l_chrony\" = \"y\" && \"$l_ntp\" != \"y\" && \"$l_sdtd\" != \"y\" ]]; then\n      l_tsd=\"chrony\"\n      output=\"$output\\n- chrony is in use on the system\"\n   elif [[ \"$l_chrony\" != \"y\" && \"$l_ntp\" = \"y\" && \"$l_sdtd\" != \"y\" ]]; then\n      l_tsd=\"ntp\"\n      output=\"$output\\n- ntp is in use on the system\"\n   elif [[ \"$l_chrony\" != \"y\" && \"$l_ntp\" != \"y\" ]]; then\n      if systemctl list-units --all --type=service | grep -q 'systemd-timesyncd.service' && systemctl is-enabled systemd-timesyncd.service | grep -Eq '(enabled|disabled|masked)'; then\n         l_tsd=\"sdtd\"\n         output=\"$output\\n- systemd-timesyncd is in use on the system\"\n      fi\n   else\n      [[ \"$l_chrony\" = \"y\" && \"$l_ntp\" = \"y\" ]] && output=\"$output\\n- both chrony and ntp are in use on the system\"\n      [[ \"$l_chrony\" = \"y\" && \"$l_sdtd\" = \"y\" ]] && output=\"$output\\n- both chrony and systemd-timesyncd are in use on the system\"\n      [[ \"$l_ntp\" = \"y\" && \"$l_sdtd\" = \"y\" ]] && output=\"$output\\n- both ntp and systemd-timesyncd are in use on the system\"\n   fi\n   if [ -n \"$l_tsd\" ]; then\n      echo -e \"\\n- PASS:\\n$output\\n\"\n   else\n      echo -e \"\\n- FAIL:\\n$output\\n\"\n   fi\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.2.1": [
+  {
+   "t": "cmd",
+   "c": "grep -Pr --include=*.{sources,conf} '^\\h*(server|pool)\\h+\\H+' /etc/chrony/",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "pool time.nist.gov iburst maxsources 4 #The maxsources option is unique to the pool directive"
+     ]
+    ]
+   }
+  }
+ ],
+ "2.1.2.2": [
+  {
+   "t": "cmd",
+   "c": "ps -ef | awk '(/[c]hronyd/ && $1!=\"_chrony\") { print $1 }'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.2.3": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled chrony.service\n\nenabled",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active chrony.service\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.3.1": [
+  {
+   "t": "cmd",
+   "c": "find /etc/systemd -type f -name '*.conf' -exec grep -Ph '^\\h*(NTP|FallbackNTP)=\\H+' {} +",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "/etc/systemd/timesyncd.conf.d/50-timesyncd.conf:NTP=time.nist.gov /etc/systemd/timesyncd.conf.d/50-timesyncd.conf:FallbackNTP=time-a-g.nist.gov time-b-g.nist.gov time-c-g.nist.gov"
+     ]
+    ]
+   }
+  }
+ ],
+ "2.1.3.2": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled systemd-timesyncd.service\n\nenabled",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active systemd-timesyncd.service\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.1.4.1": [
+  {
+   "t": "cmd",
+   "c": "grep -P -- '^\\h*restrict\\h+((-4\\h+)?|-6\\h+)default\\h+(?:[^#\\n\\r]+\\h+)*(?!(?:\\2|\\3|\\4|\\5))(\\h*\\bkod\\b\\h*|\\h*\\bnomodify\\b\\h*|\\h*\\bnotrap\\b\\h*|\\h*\\bnopeer\\b\\h*|\\h*\\bnoquery\\b\\h*)\\h+(?:[^#\\n\\r]+\\h+)*(?!(?:\\1|\\3|\\4|\\5))(\\h*\\bkod\\b\\h*|\\h*\\bnomodify\\b\\h*|\\h*\\bnotrap\\b\\h*|\\h*\\bnopeer\\b\\h*|\\h*\\bnoquery\\b\\h*)\\h+(?:[^#\\n\\r]+\\h+)*(?!(?:\\1|\\2|\\4|\\5))(\\h*\\bkod\\b\\h*|\\h*\\bnomodify\\b\\h*|\\h*\\bnotrap\\b\\h*|\\h*\\bnopeer\\b\\h*|\\h*\\bnoquery\\b\\h*)\\h+(?:[^#\\n\\r]+\\h+)*(?!(?:\\1|\\2|\\3|\\5))(\\h*\\bkod\\b\\h*|\\h*\\bnomodify\\b\\h*|\\h*\\bnotrap\\b\\h*|\\h*\\bnopeer\\b\\h*|\\h*\\bnoquery\\b\\h*)\\h+(?:[^#\\n\\r]+\\h+)*(?!(?:\\1|\\2|\\3|\\4))(\\h*\\bkod\\b\\h*|\\h*\\bnomodify\\b\\h*|\\h*\\bnotrap\\b\\h*|\\h*\\bnopeer\\b\\h*|\\h*\\bnoquery\\b\\h*)\\h*(?:\\h+\\H+\\h*)*(?:\\h+#.*)?$' /etc/ntp.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "restrict -4 default kod notrap nomodify nopeer noquery",
+      "restrict -6 default kod notrap nomodify nopeer noquery"
+     ]
+    ]
+   }
+  }
+ ],
+ "2.1.4.2": [
+  {
+   "t": "cmd",
+   "c": "grep -P -- '^\\h*(server|pool)\\h+\\H+' /etc/ntp.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "pool time.nist.gov iburst maxsources 4 #The maxsources option is unique to the pool directive"
+     ]
+    ]
+   }
+  }
+ ],
+ "2.1.4.3": [
+  {
+   "t": "cmd",
+   "c": "ps -ef | awk '(/[n]tpd/ && $1!=\"ntp\") { print $1 }'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.1.4.4": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled ntp.service\n\nenabled",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active ntp.service\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.2": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' avahi-daemon\n\navahi-daemon     unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.3": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' cups\n\ncups    unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.4": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' isc-dhcp-server\n\nisc-dhcp-server     unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.5": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' slapd\n\nslapd   unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.6": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' nfs-kernel-server\n\nnfs-kernel-server       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.7": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' bind9\n\nbind9       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.8": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' vsftpd\n\nvsftpd      unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.9": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' apache2\n\napache2       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.10": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' dovecot-imapd dovecot-pop3d\n\ndovecot-imapd       unknown ok not-installed        not-installed dovecot-pop3d        unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.11": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' samba\n\nsamba       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.12": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' squid\n\nsquid   unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.13": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' snmp\n\nsnmp    unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.14": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' nis\n\nnis       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.2.15": [
+  {
+   "t": "cmd",
+   "c": "ss -lntu | grep -E ':25\\s' | grep -E -v '\\s(127.0.0.1|::1):25\\s'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "2.2.16": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' rsync\n\nrsync       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active rsync\n\ninactive",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled rsync\n\nmasked",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' nis\n\nnis       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.2": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' rsh-client\n\nrsh-client       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.3": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' talk\n\ntalk       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.4": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' telnet\n\ntelnet      unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.5": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' ldap-utils\n\nldap-utils       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.3.6": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' rpcbind\n\nrpcbind       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "2.4": [
+  {
+   "t": "cmd",
+   "c": "ss -plntu",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.1.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\"\n   grubfile=$(find /boot -type f \\( -name 'grubenv' -o -name 'grub.conf' -o -name 'grub.cfg' \\) -exec grep -Pl -- '^\\h*(kernelopts=|linux|kernel)' {} \\;)\n   searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf\"\n\n   if [ -s \"$grubfile\" ]; then\n      ! grep -P -- \"^\\h*(kernelopts=|linux|kernel)\" \"$grubfile\" | grep -vq -- ipv6.disable=1 && output=\"IPv6 Disabled in \\\"$grubfile\\\"\"\n   fi\n\n   if grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $searchloc && \\\n      grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $searchloc && \\\n      sysctl net.ipv6.conf.all.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" && \\\n      sysctl net.ipv6.conf.default.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\"; then\n      [ -n \"$output\" ] && output=\"$output, and in sysctl config\" || output=\"ipv6 disabled in sysctl config\"\n   fi\n\n   [ -n \"$output\" ] && echo -e \"\\n$output\\n\" || echo -e \"\\nIPv6 is enabled on the system\\n\"\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.1.2": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\nif command -v nmcli >/dev/null 2>&1 ; then\n  if nmcli radio all | grep -Eq '\\s*\\S+\\s+disabled\\s+\\S+\\s+disabled\\b'; then\n     echo \"Wireless is not enabled\"\n  else\n     nmcli radio all\n  fi\nelif [ -n \"$(find /sys/class/net/*/ -type d -name wireless)\" ]; then\n  t=0\n  mname=$(for driverdir in $(find /sys/class/net/*/ -type d -name wireless | xargs -0 dirname); do basename \"$(readlink -f \"$driverdir\"/device/driver/module)\";done | sort -u)\n  for dm in $mname; do\n    if grep -Eq \"^\\s*install\\s+$dm\\s+/bin/(true|false)\" /etc/modprobe.d/*.conf; then\n      /bin/true\n    else\n      echo \"$dm is not disabled\"\n      t=1\n    fi\n  done\n  [ \"$t\" -eq 0 ] && echo \"Wireless is not enabled\"\nelse\n  echo \"Wireless is not enabled\"\nfi",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Wireless is not enabled"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.1.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"dccp\" # set module name\n   # Check if the module exists on the system\n   if [ -z \"$(modprobe -n -v \"$l_mname\" 2>&1 | grep -Pi -- \"\\h*modprobe:\\h+FATAL:\\h+Module\\h+$l_mname\\h+not\\h+found\\h+in\\h+directory\")\" ]; then\n      # Check how module will be loaded\n      l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n      [ \"$(wc -l <<< \"$l_loadable\")\" -gt \"1\" ] && l_loadable=\"$(grep -P -- \"(^\\h*install|\\b$l_mname)\\b\" <<< \"$l_loadable\")\"\n      if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n      fi\n      # Check is the module currently loaded\n      if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n      fi\n      # Check if the module is deny listed\n      if modprobe --showconfig | grep -Pq -- \"^\\h*blacklist\\h+$(tr '-' '_' <<< \"$l_mname\")\\b\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n      fi\n   else\n      l_output=\"$l_output\\n - Module \\\"$l_mname\\\" doesn't exist on the system\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.1.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"sctp\" # set module name\n   # Check if the module exists on the system\n   if [ -z \"$(modprobe -n -v \"$l_mname\" 2>&1 | grep -Pi -- \"\\h*modprobe:\\h+FATAL:\\h+Module\\h+$l_mname\\h+not\\h+found\\h+in\\h+directory\")\" ]; then\n      # Check how module will be loaded\n      l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n      [ \"$(wc -l <<< \"$l_loadable\")\" -gt \"1\" ] && l_loadable=\"$(grep -P -- \"(^\\h*install|\\b$l_mname)\\b\" <<< \"$l_loadable\")\"\n      if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n      fi\n      # Check is the module currently loaded\n      if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n      fi\n      # Check if the module is deny listed\n      if modprobe --showconfig | grep -Pq -- \"^\\h*blacklist\\h+$l_mname\\b\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n      fi\n   else\n      l_output=\"$l_output\\n - Module \\\"$l_mname\\\" doesn't exist on the system\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.1.5": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"rds\" # set module name\n   # Check if the module exists on the system\n   if [ -z \"$(modprobe -n -v \"$l_mname\" 2>&1 | grep -Pi -- \"\\h*modprobe:\\h+FATAL:\\h+Module\\h+$l_mname\\h+not\\h+found\\h+in\\h+directory\")\" ]; then\n      # Check how module will be loaded\n      l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n      [ \"$(wc -l <<< \"$l_loadable\")\" -gt \"1\" ] && l_loadable=\"$(grep -P -- \"(^\\h*install|\\b$l_mname)\\b\" <<< \"$l_loadable\")\"\n      if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n      fi\n      # Check is the module currently loaded\n      if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n      fi\n      # Check if the module is deny listed\n      if modprobe --showconfig | grep -Pq -- \"^\\h*blacklist\\h+$l_mname\\b\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n      fi\n   else\n      l_output=\"$l_output\\n - Module \\\"$l_mname\\\" doesn't exist on the system\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.1.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_mname=\"tipc\" # set module name\n   # Check if the module exists on the system\n   if [ -z \"$(modprobe -n -v \"$l_mname\" 2>&1 | grep -Pi -- \"\\h*modprobe:\\h+FATAL:\\h+Module\\h+$l_mname\\h+not\\h+found\\h+in\\h+directory\")\" ]; then\n      # Check how module will be loaded\n      l_loadable=\"$(modprobe -n -v \"$l_mname\")\"\n      [ \"$(wc -l <<< \"$l_loadable\")\" -gt \"1\" ] && l_loadable=\"$(grep -P -- \"(^\\h*install|\\b$l_mname)\\b\" <<< \"$l_loadable\")\"\n      if grep -Pq -- '^\\h*install \\/bin\\/(true|false)' <<< \"$l_loadable\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loadable: \\\"$l_loadable\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loadable: \\\"$l_loadable\\\"\"\n      fi\n      # Check is the module currently loaded\n      if ! lsmod | grep \"$l_mname\" > /dev/null 2>&1; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is not loaded\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is loaded\"\n      fi\n      # Check if the module is deny listed\n      if modprobe --showconfig | grep -Pq -- \"^\\h*blacklist\\h+$l_mname\\b\"; then\n         l_output=\"$l_output\\n - module: \\\"$l_mname\\\" is deny listed in: \\\"$(grep -Pl -- \"^\\h*blacklist\\h+$l_mname\\b\" /etc/modprobe.d/*)\\\"\"\n      else\n         l_output2=\"$l_output2\\n - module: \\\"$l_mname\\\" is not deny listed\"\n      fi\n   else\n      l_output=\"$l_output\\n - Module \\\"$l_mname\\\" doesn't exist on the system\"\n   fi\n   # Report results. If no failures output in l_output2, we pass\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.2.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.conf.all.send_redirects=0 net.ipv4.conf.default.send_redirects=0\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      KPC\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.2.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.ip_forward=0 net.ipv6.conf.all.forwarding=0\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   ipv6_chk()\n   {\n      l_ipv6s=\"\"\n      grubfile=$(find /boot -type f \\( -name 'grubenv' -o -name 'grub.conf' -o -name 'grub.cfg' \\) -exec grep -Pl -- '^\\h*(kernelopts=|linux|kernel)' {} \\;)\n      if [ -s \"$grubfile\" ]; then\n         ! grep -P -- \"^\\h*(kernelopts=|linux|kernel)\" \"$grubfile\" | grep -vq -- ipv6.disable=1 && l_ipv6s=\"disabled\"\n      fi\n      if grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" && sysctl net.ipv6.conf.default.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\"; then\n         l_ipv6s=\"disabled\"\n      fi\n      if [ -n \"$l_ipv6s\" ]; then\n         l_output=\"$l_output\\n - IPv6 is disabled on the system, \\\"$l_kpname\\\" is not applicable\"\n      else\n         KPC\n      fi\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      if grep -q '^net.ipv6.' <<< \"$l_kpe\"; then\n         ipv6_chk\n      else\n         KPC\n      fi\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.conf.all.accept_source_route=0 net.ipv4.conf.default.accept_source_route=0 net.ipv6.conf.all.accept_source_route=0 net.ipv6.conf.default.accept_source_route=0\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   ipv6_chk()\n   {\n      l_ipv6s=\"\"\n      grubfile=$(find /boot -type f \\( -name 'grubenv' -o -name 'grub.conf' -o -name 'grub.cfg' \\) -exec grep -Pl -- '^\\h*(kernelopts=|linux|kernel)' {} \\;)\n      if [ -s \"$grubfile\" ]; then\n         ! grep -P -- \"^\\h*(kernelopts=|linux|kernel)\" \"$grubfile\" | grep -vq -- ipv6.disable=1 && l_ipv6s=\"disabled\"\n      fi\n      if grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" && sysctl net.ipv6.conf.default.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\"; then\n         l_ipv6s=\"disabled\"\n      fi\n      if [ -n \"$l_ipv6s\" ]; then\n         l_output=\"$l_output\\n - IPv6 is disabled on the system, \\\"$l_kpname\\\" is not applicable\"\n      else\n         KPC\n      fi\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      if grep -q '^net.ipv6.' <<< \"$l_kpe\"; then\n         ipv6_chk\n      else\n         KPC\n      fi\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.conf.all.accept_redirects=0 net.ipv4.conf.default.accept_redirects=0 net.ipv6.conf.all.accept_redirects=0 net.ipv6.conf.default.accept_redirects=0\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   ipv6_chk()\n   {\n      l_ipv6s=\"\"\n      grubfile=$(find /boot -type f \\( -name 'grubenv' -o -name 'grub.conf' -o -name 'grub.cfg' \\) -exec grep -Pl -- '^\\h*(kernelopts=|linux|kernel)' {} \\;)\n      if [ -s \"$grubfile\" ]; then\n         ! grep -P -- \"^\\h*(kernelopts=|linux|kernel)\" \"$grubfile\" | grep -vq -- ipv6.disable=1 && l_ipv6s=\"disabled\"\n      fi\n      if grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" && sysctl net.ipv6.conf.default.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\"; then\n         l_ipv6s=\"disabled\"\n      fi\n      if [ -n \"$l_ipv6s\" ]; then\n         l_output=\"$l_output\\n - IPv6 is disabled on the system, \\\"$l_kpname\\\" is not applicable\"\n      else\n         KPC\n      fi\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      if grep -q '^net.ipv6.' <<< \"$l_kpe\"; then\n         ipv6_chk\n      else\n         KPC\n      fi\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.conf.default.secure_redirects=0 net.ipv4.conf.all.secure_redirects=0\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      KPC\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.4": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.conf.all.log_martians=1 net.ipv4.conf.default.log_martians=1\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      KPC\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.5": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.icmp_echo_ignore_broadcasts=1\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      KPC\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.icmp_ignore_bogus_error_responses=1\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      KPC\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.7": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.conf.all.rp_filter=1 net.ipv4.conf.default.rp_filter=1\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      KPC\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.8": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv4.tcp_syncookies=1\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      KPC\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.3.9": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\" l_output2=\"\"\n   l_parlist=\"net.ipv6.conf.all.accept_ra=0 net.ipv6.conf.default.accept_ra=0\"\n   l_searchloc=\"/run/sysctl.d/*.conf /etc/sysctl.d/*.conf /usr/local/lib/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf /lib/sysctl.d/*.conf /etc/sysctl.conf $([ -f /etc/default/ufw ] && awk -F= '/^\\s*IPT_SYSCTL=/\n{print $2}' /etc/default/ufw)\"\n   KPC()\n   {\n      l_krp=\"$(sysctl \"$l_kpname\" | awk -F= '{print $2}' | xargs)\"\n      l_pafile=\"$(grep -Psl -- \"^\\h*$l_kpname\\h*=\\h*$l_kpvalue\\b\\h*(#.*)?$\" $l_searchloc)\"\n      l_fafile=\"$(grep -s -- \"^\\s*$l_kpname\" $l_searchloc | grep -Pv -- \"\\h*=\\h*$l_kpvalue\\b\\h*\" | awk -F: '{print $1}')\"\n      if [ \"$l_krp\" = \"$l_kpvalue\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in the running configuration\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set to \\\"$l_krp\\\" in the running configuration\"\n      fi\n      if [ -n \"$l_pafile\" ]; then\n         l_output=\"$l_output\\n - \\\"$l_kpname\\\" is set to \\\"$l_kpvalue\\\" in \\\"$l_pafile\\\"\"\n      else\n         l_output2=\"$l_output2\\n - \\\"$l_kpname = $l_kpvalue\\\" is not set in a kernel parameter configuration file\"\n      fi\n      [ -n \"$l_fafile\" ] && l_output2=\"$l_output2\\n - \\\"$l_kpname\\\" is set incorrectly in \\\"$l_fafile\\\"\"\n   }\n   ipv6_chk()\n   {\n      l_ipv6s=\"\"\n      grubfile=$(find /boot -type f \\( -name 'grubenv' -o -name 'grub.conf' -o -name 'grub.cfg' \\) -exec grep -Pl -- '^\\h*(kernelopts=|linux|kernel)' {} \\;)\n      if [ -s \"$grubfile\" ]; then\n         ! grep -P -- \"^\\h*(kernelopts=|linux|kernel)\" \"$grubfile\" | grep -vq -- ipv6.disable=1 && l_ipv6s=\"disabled\"\n      fi\n      if grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" $l_searchloc && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\" && sysctl net.ipv6.conf.default.disable_ipv6 | grep -Pqs -- \"^\\h*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\h*=\\h*1\\h*(#.*)?$\"; then\n         l_ipv6s=\"disabled\"\n      fi\n      if [ -n \"$l_ipv6s\" ]; then\n         l_output=\"$l_output\\n - IPv6 is disabled on the system, \\\"$l_kpname\\\" is not applicable\"\n      else\n         KPC\n      fi\n   }\n   for l_kpe in $l_parlist; do\n      l_kpname=\"$(awk -F= '{print $1}' <<< \"$l_kpe\")\"\n      l_kpvalue=\"$(awk -F= '{print $2}' <<< \"$l_kpe\")\"\n      if grep -q '^net.ipv6.' <<< \"$l_kpe\"; then\n         ipv6_chk\n      else\n         KPC\n      fi\n   done\n   if [ -z \"$l_output2\" ]; then\n      echo -e \"\\n- Audit Result:\\n  ** PASS **\\n$l_output\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  ** FAIL **\\n - Reason(s) for audit failure:\\n$l_output2\\n\"\n      [ -n \"$l_output\" ] && echo -e \"\\n- Correctly set:\\n$l_output\\n\"\n   fi\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "3.5.1.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' ufw\n\nufw     install ok installed    installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.1.2": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -s iptables-persistent\n\npackage 'iptables-persistent' is not installed and no information is available",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.1.3": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled ufw.service\n\nenabled",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-active ufw\n\nactive",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ufw status\n\nStatus: active",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.1.5": [
+  {
+   "t": "cmd",
+   "c": "ufw status numbered",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.1.6": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\nufw_out=\"$(ufw status verbose)\"\nss -tuln | awk '($5!~/%lo:/ && $5!~/127.0.0.1:/ && $5!~/::1/) {split($5, a, \":\"); print a[2]}' | sort | uniq | while read -r lpn; do\n   ! grep -Pq \"^\\h*$lpn\\b\" <<< \"$ufw_out\" && echo \"- Port: \\\"$lpn\\\" is missing a firewall rule\"\ndone",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "3.5.1.7": [
+  {
+   "t": "cmd",
+   "c": "ufw status verbose | grep Default:",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.2.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -s nftables | grep 'Status: install ok installed'\n\nStatus: install ok installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.2.2": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -s ufw | grep 'Status: install ok installed'\n\n package 'ufw' is not installed and no information is available",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ufw status\n\nStatus: inactive",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.2.3": [
+  {
+   "t": "cmd",
+   "c": "iptables -L",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ip6tables -L",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.2.4": [
+  {
+   "t": "cmd",
+   "c": "nft list tables",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "table inet filter"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.5.2.5": [
+  {
+   "t": "cmd",
+   "c": "nft list ruleset | grep 'hook input'\n\ntype filter hook input priority 0;",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "nft list ruleset | grep 'hook forward'\n\ntype filter hook forward priority 0;",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "# nft list ruleset | grep 'hook output'",
+      "type filter hook output priority 0;"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.5.2.6": [
+  {
+   "t": "cmd",
+   "c": "nft list ruleset | awk '/hook input/,/}/' | grep 'iif \"lo\" accept'\n\niif \"lo\" accept",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "nft list ruleset | awk '/hook input/,/}/' | grep 'ip saddr'\n\nip saddr 127.0.0.0/8 counter packets 0 bytes 0 drop",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "nft list ruleset | awk '/hook input/,/}/' | grep 'ip6 saddr'\n\nip6 saddr ::1 counter packets 0 bytes 0 drop",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.2.7": [
+  {
+   "t": "cmd",
+   "c": "nft list ruleset | awk '/hook input/,/}/' | grep -E 'ip protocol (tcp|udp|icmp) ct state'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "ip protocol tcp ct state established accept",
+      "ip protocol udp ct state established accept",
+      "ip protocol icmp ct state established accept"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "nft list ruleset | awk '/hook output/,/}/' | grep -E 'ip protocol (tcp|udp|icmp) ct state'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "ip protocol tcp ct state established,related,new accept",
+      "ip protocol udp ct state established,related,new accept",
+      "ip protocol icmp ct state established,related,new accept"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.5.2.9": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled nftables\n\nenabled",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.2.10": [
+  {
+   "t": "cmd",
+   "c": "[ -n \"$(grep -E '^\\s*include' /etc/nftables.conf)\" ] && awk '/hook input/,/}/' $(awk '$1 ~ /^\\s*include/ { gsub(\"\\\"\",\"\",$2);print $2 }' /etc/nftables.conf)",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "type filter hook input priority 0; policy drop;",
+      "# Ensure loopback traffic is configured",
+      "iif \"lo\" accept",
+      "ip saddr 127.0.0.0/8 counter packets 0 bytes 0 drop",
+      "ip6 saddr ::1 counter packets 0 bytes 0 drop",
+      "# Ensure established connections are configured",
+      "ip protocol tcp ct state established accept",
+      "ip protocol udp ct state established accept",
+      "ip protocol icmp ct state established accept",
+      "# Accept port 22(SSH) traffic from anywhere",
+      "tcp dport ssh accept",
+      "# Accept ICMP and IGMP from anywhere",
+      "icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, mld-listener-query, mld-listener-report, mld-listener-done, nd-router-solicit, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert, ind-neighbor-solicit, ind-neighbor-advert, mld2-listener-report } accept"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "[ -n \"$(grep -E '^\\s*include' /etc/nftables.conf)\" ] && awk '/hook forward/,/}/' $(awk '$1 ~ /^\\s*include/ { gsub(\"\\\"\",\"\",$2);print $2 }' /etc/nftables.conf)",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "# Base chain for hook forward named forward (Filters forwarded network packets)",
+      "chain forward {",
+      "type filter hook forward priority 0; policy drop;",
+      "}"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "[ -n \"$(grep -E '^\\s*include' /etc/nftables.conf)\" ] && awk '/hook output/,/}/' $(awk '$1 ~ /^\\s*include/ { gsub(\"\\\"\",\"\",$2);print $2 }' /etc/nftables.conf)",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "# Base chain for hook output named output (Filters outbound network packets)",
+      "chain output {",
+      "type filter hook output priority 0; policy drop;",
+      "# Ensure outbound and established connections are configured",
+      "ip protocol tcp ct state established,related,new accept",
+      "ip protocol tcp ct state established,related,new accept",
+      "ip protocol udp ct state established,related,new accept",
+      "ip protocol icmp ct state established,related,new accept",
+      "}"
+     ]
+    ]
+   }
+  }
+ ],
+ "3.5.3.1.1": [
+  {
+   "t": "cmd",
+   "c": "apt list iptables iptables-persistent | grep installed\n\niptables-persistent/<version> [installed,automatic]\niptables/<version> [installed,automatic]",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "3.5.3.1.2": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' nftables\n\nnftables       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.3.1.3": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' ufw\n\nufw       unknown ok not-installed        not-installed",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ufw status\n\nStatus: inactive",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled ufw\n\nmasked",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.3.2.3": [
+  {
+   "t": "cmd",
+   "c": "iptables -L -v -n",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.3.2.4": [
+  {
+   "t": "cmd",
+   "c": "ss -4tuln\n\nNetid  State      Recv-Q Send-Q    Local Address:Port                   Peer Address:Port\nudp    UNCONN     0      0                     *:68 *:*\nudp    UNCONN     0      0                     *:123 *:*\ntcp    LISTEN     0      128                   *:22 *:*",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "iptables -L INPUT -v -n\nChain INPUT (policy DROP 0 packets, 0 bytes)\n pkts bytes target     prot opt in     out     source destination\n    0     0 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0\n    0     0 DROP       all  --  *      *       127.0.0.0/8          0.0.0.0/0\n    0     0 ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0 tcp dpt:22 state NEW",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.3.3.1": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/bash\n\noutput=\"\"\ngrubfile=\"$(find -L /boot -name 'grub.cfg' -type f)\"\n[ -f \"$grubfile\" ] && ! grep \"^\\s*linux\" \"$grubfile\" | grep -vq ipv6.disable=1 && output=\"ipv6 disabled in grub config\"\ngrep -Eqs \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf \\\n/run/sysctl.d/*.conf && grep -Eqs \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf \\\n/usr/lib/sysctl.d/*.conf /run/sysctl.d/*.conf && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Eq \\ \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" && sysctl net.ipv6.conf.default.disable_ipv6 | \\\ngrep -Eq \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" && output=\"ipv6 disabled in sysctl config\"\n[ -n \"$output\" ] && echo -e  \"\\n$output\" || echo -e \"\\n*** IPv6 is enabled on the system ***\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.3.3.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/bash\n\noutput=\"\"\ngrubfile=\"$(find -L /boot -name 'grub.cfg' -type f)\"\n[ -f \"$grubfile\" ] && ! grep \"^\\s*linux\" \"$grubfile\" | grep -vq ipv6.disable=1 && output=\"ipv6 disabled in grub config\"\ngrep -Eqs \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf \\\n/run/sysctl.d/*.conf && grep -Eqs \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf \\\n/usr/lib/sysctl.d/*.conf /run/sysctl.d/*.conf && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Eq \\ \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" && sysctl net.ipv6.conf.default.disable_ipv6 | \\\ngrep -Eq \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" && output=\"ipv6 disabled in sysctl config\"\n[ -n \"$output\" ] && echo -e  \"\\n$output\" || echo -e \"\\n*** IPv6 is enabled on the system ***\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.3.3.3": [
+  {
+   "t": "cmd",
+   "c": "ip6tables -L -v -n",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/bash\n\noutput=\"\"\ngrubfile=\"$(find -L /boot -name 'grub.cfg' -type f)\"\n[ -f \"$grubfile\" ] && ! grep \"^\\s*linux\" \"$grubfile\" | grep -vq ipv6.disable=1 && output=\"ipv6 disabled in grub config\"\ngrep -Eqs \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf \\\n/run/sysctl.d/*.conf && grep -Eqs \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf \\\n/usr/lib/sysctl.d/*.conf /run/sysctl.d/*.conf && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Eq \\ \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" && sysctl net.ipv6.conf.default.disable_ipv6 | \\\ngrep -Eq \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" && output=\"ipv6 disabled in sysctl config\"\n[ -n \"$output\" ] && echo -e  \"\\n$output\" || echo -e \"\\n*** IPv6 is enabled on the system ***\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "3.5.3.3.4": [
+  {
+   "t": "cmd",
+   "c": "ss -6tuln\n\nNetid  State      Recv-Q Send-Q    Local Address:Port                   Peer Address:Port\nudp    UNCONN     0      0                   ::1:123 :::*\nudp    UNCONN     0      0                    :::123 :::*\ntcp    LISTEN     0      128                  :::22 :::*\ntcp    LISTEN     0      20                  ::1:25 :::*",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "ip6tables -L INPUT -v -n\n\nChain INPUT (policy DROP 0 packets, 0 bytes)\n pkts bytes target     prot opt in     out     source destination\n    0     0 ACCEPT     all      lo     *       ::/0                 ::/0\n    0     0 DROP       all      *      *       ::1                  ::/0\n    0     0 ACCEPT     tcp      *      *       ::/0                 ::/0 tcp dpt:22 state NEW",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "script",
+   "c": "#!/usr/bin/bash\n\noutput=\"\"\ngrubfile=\"$(find -L /boot -name 'grub.cfg' -type f)\"\n[ -f \"$grubfile\" ] && ! grep \"^\\s*linux\" \"$grubfile\" | grep -vq ipv6.disable=1 && output=\"ipv6 disabled in grub config\"\ngrep -Eqs \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf /usr/lib/sysctl.d/*.conf \\\n/run/sysctl.d/*.conf && grep -Eqs \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" /etc/sysctl.conf /etc/sysctl.d/*.conf \\\n/usr/lib/sysctl.d/*.conf /run/sysctl.d/*.conf && sysctl net.ipv6.conf.all.disable_ipv6 | grep -Eq \\ \"^\\s*net\\.ipv6\\.conf\\.all\\.disable_ipv6\\s*=\\s*1\\b\" && sysctl net.ipv6.conf.default.disable_ipv6 | \\\ngrep -Eq \"^\\s*net\\.ipv6\\.conf\\.default\\.disable_ipv6\\s*=\\s*1\\b\" && output=\"ipv6 disabled in sysctl config\"\n[ -n \"$output\" ] && echo -e  \"\\n$output\" || echo -e \"\\n*** IPv6 is enabled on the system ***\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.1.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' auditd audispd-plugins\n\naudispd-plugins install ok installed    installed\nauditd  install ok installed    installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.1.1.2": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled auditd\n\nenabled",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "# systemctl is-active auditd",
+      "active"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.1.3": [
+  {
+   "t": "cmd",
+   "c": "find /boot -type f -name 'grub.cfg' -exec grep -Ph -- '^\\h*linux' {} + | grep -v 'audit=1'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.1.4": [
+  {
+   "t": "cmd",
+   "c": "find /boot -type f -name 'grub.cfg' -exec grep -Ph -- '^\\h*linux' {} + | grep -Pv 'audit_backlog_limit=\\d+\\b'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.3.1": [
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-w/ \\\n&&/\\/etc\\/sudoers/ \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/sudoers -p wa -k scope",
+      "-w /etc/sudoers.d -p wa -k scope"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-w/ \\\n&&/\\/etc\\/sudoers/ \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/sudoers -p wa -k scope",
+      "-w /etc/sudoers.d -p wa -k scope"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.2": [
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-a *always,exit/ \\\n&&/ -F *arch=b[2346]{2}/ \\\n&&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n&&(/ -C *euid!=uid/||/ -C *uid!=euid/) \\\n&&/ -S *execve/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -C euid!=uid -F auid!=unset -S execve -k user_emulation",
+      "-a always,exit -F arch=b32 -C euid!=uid -F auid!=unset -S execve -k user_emulation"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-a *always,exit/ \\\n&&/ -F *arch=b[2346]{2}/ \\\n&&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n&&(/ -C *euid!=uid/||/ -C *uid!=euid/) \\\n&&/ -S *execve/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S execve -C uid!=euid -F auid!=-1 -F key=user_emulation",
+      "-a always,exit -F arch=b32 -S execve -C uid!=euid -F auid!=-1 -F key=user_emulation"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.3": [
+  {
+   "t": "cmd",
+   "c": "{\n SUDO_LOG_FILE_ESCAPED=$(grep -r logfile /etc/sudoers* | sed -e 's/.*logfile=//;s/,? .*//' -e 's/\"//g' -e 's|/|\\\\/|g')\n [ -n \"${SUDO_LOG_FILE_ESCAPED}\" ] && awk \"/^ *-w/ \\\n &&/\"${SUDO_LOG_FILE_ESCAPED}\"/ \\\n &&/ +-p *wa/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'SUDO_LOG_FILE_ESCAPED' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/log/sudo.log -p wa -k sudo_log_file"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n SUDO_LOG_FILE_ESCAPED=$(grep -r logfile /etc/sudoers* | sed -e 's/.*logfile=//;s/,? .*//' -e 's/\"//g' -e 's|/|\\\\/|g')\n [ -n \"${SUDO_LOG_FILE_ESCAPED}\" ] && auditctl -l | awk \"/^ *-w/ \\\n &&/\"${SUDO_LOG_FILE_ESCAPED}\"/ \\\n &&/ +-p *wa/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'SUDO_LOG_FILE_ESCAPED' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/log/sudo.log -p wa -k sudo_log_file"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.4": [
+  {
+   "t": "cmd",
+   "c": "{\n awk '/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&/ -S/ \\\n &&(/adjtimex/ \\\n   ||/settimeofday/ \\\n   ||/clock_settime/ ) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules\n\n awk '/^ *-w/ \\\n &&/\\/etc\\/localtime/ \\\n &&/ +-p *wa/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime -k time-change",
+      "-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime -k time-change",
+      "-w /etc/localtime -p wa -k time-change"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "{\n auditctl -l | awk '/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&/ -S/ \\\n &&(/adjtimex/ \\\n   ||/settimeofday/ \\\n   ||/clock_settime/ ) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'\n\n auditctl -l | awk '/^ *-w/ \\\n &&/\\/etc\\/localtime/ \\\n &&/ +-p *wa/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime -F key=time-change",
+      "-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime -F key=time-change",
+      "-w /etc/localtime -p wa -k time-change"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.5": [
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-a *always,exit/ \\\n&&/ -F *arch=b(32|64)/ \\\n&&/ -S/ \\\n&&(/sethostname/ \\\n  ||/setdomainname/) \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-w/ \\\n&&(/\\/etc\\/issue/ \\\n  ||/\\/etc\\/issue.net/ \\\n  ||/\\/etc\\/hosts/ \\\n  ||/\\/etc\\/network/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale",
+      "-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale",
+      "-w /etc/issue -p wa -k system-locale",
+      "-w /etc/issue.net -p wa -k system-locale",
+      "-w /etc/hosts -p wa -k system-locale",
+      "-w /etc/networks -p wa -k system-locale",
+      "-w /etc/network/ -p wa -k system-locale"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-a *always,exit/ \\\n&&/ -F *arch=b(32|64)/ \\\n&&/ -S/ \\\n&&(/sethostname/ \\\n  ||/setdomainname/) \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-w/ \\\n&&(/\\/etc\\/issue/ \\\n  ||/\\/etc\\/issue.net/ \\\n  ||/\\/etc\\/hosts/ \\\n  ||/\\/etc\\/network/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S sethostname,setdomainname -F key=system-locale -a always,exit -F arch=b32 -S sethostname,setdomainname -F key=system-locale -w /etc/issue -p wa -k system-locale",
+      "-w /etc/issue.net -p wa -k system-locale",
+      "-w /etc/hosts -p wa -k system-locale",
+      "-w /etc/networks -p wa -k system-locale",
+      "-w /etc/network/ -p wa -k system-locale"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.6": [
+  {
+   "t": "cmd",
+   "c": "for PARTITION in $(findmnt -n -l -k -it $(awk '/nodev/ { print $2 }' /proc/filesystems | paste -sd,) | grep -Pv \"noexec|nosuid\" | awk '{print $1}'); do\n    for PRIVILEGED in $(find \"${PARTITION}\" -xdev -perm /6000 -type f); do\n        grep -qr \"${PRIVILEGED}\" /etc/audit/rules.d && printf \"OK: '${PRIVILEGED}' found in auditing rules.\\n\" || printf \"Warning: '${PRIVILEGED}' not found in on disk configuration.\\n\"\n    done\ndone",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n   RUNNING=$(auditctl -l)\n   [ -n \"${RUNNING}\" ] && for PARTITION in $(findmnt -n -l -k -it $(awk '/nodev/ { print $2 }' /proc/filesystems | paste -sd,) | grep -Pv \"noexec|nosuid\" | awk '{print $1}'); do\n      for PRIVILEGED in $(find \"${PARTITION}\" -xdev -perm /6000 -type f); do\n         printf -- \"${RUNNING}\" | grep -q \"${PRIVILEGED}\" && printf \"OK: '${PRIVILEGED}' found in auditing rules.\\n\" || printf \"Warning: '${PRIVILEGED}' not found in running configuration.\\n\"\n      done\n   done \\\n   || printf \"ERROR: Variable 'RUNNING' is unset.\\n\"\n}",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.7": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&(/ -F *exit=-EACCES/||/ -F *exit=-EPERM/) \\\n &&/ -S/ \\\n &&/creat/ \\\n &&/open/ \\\n &&/truncate/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access",
+      "-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access",
+      "-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k access",
+      "-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k access"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&(/ -F *exit=-EACCES/||/ -F *exit=-EPERM/) \\\n &&/ -S/ \\\n &&/creat/ \\\n &&/open/ \\\n &&/truncate/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=access",
+      "-a always,exit -F arch=b64 -S open,truncate,ftruncate,creat,openat -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=access",
+      "-a always,exit -F arch=b32 -S open,truncate,ftruncate,creat,openat -F exit=-EACCES -F auid>=1000 -F auid!=-1 -F key=access",
+      "-a always,exit -F arch=b32 -S open,truncate,ftruncate,creat,openat -F exit=-EPERM -F auid>=1000 -F auid!=-1 -F key=access"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.8": [
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-w/ \\\n&&(/\\/etc\\/group/ \\\n  ||/\\/etc\\/passwd/ \\\n  ||/\\/etc\\/gshadow/ \\\n  ||/\\/etc\\/shadow/ \\\n  ||/\\/etc\\/security\\/opasswd/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/group -p wa -k identity",
+      "-w /etc/passwd -p wa -k identity",
+      "-w /etc/gshadow -p wa -k identity",
+      "-w /etc/shadow -p wa -k identity",
+      "-w /etc/security/opasswd -p wa -k identity"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-w/ \\\n&&(/\\/etc\\/group/ \\\n  ||/\\/etc\\/passwd/ \\\n  ||/\\/etc\\/gshadow/ \\\n  ||/\\/etc\\/shadow/ \\\n  ||/\\/etc\\/security\\/opasswd/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/group -p wa -k identity",
+      "-w /etc/passwd -p wa -k identity",
+      "-w /etc/gshadow -p wa -k identity",
+      "-w /etc/shadow -p wa -k identity",
+      "-w /etc/security/opasswd -p wa -k identity"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.9": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -S/ \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&(/chmod/||/fchmod/||/fchmodat/ \\\n   ||/chown/||/fchown/||/fchownat/||/lchown/ \\\n   ||/setxattr/||/lsetxattr/||/fsetxattr/ \\\n   ||/removexattr/||/lremovexattr/||/fremovexattr/) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=unset -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=unset -F key=perm_mod"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -S/ \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&(/chmod/||/fchmod/||/fchmodat/ \\\n   ||/chown/||/fchown/||/fchownat/||/lchown/ \\\n   ||/setxattr/||/lsetxattr/||/fsetxattr/ \\\n   ||/removexattr/||/lremovexattr/||/fremovexattr/) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S lchown,fchown,chown,fchownat -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod",
+      "-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=-1 -F key=perm_mod"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.10": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -S/ \\\n &&/mount/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -k mounts",
+      "-a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=unset -k mounts"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -S/ \\\n &&/mount/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=-1 -F key=mounts -a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=-1 -F key=mounts"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.11": [
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-w/ \\\n&&(/\\/var\\/run\\/utmp/ \\\n  ||/\\/var\\/log\\/wtmp/ \\\n  ||/\\/var\\/log\\/btmp/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/run/utmp -p wa -k session",
+      "-w /var/log/wtmp -p wa -k session",
+      "-w /var/log/btmp -p wa -k session"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-w/ \\\n&&(/\\/var\\/run\\/utmp/ \\\n  ||/\\/var\\/log\\/wtmp/ \\\n  ||/\\/var\\/log\\/btmp/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/run/utmp -p wa -k session",
+      "-w /var/log/wtmp -p wa -k session",
+      "-w /var/log/btmp -p wa -k session"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.12": [
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-w/ \\\n&&(/\\/var\\/log\\/lastlog/ \\\n  ||/\\/var\\/run\\/faillock/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/log/lastlog -p wa -k logins",
+      "-w /var/run/faillock -p wa -k logins"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-w/ \\\n&&(/\\/var\\/log\\/lastlog/ \\\n  ||/\\/var\\/run\\/faillock/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /var/log/lastlog -p wa -k logins",
+      "-w /var/run/faillock -p wa -k logins"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.13": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -S/ \\\n &&(/unlink/||/rename/||/unlinkat/||/renameat/) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat -F auid>=1000 -F auid!=unset -k delete",
+      "-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F auid>=1000 -F auid!=unset -k delete"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -S/ \\\n &&(/unlink/||/rename/||/unlinkat/||/renameat/) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S rename,unlink,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete",
+      "-a always,exit -F arch=b32 -S unlink,rename,unlinkat,renameat -F auid>=1000 -F auid!=-1 -F key=delete"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.14": [
+  {
+   "t": "cmd",
+   "c": "awk '/^ *-w/ \\\n&&(/\\/etc\\/apparmor/ \\\n  ||/\\/etc\\/apparmor.d/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/apparmor/ -p wa -k MAC-policy",
+      "-w /etc/apparmor.d/ -p wa -k MAC-policy"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "auditctl -l | awk '/^ *-w/ \\\n&&(/\\/etc\\/apparmor/ \\\n  ||/\\/etc\\/apparmor.d/) \\\n&&/ +-p *wa/ \\\n&&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-w /etc/apparmor/ -p wa -k MAC-policy",
+      "-w /etc/apparmor.d/ -p wa -k MAC-policy"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.1.3.15": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/chcon/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/chcon/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.16": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/setfacl/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -k perm_chng"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/setfacl/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=perm_chng"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.17": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/chacl/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -k priv_cmd"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/chacl/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=-1 -F key=priv_cmd"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.18": [
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/sbin\\/usermod/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -k usermod"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/sbin\\/usermod/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -S all -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=-1 -F key=usermod"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.3.19": [
+  {
+   "t": "cmd",
+   "c": "{\nawk '/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F auid!=unset/||/ -F auid!=-1/||/ -F auid!=4294967295/) \\\n &&/ -S/ \\\n &&(/init_module/ \\\n   ||/finit_module/ \\\n   ||/delete_module/ \\\n   ||/create_module/ \\\n   ||/query_module/) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)' /etc/audit/rules.d/*.rules\n\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/kmod/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" /etc/audit/rules.d/*.rules \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S init_module,finit_module,delete_module,create_module,query_module -F auid>=1000 -F auid!=unset -k kernel_modules",
+      "-a always,exit -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset -k kernel_modules"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "{\n auditctl -l | awk '/^ *-a *always,exit/ \\\n &&/ -F *arch=b[2346]{2}/ \\\n &&(/ -F auid!=unset/||/ -F auid!=-1/||/ -F auid!=4294967295/) \\\n &&/ -S/ \\\n &&(/init_module/ \\\n   ||/finit_module/ \\\n   ||/delete_module/ \\\n   ||/create_module/ \\\n   ||/query_module/) \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)'\n\n UID_MIN=$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\n [ -n \"${UID_MIN}\" ] && auditctl -l | awk \"/^ *-a *always,exit/ \\\n &&(/ -F *auid!=unset/||/ -F *auid!=-1/||/ -F *auid!=4294967295/) \\\n &&/ -F *auid>=${UID_MIN}/ \\\n &&/ -F *perm=x/ \\\n &&/ -F *path=\\/usr\\/bin\\/kmod/ \\\n &&(/ key= *[!-~]* *$/||/ -k *[!-~]* *$/)\" \\\n || printf \"ERROR: Variable 'UID_MIN' is unset.\\n\"\n}",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "-a always,exit -F arch=b64 -S create_module,init_module,delete_module,query_module,finit_module -F auid>=1000 -F auid!=-1 -F key=kernel_modules",
+      "-a always,exit -S all -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=-1 -F key=kernel_modules"
+     ]
+    ]
+   },
+   "skip": "needs a site value"
+  },
+  {
+   "t": "cmd",
+   "c": "S_LINKS=$(ls -l /usr/sbin/lsmod /usr/sbin/rmmod /usr/sbin/insmod /usr/sbin/modinfo /usr/sbin/modprobe /usr/sbin/depmod | grep -v \" -> ../bin/kmod\" || true) \\\n&& if [[ \"${S_LINKS}\" != \"\" ]]; then printf \"Issue with symlinks: ${S_LINKS}\\n\"; else printf \"OK\\n\"; fi",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "4.1.4.1": [
+  {
+   "t": "cmd",
+   "c": "[ -f /etc/audit/auditd.conf ] && find \"$(dirname $(awk -F \"=\" '/^\\s*log_file/ {print $2}' /etc/audit/auditd.conf | xargs))\" -type f \\( ! -perm 600 -a ! -perm 0400 -a ! -perm 0200 -a ! -perm 0000 -a ! -perm 0640 -a ! -perm 0440 -a ! -perm 0040 \\) -exec stat -Lc \"%n %#a\" {} +",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.2": [
+  {
+   "t": "cmd",
+   "c": "[ -f /etc/audit/auditd.conf ] && find \"$(dirname $(awk -F \"=\" '/^\\s*log_file/ {print $2}' /etc/audit/auditd.conf | xargs))\" -type f ! -user root -exec stat -Lc \"%n %U\" {} +",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.3": [
+  {
+   "t": "cmd",
+   "c": "grep -Piw -- '^\\h*log_group\\h*=\\h*(adm|root)\\b' /etc/audit/auditd.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "log_group = adm"
+     ],
+     [
+      "log_group = root"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "stat -c \"%n %G\" \"$(dirname $(awk -F\"=\" '/^\\s*log_file\\s*=\\s*/ {print $2}' /etc/audit/auditd.conf | xargs))\"/* | grep -Pv '^\\h*\\H+\\h+(adm|root)\\b'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.4": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a\" \"$(dirname $( awk -F\"=\" '/^\\s*log_file/ {print $2}' /etc/audit/auditd.conf))\" | grep -Pv -- '^\\h*\\H+\\h+([0,5,7][0,5]0)'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.5": [
+  {
+   "t": "cmd",
+   "c": "find /etc/audit/ -type f \\( -name '*.conf' -o -name '*.rules' \\) -exec stat -Lc \"%n %a\" {} + | grep -Pv -- '^\\h*\\H+\\h*([0,2,4,6][0,4]0)\\h*$'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.6": [
+  {
+   "t": "cmd",
+   "c": "find /etc/audit/ -type f \\( -name '*.conf' -o -name '*.rules' \\) ! -user root",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.7": [
+  {
+   "t": "cmd",
+   "c": "find /etc/audit/ -type f \\( -name '*.conf' -o -name '*.rules' \\) ! -group root",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.8": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%n %a\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules | grep -Pv -- '^\\h*\\H+\\h+([0-7][0,1,4,5][0,1,4,5])\\h*$'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.9": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%n %U\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules | grep -Pv -- '^\\h*\\H+\\h+root\\h*$'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.10": [
+  {
+   "t": "cmd",
+   "c": "stat -c \"%n %a %U %G\" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/augenrules | grep -Pv -- '^\\h*\\H+\\h+([0-7][0,1,4,5][0,1,4,5])\\h+root\\h+root\\h*$'",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "4.1.4.11": [
+  {
+   "t": "cmd",
+   "c": "grep -Ps -- '(\\/sbin\\/(audit|au)\\H*\\b)' /etc/aide/aide.conf.d/*.conf /etc/aide/aide.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "/sbin/auditctl p+i+n+u+g+s+b+acl+xattrs+sha512",
+      "/sbin/auditd p+i+n+u+g+s+b+acl+xattrs+sha512",
+      "/sbin/ausearch p+i+n+u+g+s+b+acl+xattrs+sha512",
+      "/sbin/aureport p+i+n+u+g+s+b+acl+xattrs+sha512",
+      "/sbin/autrace p+i+n+u+g+s+b+acl+xattrs+sha512",
+      "/sbin/augenrules p+i+n+u+g+s+b+acl+xattrs+sha512"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.1.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' systemd-journal-remote\n\nsystemd-journal-remote     install ok installed    installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.1.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep -P \"^ *URL=|^ *ServerKeyFile=|^ *ServerCertificateFile=|^ *TrustedCertificateFile=\" /etc/systemd/journal-upload.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "URL=192.168.50.42",
+      "ServerKeyFile=/etc/ssl/private/journal-upload.pem ServerCertificateFile=/etc/ssl/certs/journal-upload.pem TrustedCertificateFile=/etc/ssl/ca/trusted.pem"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.1.3": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled systemd-journal-upload.service",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "enabled"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.1.4": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled systemd-journal-remote.socket",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "disabled"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.2": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled systemd-journald.service",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "static"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep ^\\s*Compress /etc/systemd/journald.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Compress=yes"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.4": [
+  {
+   "t": "cmd",
+   "c": "grep ^\\s*Storage /etc/systemd/journald.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Storage=persistent"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.1.5": [
+  {
+   "t": "cmd",
+   "c": "grep ^\\s*ForwardToSyslog /etc/systemd/journald.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.2.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' rsyslog\n\nrsyslog     install ok installed    installed",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.2.2": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled rsyslog",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "enabled"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.2.3": [
+  {
+   "t": "cmd",
+   "c": "grep ^\\s*ForwardToSyslog /etc/systemd/journald.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "ForwardToSyslog=yes"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.2.4": [
+  {
+   "t": "cmd",
+   "c": "grep ^\\$FileCreateMode /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "$FileCreateMode 0640"
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.2.5": [
+  {
+   "t": "cmd",
+   "c": "ls -l /var/log/",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.2.6": [
+  {
+   "t": "cmd",
+   "c": "grep \"^*.*[^I][^I]*@\" /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "*.* @@loghost.example.com"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -E '^\\s*([^#]+\\s+)?action\\(([^#]+\\s+)?\\btarget=\\\"?[^#\"]+\\\"?\\b' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "*.* action(type=\"omfwd\" target=\"loghost.example.com\" port=\"514\" protocol=\"tcp\""
+     ]
+    ]
+   }
+  }
+ ],
+ "4.2.2.7": [
+  {
+   "t": "cmd",
+   "c": "grep '$ModLoad imtcp' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep '$InputTCPServerRun' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -P -- '^\\h*module\\(load=\"imtcp\"\\)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -P -- '^\\h*input\\(type=\"imtcp\" port=\"514\"\\)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "4.2.3": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   echo -e \"\\n- Start check - logfiles have appropriate permissions and ownership\"\n   output=\"\"\n   find /var/log -type f | (while read -r fname; do\n      bname=\"$(basename \"$fname\")\"\n      case \"$bname\" in\n         lastlog | lastlog.* | wtmp | wtmp.* | btmp | btmp.*)\n            if ! stat -Lc \"%a\" \"$fname\" | grep -Pq -- '^\\h*[0,2,4,6][0,2,4,6][0,4]\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" mode: \\\"$(stat -Lc \"%a\" \"$fname\")\\\"\\n\"\n            fi\n            if ! stat -Lc \"%U %G\" \"$fname\" | grep -Pq -- '^\\h*root\\h+(utmp|root)\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" ownership: \\\"$(stat -Lc \"%U:%G\" \"$fname\")\\\"\\n\"\n            fi\n            ;;\n         secure | auth.log)\n            if ! stat -Lc \"%a\" \"$fname\" | grep -Pq -- '^\\h*[0,2,4,6][0,4]0\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" mode: \\\"$(stat -Lc \"%a\" \"$fname\")\\\"\\n\"\n            fi\n            if ! stat -Lc \"%U %G\" \"$fname\" | grep -Pq -- '^\\h*(syslog|root)\\h+(adm|root)\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" ownership: \\\"$(stat -Lc \"%U:%G\" \"$fname\")\\\"\\n\"\n            fi\n            ;;\n         SSSD | sssd)\n            if ! stat -Lc \"%a\" \"$fname\" | grep -Pq -- '^\\h*[0,2,4,6][0,2,4,6]0\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" mode: \\\"$(stat -Lc \"%a\" \"$fname\")\\\"\\n\"\n            fi\n            if ! stat -Lc \"%U %G\" \"$fname\" | grep -Piq -- '^\\h*(SSSD|root)\\h+(SSSD|root)\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" ownership: \\\"$(stat -Lc \"%U:%G\" \"$fname\")\\\"\\n\"\n            fi\n            ;;\n         gdm | gdm3)\n            if ! stat -Lc \"%a\" \"$fname\" | grep -Pq -- '^\\h*[0,2,4,6][0,2,4,6]0\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" mode: \\\"$(stat -Lc \"%a\" \"$fname\")\\\"\\n\"\n            fi\n            if ! stat -Lc \"%U %G\" \"$fname\" | grep -Pq -- '^\\h*(root)\\h+(gdm3?|root)\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" ownership: \\\"$(stat -Lc \"%U:%G\" \"$fname\")\\\"\\n\"\n            fi\n            ;;\n         *.journal)\n            if ! stat -Lc \"%a\" \"$fname\" | grep -Pq -- '^\\h*[0,2,4,6][0,4]0\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" mode: \\\"$(stat -Lc \"%a\" \"$fname\")\\\"\\n\"\n            fi\n            if ! stat -Lc \"%U %G\" \"$fname\" | grep -Pq -- '^\\h*(root)\\h+(systemd-journal|root)\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" ownership: \\\"$(stat -Lc \"%U:%G\" \"$fname\")\\\"\\n\"\n            fi\n            ;;\n         *)\n            if ! stat -Lc \"%a\" \"$fname\" | grep -Pq -- '^\\h*[0,2,4,6][0,4]0\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" mode: \\\"$(stat -Lc \"%a\" \"$fname\")\\\"\\n\"\n            fi\n            if ! stat -Lc \"%U %G\" \"$fname\" | grep -Pq -- '^\\h*(syslog|root)\\h+(adm|root)\\h*$'; then\n               output=\"$output\\n- File: \\\"$fname\\\" ownership: \\\"$(stat -Lc \"%U:%G\" \"$fname\")\\\"\\n\"\n            fi\n            ;;\n      esac\n   done\n   # If all files passed, then we pass\n   if [ -z \"$output\" ]; then\n      echo -e \"\\n- PASS\\n- All files in \\\"/var/log/\\\" have appropriate permissions and ownership\\n\"\n   else\n      # print the reason why we are failing\n      echo -e \"\\n- FAIL:\\n$output\"\n   fi\n   echo -e \"- End check - logfiles have appropriate permissions and ownership\\n\"\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.1": [
+  {
+   "t": "cmd",
+   "c": "systemctl is-enabled cron\n\nenabled",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "systemctl status cron | grep 'Active: active (running) '\n\nActive: active (running) since <Day Date Time>",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.1.2": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/crontab\n\nAccess: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.3": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.hourly/\n\nAccess: (0700/drwx------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.4": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.daily/\n\nAccess: (0700/drwx------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.5": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.weekly/\n\nAccess: (0700/drwx------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.6": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.monthly/\n\nAccess: (0700/drwx------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.7": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.d/\n\nAccess: (0700/drwx------)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.8": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.deny\n\nstat: cannot stat `/etc/cron.deny': No such file or directory",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "stat /etc/cron.allow\n\nAccess: (0640/-rw-r-----)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.1.9": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/at.deny\n\nstat: cannot stat `/etc/at.deny': No such file or directory",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "stat /etc/at.allow\n\nAccess: (0640/-rw-r-----)  Uid: (    0/    root)   Gid: (    0/    root)",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.1": [
+  {
+   "t": "cmd",
+   "c": "stat /etc/ssh/sshd_config",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Access: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root)"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.2.2": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   l_output=\"\"\n   l_skgn=\"ssh_keys\" # Group designated to own openSSH keys\n   l_skgid=\"$(awk -F: '($1 == \"'\"$l_skgn\"'\"){print $3}' /etc/group)\"\n   awk '{print}' <<< \"$(find /etc/ssh -xdev -type f -name 'ssh_host_*_key' -exec stat -L -c \"%n %#a %U %G %g\" {} +)\" | (while read -r  l_file l_mode l_owner l_group l_gid; do\n      [ -n \"$l_skgid\" ] && l_cga=\"$l_skgn\" || l_cga=\"root\"\n      [ \"$l_gid\" = \"$l_skgid\" ] && l_pmask=\"0137\" || l_pmask=\"0177\"\n      l_maxperm=\"$( printf '%o' $(( 0777 & ~$l_pmask )) )\"\n      [ $(( $l_mode & $l_pmask )) -gt 0 ] && l_output=\"$l_output\\n - File: \\\"$l_file\\\" is mode \\\"$l_mode\\\" should be mode: \\\"$l_maxperm\\\" or more restrictive\"\n      [ \"$l_owner\" != \"root\" ] && l_output=\"$l_output\\n - File: \\\"$l_file\\\" is owned by: \\\"$l_owner\\\" should be owned by \\\"root\\\"\"\n      if [ \"$l_group\" != \"root\" ] && [ \"$l_gid\" != \"$l_skgid\" ]; then\n         l_output=\"$l_output\\n - File: \\\"$l_file\\\" is owned by group \\\"$l_group\\\" should belong to group \\\"$l_cga\\\"\"\n      fi\n   done\n   if [ -z \"$l_output\" ]; then\n      echo -e \"\\n- Audit Result:\\n  *** PASS ***\\n\"\n   else\n      echo -e \"\\n- Audit Result:\\n  *** FAIL ***$l_output\\n\"\n   fi\n   )\n}",
+   "e": {
+    "k": "markers"
+   }
+  }
+ ],
+ "5.2.3": [
+  {
+   "t": "cmd",
+   "c": "find /etc/ssh -xdev -type f -name 'ssh_host_*_key.pub' -exec stat {} \\;",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.4": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -Pi '^\\h*(allow|deny)(users|groups)\\h+\\H+(\\h+.*)?$'",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Pi '^\\h*(allow|deny)(users|groups)\\h+\\H+(\\h+.*)?$' /etc/ssh/sshd_config",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.6": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -i usepam",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "usepam yes"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*UsePAM\\s+no' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.7": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep permitrootlogin",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "permitrootlogin no"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*PermitRootLogin\\s+no' /etc/ssh/sshd_config",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "PermitRootLogin no"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.2.8": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep hostbasedauthentication",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "hostbasedauthentication no"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*HostbasedAuthentication\\s+yes' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.9": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep permitemptypasswords",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "permitemptypasswords no"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*PermitEmptyPasswords\\s+yes' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.10": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep permituserenvironment",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "permituserenvironment no"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*PermitUserEnvironment\\s+yes' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.11": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep ignorerhosts",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "ignorerhosts yes"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*ignorerhosts\\s+no\\b' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.12": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -i x11forwarding",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "x11forwarding no"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*x11forwarding\\s+yes' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.13": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep ciphers",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "3des-cbc",
+      "aes128-cbc",
+      "aes192-cbc",
+      "aes256-cbc"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.2.14": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -i \"MACs\"",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "hmac-md5",
+      "hmac-md5-96",
+      "hmac-ripemd160",
+      "hmac-sha1",
+      "hmac-sha1-96",
+      "umac-64@openssh.com",
+      "umac-128@openssh.com",
+      "hmac-md5-etm@openssh.com",
+      "hmac-md5-96-etm@openssh.com",
+      "hmac-ripemd160-etm@openssh.com",
+      "hmac-sha1-etm@openssh.com",
+      "hmac-sha1-96-etm@openssh.com",
+      "umac-64-etm@openssh.com",
+      "umac-128-etm@openssh.com"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.2.15": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep kexalgorithms",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.2.16": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -i allowtcpforwarding",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "allowtcpforwarding no"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*AllowTcpForwarding\\s+yes' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.17": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep banner",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "banner /etc/issue.net"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.2.19": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep -i maxstartups",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "maxstartups 10:30:60"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*maxstartups\\s+(((1[1-9]|[1-9][0-9][0-9]+):([0-9]+):([0-9]+))|(([0-9]+):(3[1-9]|[4-9][0-9]|[1-9][0-9][0-9]+):([0-9]+))|(([0-9]+):([0-9]+):(6[1-9]|[7-9][0-9]|[1-9][0-9][0-9]+)))' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.21": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep logingracetime",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "logingracetime 60"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -Ei '^\\s*LoginGraceTime\\s+(0|6[1-9]|[7-9][0-9]|[1-9][0-9][0-9]+|[^1]m)' /etc/ssh/sshd_config",
+   "e": {
+    "k": "empty"
+   }
+  }
+ ],
+ "5.2.22": [
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep clientaliveinterval",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sshd -T -C user=root -C host=\"$(hostname)\" -C addr=\"$(grep $(hostname) /etc/hosts | awk '{print $1}')\" | grep clientalivecountmax",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.1": [
+  {
+   "t": "cmd",
+   "c": "dpkg-query -W sudo sudo-ldap > /dev/null 2>&1 && dpkg-query -W -f='${binary:Package}\\t${Status}\\t${db:Status-Status}\\n' sudo sudo-ldap | awk '($4==\"installed\" && $NF==\"installed\") {print \"\\n\"\"PASS:\"\"\\n\"\"Package \"\"\\\"\"$1\"\\\"\"\" is installed\"\"\\n\"}' || echo -e \"\\nFAIL:\\nneither \\\"sudo\\\" or \\\"sudo-ldap\\\" package is installed\\n\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.2": [
+  {
+   "t": "cmd",
+   "c": "grep -rPi '^\\h*Defaults\\h+([^#\\n\\r]+,)?use_pty(,\\h*\\h+\\h*)*\\h*(#.*)?$' /etc/sudoers*",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "/etc/sudoers:Defaults use_pty"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.3.3": [
+  {
+   "t": "cmd",
+   "c": "grep -rPsi \"^\\h*Defaults\\h+([^#]+,\\h*)?logfile\\h*=\\h*(\\\"|\\')?\\H+(\\\"|\\')?(,\\h*\\H+\\h*)*\\h*(#.*)?$\" /etc/sudoers*",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "Defaults logfile=\"/var/log/sudo.log\""
+     ]
+    ]
+   }
+  }
+ ],
+ "5.3.4": [
+  {
+   "t": "cmd",
+   "c": "grep -r \"^[^#].*NOPASSWD\" /etc/sudoers*",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.5": [
+  {
+   "t": "cmd",
+   "c": "grep -r \"^[^#].*\\!authenticate\" /etc/sudoers*",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.6": [
+  {
+   "t": "cmd",
+   "c": "grep -roP \"timestamp_timeout=\\K[0-9]*\" /etc/sudoers*",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "sudo -V | grep \"Authentication timestamp timeout:\"",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.3.7": [
+  {
+   "t": "cmd",
+   "c": "grep -Pi '^\\h*auth\\h+(?:required|requisite)\\h+pam_wheel\\.so\\h+(?:[^#\\n\\r]+\\h+)?((?!\\2)(use_uid\\b|group=\\H+\\b))\\h+(?:[^#\\n\\r]+\\h+)?((?!\\1)(use_uid\\b|group=\\H+\\b))(\\h+.*)?$' /etc/pam.d/su",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep <group_name> /etc/group",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.4.1": [
+  {
+   "t": "cmd",
+   "c": "grep '^\\s*minlen\\s*' /etc/security/pwquality.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "minlen = 14"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep '^\\s*minclass\\s*' /etc/security/pwquality.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "minclass = 4"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -E '^\\s*[duol]credit\\s*' /etc/security/pwquality.conf",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "dcredit = -1",
+      "ucredit = -1",
+      "lcredit = -1",
+      "ocredit = -1"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.4.2": [
+  {
+   "t": "cmd",
+   "c": "grep \"pam_faillock.so\" /etc/pam.d/common-auth",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "auth    required                        pam_faillock.so preauth",
+      "auth    [default=die]                   pam_faillock.so authfail",
+      "auth    sufficient                      pam_faillock.so authsucc"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep \"pam_faillock.so\" /etc/pam.d/common-account",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "account     required      pam_faillock.so"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk '/^ *deny *=/\\\n||/^ *fail_interval *=/\\\n||/^ *unlock_time *=/' /etc/security/faillock.conf",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.3": [
+  {
+   "t": "cmd",
+   "c": "grep -P '^\\h*password\\h+([^#\\n\\r]+\\h+)?pam_pwhistory\\.so\\h+([^#\\n\\r]+\\h+)?remember=([5-9]|[1-9][0-9]+)\\b' /etc/pam.d/common-password\n\npassword required pam_pwhistory.so remember=5",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "5.4.4": [
+  {
+   "t": "cmd",
+   "c": "grep -v ^# /etc/pam.d/common-password | grep -E \"(yescrypt|md5|bigcrypt|sha256|sha512|blowfish)\"",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "grep -i \"^\\s*ENCRYPT_METHOD\\s*yescrypt\\s*$\" /etc/login.defs",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "ENCRYPT_METHOD yescrypt"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.4.5": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   declare -A HASH_MAP=( [\"y\"]=\"yescrypt\" [\"1\"]=\"md5\" [\"2\"]=\"blowfish\" [\"5\"]=\"SHA256\" [\"6\"]=\"SHA512\" [\"g\"]=\"gost-yescrypt\" )\n\n   CONFIGURED_HASH=$(sed -n \"s/^\\s*ENCRYPT_METHOD\\s*\\(.*\\)\\s*$/\\1/p\" /etc/login.defs)\n\n   for MY_USER in $(sed -n \"s/^\\(.*\\):\\\\$.*/\\1/p\" /etc/shadow)\n   do\n     CURRENT_HASH=$(sed -n \"s/${MY_USER}:\\\\$\\(.\\).*/\\1/p\" /etc/shadow)\n     if [[ \"${HASH_MAP[\"${CURRENT_HASH}\"]^^}\" != \"${CONFIGURED_HASH^^}\" ]]; then\n        echo \"The password for '${MY_USER}' is using '${HASH_MAP[\"${CURRENT_HASH}\"]}' instead of the configured '${CONFIGURED_HASH}'.\"\n     fi\n   done\n}",
+   "e": {
+    "k": "empty"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.5.1.1": [
+  {
+   "t": "cmd",
+   "c": "grep PASS_MIN_DAYS /etc/login.defs\n\nPASS_MIN_DAYS 1",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F : '(/^[^:]+:[^!*]/ && $4 < 1){print $1 \" \" $4}' /etc/shadow\n\nNo <user>:<PASS_MIN_DAYS> should be returned",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.5.1.2": [
+  {
+   "t": "cmd",
+   "c": "grep PASS_MAX_DAYS /etc/login.defs\n\nPASS_MAX_DAYS 365",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '(/^[^:]+:[^!*]/ && ($5>365 || $5~/([0-1]|-1|\\s*)/)){print $1 \" \" $5}' /etc/shadow\n\nNo <user>:<PASS_MAX_DAYS> should be returned",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.5.1.3": [
+  {
+   "t": "cmd",
+   "c": "grep PASS_WARN_AGE /etc/login.defs\n\nPASS_WARN_AGE 7",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '(/^[^:]+:[^!*]/ && $6<7){print $1 \" \" $6}' /etc/shadow\n\nNo <user>:<PASS_WARN_AGE> should be returned",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.5.1.4": [
+  {
+   "t": "cmd",
+   "c": "useradd -D | grep INACTIVE\n\nINACTIVE=30",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '(/^[^:]+:[^!*]/ && ($7~/(\\\\s*$|-1)/ || $7>30)){print $1 \" \" $7}' /etc/shadow\n\nNo <user>:<INACTIVE> should be returned",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "5.5.2": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '$1!~/(root|sync|shutdown|halt|^\\+)/ && $3<'\"$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\"' && $7!~/((\\/usr)?\\/sbin\\/nologin)/ && $7!~/(\\/bin)?\\/false/ {print}' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: '($1!~/(root|^\\+)/ && $3<'\"$(awk '/^\\s*UID_MIN/{print $2}' /etc/login.defs)\"') {print $1}' /etc/passwd | xargs -I '{}' passwd -S '{}' | awk '($2!~/LK?/) {print $1}'",
+   "e": {
+    "k": "info"
+   },
+   "skip": "changes the system"
+  }
+ ],
+ "5.5.4": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\npassing=\"\"\ngrep -Eiq '^\\s*UMASK\\s+(0[0-7][2-7]7|[0-7][2-7]7)\\b' /etc/login.defs && grep -Eqi '^\\s*USERGROUPS_ENAB\\s*\"?no\"?\\b' /etc/login.defs && grep -Eq '^\\s*session\\s+(optional|requisite|required)\\s+pam_umask\\.so\\b' /etc/pam.d/common-session && passing=true\ngrep -REiq '^\\s*UMASK\\s+\\s*(0[0-7][2-7]7|[0-7][2-7]7|u=(r?|w?|x?)(r?|w?|x?)(r?|w?|x?),g=(r?x?|x?r?),o=)\\b' /etc/profile* /etc/bash.bashrc* && passing=true\n[ \"$passing\" = true ] && echo \"Default user umask is set\"",
+   "e": {
+    "k": "lines",
+    "alts": [
+     [
+      "# grep -RPi '(^|^[^#]*)\\s*umask\\s+([0-7][0-7][01][0-7]\\b|[0-7][0-7][0-7][0-6]\\b|[0-7][01][0-7]\\b|[0-7][0-7][0-6]\\b|(u=[rwx]{0,3},)?(g=[rwx]{0,3},)?o=[rwx]+\\b|(u=[rwx]{1,3},)?g=[^rx]{1,3}(,o=[rwx]{0,3})?\\b)' /etc/login.defs /etc/profile* /etc/bash.bashrc*",
+      "No file should be returned"
+     ]
+    ]
+   }
+  }
+ ],
+ "5.5.5": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\noutput1=\"\" output2=\"\"\n[ -f /etc/bash.bashrc ] && BRC=\"/etc/bash.bashrc\"\nfor f in \"$BRC\" /etc/profile /etc/profile.d/*.sh ; do\n   grep -Pq '^\\s*([^#]+\\s+)?TMOUT=(900|[1-8][0-9][0-9]|[1-9][0-9]|[1-9])\\b' \"$f\" && grep -Pq '^\\s*([^#]+;\\s*)?readonly\\s+TMOUT(\\s+|\\s*;|\\s*$|=(900|[1-8][0-9][0-9]|[1-9][0-9]|[1-9]))\\b' \"$f\" && grep -Pq '^\\s*([^#]+;\\s*)?export\\s+TMOUT(\\s+|\\s*;|\\s*$|=(900|[1-8][0-9][0-9]|[1-9][0-9]|[1-9]))\\b' \"$f\" && output1=\"$f\"\ndone\ngrep -Pq '^\\s*([^#]+\\s+)?TMOUT=(9[0-9][1-9]|9[1-9][0-9]|0+|[1-9]\\d{3,})\\b' /etc/profile /etc/profile.d/*.sh \"$BRC\" && output2=$(grep -Ps '^\\s*([^#]+\\s+)?TMOUT=(9[0-9][1-9]|9[1-9][0-9]|0+|[1-9]\\d{3,})\\b' /etc/profile /etc/profile.d/*.sh $BRC)\nif [ -n \"$output1\" ] && [ -z \"$output2\" ]; then\n   echo -e \"\\nPASSED\\n\\nTMOUT is configured in: \\\"$output1\\\"\\n\"\nelse\n   [ -z \"$output1\" ] && echo -e \"\\nFAILED\\n\\nTMOUT is not configured\\n\"\n   [ -n \"$output2\" ] && echo -e \"\\nFAILED\\n\\nTMOUT is incorrectly configured in: \\\"$output2\\\"\\n\"\nfi",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.1": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/passwd\n\n/etc/passwd 644 0/root 0/root",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.2": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/passwd-\n\n/etc/passwd- 644 0/root 0/root",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.3": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/group\n\n/etc/group 644 0/root 0/root",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.4": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/group-\n\n/etc/group- 644 0/root 0/root",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.5": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.6": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/shadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.7": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/gshadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.8": [
+  {
+   "t": "cmd",
+   "c": "stat -Lc \"%n %a %u/%U %g/%G\" /etc/gshadow-",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.1.9": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk '{if (NR!=1) print $6}' | xargs -I '{}' find '{}' -xdev -type f -perm -0002",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -type f -perm -0002",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.10": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk {'if (NR!=1) print $6'} | xargs -I '{}' find '{}' -xdev -nouser",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -nouser",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.11": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk '{if (NR!=1) print $6}' | xargs -I '{}' find '{}' -xdev -nogroup",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -nogroup",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.12": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk '{if (NR!=1) print $6}' | xargs -I '{}' find '{}' -xdev -type f -perm -4000",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -type f -perm -4000",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.1.13": [
+  {
+   "t": "cmd",
+   "c": "df --local -P | awk '{if (NR!=1) print $6}' | xargs -I '{}' find '{}' -xdev -type f -perm -2000",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "find <partition> -xdev -type f -perm -2000",
+   "e": {
+    "k": "info"
+   },
+   "skip": "needs a site value"
+  }
+ ],
+ "6.2.1": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2 != \"x\" ) { print $1 \" is not set to shadowed passwords \"}' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.2": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($2 == \"\" ) { print $1 \" does not have a password \"}' /etc/shadow",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.3": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\nfor i in $(cut -s -d: -f4 /etc/passwd | sort -u ); do\n  grep -q -P \"^.*?:[^:]*:$i:\" /etc/group\n  if [ $? -ne 0 ]; then\n    echo \"Group $i is referenced by /etc/passwd but does not exist in /etc/group\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.4": [
+  {
+   "t": "cmd",
+   "c": "awk -F: '($1==\"shadow\") {print $NF}' /etc/group",
+   "e": {
+    "k": "info"
+   }
+  },
+  {
+   "t": "cmd",
+   "c": "awk -F: -v GID=\"$(awk -F: '($1==\"shadow\") {print $3}' /etc/group)\" '($4==GID) {print $1}' /etc/passwd",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.5": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncut -f3 -d\":\" /etc/passwd | sort -n | uniq -c | while read x ; do\n  [ -z \"$x\" ] && break\n  set - $x\n  if [ $1 -gt 1 ]; then\n    users=$(awk -F: '($3 == n) { print $1 }' n=$2 /etc/passwd | xargs)\n    echo \"Duplicate UID ($2): $users\"\n  fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.6": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncut -d: -f3 /etc/group | sort | uniq -d | while read x ; do\n    echo \"Duplicate GID ($x) in /etc/group\"\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.7": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncut -d: -f1 /etc/passwd | sort | uniq -d | while read -r x; do\n  echo \"Duplicate login name $x in /etc/passwd\"\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.8": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\ncut -d: -f1 /etc/group | sort | uniq -d | while read -r x; do\n  echo \"Duplicate group name $x in /etc/group\"\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.9": [
+  {
+   "t": "script",
+   "c": "#!/bin/bash\n\nRPCV=\"$(sudo -Hiu root env | grep '^PATH' | cut -d= -f2)\"\necho \"$RPCV\" | grep -q \"::\" && echo \"root's path contains a empty directory (::)\"\necho \"$RPCV\" | grep -q \":$\" && echo \"root's path contains a trailing (:)\"\nfor x in $(echo \"$RPCV\" | tr \":\" \" \"); do\n   if [ -d \"$x\" ]; then\n      ls -ldH \"$x\" | awk '$9 == \".\" {print \"PATH contains current working directory (.)\"}\n      $3 != \"root\" {print $9, \"is not owned by root\"}\n      substr($1,6,1) != \"-\" {print $9, \"is group writable\"}\n      substr($1,9,1) != \"-\" {print $9, \"is world writable\"}'\n   else\n      echo \"$x is not a directory\"\n   fi\ndone",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.11": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\"\n   valid_shells=\"^($( sed -rn '/^\\//{s,/,\\\\\\\\/,g;p}' /etc/shells | paste -s -d '|' - ))$\"\n   awk -v pat=\"$valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd | (while read -r user home; do\n      [ ! -d \"$home\" ] && output=\"$output\\n  - User \\\"$user\\\" home directory \\\"$home\\\" doesn't exist\"\n   done\n   if [ -z \"$output\" ]; then\n         echo -e \"\\n-PASSED: - All local interactive users have a home directory\\n\"\n   else\n      echo -e \"\\n- FAILED:\\n$output\\n\"\n   fi\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.12": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\"\n   valid_shells=\"^($( sed -rn '/^\\//{s,/,\\\\\\\\/,g;p}' /etc/shells | paste -s -d '|' - ))$\"\n   awk -v pat=\"$valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd | (while read -r user home; do\n      owner=\"$(stat -L -c \"%U\" \"$home\")\"\n      [ \"$owner\" != \"$user\" ] && output=\"$output\\n  - User \\\"$user\\\" home directory \\\"$home\\\" is owned by user \\\"$owner\\\"\"\n   done\n   if [ -z \"$output\" ]; then\n         echo -e \"\\n-PASSED: - All local interactive users have a home directory\\n\"\n   else\n      echo -e \"\\n- FAILED:\\n$output\\n\"\n   fi\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.13": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\"\n   perm_mask='0027'\n   maxperm=\"$( printf '%o' $(( 0777 & ~$perm_mask)) )\"\n   valid_shells=\"^($( sed -rn '/^\\//{s,/,\\\\\\\\/,g;p}' /etc/shells | paste -s -d '|' - ))$\"\n   awk -v pat=\"$valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd | (while read -r user home; do\n      if [ -d \"$home\" ]; then\n         mode=$( stat -L -c '%#a' \"$home\" )\n         [ $(( $mode & $perm_mask )) -gt 0 ] && output=\"$output\\n- User $user home directory: \\\"$home\\\" is too permissive: \\\"$mode\\\" (should be: \\\"$maxperm\\\" or more restrictive)\"\n      fi\n   done\n   if [ -n \"$output\" ]; then\n      echo -e \"\\n- Failed:$output\"\n   else\n      echo -e \"\\n- Passed:\\n- All user home directories are mode: \\\"$maxperm\\\" or more restrictive\"\n   fi\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.14": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\" output2=\"\"\n   perm_mask='0177'\n   maxperm=\"$( printf '%o' $(( 0777 & ~$perm_mask)) )\"\n   valid_shells=\"^($( sed -rn '/^\\//{s,/,\\\\\\\\/,g;p}' /etc/shells | paste -s -d '|' - ))$\"\n   awk -v pat=\"$valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd | (while read -r user home; do\n      if [ -f \"$home/.netrc\" ]; then\n         mode=\"$( stat -L -c '%#a' \"$home/.netrc\" )\"\n         if [ $(( $mode & $perm_mask )) -gt 0 ]; then\n            output=\"$output\\n  - User \\\"$user\\\" file: \\\"$home/.netrc\\\" is too permissive: \\\"$mode\\\" (should be: \\\"$maxperm\\\" or more restrictive)\"\n         else\n            output2=\"$output2\\n  - User \\\"$user\\\" file: \\\"$home/.netrc\\\" exists and has file mode: \\\"$mode\\\" (should be: \\\"$maxperm\\\" or more restrictive)\"\n         fi\n      fi\n   done\n   if [ -z \"$output\" ]; then\n      if [ -z \"$output2\" ]; then\n         echo -e \"\\n-PASSED: - No local interactive users have \\\".netrc\\\" files in their home directory\\n\"\n      else\n         echo -e \"\\n- WARNING:\\n$output2\\n\"\n      fi\n   else\n      echo -e \"\\n- FAILED:\\n$output\\n\"\n      [ -n \"$output2\" ] && echo -e \"\\n- WARNING:\\n$output2\\n\"\n   fi\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.15": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\"\n   fname=\".forward\"\n   valid_shells=\"^($( sed -rn '/^\\//{s,/,\\\\\\\\/,g;p}' /etc/shells | paste -s -d '|' - ))$\"\n   awk -v pat=\"$valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd | (while read -r user home; do\n      [ -f \"$home/$fname\" ] && output=\"$output\\n  - User \\\"$user\\\" file: \\\"$home/$fname\\\" exists\"\n   done\n   if [ -z \"$output\" ]; then\n         echo -e \"\\n-PASSED: - No local interactive users have \\\"$fname\\\" files in their home directory\\n\"\n   else\n      echo -e \"\\n- FAILED:\\n$output\\n\"\n   fi\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.16": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\"\n   fname=\".rhosts\"\n   valid_shells=\"^($( sed -rn '/^\\//{s,/,\\\\\\\\/,g;p}' /etc/shells | paste -s -d '|' - ))$\"\n   awk -v pat=\"$valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd | (while read -r user home; do\n      [ -f \"$home/$fname\" ] && output=\"$output\\n  - User \\\"$user\\\" file: \\\"$home/$fname\\\" exists\"\n   done\n   if [ -z \"$output\" ]; then\n         echo -e \"\\n-PASSED: - No local interactive users have \\\"$fname\\\" files in their home directory\\n\"\n   else\n      echo -e \"\\n- FAILED:\\n$output\\n\"\n   fi\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ],
+ "6.2.17": [
+  {
+   "t": "script",
+   "c": "#!/usr/bin/env bash\n\n{\n   output=\"\"\n   perm_mask='0022'\n   maxperm=\"$( printf '%o' $(( 0777 & ~$perm_mask)) )\"\n   valid_shells=\"^($( sed -rn '/^\\//{s,/,\\\\\\\\/,g;p}' /etc/shells | paste -s -d '|' - ))$\"\n   awk -v pat=\"$valid_shells\" -F: '$(NF) ~ pat { print $1 \" \" $(NF-1) }' /etc/passwd | (while read -r user home; do\n      for dfile in $(find \"$home\" -type f -name '.*'); do\n         mode=$( stat -L -c '%#a' \"$dfile\" )\n         [ $(( $mode & $perm_mask )) -gt 0 ] && output=\"$output\\n- User $user file: \\\"$dfile\\\" is too permissive: \\\"$mode\\\" (should be: \\\"$maxperm\\\" or more restrictive)\"\n      done\n   done\n   if [ -n \"$output\" ]; then\n      echo -e \"\\n- Failed:$output\"\n   else\n      echo -e \"\\n- Passed:\\n- All user home dot files are mode: \\\"$maxperm\\\" or more restrictive\"\n   fi\n   )\n}",
+   "e": {
+    "k": "info"
+   }
+  }
+ ]
+}

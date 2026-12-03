@@ -1,0 +1,140 @@
+---
+# Exactly one time daemon (chrony or systemd-timesyncd), configured with an
+# authorized source and running. On cloud the provider's source is used:
+# AWS 169.254.169.123, Azure PTP clock /dev/ptp_hyperv, GCP
+# metadata.google.internal (cloud rule time-sync).
+
+- name: timesync | Choose the servers
+  ansible.builtin.set_fact:
+    _ts_servers: >-
+      {{ cis_time_servers if cis_time_servers | length > 0 else
+         (['169.254.169.123'] if _cis_platform == 'aws' else
+          ['metadata.google.internal'] if _cis_platform == 'gcp' else
+          ['time.windows.com'] if _cis_platform == 'azure' else []) }}
+    _ts_chrony_conf: "{{ '/etc/chrony/chrony.conf' if ansible_facts.os_family == 'Debian' else '/etc/chrony.conf' }}"
+
+- name: timesync | Install chrony
+  ansible.builtin.package:
+    name: chrony
+    state: present
+  when: _cis_time_daemon == 'chrony' and 'chrony' not in _cis_pkgs and not _cis_check
+  register: _ts_inst
+  ignore_errors: true
+
+- name: timesync | Re-read the unit list after the install
+  ansible.builtin.command: systemctl list-unit-files --no-legend --no-pager --type=service
+  changed_when: false
+  check_mode: false
+  register: _ts_units
+  failed_when: false
+
+- name: timesync | Is the chosen daemon present?
+  ansible.builtin.set_fact:
+    _ts_state: "{{ _ts_units.stdout_lines | default([]) | cis_columns(0, 1) }}"
+    _ts_unit: "{{ 'chrony.service' if 'chrony.service' in (_ts_units.stdout | default('')) else 'chronyd.service' }}"
+
+- name: timesync | Read the chrony sources
+  ansible.builtin.shell: >-
+    cat {{ _ts_chrony_conf }} /etc/chrony/conf.d/*.conf /etc/chrony/sources.d/*.sources /etc/chrony.d/*.conf /etc/chrony.d/*.sources /run/chrony.d/*.sources 2>/dev/null
+    | grep -E '^\s*(server|pool|refclock)\s' || true
+  changed_when: false
+  check_mode: false
+  register: _ts_src
+  when: _cis_time_daemon == 'chrony'
+
+- name: timesync | Add the time sources (only when none is configured)
+  ansible.builtin.blockinfile:
+    path: "{{ _ts_chrony_conf }}"
+    marker: "# {mark} CIS hardening time sources (Ansible)"
+    block: |
+      {% if _cis_platform == 'azure' %}
+      refclock PHC /dev/ptp_hyperv poll 3 dpoll -2 offset 0 stratum 2
+      {% endif %}
+      {% for s in _ts_servers %}
+      server {{ s }} prefer iburst
+      {% endfor %}
+    create: true
+    mode: "0644"
+  when:
+    - _cis_time_daemon == 'chrony'
+    - (_ts_src.stdout | default('') | trim | length == 0) or cis_time_servers | length > 0
+    - _ts_servers | length > 0 or _cis_platform == 'azure'
+  check_mode: "{{ _cis_check }}"
+  register: _ts_cfg
+  ignore_errors: true
+
+- name: timesync | chrony must not run as root
+  ansible.builtin.replace:
+    path: "{{ item }}"
+    regexp: '(OPTIONS=.*)\s-u\s+root'
+    replace: '\1'
+  loop: [/etc/sysconfig/chronyd, /etc/default/chrony]
+  when: _cis_time_daemon == 'chrony'
+  check_mode: "{{ _cis_check }}"
+  register: _ts_user
+  failed_when: false
+
+- name: timesync | Configure systemd-timesyncd
+  community.general.ini_file:
+    path: /etc/systemd/timesyncd.conf.d/60-cis-hardening.conf
+    section: Time
+    option: "{{ item.k }}"
+    value: "{{ item.v }}"
+    no_extra_spaces: true
+    create: true
+    mode: "0644"
+  loop:
+    - {k: NTP, v: "{{ (_ts_servers or ['time.nist.gov'])[:1] | join(' ') }}"}
+    - {k: FallbackNTP, v: "{{ (_ts_servers[1:] if _ts_servers | length > 1 else ['pool.ntp.org']) | join(' ') }}"}
+  when: _cis_time_daemon == 'timesyncd'
+  check_mode: "{{ _cis_check }}"
+  register: _ts_tsd
+  ignore_errors: true
+
+- name: timesync | Stop the other time daemons
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: stopped
+    enabled: false
+    masked: true
+  loop: >-
+    {{ (['systemd-timesyncd.service'] if _cis_time_daemon == 'chrony' else ['chrony.service', 'chronyd.service'])
+       | select('in', _ts_state) | list }}
+  check_mode: "{{ _cis_check }}"
+  register: _ts_other
+  ignore_errors: true
+
+- name: timesync | Enable and start the time daemon
+  when: (_ts_unit if _cis_time_daemon == 'chrony' else 'systemd-timesyncd.service') in _ts_state
+  ansible.builtin.systemd:
+    name: "{{ _ts_unit if _cis_time_daemon == 'chrony' else 'systemd-timesyncd.service' }}"
+    enabled: true
+    masked: false
+    state: "{{ 'restarted' if (_ts_cfg is changed or _ts_tsd is changed or _ts_user is changed) and not _cis_check else 'started' }}"
+  check_mode: "{{ _cis_check }}"
+  register: _ts_on
+  ignore_errors: true
+
+- name: timesync | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for c in cis_run.timesync -%}
+        {%- set s = c.args.setting -%}
+        {%- set ch = (s == 'in_use' and (_ts_other is changed or _ts_inst is changed))
+                  or (s == 'servers' and (_ts_cfg is changed or _ts_tsd is changed))
+                  or (s == 'chrony_user' and _ts_user is changed)
+                  or (s == 'enabled' and _ts_on is changed) -%}
+        {%- set failed = (s == 'enabled' and _ts_on is failed) or (s == 'servers' and (_ts_cfg is failed or _ts_tsd is failed)) -%}
+        {%- set unit = _ts_unit if _cis_time_daemon == 'chrony' else 'systemd-timesyncd.service' -%}
+        {%- if unit not in _ts_state -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': _cis_time_daemon ~ ' is not installed'}}) -%}
+        {%- elif failed -%}
+          {%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': (_ts_on.msg | default('') ~ _ts_cfg.msg | default('')) | truncate(200)}}) -%}
+        {%- elif s == 'servers' and _cis_time_daemon == 'chrony' and (_ts_src.stdout | default('') | trim | length == 0) and _ts_servers | length == 0 and _cis_platform != 'azure' -%}
+          {%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': 'no time source configured; set cis_time_servers'}}) -%}
+        {%- else -%}
+          {%- set _ = d.update({c.id: {'status': ('FIXED' if not _cis_check else 'FAIL') if ch else 'PASS', 'detail': _cis_time_daemon ~ ((' servers: ' ~ _ts_servers | join(', ')) if s == 'servers' and _ts_servers else '')}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

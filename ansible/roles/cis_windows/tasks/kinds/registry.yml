@@ -1,0 +1,36 @@
+---
+# All registry-based controls in one module call (fast over WinRM).
+# The logon banner (Interactive logon: Message title/text) uses
+# cis_banner_title / cis_banner_text.
+
+- name: registry | Items to check
+  ansible.builtin.set_fact:
+    _rg_items: >-
+      {%- set out = [] -%}
+      {%- for c in cis_run.registry | default([]) -%}
+        {%- for v in c.args['values'] -%}
+          {%- set _ = out.append({'id': c.id, 'path': v.path, 'name': v.name, 'type': v.type, 'data': v.data, 'cmp': v.cmp | default('eq')}) -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- for c in cis_run.banner | default([]) -%}
+        {%- set _ = out.append({'id': c.id, 'path': 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System',
+                                'name': 'LegalNoticeCaption' if c.args.part == 'title' else 'LegalNoticeText',
+                                'type': 'string', 'data': cis_banner_title if c.args.part == 'title' else cis_banner_text, 'cmp': 'eq'}) -%}
+      {%- endfor -%}
+      {{ out }}
+
+- name: registry | Check and set the values
+  cis_win_registry:
+    items: "{{ _rg_items }}"
+  check_mode: "{{ _cis_check }}"
+  register: _rg
+
+- name: registry | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set r = _rg.results | default([]) | cis_win_status(cis_mode) -%}
+      {%- set d = {} -%}
+      {%- for c in (cis_run.registry | default([])) if c.adjusted is defined and c.id in r -%}
+        {%- set _ = d.update({c.id: {'status': 'ADJUSTED', 'detail': c.adjusted}}) -%}
+      {%- endfor -%}
+      {{ cis_results | combine(r) | combine(d) }}

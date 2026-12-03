@@ -1,0 +1,97 @@
+---
+# Package manager settings: gpgcheck, repo_gpgcheck (opt-in), weak deps.
+
+- name: pkg_repo | gpgcheck=1 in the main dnf/yum configuration
+  community.general.ini_file:
+    path: "{{ '/etc/dnf/dnf.conf' if ansible_facts.pkg_mgr == 'dnf' or ansible_facts.pkg_mgr == 'dnf5' else '/etc/yum.conf' }}"
+    section: main
+    option: gpgcheck
+    value: "1"
+    no_extra_spaces: true
+  loop: "{{ cis_run.pkg_repo | selectattr('args.setting', 'equalto', 'gpgcheck') | list }}"
+  loop_control:
+    label: "{{ item.id }}"
+  when: ansible_facts.os_family == 'RedHat'
+  check_mode: "{{ _cis_check }}"
+  register: _pr_g
+  ignore_errors: true
+
+- name: pkg_repo | Find repositories with gpgcheck=0
+  ansible.builtin.shell: grep -lE '^\s*gpgcheck\s*=\s*0' /etc/yum.repos.d/*.repo 2>/dev/null || true
+  changed_when: false
+  check_mode: false
+  register: _pr_repos
+  when: ansible_facts.os_family == 'RedHat' and (cis_run.pkg_repo | selectattr('args.setting', 'equalto', 'gpgcheck') | list | length > 0)
+
+- name: pkg_repo | Turn gpgcheck on in those repositories
+  ansible.builtin.replace:
+    path: "{{ item }}"
+    regexp: '^(\s*gpgcheck\s*=\s*)0'
+    replace: '\g<1>1'
+  loop: "{{ _pr_repos.stdout_lines | default([]) }}"
+  check_mode: "{{ _cis_check }}"
+  register: _pr_repo_fix
+  ignore_errors: true
+
+- name: pkg_repo | repo_gpgcheck=1 (only with cis_repo_gpgcheck)
+  community.general.ini_file:
+    path: "{{ '/etc/dnf/dnf.conf' if ansible_facts.pkg_mgr in ['dnf', 'dnf5'] else '/etc/yum.conf' }}"
+    section: main
+    option: repo_gpgcheck
+    value: "1"
+    no_extra_spaces: true
+  loop: "{{ cis_run.pkg_repo | selectattr('args.setting', 'equalto', 'repo_gpgcheck') | list }}"
+  loop_control:
+    label: "{{ item.id }}"
+  when: ansible_facts.os_family == 'RedHat' and cis_repo_gpgcheck | bool
+  check_mode: "{{ _cis_check }}"
+  register: _pr_rg
+  ignore_errors: true
+
+- name: pkg_repo | Weak dependencies off
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/60-cis-hardening
+    content: |
+      // Managed by Ansible - CIS weak dependencies
+      APT::Install-Recommends "0";
+      APT::Install-Suggests "0";
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ cis_run.pkg_repo | selectattr('args.setting', 'equalto', 'weak_deps') | list }}"
+  loop_control:
+    label: "{{ item.id }}"
+  when: ansible_facts.os_family == 'Debian'
+  check_mode: "{{ _cis_check }}"
+  register: _pr_wd
+  ignore_errors: true
+
+- name: pkg_repo | Weak dependencies off (dnf)
+  community.general.ini_file:
+    path: /etc/dnf/dnf.conf
+    section: main
+    option: install_weak_deps
+    value: "False"
+    no_extra_spaces: true
+  loop: "{{ cis_run.pkg_repo | selectattr('args.setting', 'equalto', 'weak_deps') | list }}"
+  loop_control:
+    label: "{{ item.id }}"
+  when: ansible_facts.os_family == 'RedHat' and ansible_facts.pkg_mgr in ['dnf', 'dnf5']
+  check_mode: "{{ _cis_check }}"
+  register: _pr_wd2
+  ignore_errors: true
+
+- name: pkg_repo | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- for c in cis_run.pkg_repo -%}
+        {%- if c.args.setting == 'repo_gpgcheck' and not (cis_repo_gpgcheck | bool) -%}
+          {%- set _ = d.update({c.id: {'status': 'MANUAL', 'detail': 'not changed: repo_gpgcheck=1 breaks repositories without signed metadata; set cis_repo_gpgcheck: true after checking yours'}}) -%}
+        {%- elif ansible_facts.os_family not in ['RedHat', 'Debian'] -%}
+          {%- set _ = d.update({c.id: {'status': 'NA', 'detail': 'not applicable to ' ~ ansible_facts.os_family}}) -%}
+        {%- elif c.args.setting == 'gpgcheck' and _pr_repo_fix.results | default([]) | selectattr('changed') | list | length > 0 -%}
+          {%- set _ = d.update({c.id: {'status': 'FIXED' if not _cis_check else 'FAIL', 'detail': 'gpgcheck=0 in ' ~ (_pr_repos.stdout_lines | default([]) | join(', '))}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine([_pr_g, _pr_rg, _pr_wd, _pr_wd2] | cis_loop_status(cis_mode)) | combine(d) }}

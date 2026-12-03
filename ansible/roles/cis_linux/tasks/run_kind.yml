@@ -1,0 +1,20 @@
+---
+# Run one kind file; if it fails, record ERROR for its controls and go on
+# with the next kind (one broken step must not stop the whole hardening).
+# vars: _kind_file (file in kinds/), _kinds (kinds covered by it)
+
+- name: "CIS | {{ _kind_file }}"
+  block:
+    - name: "CIS | {{ _kind_file }} | run"
+      ansible.builtin.include_tasks: "kinds/{{ _kind_file }}.yml"
+  rescue:
+    - name: "CIS | {{ _kind_file }} | record the failure and continue"
+      ansible.builtin.set_fact:
+        cis_results: >-
+          {%- set d = {} -%}
+          {%- for k in _kinds -%}
+            {%- for c in cis_run[k] | default([]) if c.id not in cis_results or cis_results[c.id].status in ['PASS', 'SKIPPED'] -%}
+              {%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': (_kind_file ~ ' stopped: ' ~ (ansible_failed_result.msg | default('') | string)) | truncate(300)}}) -%}
+            {%- endfor -%}
+          {%- endfor -%}
+          {{ cis_results | combine(d) }}

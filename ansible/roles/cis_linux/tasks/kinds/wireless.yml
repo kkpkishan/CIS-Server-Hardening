@@ -1,0 +1,34 @@
+---
+# Wireless interfaces: none on cloud and most servers (PASS). When present,
+# their driver modules are disabled the CIS way.
+
+- name: wireless | Find wireless interfaces and their drivers
+  ansible.builtin.shell: |
+    for i in /sys/class/net/*/wireless; do
+      [ -e "$i" ] || continue
+      d=$(dirname "$i")
+      basename "$(readlink -f "$d/device/driver/module")"
+    done | sort -u
+  changed_when: false
+  check_mode: false
+  register: _wl
+
+- name: wireless | Disable the wireless driver modules
+  ansible.builtin.copy:
+    dest: "/etc/modprobe.d/cis-wireless-{{ item }}.conf"
+    content: |
+      # Managed by Ansible - CIS wireless interfaces
+      install {{ item }} /bin/false
+      blacklist {{ item }}
+    mode: "0644"
+  loop: "{{ _wl.stdout_lines }}"
+  check_mode: "{{ _cis_check }}"
+  register: _wl_r
+  ignore_errors: true
+
+- name: wireless | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {{ cis_results | combine(cis_run.wireless | map(attribute='id') | list | cis_status_map(
+          'PASS' if not _wl.stdout_lines else ('REBOOT' if not _cis_check else 'FAIL'),
+          'no wireless interfaces' if not _wl.stdout_lines else 'drivers disabled: ' ~ _wl.stdout_lines | join(', ') ~ ' (unloaded at reboot)')) }}

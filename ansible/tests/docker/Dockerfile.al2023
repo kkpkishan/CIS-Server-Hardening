@@ -1,0 +1,9 @@
+FROM amazonlinux:2023
+RUN dnf -y install systemd openssh-server sudo python3 iproute procps-ng kmod shadow-utils util-linux cronie rsyslog && dnf clean all
+RUN useradd -m tester && usermod -p '*' tester && echo 'tester ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/90-tester && chmod 440 /etc/sudoers.d/90-tester \
+ && mkdir -p /home/tester/.ssh && chmod 700 /home/tester/.ssh && chown tester:tester /home/tester/.ssh \
+ && systemctl enable sshd && ssh-keygen -A \
+ # Docker Desktop: container root cannot read a mode-000 shadow file (real servers can)
+ && chmod 0400 /etc/shadow /etc/gshadow
+STOPSIGNAL SIGRTMIN+3
+CMD ["/sbin/init"]

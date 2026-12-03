@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  author: CIS-Server-Hardening
+  description: Writes the CIS hardening/scan report (JSON, CSV, HTML, Markdown) on the control node.
+  license: MIT
+  min_ansible_version: "2.15"
+dependencies: []

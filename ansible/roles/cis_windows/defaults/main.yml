@@ -1,0 +1,50 @@
+---
+# cis_windows role defaults. Full list: docs/VARIABLES.md
+
+cis_mode: apply                 # apply | audit
+cis_interactive: true
+cis_confirm: true
+cis_level: 1                    # 1 or 2
+cis_benchmark: auto             # or a slug from vars/benchmarks/index.json
+cis_windows_edition: auto       # auto: Stand-alone benchmark for workgroup servers when one exists | standalone | domain
+cis_use_stig_benchmark: false
+cis_windows_next_generation: false  # NG profile (VBS / Credential Guard): needs supported hardware
+cis_windows_bitlocker: false        # BL profile
+cis_only_controls: []
+cis_skip_controls: []
+
+# cis_platform: aws | azure | gcp | onprem   (asked when not set)
+
+# Workload conditions (cloud/README.md)
+cis_not_domain_joined: auto     # auto: from the domain role
+cis_ansible_winrm: auto         # auto: true when Ansible connects over WinRM/PSRP
+cis_rdp_needed: true
+cis_stored_net_creds: false     # scheduled tasks / services that keep network credentials
+
+# Access guards: settings that would lock Ansible or RDP out are adjusted
+# (reported as ADJUSTED). Set false only for a final lock-down run when you
+# manage the server some other way (domain account, console, SSM).
+cis_windows_keep_ansible_access: true
+cis_windows_rdp_needed: "{{ cis_rdp_needed }}"
+# true only when the firewall rules you need (RDP, WinRM, apps) come from
+# Group Policy; otherwise "Apply local firewall rules: No" blocks them.
+cis_windows_firewall_gpo_rules: false
+
+# Logon banner (Interactive logon: Message title / text)
+cis_banner_title: "AUTHORIZED ACCESS ONLY"
+cis_banner_text: >-
+  This system is for the use of authorized users only. All activity on this
+  system is monitored and recorded. Unauthorized access or use is prohibited
+  and may lead to disciplinary action and civil and criminal penalties. By
+  continuing you consent to this monitoring. Disconnect IMMEDIATELY if you are
+  not an authorized user.
+
+# Renames (opt-in). Cloud: rename AFTER first boot, never in the image
+# (EC2Launch v2 / Azure VMAccess use the name "Administrator"; see
+# cloud/README.md). Update ansible_user afterwards when you rename the
+# account Ansible logs in with.
+cis_windows_admin_name: ""
+cis_windows_guest_name: ""
+
+cis_report_dir: "{{ playbook_dir }}/../reports"
+cis_report_formats: [json, csv, html, md]

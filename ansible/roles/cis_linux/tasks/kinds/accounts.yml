@@ -1,0 +1,205 @@
+---
+# Local account checks (UID 0, duplicates, shells, locked accounts, empty
+# passwords, shadow group, legacy '+' entries), home directories and dot
+# files. Fixes that cannot lock anybody out are applied; the rest is
+# reported with the accounts to look at.
+
+- name: accounts | Work out each check
+  ansible.builtin.set_fact:
+    _ac_sys_with_shell: >-
+      {{ _cis_passwd | selectattr('uid', 'lt', _cis_uid_min | int) | rejectattr('name', 'in', ['root', 'sync', 'shutdown', 'halt', _cis_login_user] + cis_system_accounts_keep_shell)
+         | selectattr('shell', 'in', _cis_valid_shells) | list }}
+    _ac_nologin_unlocked: >-
+      {%- set nl = _cis_passwd | rejectattr('shell', 'in', _cis_valid_shells) | rejectattr('name', 'equalto', 'root') | map(attribute='name') | list -%}
+      {{ _cis_shadow | selectattr('name', 'in', nl) | selectattr('state', 'in', ['hash', 'empty']) | map(attribute='name') | list }}
+    _ac_empty_pw: "{{ _cis_shadow | selectattr('state', 'equalto', 'empty') | map(attribute='name') | list }}"
+    _ac_not_shadowed: "{{ _cis_passwd | rejectattr('pw', 'equalto', 'x') | map(attribute='name') | list }}"
+    _ac_shadow_grp: "{{ (_cis_groups | selectattr('name', 'equalto', 'shadow') | list | first | default({'members': [], 'gid': -1})) }}"
+
+- name: accounts | Give system accounts a nologin shell
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    shell: "{{ '/usr/sbin/nologin' if ansible_facts.os_family == 'Debian' else '/sbin/nologin' }}"
+  loop: "{{ _ac_sys_with_shell }}"
+  loop_control:
+    label: "{{ item.name }} ({{ item.shell }})"
+  when: cis_run.accounts | default([]) | selectattr('args.check', 'equalto', 'system_shells') | list | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _ac_shell
+  ignore_errors: true
+
+- name: accounts | Lock accounts that have no login shell
+  ansible.builtin.command: "usermod -L {{ item }}"
+  loop: "{{ _ac_nologin_unlocked }}"
+  when:
+    - cis_run.accounts | default([]) | selectattr('args.check', 'equalto', 'lock_nologin') | list | length > 0
+    - not _cis_check
+  register: _ac_lock
+  changed_when: true
+  ignore_errors: true
+
+- name: accounts | Lock accounts with an empty password
+  ansible.builtin.command: "passwd -l {{ item }}"
+  loop: "{{ _ac_empty_pw }}"
+  when:
+    - cis_run.accounts | default([]) | selectattr('args.check', 'equalto', 'empty_password') | list | length > 0
+    - not _cis_check
+  register: _ac_empty
+  changed_when: true
+  ignore_errors: true
+
+- name: accounts | Move password hashes to /etc/shadow
+  ansible.builtin.command: pwconv
+  when:
+    - _ac_not_shadowed | length > 0
+    - cis_run.accounts | default([]) | selectattr('args.check', 'equalto', 'shadowed') | list | length > 0
+    - not _cis_check
+  changed_when: true
+  ignore_errors: true
+
+- name: accounts | Root's primary group is GID 0
+  ansible.builtin.command: usermod -g 0 root
+  when:
+    - (_cis_passwd | selectattr('name', 'equalto', 'root') | first).gid != 0
+    - cis_run.accounts | default([]) | selectattr('args.check', 'equalto', 'root_gid') | list | length > 0
+    - not _cis_check
+  changed_when: true
+  ignore_errors: true
+
+- name: accounts | Remove legacy '+' entries
+  ansible.builtin.lineinfile:
+    path: "{{ item.args.file }}"
+    regexp: '^\+'
+    state: absent
+  loop: "{{ cis_run.accounts | default([]) | selectattr('args.check', 'equalto', 'legacy_plus') | list }}"
+  loop_control:
+    label: "{{ item.id }} {{ item.args.file }}"
+  check_mode: "{{ _cis_check }}"
+  register: _ac_plus
+  ignore_errors: true
+
+- name: accounts | Empty the shadow group (cis_fix_shadow_group)
+  ansible.builtin.command: "gpasswd -d {{ item }} shadow"
+  loop: "{{ _ac_shadow_grp.members }}"
+  when: cis_fix_shadow_group | bool and not _cis_check
+  changed_when: true
+  ignore_errors: true
+
+- name: accounts | Record account checks
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set uid0 = _cis_passwd | selectattr('uid', 'equalto', 0) | map(attribute='name') | reject('equalto', 'root') | list -%}
+      {%- set gid0u = _cis_passwd | selectattr('gid', 'equalto', 0) | map(attribute='name') | reject('in', ['root', 'sync', 'shutdown', 'halt', 'operator']) | list -%}
+      {%- set gid0g = _cis_groups | selectattr('gid', 'equalto', 0) | map(attribute='name') | reject('equalto', 'root') | list -%}
+      {%- set gids = _cis_groups | map(attribute='gid') | list -%}
+      {%- set nogroup = _cis_passwd | rejectattr('gid', 'in', gids) | map(attribute='name') | list -%}
+      {%- set shadow_primary = _cis_passwd | selectattr('gid', 'equalto', _ac_shadow_grp.gid) | map(attribute='name') | list -%}
+      {%- set now_days = (now().timestamp() / 86400) | int -%}
+      {%- set future = _cis_shadow | selectattr('lastchg', 'ne', none) | selectattr('lastchg', 'gt', now_days) | map(attribute='name') | list -%}
+      {%- set fixmark = 'FIXED' if not _cis_check else 'FAIL' -%}
+      {%- for c in cis_run.accounts | default([]) -%}
+        {%- set k = c.args.check -%}
+        {%- if k == 'uid0' -%}{%- set bad = uid0 -%}{%- set fix = false -%}
+        {%- elif k == 'root_gid' -%}{%- set bad = gid0u + ([] if (_cis_passwd | selectattr('name', 'equalto', 'root') | first).gid == 0 else ['root (primary group)']) -%}{%- set fix = false -%}
+        {%- elif k == 'gid0_group' -%}{%- set bad = gid0g -%}{%- set fix = false -%}
+        {%- elif k == 'system_shells' -%}{%- set bad = _ac_sys_with_shell | map(attribute='name') | list -%}{%- set fix = true -%}
+        {%- elif k == 'lock_nologin' -%}{%- set bad = _ac_nologin_unlocked -%}{%- set fix = true -%}
+        {%- elif k == 'empty_password' -%}{%- set bad = _ac_empty_pw -%}{%- set fix = true -%}
+        {%- elif k == 'shadowed' -%}{%- set bad = _ac_not_shadowed -%}{%- set fix = true -%}
+        {%- elif k == 'groups_exist' -%}{%- set bad = nogroup -%}{%- set fix = false -%}
+        {%- elif k == 'shadow_group' -%}{%- set bad = _ac_shadow_grp.members + shadow_primary -%}{%- set fix = cis_fix_shadow_group | bool and not shadow_primary -%}
+        {%- elif k == 'dup_uids' -%}{%- set bad = _cis_passwd | map(attribute='uid') | list | cis_dupes -%}{%- set fix = false -%}
+        {%- elif k == 'dup_gids' -%}{%- set bad = gids | cis_dupes -%}{%- set fix = false -%}
+        {%- elif k == 'dup_user_names' -%}{%- set bad = _cis_passwd | map(attribute='name') | list | cis_dupes -%}{%- set fix = false -%}
+        {%- elif k == 'dup_group_names' -%}{%- set bad = _cis_groups | map(attribute='name') | list | cis_dupes -%}{%- set fix = false -%}
+        {%- elif k == 'lastchg_future' -%}{%- set bad = future -%}{%- set fix = false -%}
+        {%- elif k == 'legacy_plus' -%}{%- set bad = [] -%}{%- set fix = true -%}
+        {%- else -%}{%- set bad = [] -%}{%- set fix = false -%}
+        {%- endif -%}
+        {%- if k == 'legacy_plus' -%}
+          {%- set ch = _ac_plus.results | default([]) | selectattr('item.id', 'equalto', c.id) | selectattr('changed') | list | length > 0 -%}
+          {%- set _ = d.update({c.id: {'status': fixmark if ch else 'PASS', 'detail': '' }}) -%}
+        {%- elif not bad -%}
+          {%- set _ = d.update({c.id: {'status': 'PASS', 'detail': ''}}) -%}
+        {%- else -%}
+          {%- set _ = d.update({c.id: {'status': fixmark if fix else 'FAIL', 'detail': ('fixed: ' if fix and not _cis_check else 'review: ') ~ bad | map('string') | join(', ')}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}
+
+# ------------------------------------------------------------- homes / dot files
+- name: accounts | Check home directories and dot files
+  ansible.builtin.shell: |
+    for spec in {{ _cis_interactive_users | map(attribute='name') | zip(_cis_interactive_users | map(attribute='home')) | map('join', ':') | map('quote') | join(' ') }}; do
+      u=${spec%%:*}; h=${spec#*:}
+      [ "$h" = "/" ] && continue
+      if [ ! -d "$h" ]; then echo "MISSING $u $h"; continue; fi
+      o=$(stat -Lc '%U' "$h"); m=$(stat -Lc '%a' "$h")
+      [ "$o" != "$u" ] && echo "OWNER $u $h $o"
+      [ $(( 0$m & 027 )) -ne 0 ] && echo "MODE $u $h $m"
+      for f in "$h"/.[!.]*; do
+        [ -f "$f" ] || continue
+        b=$(basename "$f"); fm=$(stat -Lc '%a' "$f")
+        case "$b" in
+          .forward|.rhosts) echo "RISKY $u $f";;
+          .netrc|.bash_history) [ $(( 0$fm & 077 )) -ne 0 ] && echo "DOTMODE600 $u $f $fm";;
+          *) [ $(( 0$fm & 022 )) -ne 0 ] && echo "DOTMODE $u $f $fm";;
+        esac
+      done
+    done
+    true
+  args:
+    executable: /bin/bash
+  changed_when: false
+  check_mode: false
+  register: _ac_home
+  when: cis_run.home_dirs is defined or cis_run.dot_files is defined
+
+- name: accounts | Fix home directory owner and mode
+  ansible.builtin.file:
+    path: "{{ item.split()[2] }}"
+    owner: "{{ item.split()[1] if item.split()[0] == 'OWNER' else omit }}"
+    mode: "{{ 'g-w,o-rwx' if item.split()[0] == 'MODE' else omit }}"
+  loop: "{{ _ac_home.stdout_lines | default([]) | select('match', '^(OWNER|MODE) ') | list }}"
+  when: cis_run.home_dirs is defined and cis_fix_home_dirs | bool and not _cis_check
+  ignore_errors: true
+
+- name: accounts | Fix dot file modes
+  ansible.builtin.file:
+    path: "{{ item.split()[2] }}"
+    mode: "{{ 'go-rwx' if item.split()[0] == 'DOTMODE600' else 'go-w' }}"
+  loop: "{{ _ac_home.stdout_lines | default([]) | select('match', '^DOTMODE') | list }}"
+  when: cis_run.dot_files is defined and cis_fix_dot_files | bool and not _cis_check
+  ignore_errors: true
+
+- name: accounts | Remove .forward and .rhosts (cis_remove_risky_dotfiles)
+  ansible.builtin.file:
+    path: "{{ item.split()[2] }}"
+    state: absent
+  loop: "{{ _ac_home.stdout_lines | default([]) | select('match', '^RISKY ') | list }}"
+  when: cis_run.dot_files is defined and cis_remove_risky_dotfiles | bool and not _cis_check
+
+- name: accounts | Record home and dot file checks
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set lines = _ac_home.stdout_lines | default([]) -%}
+      {%- set homes = lines | select('match', '^(OWNER|MODE|MISSING) ') | list -%}
+      {%- set dots = lines | select('match', '^(DOTMODE|RISKY)') | list -%}
+      {%- set d = {} -%}
+      {%- for c in cis_run.home_dirs | default([]) -%}
+        {%- set fixable = homes | reject('match', '^MISSING') | list -%}
+        {%- set missing = homes | select('match', '^MISSING') | list -%}
+        {%- if not homes -%}{%- set _ = d.update({c.id: {'status': 'PASS', 'detail': ''}}) -%}
+        {%- elif missing or _cis_check or not (cis_fix_home_dirs | bool) -%}{%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': homes | join('; ') | truncate(500)}}) -%}
+        {%- else -%}{%- set _ = d.update({c.id: {'status': 'FIXED', 'detail': fixable | join('; ') | truncate(500)}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for c in cis_run.dot_files | default([]) -%}
+        {%- set risky = dots | select('match', '^RISKY') | list -%}
+        {%- if not dots -%}{%- set _ = d.update({c.id: {'status': 'PASS', 'detail': ''}}) -%}
+        {%- elif _cis_check or not (cis_fix_dot_files | bool) or (risky and not (cis_remove_risky_dotfiles | bool)) -%}{%- set _ = d.update({c.id: {'status': 'FAIL', 'detail': dots | join('; ') | truncate(500)}}) -%}
+        {%- else -%}{%- set _ = d.update({c.id: {'status': 'FIXED', 'detail': dots | join('; ') | truncate(500)}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}

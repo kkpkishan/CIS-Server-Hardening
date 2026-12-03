@@ -1,0 +1,4 @@
+id,status,title,section,profiles,kind,cloud,cloud_rules,cis_audit,detail,evidence
+{% for r in cis_report_rows %}
+{{ [r.id, r.status, r.title, r.section, r.profiles, r.kind, r.cloud, r.cloud_rules, r.cis_audit, r.detail, r.evidence] | map('string') | map('replace', '"', '""') | map('regex_replace', '\n', ' ') | map('regex_replace', '^(.*)$', '"\\1"') | join(',') }}
+{% endfor %}

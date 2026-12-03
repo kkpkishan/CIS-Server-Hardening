@@ -1,0 +1,70 @@
+---
+# RHEL-family system-wide crypto policy: not LEGACY, plus the CIS
+# sub-policies (NO-SHA1, NO-SSHCBC, NO-SSHCHACHA20, NO-WEAKMAC, NO-SSHETM).
+# Applications pick the new policy up when they restart (reboot recommended).
+
+- name: crypto_policy | Current policy
+  ansible.builtin.command: update-crypto-policies --show
+  changed_when: false
+  check_mode: false
+  failed_when: false
+  register: _cp_cur
+
+- name: crypto_policy | Work out the policy
+  ansible.builtin.set_fact:
+    _cp_have: "{{ _cp_cur.rc == 0 }}"
+    _cp_parts: "{{ (_cp_cur.stdout | default('DEFAULT') | trim).split(':') }}"
+    _cp_need: "{{ cis_run.crypto_policy | map(attribute='args.setting') | select('match', '^NO-') | unique | list }}"
+    _cp_modules:
+      NO-SSHCBC: "cipher@SSH = -*-CBC"
+      NO-SSHCHACHA20: "cipher@SSH = -CHACHA20-POLY1305"
+      NO-WEAKMAC: "mac = -*-64*"
+      NO-SSHETM: "etm@SSH = DISABLE_ETM"
+
+- name: crypto_policy | Write the CIS sub-policy modules
+  ansible.builtin.copy:
+    dest: "/etc/crypto-policies/policies/modules/{{ item }}.pmod"
+    content: "# Managed by Ansible - CIS crypto sub-policy\n{{ _cp_modules[item] }}\n"
+    mode: "0644"
+  loop: "{{ _cp_need | select('in', _cp_modules) | list }}"
+  when: _cp_have
+  check_mode: "{{ _cis_check }}"
+
+- name: crypto_policy | Target policy
+  ansible.builtin.set_fact:
+    _cp_target: >-
+      {%- set base = 'DEFAULT' if _cp_parts[0] == 'LEGACY' else _cp_parts[0] -%}
+      {{ ([base] + ((_cp_parts[1:] + _cp_need) | unique | sort)) | join(':') }}
+
+- name: crypto_policy | Set the policy
+  ansible.builtin.command: "update-crypto-policies --set {{ _cp_target }}"
+  when: _cp_have and _cp_target != (_cp_cur.stdout | trim) and not _cis_check
+  register: _cp_set
+  changed_when: true
+  ignore_errors: true
+
+- name: crypto_policy | sshd must not override the system policy
+  ansible.builtin.replace:
+    path: /etc/sysconfig/sshd
+    regexp: '^(\s*CRYPTO_POLICY=.*)$'
+    replace: '# \1  # disabled by CIS hardening'
+  when: cis_run.crypto_policy | selectattr('args.setting', 'equalto', 'sshd_not_overridden') | list | length > 0
+  check_mode: "{{ _cis_check }}"
+  register: _cp_sshd
+  failed_when: false
+
+- name: crypto_policy | Record results
+  ansible.builtin.set_fact:
+    cis_results: >-
+      {%- set d = {} -%}
+      {%- set after = _cp_target.split(':') if (_cp_set is changed) else _cp_parts -%}
+      {%- for c in cis_run.crypto_policy -%}
+        {%- set s = c.args.setting -%}
+        {%- if not _cp_have -%}{%- set _ = d.update({c.id: {'status': 'NA', 'detail': 'no system-wide crypto policy on this OS'}}) -%}
+        {%- elif _cp_set is failed -%}{%- set _ = d.update({c.id: {'status': 'ERROR', 'detail': _cp_set.stderr | default('') | truncate(200)}}) -%}
+        {%- elif s == 'not_legacy' -%}{%- set _ = d.update({c.id: {'status': 'PASS' if _cp_parts[0] != 'LEGACY' else ('REBOOT' if _cp_set is changed else 'FAIL'), 'detail': after | join(':')}}) -%}
+        {%- elif s == 'sshd_not_overridden' -%}{%- set _ = d.update({c.id: {'status': ('FIXED' if not _cis_check else 'FAIL') if _cp_sshd is changed else 'PASS', 'detail': ''}}) -%}
+        {%- else -%}{%- set _ = d.update({c.id: {'status': 'PASS' if s in _cp_parts else ('REBOOT' if _cp_set is changed else 'FAIL'), 'detail': after | join(':') ~ (' (restart services / reboot)' if _cp_set is changed else '')}}) -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ cis_results | combine(d) }}
